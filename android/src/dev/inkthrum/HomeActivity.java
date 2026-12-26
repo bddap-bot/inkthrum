@@ -113,7 +113,7 @@ public final class HomeActivity extends Activity {
         letters = new LinearLayout(this); letters.setVisibility(View.GONE); root.addView(letters);
         ink = new InkView(); ink.setVisibility(View.GONE); root.addView(ink, new LinearLayout.LayoutParams(-1, 0, 1));
         LinearLayout navigation = new LinearLayout(this);
-        navigation.addView(button("All apps", v -> { setDrawing(false); allApps = true; show(event("all")); }), new LinearLayout.LayoutParams(0, -2, 1));
+        navigation.addView(button("All apps", v -> { query.setText(""); setDrawing(false); hideKeyboard(); allApps = true; show(event("all")); }), new LinearLayout.LayoutParams(0, -2, 1));
         navigation.addView(button("Draw", v -> { setDrawing(ink.getVisibility() != View.VISIBLE); }), new LinearLayout.LayoutParams(0, -2, 1));
         navigation.addView(button("Clear", v -> { setDrawing(false); query.setText(""); home(); }), new LinearLayout.LayoutParams(0, -2, 1));
         root.addView(navigation);
@@ -164,13 +164,19 @@ public final class HomeActivity extends Activity {
         }
         return apps;
     }
+    private void hideKeyboard() {
+        getSystemService(android.view.inputmethod.InputMethodManager.class).hideSoftInputFromWindow(query.getWindowToken(), 0);
+    }
     private void setDrawing(boolean drawing) {
         ink.reset();
         ink.setVisibility(drawing ? View.VISIBLE : View.GONE);
         letters.setVisibility(drawing ? View.VISIBLE : View.GONE);
         letters.setMinimumHeight(drawing ? dp(56) : 0);
         list.setVisibility(drawing ? View.GONE : View.VISIBLE);
-        if (drawing) message.setText("Draw a letter, then tap Use ink");
+        if (drawing) {
+            ink.requestFocus(); hideKeyboard();
+            message.setText("Draw a letter, then tap Use ink");
+        }
         else if (ready) {
             if (allApps) show(event("all"));
             else if (query.length() > 0) show(event("search", "query", query.getText().toString()));
@@ -284,7 +290,7 @@ public final class HomeActivity extends Activity {
         private final Path path = new Path();
         private JSONArray strokes = new JSONArray(), current;
         private int points;
-        InkView() { super(HomeActivity.this); paint.setColor(accent); paint.setStrokeWidth(dp(3)); paint.setStyle(Paint.Style.STROKE); setContentDescription("Handwriting area. Draw a letter then tap Use ink. Typing is available above."); }
+        InkView() { super(HomeActivity.this); setFocusableInTouchMode(true); paint.setColor(accent); paint.setStrokeWidth(dp(3)); paint.setStyle(Paint.Style.STROKE); setContentDescription("Handwriting area. Draw a letter then tap Use ink. Typing is available above."); }
         void reset() { path.reset(); strokes = new JSONArray(); points = 0; letters.removeAllViews(); invalidate(); }
         @Override protected void onDraw(Canvas canvas) { canvas.drawPath(path, paint); }
         @Override public boolean onTouchEvent(MotionEvent e) {

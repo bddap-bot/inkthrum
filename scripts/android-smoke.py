@@ -73,6 +73,17 @@ try:
     shot("01-home.png")
     tap("All apps")
     check("All apps · alphabetical")
+    tap("Find an app")
+    run("shell", "input", "text", "settings")
+    tap("Draw")
+    area = node("Handwriting area. Draw a letter then tap Use ink. Typing is available above.")
+    x1, y1, x2, y2 = bounds(area)
+    assert y2 - y1 > 300, "Keyboard obscures drawing area after typing"
+    results.append({"case": "typing to Draw dismisses keyboard and exposes canvas", "passed": True})
+    tap("All apps")
+    assert node("Find an app").get("text", "") in ("", "Find an app"), "All apps retains stale query text"
+    check("All apps · alphabetical")
+    results.append({"case": "All apps clears the previous search query", "passed": True})
     search("settings")
     check("Open Settings")
     shot("02-search.png")

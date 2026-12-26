@@ -13,6 +13,17 @@ packaging, stale displayed results, and drawing-to-typing transitions. Geometry
 review also caught the narrow-stroke regression after improving wide letters.
 Independent-writer handwriting accuracy remains unmeasured.
 
+An APK-only usability review subsequently found that entering Draw from typing
+left the keyboard obscuring the canvas, and All apps retained stale query text.
+The bridge now focuses the canvas and hides the keyboard for Draw, and clears
+the query when opening All apps. Focused code review found no further issue.
+A new reviewer given only the updated APK, README and emulator reproduced no
+blocking fault in search, All apps, drawing, denial fallback, app launch, Home
+and rotation. The reviewer noted that the emulator's landscape keyboard uses a
+full-screen editor: results and Draw remain hidden until it is dismissed. The
+unbounded blank ink surface was also a discoverability suggestion. This bounded
+preview review is not a fault-free release verdict or full-feature approval.
+
 ## Emulator scope
 
 The [automated suite results](validation/api30-smoke.json) contain 15 passing checks on one API 30 emulator at 720 × 1280, density
@@ -33,6 +44,13 @@ The [home](screenshots/home.png), [search](screenshots/search.png),
 [ink](screenshots/ink.png), and [dark](screenshots/dark.png) captures were reviewed
 independently. They show readable content without visible overlap. Image review
 does not establish interaction behavior or TalkBack compatibility.
+
+The updated APK passed [18 automated checks](validation/api30-usability.json),
+including regressions that enter Draw with the keyboard visible and verify a
+usable canvas, then open All apps and verify that the query is cleared. This
+rerun was not recorded; the reviewed demo and performance traces remain from
+the earlier build. The updated APK SHA-256 is
+`3fac2e7aeeba73086c1397f0faed2df365ed8c8c490d454b0298c8bec2a60b44`.
 
 ## Performance and demo
 

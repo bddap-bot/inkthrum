@@ -83,7 +83,8 @@ and recovery, and voice lifecycle. Independent review found fuzzy-score overflow
 unbounded pre-normalization queries and incomplete Unicode case handling; each
 has a regression test and fix.
 
-The API 30 phone smoke suite passed 15 checks. Two independent code reviews
+The recorded API 30 phone smoke suite passed 15 checks; a later rerun passed
+18 checks, including two keyboard/search-state regressions found by an APK reviewer. Two independent code reviews
 verified the demonstrated fixes, and independent capture review found readable
 screens without visible overlap. The [validation record](docs/VALIDATION.md)
 describes exactly what was exercised and what remains.
