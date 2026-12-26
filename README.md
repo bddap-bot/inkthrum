@@ -12,11 +12,15 @@ scope, historical research, unfinished behavior and release gates.
 
 The Rust core provides accent-insensitive Unicode search, typo-tolerant voice
 candidate matching, time-of-day recommendations, profile-aware app identity,
-versioned local learning, and cancellation-safe voice sessions. A geometric
-handwriting prototype returns letter alternatives. Its real-world recognition
+versioned local learning, and cancellation-safe voice sessions. The geometric
+handwriting prototype appends a letter directly after drawing over the home list.
+Draw another letter to narrow the query, swipe left to erase, or use an optional
+letter alternative to correct it. Type opens the keyboard when preferred. Its real-world recognition
 accuracy has not been established.
 
-The Android bridge displays native accessible controls, enumerates apps through
+The home screen shows time, date, app icons and compact navigation. Clock/date
+open system actions; home-role setup and the input guide are in Launcher settings.
+The Android bridge displays native controls, enumerates apps through
 LauncherApps, forwards input to Rust, and requests the system home role. Widget,
 contact, web, weather, calendar, media and favorites interfaces are unfinished.
 Do not interpret a working core or a development APK as full feature parity.
@@ -25,8 +29,7 @@ Do not interpret a working core or a development APK as full feature parity.
 
 No release APK is available. Developers can build a debug-signed APK using the
 instructions below and install it into a disposable emulator with
-`adb install -r build/inkthrum.apk`. Open Inkthrum from the app drawer. Use **Set
-home** only if you want to test the system launcher role; Android's Default apps
+`adb install -r build/inkthrum.apk`. Open Inkthrum from the app drawer. Use **Launcher settings → Set as default home** only if you want to test the system launcher role; Android's Default apps
 settings lets you change it back.
 
 Minimum Android version: Android 11, API 30 (2020). The current manifest targets
@@ -39,7 +42,8 @@ APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 | --- | --- | --- | --- |
 | ![Home](docs/screenshots/home.png) | ![Search](docs/screenshots/search.png) | ![Handwriting](docs/screenshots/ink.png) | ![Dark theme](docs/screenshots/dark.png) |
 
-These are development screenshots from an API 30 emulator, not a release claim.
+These captures document the earlier preview. Updated interaction evidence is
+being collected; the images are not a release claim.
 
 ## Privacy and voice
 
@@ -88,6 +92,9 @@ The recorded API 30 phone smoke suite passed 15 checks; a later rerun passed
 verified the demonstrated fixes, and independent capture review found readable
 screens without visible overlap. The [validation record](docs/VALIDATION.md)
 describes exactly what was exercised and what remains.
+
+The following measurements are historical, from the earlier preview binary
+identified in the validation record. They do not benchmark the changed home UI.
 
 On a 720 × 1280, 320 dpi emulator with two virtual CPUs, 1536 MiB RAM and software
 graphics, ten cold launches measured **2135.5 ms median / 3301 ms p95** to the first

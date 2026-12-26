@@ -2,6 +2,7 @@
 use inkthrum_core::{
     catalog::{App, AppId, Catalog},
     ink::{Recognizer, Stroke},
+    input::{InkResult, Input},
     storage::{self, Preferences},
     voice::{Effect, Voice},
 };
@@ -45,6 +46,10 @@ enum Request {
     Ink {
         strokes: Vec<Stroke>,
     },
+    Correct {
+        letter: char,
+    },
+    Erase,
     Press {
         permission: bool,
         on_device: bool,
@@ -63,6 +68,8 @@ struct Engine {
     preferences: Preferences,
     path: Option<PathBuf>,
     recognizer: Recognizer,
+    input: Input,
+    context: (u64, u8),
     voice: Voice,
     storage_warning: Option<String>,
     catalog_warning: Option<String>,
@@ -95,6 +102,7 @@ impl Engine {
                 now,
                 hour,
             } => {
+                self.context = (now, hour);
                 self.catalog.replace(apps)?;
                 self.path = Some(path.clone());
                 let warning = match storage::load(&path) {
@@ -112,18 +120,20 @@ impl Engine {
                 self.catalog_warning = self.catalog.replace(apps).err().map(str::to_owned);
                 Ok(json!({}))
             }
-            Request::Home { now, hour } => Ok(self.home(now, hour)),
+            Request::Home { now, hour } => {
+                self.context = (now, hour);
+                self.input.set_text(String::new())?;
+                Ok(self.home(now, hour))
+            }
             Request::Search { query } => {
-                let apps = self.catalog.search(&query, &self.preferences);
-                let message = if apps.is_empty() {
-                    "No matching apps. Try another name or All apps."
-                } else {
-                    "Tap an app to open it"
-                };
-                Ok(json!({ "apps": apps, "message": message }))
+                let notice = self.input.set_text(query).err().unwrap_or("");
+                Ok(self.search_view(notice))
             }
             Request::All => {
-                Ok(json!({ "apps": self.catalog.all(), "message": "All apps · alphabetical" }))
+                self.input.set_text(String::new())?;
+                Ok(
+                    json!({ "query": "", "letters": [], "apps": self.catalog.all(), "message": "All apps · alphabetical" }),
+                )
             }
             Request::Launched { id, now, hour } => {
                 if !self.catalog.all().iter().any(|app| app.id == id) {
@@ -140,11 +150,22 @@ impl Engine {
                 Ok(json!({}))
             }
             Request::Ink { strokes } => {
-                let candidates = self.recognizer.recognize(&strokes);
-                let letters: Vec<_> = candidates.iter().map(|c| c.letter.to_string()).collect();
-                Ok(
-                    json!({ "letters": letters, "message": if candidates.is_empty() { "Try a larger letter, or type its name" } else { "Choose the letter you drew" } }),
-                )
+                let result = self.input.ink(&self.recognizer, &strokes);
+                let message = match result {
+                    InkResult::Letter => "Swipe left to erase · tap a name to open",
+                    InkResult::Erased => "Last letter erased",
+                    InkResult::Unrecognized => "Letter not recognized. Try again, or use Type.",
+                    InkResult::Limit => "The query is full. Swipe left to erase a letter.",
+                };
+                Ok(self.search_view(message))
+            }
+            Request::Correct { letter } => {
+                self.input.correct(letter)?;
+                Ok(self.search_view("Letter corrected"))
+            }
+            Request::Erase => {
+                self.input.erase();
+                Ok(self.search_view("Last letter erased"))
             }
             Request::Press {
                 permission,
@@ -159,16 +180,40 @@ impl Engine {
                 if !self.voice.finish(session) {
                     return Ok(json!({}));
                 }
+                self.input.set_text(String::new())?;
                 let apps = self.catalog.voice_matches(&alternatives, &self.preferences);
                 Ok(
-                    json!({ "apps": apps, "message": if apps.is_empty() { "No speech match. Try again or type an app name." } else { "Closest app names · tap to open" } }),
+                    json!({ "query": "", "letters": [], "apps": apps, "message": if apps.is_empty() { "No speech match. Try again or type an app name." } else { "Closest app names · tap to open" } }),
                 )
             }
         }
     }
 
+    fn search_view(&self, notice: &str) -> Value {
+        let apps = if self.input.query().is_empty() {
+            self.catalog
+                .recommendations(&self.preferences, self.context.0, self.context.1)
+        } else {
+            self.catalog.search(self.input.query(), &self.preferences)
+        };
+        let message = if apps.is_empty() {
+            "No matching apps. Try another name or Apps."
+        } else if notice.is_empty() {
+            "Tap an app to open it"
+        } else {
+            notice
+        };
+        let letters: Vec<String> = self
+            .input
+            .alternatives()
+            .iter()
+            .map(char::to_string)
+            .collect();
+        json!({ "query": self.input.query(), "letters": letters, "apps": apps, "message": message })
+    }
+
     fn home(&self, now: u64, hour: u8) -> Value {
-        json!({ "apps": self.catalog.recommendations(&self.preferences, now, hour), "message": "For this moment · learns as you launch" })
+        json!({ "query": "", "letters": [], "apps": self.catalog.recommendations(&self.preferences, now, hour), "message": "Draw a letter anywhere on the list" })
     }
 }
 
@@ -242,6 +287,105 @@ mod tests {
             label: label.into(),
             available: true,
         }
+    }
+
+    #[test]
+    fn accepted_speech_clears_ink_but_stale_speech_preserves_it() {
+        let mut engine = Engine::default();
+        engine
+            .catalog
+            .replace(vec![app("Mail"), app("Files")])
+            .unwrap();
+        engine
+            .respond(Request::Ink {
+                strokes: vec![vec![
+                    inkthrum_core::ink::Point { x: 0.0, y: 0.0 },
+                    inkthrum_core::ink::Point { x: 0.0, y: 100.0 },
+                    inkthrum_core::ink::Point { x: 100.0, y: 100.0 },
+                ]],
+            })
+            .unwrap();
+        let started = engine
+            .respond(Request::Press {
+                permission: true,
+                on_device: true,
+            })
+            .unwrap();
+        let session = started["session"].as_u64().unwrap();
+        assert_eq!(
+            engine
+                .respond(Request::Speech {
+                    session: session + 1,
+                    alternatives: vec!["Mail".into()]
+                })
+                .unwrap(),
+            json!({})
+        );
+        assert_eq!(engine.input.query(), "l");
+        assert!(!engine.input.alternatives().is_empty());
+        engine.respond(Request::Release).unwrap();
+        let response = engine
+            .respond(Request::Speech {
+                session,
+                alternatives: vec!["Mail".into()],
+            })
+            .unwrap();
+        assert_eq!(response["apps"][0]["label"], "Mail");
+        assert_eq!(response["query"], "");
+        assert_eq!(response["letters"], json!([]));
+        assert!(engine.input.query().is_empty());
+        assert!(engine.respond(Request::Correct { letter: 'L' }).is_err());
+    }
+
+    #[test]
+    fn typed_replacement_and_rejection_always_return_authoritative_rows_and_query() {
+        let mut engine = Engine::default();
+        engine.catalog.replace(vec![app("Clock")]).unwrap();
+        let matched = engine
+            .respond(Request::Search {
+                query: "clock".into(),
+            })
+            .unwrap();
+        assert_eq!(matched["apps"][0]["label"], "Clock");
+        let punctuation = engine
+            .respond(Request::Search {
+                query: "---".into(),
+            })
+            .unwrap();
+        assert_eq!(punctuation["query"], "---");
+        assert_eq!(punctuation["apps"].as_array().unwrap().len(), 0);
+        let rejected = engine
+            .respond(Request::Search {
+                query: "x".repeat(65),
+            })
+            .unwrap();
+        assert_eq!(rejected["query"], "---");
+        assert_eq!(rejected["apps"].as_array().unwrap().len(), 0);
+    }
+
+    #[test]
+    fn unmatched_ink_keeps_no_match_guidance() {
+        let mut engine = Engine::default();
+        engine.catalog.replace(vec![app("Clock")]).unwrap();
+        engine
+            .respond(Request::Search {
+                query: "zzzz".into(),
+            })
+            .unwrap();
+        let response = engine
+            .respond(Request::Ink {
+                strokes: vec![vec![
+                    inkthrum_core::ink::Point { x: 0.0, y: 0.0 },
+                    inkthrum_core::ink::Point { x: 0.0, y: 100.0 },
+                ]],
+            })
+            .unwrap();
+        assert_eq!(response["query"], "zzzzi");
+        assert_eq!(response["apps"].as_array().unwrap().len(), 0);
+        assert!(response["message"]
+            .as_str()
+            .unwrap()
+            .contains("No matching apps"));
     }
 
     #[test]

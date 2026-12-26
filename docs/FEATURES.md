@@ -5,6 +5,10 @@ requirement. Rust unit tests alone do not close a feature. The UI evidence colum
 must link an automated emulator case at each API and screen-size combination.
 No first release is approved yet.
 
+## Design requirement
+
+Decision: Show app icons beside names; accept handwriting directly over the home list with automatic incremental results and a leftward erase gesture; replace the button block with compact navigation and one hold-to-talk control; show time and date instead of branding, keep home-role setup in onboarding/settings, and make typing secondary. Judge captures at phone size and obtain a fresh visual comparison with established launcher designs before release — the preview lacks the required handwriting-first interaction and visual polish.
+
 ## Research scope and sources
 
 The comparison baseline is the last archived public release, 1.3.8-Beta, uploaded

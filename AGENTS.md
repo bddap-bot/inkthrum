@@ -7,7 +7,12 @@ native unit test for an Android UI test.
 All search, ranking, handwriting, voice matching, state transitions and storage
 belong in Rust. Android framework access uses a minimal Java bridge because
 Activity lifecycle, native accessible Views, LauncherApps, role requests and
-speech services are Java APIs. The bridge must contain no scoring or prediction
+speech services are Java APIs. App icons are loaded with profile badges through
+LauncherActivityInfo. TextClock and system intents supply clock/date formatting
+and navigation. Framework Back callbacks, keyboard layout, touch interception,
+stroke batching and native View accessibility
+are Android presentation responsibilities; query composition, erase recognition
+and correction validation remain in Rust. The bridge must contain no scoring or prediction
 rules. No embedded browser, remote recognition, account or telemetry service.
 
 Use small modules, explicit errors and bounded inputs. Persist only confirmed

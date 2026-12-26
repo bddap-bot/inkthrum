@@ -6,3 +6,5 @@ pub mod ink;
 pub mod search;
 pub mod storage;
 pub mod voice;
+
+pub mod input;
