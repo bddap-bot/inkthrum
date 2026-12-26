@@ -49,6 +49,7 @@ public final class HomeActivity extends Activity {
     private int foreground, background, accent;
     private boolean ready;
     private boolean allApps;
+    private boolean permissionRequestPending;
     private String permissionNotice = "";
 
     private JSONObject object(Object... values) {
@@ -125,8 +126,15 @@ public final class HomeActivity extends Activity {
                 show(event("press", "permission", checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED, "on_device", available));
                 v.setPressed(true); return true;
             }
-            if (touch.getActionMasked() == MotionEvent.ACTION_UP) { show(event("release")); v.setPressed(false); return true; }
-            if (touch.getActionMasked() == MotionEvent.ACTION_CANCEL) { show(event("cancel")); v.setPressed(false); return true; }
+            if (touch.getActionMasked() == MotionEvent.ACTION_UP) {
+                v.setPressed(false);
+                if (permissionRequestPending) {
+                    permissionRequestPending = false;
+                    requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 1);
+                } else show(event("release"));
+                return true;
+            }
+            if (touch.getActionMasked() == MotionEvent.ACTION_CANCEL) { permissionRequestPending = false; show(event("cancel")); v.setPressed(false); return true; }
             return true;
         }); root.addView(talk);
         setContentView(root);
@@ -216,7 +224,9 @@ public final class HomeActivity extends Activity {
             }
         }
         String effect = result.optString("effect");
-        if (effect.equals("permission")) requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 1);
+        // Opening a system permission window while a pointer is down can strand
+        // queued motion events on the old input window. Wait for gesture end.
+        if (effect.equals("permission")) permissionRequestPending = true;
         else if (effect.equals("start")) startSpeech(result.optLong("session"));
         else if (effect.equals("stop") && speech != null) speech.stopListening();
         else if (effect.equals("cancel")) destroySpeech();
@@ -264,7 +274,7 @@ public final class HomeActivity extends Activity {
         }
     }
     @Override protected void onResume() { super.onResume(); if (ready) { if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
-    @Override protected void onPause() { if (ready) show(event("cancel")); destroySpeech(); super.onPause(); }
+    @Override protected void onPause() { permissionRequestPending = false; if (ready) show(event("cancel")); destroySpeech(); super.onPause(); }
     @Override protected void onDestroy() { launcher.unregisterCallback(changes); destroySpeech(); super.onDestroy(); }
     @Override protected void onSaveInstanceState(Bundle out) { out.putString("query", query.getText().toString()); out.putString("permission_notice", permissionNotice); super.onSaveInstanceState(out); }
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); setDrawing(false); query.setText(""); home(); }
