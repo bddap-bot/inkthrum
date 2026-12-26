@@ -1,0 +1,98 @@
+# Feature checklist and release acceptance
+
+Status: implementation in progress. Every unchecked box is an unmet release
+requirement. Rust unit tests alone do not close a feature. The UI evidence column
+must link an automated emulator case at each API and screen-size combination.
+No first release is approved yet.
+
+## Research scope and sources
+
+The comparison baseline is the last archived public release, 1.3.8-Beta, uploaded
+in April 2016. The [archived publisher listing][S1] establishes handwriting,
+contextual suggestions, app/contact/web launching, and standard Android widgets.
+It is a mirror of publisher-supplied text, not a live official store page.
+The [design studio's project account][S2] corroborates adaptive suggestions and
+phone/tablet design; it is not an exhaustive behavioral specification.
+
+Contemporary observations fill gaps: [widget update][S3], [hands-on description][S4],
+[tablet review][S5], [gesture review][S6], [update notes][S7],
+[long-press update][S8], [localization report][S9], and [settings review][S10].
+The settings review identifies hiding, dock editing, search preferences and usage
+insights. These remain requirements pending final-version verification.
+
+Earlier articles disagree about widget availability and dock customization.
+The later widget update supersedes the initial lack of widget support. Early
+fixed-dock behavior is not the target. Reports disagree about swipe direction;
+use a discoverable left widget pane and right app pane, with visible alternatives.
+Weather/media/header details and localization need final-version confirmation.
+The original APK has not been inspected. This is a sourced inventory, not a claim
+that every final-version detail has already been recovered. Do not copy original
+code, assets, icons or branding. Sources are behavioral references only.
+
+## Historical behavior
+
+Each item requires automated UI coverage on both screen sizes at the oldest and
+newest supported stable API before its box can be checked.
+
+- [ ] H01 Adaptive home list. Done when six relevant apps/actions appear, successful launches change predictions, and ordering remains stable while touched. Sources S1, S5.
+- [ ] H02 Time and contextual learning. Done when time-of-day and opt-in location context alter predictions predictably, with useful results when location is denied. Sources S1, S9.
+- [ ] H03 Handwritten letters. Done when independent recorded uppercase/lowercase strokes find matching apps, taps do not become letters, and uncertain input is correctable. Sources S1, S7.
+- [ ] H04 Incremental handwriting query. Done when sequential letters narrow results and a leftward erase gesture removes the last character without opening another page. Sources S5, S6.
+- [ ] H05 App launch. Done when tapping a result launches its exact activity/profile and only a successful launch trains ranking. Source S1.
+- [ ] H06 Contact actions. Done when opted-in contacts can be searched and selected for call/message through system confirmation; revoked permission removes contact data. Sources S1, S4.
+- [ ] H07 Web results and website actions. Done when an explicit web action opens the chosen browser, web suggestions can be disabled, and network behavior is explained. Sources S1, S5.
+- [ ] H08 Alphabetical app drawer. Done when all available activities are accessible by alphabet, scroll, visible button and edge navigation. Source S5.
+- [ ] H09 Favorites dock. Done when four selected favorites can be added, reordered, replaced and removed without changing learned suggestions. Source S4.
+- [ ] H10 Hidden suggestions. Done when a hidden item disappears from home/search, remains recoverable, and survives restart. Source S8.
+- [ ] H11 App management. Done when long press offers app information and system-confirmed uninstall, and cancellation keeps the app usable. Source S8.
+- [ ] H12 Widget page. Done when a standard widget can be added, configured, resized, moved and removed, surviving process death. Source S3.
+- [ ] H13 Clock and date. Done when time/date update, respect system format and open the appropriate clock/calendar action. Sources S4, S6.
+- [ ] H14 Upcoming calendar event. Done when authorized events display and open, update across date changes, and permission denial is explained. Source S6.
+- [ ] H15 Weather header. Done when location consent, refresh/offline behavior, temperature units and a clear unavailable state are tested. Source S4; final-version behavior unconfirmed.
+- [ ] H16 Media header. Done when an active playback session exposes working transport controls and disappears safely when playback ends. Source S4; final-version behavior unconfirmed.
+- [ ] H17 Settings and learning controls. Done when search-provider selection, usage insight, learning reset and default-home settings are reachable and persisted. Source S10; exact reset behavior needs confirmation.
+- [ ] H18 Wallpaper and appearance. Done when system wallpaper, icon choice and light/dark contrast work without copying historical art. Source S7 for icon choice; wallpaper behavior needs confirmation.
+- [ ] H19 Onboarding and home role. Done when a skippable input tutorial and system home-role chooser work; Home reliably returns here and changing launchers remains possible. Release requirement; historical tutorial verification pending.
+- [ ] H20 International names and input. Done when accent/case folding, non-Latin labels, supported handwriting alphabets and pinyin behavior have documented coverage and explicit limitations. Source S9.
+- [ ] H21 Final-version audit. Done when unresolved historical details above are checked against primary archival material or a permitted isolated observation, with conflicts and uncertainty recorded.
+
+## Additional product requirements
+
+- [ ] P01 Hold-to-talk. Done when press begins recording, release stops it, and real synthesized/recorded speech in an emulator yields selectable installed-app candidates.
+- [ ] P02 Offline speech. Done when airplane-mode recognition succeeds on the minimum and maximum API, or a tested bundled on-device decoder provides the fallback; no audio leaves the app.
+- [ ] P03 Fuzzy speech matching. Done when misheard names and multiple hypotheses rank the intended app, with no automatic launch and a clear no-match result.
+- [ ] P04 Speech lifecycle. Done when denial, permanent denial, cancellation, interruptions, timeout and stale callbacks cannot leave recording active or publish stale results.
+- [ ] P05 Rust ownership. Done when ranking, prediction, handwriting, search, storage and voice matching execute in Rust; every Android bridge responsibility is justified in AGENTS.md.
+- [ ] P06 Original accessible design. Done when fresh visual review accepts coherent phone/tablet layouts, native TalkBack actions, focus order, contrast, large text and minimum touch targets.
+- [ ] P07 No-cost distribution. Done when the public repository carries both licenses, human install instructions, screenshots and a downloadable APK without an account, paid API or store registration.
+- [ ] P08 Naming. Done when repository availability and exact-name product searches find no conflict and the original name is documented; this is not a legal trademark clearance.
+
+## Resilience, performance and delivery
+
+- [ ] Q01 Empty and large catalogs. Done when no results and at least 800 installed launchable entries pass Android UI tests without crashes or inaccessible rows.
+- [ ] Q02 Catalog changes. Done when installing, removing, disabling and replacing an app while open updates results and stale selections fail gracefully.
+- [ ] Q03 Work profiles. Done when work apps launch in the correct profile, badges distinguish duplicates, and locked/paused/removed profiles update live.
+- [ ] Q04 Lifecycle. Done when rotation, dark mode, process death, restore, default-home selection and Home-button behavior pass emulator tests.
+- [ ] Q05 Permissions. Done when microphone, contacts, calendar and location denial/revocation each yield a clear prompt and useful remaining functionality.
+- [ ] Q06 Storage. Done when interrupted writes, corrupt state and schema upgrades preserve recoverable data and favorites/learning survive process death.
+- [ ] Q07 Compatibility matrix. Done when every H/P feature has automated UI evidence at two screen sizes on API 30 and the newest supported stable API, with exact SDK/image revisions recorded.
+- [ ] Q08 Startup. Done when at least ten force-stop cold starts report time to interactive, median and p95, with device profile and measurement procedure in README.
+- [ ] Q09 Frame timing. Done when scroll and letter-drawing traces report frame count, p50/p95/p99 and frames missing the 16.67 ms deadline; the 60 Hz main-flow target is zero misses on the documented mid-range profile.
+- [ ] Q10 Memory. Done when idle PSS is measured after a defined settling interval on the same emulator profile, with raw output and README numbers.
+- [ ] Q11 Independent usability review. Done when a fresh reviewer given only APK, README and emulator completes main tasks with no unresolved fault; each fix is checked by a new reviewer.
+- [ ] Q12 Code quality and reviews. Done when formatting, warnings-denied clippy and meaningful Rust tests pass, unused code is removed, modules remain small, and two independent reviews have no unresolved findings.
+- [ ] Q13 Push CI. Done when every push builds the Rust library and Android APK and runs formatting, lint and tests successfully.
+- [ ] Q14 Signed tag release. Done when a tag builds a signed APK in CI, verifies its signature, publishes it automatically, and the release URL/size are documented. The key is stored only in CI secrets with a private offline backup; it is never committed or logged.
+- [ ] Q15 Evidence package. Done when four reviewed screenshots and a main-flow demo under 50 MB exist, every checklist item links its proof, and real-phone limitations are explicit.
+- [ ] Q16 Scope accounting. Done when all cuts have names and reasons, all remaining work is listed, and no incomplete feature is represented as released.
+
+[S1]: https://www.apkmirror.com/apk/nokia-apps-distribution-llc/z-launcher/z-launcher-1-3-8-beta-android-apk-download/
+[S2]: https://moreair.co/case-study/z-launcher-app
+[S3]: https://www.androidpure.com/z-launcher-gets-support-for-widgets/
+[S4]: https://techbuzzireland.com/2014/11/19/enhance-your-android-experience-with-z-launcher-beta-from-nokia-android-homescreen-by-tiwaash/
+[S5]: https://www.gsmarena.com/nokia_n1-review-1267p4.php
+[S6]: https://nerdschalk.com/z-launcher-nokias-take-android-launchers/
+[S7]: https://nokiapoweruser.com/nokia-z-launcher-update-brings-new-default-icons-ui-improvements-more-now-available-in-india-from-playstore/
+[S8]: https://www.takesontech.com/nokias-z-launcher-android-gets-first-major-upgrade
+[S9]: https://www.theregister.com/on-prem/2014/11/18/nokias-n1-fondleslabs-hidden-brilliance-the-z-launcher/1488530
+[S10]: https://www.yahoo.com/news/z-launcher-nails-android-home-114314311.html

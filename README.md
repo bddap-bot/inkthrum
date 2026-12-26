@@ -1,5 +1,88 @@
 # Inkthrum
 
-An original Android launcher in development. No installable release is available yet.
+An original Android home screen for finding apps by name, handwriting and habit.
+A quiet list keeps the next action close; a hold-to-talk control is being built
+for spoken app names.
 
-Licensed under MIT OR Apache-2.0.
+**Development preview: not ready to replace your daily launcher.** There is no
+published release yet. The [feature checklist](docs/FEATURES.md) records the full
+scope, historical research, unfinished behavior and release gates.
+
+## What works in the current implementation
+
+The Rust core provides accent-insensitive Unicode search, typo-tolerant voice
+candidate matching, time-of-day recommendations, profile-aware app identity,
+versioned local learning, and cancellation-safe voice sessions. A geometric
+handwriting prototype returns letter alternatives. Its real-world recognition
+accuracy has not been established.
+
+The Android bridge displays native accessible controls, enumerates apps through
+LauncherApps, forwards input to Rust, and requests the system home role. Widget,
+contact, web, weather, calendar, media and favorites interfaces are unfinished.
+Do not interpret a working core or a development APK as full feature parity.
+
+## Install
+
+No release APK is available. Developers can build a debug-signed APK using the
+instructions below and install it into a disposable emulator with
+`adb install -r build/inkthrum.apk`. Open Inkthrum from the app drawer. Use **Set
+home** only if you want to test the system launcher role; Android's Default apps
+settings lets you change it back.
+
+Minimum Android version: Android 11, API 30 (2020). The current manifest targets
+API 36. Newest stable API certification is still pending. The planned production
+APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
+
+## Privacy and voice
+
+There is no account, telemetry or internet permission. Learning stays in the
+app's private storage, and clearing app data resets it. No speech audio is saved.
+The bridge requests only the microphone permission and only on interaction.
+
+Voice currently requires Android's explicitly on-device speech service, available
+on some API 31+ devices. It never falls back to the generic recognizer, which
+might send audio to a server. On unsupported devices, typing and drawing remain
+available. A bundled offline decoder and synthesized-speech emulator tests are
+still required before voice support can be considered complete. Optional future
+web/weather actions will need their own clear network disclosures.
+
+## Build and check
+
+Tools: Rust 1.91.1 or newer with cargo, rustfmt and clippy; JDK 17; zip; Android SDK
+platform 36 and build-tools 35.0.1; Android NDK 28.1.13356709. Set
+`ANDROID_SDK_ROOT` and `ANDROID_NDK_HOME` to their installation directories.
+
+```sh
+rustup target add aarch64-linux-android x86_64-linux-android
+cargo fmt --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+bash scripts/build-android.sh
+```
+
+The script uses the SDK's aapt2, D8, zipalign and apksigner directly. It builds the
+Rust shared library for both ABIs and a small Java framework bridge. No Gradle
+plugin is required. Set `ABIS=x86_64` for an emulator-only development build.
+Generated development signing keys remain under the ignored build directory.
+The Java bridge contains Android API adaptation and native View presentation;
+search, ranking, storage, handwriting and voice matching are Rust code.
+
+## Validation status
+
+Unit tests cover empty and large catalogs, install/removal snapshots, Unicode
+names, fuzzy ranking, profile identity, time-of-day learning, storage corruption
+and recovery, and voice lifecycle. Independent review found fuzzy-score overflow,
+unbounded pre-normalization queries and incomplete Unicode case handling; each
+has a regression test and fix.
+
+Emulator coverage, screenshots, measured cold start, scroll/drawing frame times
+and idle memory will be recorded here when collected. No 60 Hz or production
+performance claim is made. The complete four-configuration UI matrix and an
+independent APK usability review remain release blockers.
+
+## License
+
+MIT OR Apache-2.0, at your option. See [MIT](LICENSE-MIT) and
+[Apache-2.0](LICENSE-APACHE). No code, art or trademarks from another launcher are
+included. The name was checked for repository availability and exact-name web
+matches; this is not legal trademark clearance.

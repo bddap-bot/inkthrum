@@ -1,0 +1,334 @@
+//! Single JNI boundary. Android forwards events; Rust decides behavior.
+use inkthrum_core::{
+    catalog::{App, AppId, Catalog},
+    ink::{Recognizer, Stroke},
+    storage::{self, Preferences},
+    voice::{Effect, Voice},
+};
+use jni::{
+    objects::{JClass, JString},
+    sys::jstring,
+    JNIEnv,
+};
+use serde::Deserialize;
+use serde_json::{json, Value};
+use std::{
+    path::PathBuf,
+    sync::{Mutex, OnceLock},
+};
+
+#[derive(Deserialize)]
+#[serde(tag = "action", rename_all = "snake_case")]
+enum Request {
+    Init {
+        path: PathBuf,
+        apps: Vec<App>,
+        now: u64,
+        hour: u8,
+    },
+    Refresh {
+        apps: Vec<App>,
+    },
+    Home {
+        now: u64,
+        hour: u8,
+    },
+    Search {
+        query: String,
+    },
+    All,
+    Launched {
+        id: AppId,
+        now: u64,
+        hour: u8,
+    },
+    Ink {
+        strokes: Vec<Stroke>,
+    },
+    Press {
+        permission: bool,
+        on_device: bool,
+    },
+    Release,
+    Cancel,
+    Speech {
+        session: u64,
+        alternatives: Vec<String>,
+    },
+}
+
+#[derive(Default)]
+struct Engine {
+    catalog: Catalog,
+    preferences: Preferences,
+    path: Option<PathBuf>,
+    recognizer: Recognizer,
+    voice: Voice,
+    storage_warning: Option<String>,
+    catalog_warning: Option<String>,
+}
+
+impl Engine {
+    fn respond(&mut self, request: Request) -> Result<Value, String> {
+        let mut result = self.dispatch(request)?;
+        if let Some(warning) = &self.storage_warning {
+            if let Some(message) = result.get("message").and_then(Value::as_str) {
+                if !message.contains(warning) {
+                    result["message"] = json!(format!("{message} · {warning}"));
+                }
+            }
+        }
+        if let Some(warning) = &self.catalog_warning {
+            if let Some(message) = result.get("message").and_then(Value::as_str) {
+                if !message.contains(warning) {
+                    result["message"] = json!(format!("{message} · {warning}"));
+                }
+            }
+        }
+        Ok(result)
+    }
+    fn dispatch(&mut self, request: Request) -> Result<Value, String> {
+        match request {
+            Request::Init {
+                path,
+                apps,
+                now,
+                hour,
+            } => {
+                self.catalog.replace(apps)?;
+                self.path = Some(path.clone());
+                let warning = match storage::load(&path) {
+                    Ok(prefs) => { self.preferences = prefs; None },
+                    Err(_) => Some("Saved preferences could not be read. Your original file has been preserved."),
+                };
+                let mut view = self.home(now, hour);
+                self.storage_warning = warning.map(str::to_owned);
+                if let Some(warning) = warning {
+                    view["message"] = json!(warning);
+                }
+                Ok(view)
+            }
+            Request::Refresh { apps } => {
+                self.catalog_warning = self.catalog.replace(apps).err().map(str::to_owned);
+                Ok(json!({}))
+            }
+            Request::Home { now, hour } => Ok(self.home(now, hour)),
+            Request::Search { query } => {
+                let apps = self.catalog.search(&query, &self.preferences);
+                let message = if apps.is_empty() {
+                    "No matching apps. Try another name or All apps."
+                } else {
+                    "Tap an app to open it"
+                };
+                Ok(json!({ "apps": apps, "message": message }))
+            }
+            Request::All => {
+                Ok(json!({ "apps": self.catalog.all(), "message": "All apps · alphabetical" }))
+            }
+            Request::Launched { id, now, hour } => {
+                if !self.catalog.all().iter().any(|app| app.id == id) {
+                    return Err("The app is no longer available".into());
+                }
+                self.preferences.record_launch(&id, now, hour);
+                let path = self.path.as_ref().ok_or("Storage is not initialized")?;
+                if storage::save(path, &self.preferences).is_err() {
+                    let warning = "Could not save learning. Existing data has been preserved.";
+                    self.storage_warning = Some(warning.to_owned());
+                    return Err(warning.into());
+                }
+                self.storage_warning = None;
+                Ok(json!({}))
+            }
+            Request::Ink { strokes } => {
+                let candidates = self.recognizer.recognize(&strokes);
+                let letters: Vec<_> = candidates.iter().map(|c| c.letter.to_string()).collect();
+                Ok(
+                    json!({ "letters": letters, "message": if candidates.is_empty() { "Try a larger letter, or type its name" } else { "Choose the letter you drew" } }),
+                )
+            }
+            Request::Press {
+                permission,
+                on_device,
+            } => Ok(effect(self.voice.press(permission, on_device))),
+            Request::Release => Ok(effect(self.voice.release())),
+            Request::Cancel => Ok(effect(self.voice.cancel())),
+            Request::Speech {
+                session,
+                alternatives,
+            } => {
+                if !self.voice.finish(session) {
+                    return Ok(json!({}));
+                }
+                let apps = self.catalog.voice_matches(&alternatives, &self.preferences);
+                Ok(
+                    json!({ "apps": apps, "message": if apps.is_empty() { "No speech match. Try again or type an app name." } else { "Closest app names · tap to open" } }),
+                )
+            }
+        }
+    }
+
+    fn home(&self, now: u64, hour: u8) -> Value {
+        json!({ "apps": self.catalog.recommendations(&self.preferences, now, hour), "message": "For this moment · learns as you launch" })
+    }
+}
+
+fn effect(effect: Effect) -> Value {
+    match effect {
+        Effect::None => json!({}),
+        Effect::RequestPermission => {
+            json!({ "effect": "permission", "message": "Microphone access is needed for hold-to-talk. Typing still works." })
+        }
+        Effect::Unavailable => {
+            json!({ "message": "Offline speech is unavailable on this device. Type or draw an app name." })
+        }
+        Effect::Start(session) => {
+            json!({ "effect": "start", "session": session, "message": "Listening on device · release to find apps" })
+        }
+        Effect::Stop(session) => {
+            json!({ "effect": "stop", "session": session, "message": "Finding matching apps…" })
+        }
+        Effect::Cancel(session) => {
+            json!({ "effect": "cancel", "session": session, "message": "Recording cancelled" })
+        }
+    }
+}
+
+fn dispatch(text: &str) -> Value {
+    if text.len() > 1024 * 1024 {
+        return json!({ "message": "Input is too large" });
+    }
+    static ENGINE: OnceLock<Mutex<Engine>> = OnceLock::new();
+    let result = serde_json::from_str::<Request>(text)
+        .map_err(|_| "Invalid input".to_owned())
+        .and_then(|request| {
+            ENGINE
+                .get_or_init(|| Mutex::new(Engine::default()))
+                .lock()
+                .map_err(|_| "Launcher state is unavailable".to_owned())?
+                .respond(request)
+        });
+    result.unwrap_or_else(|error| json!({ "message": error }))
+}
+
+// JNI requires an externally named symbol. All JNI operations below use the
+// checked jni crate API; no raw pointer is dereferenced by application code.
+#[no_mangle]
+pub extern "system" fn Java_dev_inkthrum_HomeActivity_call(
+    mut env: JNIEnv,
+    _class: JClass,
+    request: JString,
+) -> jstring {
+    let input: String = match env.get_string(&request) {
+        Ok(s) => s.into(),
+        Err(_) => return std::ptr::null_mut(),
+    };
+    let output = dispatch(&input).to_string();
+    match env.new_string(output) {
+        Ok(s) => s.into_raw(),
+        Err(_) => std::ptr::null_mut(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn app(label: &str) -> App {
+        App {
+            id: AppId {
+                profile: 0,
+                component: format!("test/{label}"),
+            },
+            label: label.into(),
+            available: true,
+        }
+    }
+
+    #[test]
+    fn rejected_catalog_refresh_keeps_rows_and_visible_warning() {
+        let mut engine = Engine::default();
+        engine.catalog.replace(vec![app("Clock")]).unwrap();
+        engine
+            .respond(Request::Refresh {
+                apps: vec![app("Duplicate"), app("Duplicate")],
+            })
+            .unwrap();
+        let view = engine.respond(Request::Home { now: 0, hour: 0 }).unwrap();
+        assert_eq!(view["apps"][0]["label"], "Clock");
+        assert!(view["message"]
+            .as_str()
+            .unwrap()
+            .contains("Invalid or duplicate"));
+        engine
+            .respond(Request::Refresh {
+                apps: vec![app("Clock")],
+            })
+            .unwrap();
+        let view = engine.respond(Request::All).unwrap();
+        assert_eq!(view["message"], "All apps · alphabetical");
+    }
+
+    #[test]
+    fn corruption_notice_survives_initial_resume_and_search() {
+        let dir = std::env::temp_dir().join(format!("inkthrum-bridge-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("state.json");
+        std::fs::write(&path, "broken").unwrap();
+        let mut engine = Engine::default();
+        engine
+            .respond(Request::Init {
+                path: path.clone(),
+                apps: vec![app("Clock")],
+                now: 0,
+                hour: 0,
+            })
+            .unwrap();
+        engine
+            .respond(Request::Refresh {
+                apps: vec![app("Clock")],
+            })
+            .unwrap();
+        for request in [
+            Request::Home { now: 0, hour: 0 },
+            Request::Search { query: "cl".into() },
+        ] {
+            let result = engine.respond(request).unwrap();
+            assert!(result["message"].as_str().unwrap().contains("preserved"));
+        }
+        assert_eq!(std::fs::read_to_string(path).unwrap(), "broken");
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+    #[test]
+    fn successful_save_clears_a_transient_storage_warning() {
+        let dir =
+            std::env::temp_dir().join(format!("inkthrum-bridge-recovery-{}", std::process::id()));
+        let mut engine = Engine::default();
+        let id = app("Clock").id;
+        engine
+            .respond(Request::Init {
+                path: dir.join("state.json"),
+                apps: vec![app("Clock")],
+                now: 0,
+                hour: 0,
+            })
+            .unwrap();
+        assert!(engine
+            .respond(Request::Launched {
+                id: id.clone(),
+                now: 1,
+                hour: 0
+            })
+            .is_err());
+        assert!(engine.storage_warning.is_some());
+        std::fs::create_dir_all(&dir).unwrap();
+        engine
+            .respond(Request::Launched {
+                id,
+                now: 2,
+                hour: 0,
+            })
+            .unwrap();
+        assert!(engine.storage_warning.is_none());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}

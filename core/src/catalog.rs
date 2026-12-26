@@ -1,0 +1,140 @@
+use crate::{search, storage::Preferences};
+use serde::{Deserialize, Serialize};
+
+const MAX_APPS: usize = 4096;
+const MAX_LABEL_CHARS: usize = 256;
+
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub struct AppId {
+    pub profile: u64,
+    pub component: String,
+}
+
+impl AppId {
+    pub fn key(&self) -> String {
+        format!("{}:{}", self.profile, self.component)
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct App {
+    pub id: AppId,
+    pub label: String,
+    pub available: bool,
+}
+
+struct Entry {
+    app: App,
+    normalized: String,
+}
+
+#[derive(Default)]
+pub struct Catalog {
+    entries: Vec<Entry>,
+}
+
+impl Catalog {
+    /// Reject incomplete snapshots rather than silently dropping installed apps.
+    /// Failed refreshes preserve the previous catalog.
+    pub fn replace(&mut self, apps: Vec<App>) -> Result<(), &'static str> {
+        if apps.len() > MAX_APPS {
+            return Err("Too many apps in catalog");
+        }
+        let mut ids = std::collections::BTreeSet::new();
+        for app in &apps {
+            if app.id.component.is_empty()
+                || app.id.component.len() > 1024
+                || app.label.chars().count() > MAX_LABEL_CHARS
+                || app.label.trim().is_empty()
+                || !ids.insert(app.id.clone())
+            {
+                return Err("Invalid or duplicate app entry");
+            }
+        }
+        let mut entries: Vec<_> = apps
+            .into_iter()
+            .map(|app| Entry {
+                normalized: search::normalize(&app.label),
+                app,
+            })
+            .collect();
+        entries.sort_by(|a, b| {
+            a.normalized
+                .cmp(&b.normalized)
+                .then(a.app.id.cmp(&b.app.id))
+        });
+        self.entries = entries;
+        Ok(())
+    }
+
+    pub fn all(&self) -> Vec<&App> {
+        self.entries
+            .iter()
+            .filter(|e| e.app.available)
+            .map(|e| &e.app)
+            .collect()
+    }
+
+    pub fn recommendations(&self, prefs: &Preferences, now: u64, hour: u8) -> Vec<&App> {
+        let mut entries: Vec<_> = self
+            .entries
+            .iter()
+            .filter(|e| e.app.available && !prefs.hidden.contains(&e.app.id.key()))
+            .collect();
+        entries.sort_by_cached_key(|e| {
+            let score = prefs.usage.get(&e.app.id.key()).map_or(0, |u| {
+                let frequency = u.count.min(1000) as u64;
+                let context = u.hours[usize::from(hour % 24)].min(100) as u64 * 10;
+                let recency = 240_u64.saturating_sub(now.saturating_sub(u.last_launch) / 60);
+                frequency + context + recency
+            });
+            std::cmp::Reverse(score)
+        });
+        entries.into_iter().take(6).map(|e| &e.app).collect()
+    }
+
+    pub fn search(&self, query: &str, prefs: &Preferences) -> Vec<&App> {
+        let Some(query) = search::Query::new(query) else {
+            return Vec::new();
+        };
+        let mut matches: Vec<_> = self
+            .entries
+            .iter()
+            .filter(|e| e.app.available && !prefs.hidden.contains(&e.app.id.key()))
+            .filter_map(|e| query.score(&e.normalized).map(|score| (score, &e.app)))
+            .collect();
+        matches.sort_by_key(|(score, _)| std::cmp::Reverse(*score));
+        matches.into_iter().map(|(_, app)| app).collect()
+    }
+
+    /// Multiple speech hypotheses share one deduplicated, deterministic ranking.
+    pub fn voice_matches(&self, alternatives: &[String], prefs: &Preferences) -> Vec<&App> {
+        let queries: Vec<_> = alternatives
+            .iter()
+            .take(8)
+            .filter(|s| s.len() <= 1024)
+            .filter_map(|s| {
+                let s = search::normalize(s);
+                search::Query::new(
+                    s.strip_prefix("open ")
+                        .or_else(|| s.strip_prefix("launch "))
+                        .unwrap_or(&s),
+                )
+            })
+            .collect();
+        let mut matches: Vec<_> = self
+            .entries
+            .iter()
+            .filter(|e| e.app.available && !prefs.hidden.contains(&e.app.id.key()))
+            .filter_map(|e| {
+                queries
+                    .iter()
+                    .filter_map(|q| q.score(&e.normalized))
+                    .max()
+                    .map(|score| (score, &e.app))
+            })
+            .collect();
+        matches.sort_by_key(|(score, _)| std::cmp::Reverse(*score));
+        matches.into_iter().take(12).map(|(_, app)| app).collect()
+    }
+}

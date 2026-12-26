@@ -1,0 +1,15 @@
+[package]
+name = "inkthrum-android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+inkthrum-core = { path = "../core" }
+jni = "0.21"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

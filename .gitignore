@@ -1,0 +1,7 @@
+/target/
+/build/
+*.jks
+*.keystore
+*.apk
+*.log
+.env

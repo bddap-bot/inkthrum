@@ -1,0 +1,26 @@
+# Engineering contract
+
+Read README.md and docs/FEATURES.md before changing behavior. Keep unchecked
+acceptance boxes unchecked until device evidence exists. Never substitute a
+native unit test for an Android UI test.
+
+All search, ranking, handwriting, voice matching, state transitions and storage
+belong in Rust. Android framework access uses a minimal Java bridge because
+Activity lifecycle, native accessible Views, LauncherApps, role requests and
+speech services are Java APIs. The bridge must contain no scoring or prediction
+rules. No embedded browser, remote recognition, account or telemetry service.
+
+Use small modules, explicit errors and bounded inputs. Persist only confirmed
+launches and preferences. Do not save speech or use a network permission. Treat
+profile serial and component together as app identity. Never launch a best match
+automatically: the person selects it.
+
+Run `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`
+and `cargo test --workspace`. Android evidence must identify API, resolution,
+density, build revision, test cases and limitations. No performance claim without
+raw measurements. A release requires the entire acceptance matrix, independent
+usability review and two independent code reviews with findings resolved.
+
+No signing material, personal data, private machine details or generated build
+outputs belong in git. Build scripts must work from a checkout with documented
+public tools. Signing material is passed through environment variables in CI.

@@ -1,0 +1,8 @@
+//! Platform-independent launcher behavior. No network or audio storage.
+#![forbid(unsafe_code)]
+
+pub mod catalog;
+pub mod ink;
+pub mod search;
+pub mod storage;
+pub mod voice;
