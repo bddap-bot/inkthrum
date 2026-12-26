@@ -94,6 +94,10 @@ fn normalize(strokes: &[Stroke]) -> Option<Vec<Point>> {
     if width.max(height) < 12.0 {
         return None;
     }
+    // Preserve small transverse jitter for nearly one-dimensional glyphs.
+    // Stretching a one-pixel wobble to full width would turn I into a diagonal.
+    let x_scale = if width < height * 0.15 { height } else { width }.max(1.0);
+    let y_scale = if height < width * 0.15 { width } else { height }.max(1.0);
     let segments: Vec<_> = strokes
         .iter()
         .flat_map(|s| s.windows(2))
@@ -118,8 +122,8 @@ fn normalize(strokes: &[Stroke]) -> Option<Vec<Point>> {
         let (a, b, length) = segments[segment];
         let ratio = ((target - start) / length).clamp(0.0, 1.0);
         output.push(Point {
-            x: (a.x + (b.x - a.x) * ratio - min_x) / width.max(1.0),
-            y: (a.y + (b.y - a.y) * ratio - min_y) / height.max(1.0),
+            x: (a.x + (b.x - a.x) * ratio - min_x) / x_scale,
+            y: (a.y + (b.y - a.y) * ratio - min_y) / y_scale,
         });
     }
     Some(output)

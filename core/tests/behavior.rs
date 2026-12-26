@@ -265,3 +265,10 @@ fn wide_handwritten_l_keeps_its_identity() {
     ];
     assert_eq!(r.recognize(&[shape])[0].letter, 'L');
 }
+
+#[test]
+fn nearly_vertical_i_does_not_turn_into_a_diagonal() {
+    let r = Recognizer::default();
+    let shape = vec![Point { x: 30.0, y: 20.0 }, Point { x: 31.0, y: 120.0 }];
+    assert_eq!(r.recognize(&[shape])[0].letter, 'I');
+}

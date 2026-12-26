@@ -49,6 +49,7 @@ public final class HomeActivity extends Activity {
     private int foreground, background, accent;
     private boolean ready;
     private boolean allApps;
+    private String permissionNotice = "";
 
     private JSONObject object(Object... values) {
         JSONObject result = new JSONObject();
@@ -108,17 +109,18 @@ public final class HomeActivity extends Activity {
         list = new ListView(this); list.setDividerHeight(0); list.setBackgroundColor(background);
         list.setAdapter(adapter); root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
         list.setOnItemClickListener((parent, view, position, id) -> launch(rows.optJSONObject(position)));
-        letters = new LinearLayout(this); root.addView(letters);
-        ink = new InkView(); ink.setVisibility(View.GONE); root.addView(ink, new LinearLayout.LayoutParams(-1, dp(140)));
+        letters = new LinearLayout(this); letters.setVisibility(View.GONE); root.addView(letters);
+        ink = new InkView(); ink.setVisibility(View.GONE); root.addView(ink, new LinearLayout.LayoutParams(-1, 0, 1));
         LinearLayout navigation = new LinearLayout(this);
-        navigation.addView(button("All apps", v -> { allApps = true; show(event("all")); }), new LinearLayout.LayoutParams(0, -2, 1));
-        navigation.addView(button("Draw", v -> { ink.reset(); ink.setVisibility(ink.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE); }), new LinearLayout.LayoutParams(0, -2, 1));
-        navigation.addView(button("Clear", v -> { query.setText(""); ink.reset(); home(); }), new LinearLayout.LayoutParams(0, -2, 1));
+        navigation.addView(button("All apps", v -> { setDrawing(false); allApps = true; show(event("all")); }), new LinearLayout.LayoutParams(0, -2, 1));
+        navigation.addView(button("Draw", v -> { setDrawing(ink.getVisibility() != View.VISIBLE); }), new LinearLayout.LayoutParams(0, -2, 1));
+        navigation.addView(button("Clear", v -> { setDrawing(false); query.setText(""); home(); }), new LinearLayout.LayoutParams(0, -2, 1));
         root.addView(navigation);
         Button talk = button("Hold to talk", v -> message.setText("Hold this button while speaking, then release. Offline recognition is required."));
         talk.setContentDescription("Hold to talk. Speak an app name and release.");
         talk.setOnTouchListener((v, touch) -> {
             if (touch.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                setDrawing(false);
                 boolean available = Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
                 show(event("press", "permission", checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED, "on_device", available));
                 v.setPressed(true); return true;
@@ -133,11 +135,11 @@ public final class HomeActivity extends Activity {
         query.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                allApps = false; if (s.length() == 0) home(); else show(event("search", "query", s.toString()));
+                allApps = false; if (ink.getVisibility() == View.VISIBLE) setDrawing(false); if (s.length() == 0) home(); else show(event("search", "query", s.toString()));
             }
             public void afterTextChanged(Editable s) {}
         });
-        if (state != null) { query.setText(state.getString("query", "")); }
+        if (state != null) { permissionNotice = state.getString("permission_notice", ""); query.setText(state.getString("query", "")); }
         launcher.registerCallback(changes, handler);
     }
     private JSONArray installed() {
@@ -153,6 +155,19 @@ public final class HomeActivity extends Activity {
             } catch (SecurityException ignored) { /* Profile is locked or no longer accessible. */ }
         }
         return apps;
+    }
+    private void setDrawing(boolean drawing) {
+        ink.reset();
+        ink.setVisibility(drawing ? View.VISIBLE : View.GONE);
+        letters.setVisibility(drawing ? View.VISIBLE : View.GONE);
+        letters.setMinimumHeight(drawing ? dp(56) : 0);
+        list.setVisibility(drawing ? View.GONE : View.VISIBLE);
+        if (drawing) message.setText("Draw a letter, then tap Use ink");
+        else if (ready) {
+            if (allApps) show(event("all"));
+            else if (query.length() > 0) show(event("search", "query", query.getText().toString()));
+            else home();
+        }
     }
     private void home() { allApps = false; show(event("home", "now", now(), "hour", hour())); }
     private void refresh() {
@@ -192,12 +207,12 @@ public final class HomeActivity extends Activity {
     };
     private void show(JSONObject result) {
         if (result.has("apps")) { rows = result.optJSONArray("apps"); adapter.notifyDataSetChanged(); }
-        if (result.has("message")) message.setText(result.optString("message"));
+        if (result.has("message")) message.setText(result.optString("message") + (permissionNotice.isEmpty() ? "" : " · " + permissionNotice));
         if (result.has("letters")) {
             letters.removeAllViews(); JSONArray values = result.optJSONArray("letters");
             for (int i = 0; i < values.length(); ++i) {
                 String value = values.optString(i);
-                letters.addView(button(value, v -> { query.append(value.toLowerCase(Locale.ROOT)); ink.reset(); letters.removeAllViews(); }), new LinearLayout.LayoutParams(0, -2, 1));
+                letters.addView(button(value, v -> { setDrawing(false); query.append(value.toLowerCase(Locale.ROOT)); }), new LinearLayout.LayoutParams(0, -2, 1));
             }
         }
         String effect = result.optString("effect");
@@ -226,9 +241,10 @@ public final class HomeActivity extends Activity {
                 public void onEndOfSpeech() {}
                 public void onPartialResults(Bundle b) {}
                 public void onEvent(int type, Bundle b) {}
-                public void onError(int code) { if (activeSpeechSession != session) return; show(event("speech", "session", session, "alternatives", new JSONArray())); destroySpeech(); }
+                public void onError(int code) { if (activeSpeechSession != session) return; setDrawing(false); show(event("speech", "session", session, "alternatives", new JSONArray())); destroySpeech(); }
                 public void onResults(Bundle bundle) {
                     if (activeSpeechSession != session) return;
+                    setDrawing(false);
                     ArrayList<String> values = bundle.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
                     show(event("speech", "session", session, "alternatives", values == null ? new JSONArray() : new JSONArray(values)));
                     destroySpeech();
@@ -242,13 +258,16 @@ public final class HomeActivity extends Activity {
     }
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
-        if (request == 1) message.setText(results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED ? "Microphone allowed. Hold to talk when ready." : "Microphone denied. Typing and drawing still work. Enable access in Android app settings to speak.");
+        if (request == 1) {
+            permissionNotice = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED ? "" : "Microphone denied. Typing and drawing still work. Enable access in Android app settings to speak.";
+            message.setText(permissionNotice.isEmpty() ? "Microphone allowed. Hold to talk when ready." : permissionNotice);
+        }
     }
-    @Override protected void onResume() { super.onResume(); if (ready) refresh(); }
+    @Override protected void onResume() { super.onResume(); if (ready) { if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
     @Override protected void onPause() { if (ready) show(event("cancel")); destroySpeech(); super.onPause(); }
     @Override protected void onDestroy() { launcher.unregisterCallback(changes); destroySpeech(); super.onDestroy(); }
-    @Override protected void onSaveInstanceState(Bundle out) { out.putString("query", query.getText().toString()); super.onSaveInstanceState(out); }
-    @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); query.setText(""); ink.setVisibility(View.GONE); home(); }
+    @Override protected void onSaveInstanceState(Bundle out) { out.putString("query", query.getText().toString()); out.putString("permission_notice", permissionNotice); super.onSaveInstanceState(out); }
+    @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); setDrawing(false); query.setText(""); home(); }
 
     private final class InkView extends View {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);

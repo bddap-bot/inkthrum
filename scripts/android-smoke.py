@@ -37,7 +37,7 @@ def ui():
 def node(label):
     tree = ui()
     for item in tree.iter("node"):
-        if label in (item.get("text"), item.get("content-desc")):
+        if label.casefold() in (item.get("text", "").casefold(), item.get("content-desc", "").casefold()):
             return item
     raise AssertionError(f"Missing UI control: {label}; visible texts: {[n.get('text') for n in tree.iter('node')]}")
 
@@ -62,9 +62,12 @@ def search(query):
     run("shell", "input", "keyevent", "BACK")
 
 try:
+    run("shell", "pm", "clear", "dev.inkthrum")
+    run("shell", "cmd", "uimode", "night", "no")
+    run("shell", "settings", "put", "system", "user_rotation", "0")
     run("shell", "am", "start", "-W", "-n", "dev.inkthrum/.HomeActivity")
     if args.record:
-        recorder = subprocess.Popen(adb + ["shell", "screenrecord", "--bit-rate", "1500000", "--time-limit", "90", "/sdcard/inkthrum-demo.mp4"], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        recorder = subprocess.Popen(adb + ["shell", "screenrecord", "--bit-rate", "1500000", "--time-limit", "180", "/sdcard/inkthrum-demo.mp4"], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     check("Inkthrum")
     check("For this moment · learns as you launch")
     shot("01-home.png")
@@ -97,7 +100,6 @@ try:
     tap("L")
     check("Find an app")
     tap("Clear")
-    tap("Draw")
     run("shell", "cmd", "uimode", "night", "yes")
     check("Inkthrum")
     shot("04-dark.png")
@@ -107,7 +109,8 @@ try:
     x, y = (x1+x2)//2, (y1+y2)//2
     run("shell", "input", "swipe", str(x), str(y), str(x), str(y), "600")
     tap("Deny")
-    check("Microphone denied. Typing and drawing still work. Enable access in Android app settings to speak.")
+    assert any("Microphone denied. Typing and drawing still work." in n.get("text", "") for n in ui().iter("node")), "Microphone denial prompt was lost"
+    results.append({"case": "microphone denial leaves a visible prompt", "passed": True})
     search("clock")
     check("Open Clock")
     run("shell", "am", "force-stop", "dev.inkthrum")
@@ -122,7 +125,7 @@ try:
 finally:
     (args.out / "smoke-results.json").write_text(json.dumps(results, indent=2) + "\n")
     if recorder:
-        recorder.wait(timeout=100)
+        recorder.wait(timeout=190)
         if recorder.returncode != 0:
             raise RuntimeError(recorder.stderr.read().decode())
         run("pull", "/sdcard/inkthrum-demo.mp4", str(args.out / "demo.mp4"))

@@ -5,3 +5,7 @@
 *.apk
 *.log
 .env
+
+__pycache__/
+/demo.mp4
+/0?-*.png
