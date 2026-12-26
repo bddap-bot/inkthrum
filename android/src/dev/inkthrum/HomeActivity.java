@@ -54,7 +54,7 @@ public final class HomeActivity extends Activity {
     private ListView list;
     private LinearLayout root, letters, heading, navigation;
     private InkSurface ink;
-    private TextView inkQuery;
+    private TextView inkQuery, queryCaption;
     private boolean updatingQuery;
     private final Map<String, LauncherActivityInfo> activities = new HashMap<>();
     private final Map<String, Drawable> icons = new HashMap<>();
@@ -110,13 +110,18 @@ public final class HomeActivity extends Activity {
         foreground = dark ? 0xfff1eee5 : 0xff24332f;
         background = dark ? 0xff18201e : 0xfff7f4ec;
         accent = dark ? 0xffa1d6ba : 0xff276447;
+        getWindow().setStatusBarColor(background); getWindow().setNavigationBarColor(background);
+        getWindow().getDecorView().setSystemUiVisibility(dark ? 0 :
+            View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         launcher = getSystemService(LauncherApps.class); users = getSystemService(UserManager.class);
         root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
         root.setFocusableInTouchMode(true);
-        root.setPadding(dp(20), dp(12), dp(20), dp(12)); root.setBackgroundColor(background);
+        root.setDefaultFocusHighlightEnabled(false);
+        int side = Math.max(dp(20), (getResources().getDisplayMetrics().widthPixels - dp(520)) / 2);
+        root.setPadding(side, dp(12), side, dp(12)); root.setBackgroundColor(background);
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars());
-            v.setPadding(dp(20) + bars.left, dp(12) + bars.top, dp(20) + bars.right, dp(12) + bars.bottom);
+            v.setPadding(side + bars.left, dp(12) + bars.top, side + bars.right, dp(12) + bars.bottom);
             return insets;
         });
         heading = new LinearLayout(this); heading.setGravity(Gravity.CENTER_VERTICAL);
@@ -136,7 +141,9 @@ public final class HomeActivity extends Activity {
         heading.addView(dateTime, new LinearLayout.LayoutParams(0, -2, 1));
         Button settings = button("⋯", v -> settings()); settings.setTextSize(26); settings.setContentDescription("Launcher settings");
         heading.addView(settings, new LinearLayout.LayoutParams(dp(48), dp(48))); root.addView(heading);
-        inkQuery = text("", 26); inkQuery.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        queryCaption = text("Your query", 12); queryCaption.setTextColor(accent);
+        queryCaption.setPadding(0, dp(8), 0, 0); queryCaption.setVisibility(View.GONE); root.addView(queryCaption);
+        inkQuery = text("", 26); inkQuery.setTypeface(Typeface.create("monospace", Typeface.NORMAL));
         inkQuery.setSingleLine(true); inkQuery.setEllipsize(android.text.TextUtils.TruncateAt.END);
         inkQuery.setMinHeight(dp(48)); inkQuery.setGravity(Gravity.CENTER_VERTICAL); inkQuery.setVisibility(View.GONE);
         actionLabel(inkQuery, "Edit handwriting query"); inkQuery.setOnClickListener(v -> typing()); root.addView(inkQuery);
@@ -246,8 +253,9 @@ public final class HomeActivity extends Activity {
             }).setNegativeButton("Close", null).show();
     }
     private void typing() {
-        ink.reset(); inkQuery.setVisibility(View.GONE); query.setVisibility(View.VISIBLE);
-        heading.setVisibility(View.GONE); navigation.setVisibility(View.GONE); message.setVisibility(View.GONE); letters.setVisibility(View.GONE);
+        ink.reset(); inkQuery.setVisibility(View.GONE); queryCaption.setVisibility(View.GONE); query.setVisibility(View.VISIBLE);
+        heading.setVisibility(View.GONE); navigation.setVisibility(View.GONE);
+        message.setVisibility(rows.length() == 0 ? View.VISIBLE : View.GONE); letters.setVisibility(View.GONE);
         query.requestFocus();
         getSystemService(android.view.inputmethod.InputMethodManager.class).showSoftInput(query, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
     }
@@ -256,6 +264,7 @@ public final class HomeActivity extends Activity {
         root.requestFocus();
         heading.setVisibility(View.VISIBLE); navigation.setVisibility(View.VISIBLE); message.setVisibility(View.VISIBLE);
         inkQuery.setVisibility(query.length() > 0 ? View.VISIBLE : View.GONE);
+        queryCaption.setVisibility(inkQuery.getVisibility());
     }
     private void home() { ink.reset(); closeTyping(); allApps = false; show(event("home", "now", now(), "hour", hour())); }
     private void refresh() {
@@ -305,7 +314,10 @@ public final class HomeActivity extends Activity {
         }
     };
     private void show(JSONObject result) {
-        if (result.has("apps")) { rows = result.optJSONArray("apps"); adapter.notifyDataSetChanged(); }
+        if (result.has("apps")) {
+            rows = result.optJSONArray("apps"); adapter.notifyDataSetChanged();
+            if (query.getVisibility() == View.VISIBLE) message.setVisibility(rows.length() == 0 ? View.VISIBLE : View.GONE);
+        }
         if (result.has("message")) message.setText(result.optString("message") + (permissionNotice.isEmpty() ? "" : " · " + permissionNotice));
         if (result.has("query")) {
             String value = result.optString("query");
@@ -314,17 +326,23 @@ public final class HomeActivity extends Activity {
             updatingQuery = false;
             inkQuery.setText(value);
             inkQuery.setVisibility(!value.isEmpty() && query.getVisibility() != View.VISIBLE ? View.VISIBLE : View.GONE);
+            queryCaption.setVisibility(inkQuery.getVisibility());
         }
         if (result.has("letters")) {
             letters.removeAllViews(); JSONArray values = result.optJSONArray("letters");
             letters.setVisibility(values.length() > 1 ? View.VISIBLE : View.GONE);
             if (values.length() > 1) {
-                TextView hint = text("Change letter", 14); letters.addView(hint);
+                TextView hint = text("Change letter", 14); hint.setPadding(0, 0, dp(12), 0); letters.addView(hint);
                 for (int i = 0; i < values.length(); ++i) {
                     String value = values.optString(i);
                     Button alternative = button(value, v -> { ink.reset(); show(event("correct", "letter", value)); });
+                    alternative.setTypeface(Typeface.create("monospace", Typeface.NORMAL));
+                    GradientDrawable choice = new GradientDrawable(); choice.setCornerRadius(dp(16));
+                    choice.setColor(background); choice.setStroke(dp(1), accent);
+                    alternative.setBackground(new RippleDrawable(ColorStateList.valueOf(0x226a9e83), choice, null));
                     alternative.setContentDescription("Change last letter to " + value);
-                    letters.addView(alternative, new LinearLayout.LayoutParams(dp(48), dp(48)));
+                    LinearLayout.LayoutParams choiceSize = new LinearLayout.LayoutParams(dp(48), dp(48));
+                    choiceSize.setMarginEnd(dp(8)); letters.addView(alternative, choiceSize);
                 }
             }
         }

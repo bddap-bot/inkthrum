@@ -7,6 +7,8 @@ No first release is approved yet.
 
 ## Design requirement
 
+Decision: Before declaring any increment complete, submit light and dark screenshots at both screen sizes to a fresh viewer who has not seen the checklist. Ask whether this is a finished launcher they would put on their own phone and what looks unfinished. Fix every named visual fault or negative verdict, obtain another fresh review, and include each viewer’s answers in the result — interface checks do not establish visual finish.
+
 Decision: Show app icons beside names; accept handwriting directly over the home list with automatic incremental results and a leftward erase gesture; replace the button block with compact navigation and one hold-to-talk control; show time and date instead of branding, keep home-role setup in onboarding/settings, and make typing secondary. Judge captures at phone size and obtain a fresh visual comparison with established launcher designs before release — the preview lacks the required handwriting-first interaction and visual polish.
 
 ## Research scope and sources
