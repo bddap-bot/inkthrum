@@ -33,6 +33,14 @@ Minimum Android version: Android 11, API 30 (2020). The current manifest targets
 API 36. Newest stable API certification is still pending. The planned production
 APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 
+## Screenshots
+
+| Home | Search | Handwriting | Dark theme |
+| --- | --- | --- | --- |
+| ![Home](docs/screenshots/home.png) | ![Search](docs/screenshots/search.png) | ![Handwriting](docs/screenshots/ink.png) | ![Dark theme](docs/screenshots/dark.png) |
+
+These are development screenshots from an API 30 emulator, not a release claim.
+
 ## Privacy and voice
 
 There is no account, telemetry or internet permission. Learning stays in the
@@ -75,10 +83,29 @@ and recovery, and voice lifecycle. Independent review found fuzzy-score overflow
 unbounded pre-normalization queries and incomplete Unicode case handling; each
 has a regression test and fix.
 
-Emulator coverage, screenshots, measured cold start, scroll/drawing frame times
-and idle memory will be recorded here when collected. No 60 Hz or production
-performance claim is made. The complete four-configuration UI matrix and an
-independent APK usability review remain release blockers.
+The API 30 phone smoke suite passed 15 checks. Two independent code reviews
+verified the demonstrated fixes, and independent capture review found readable
+screens without visible overlap. The [validation record](docs/VALIDATION.md)
+describes exactly what was exercised and what remains.
+
+On a 720 × 1280, 320 dpi emulator with two virtual CPUs, 1536 MiB RAM and software
+graphics, ten cold launches measured **2135.5 ms median / 3301 ms p95** to the first
+frame using `am start -W`. This is a startup proxy, not a direct measurement of
+input readiness. Idle memory after ten seconds was **21,600 KiB PSS**. These are
+emulator measurements, not phone performance. The complete UI matrix, direct
+interactive timing and 60 Hz target remain unfulfilled.
+
+Frame traces measured 120 scrolling frames (p50 **49.97 ms**, p95 **86.98 ms**,
+p99 **103.13 ms**; **115** over 16.67 ms) and 38 drawing/recognition frames
+(p50 **12.65 ms**, p95 **99.53 ms**, p99 **130.04 ms**; **14** over 16.67 ms).
+The **zero-missed-frame target was not met** on this software-rendered profile.
+These traces cover twelve drawer swipes and one injected 33-point L plus
+recognition; they are not a general performance certification.
+
+[CI builds and tests](https://github.com/bddap-bot/inkthrum/actions/runs/52018095949)
+produce a development APK for arm64 and x86_64. A tag workflow is configured for
+signed releases, but deliberately refuses publication while acceptance items
+remain unchecked. There is no signed release URL yet.
 
 ## License
 

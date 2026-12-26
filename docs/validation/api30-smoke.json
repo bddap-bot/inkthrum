@@ -1,0 +1,62 @@
+[
+  {
+    "case": "Inkthrum",
+    "passed": true
+  },
+  {
+    "case": "For this moment \u00b7 learns as you launch",
+    "passed": true
+  },
+  {
+    "case": "All apps \u00b7 alphabetical",
+    "passed": true
+  },
+  {
+    "case": "Open Settings",
+    "passed": true
+  },
+  {
+    "case": "launch exact Settings activity",
+    "passed": true
+  },
+  {
+    "case": "Inkthrum",
+    "passed": true
+  },
+  {
+    "case": "No matching apps. Try another name or All apps.",
+    "passed": true
+  },
+  {
+    "case": "L",
+    "passed": true
+  },
+  {
+    "case": "Find an app",
+    "passed": true
+  },
+  {
+    "case": "Inkthrum",
+    "passed": true
+  },
+  {
+    "case": "microphone denial leaves a visible prompt",
+    "passed": true
+  },
+  {
+    "case": "Open Clock",
+    "passed": true
+  },
+  {
+    "case": "Inkthrum",
+    "passed": true
+  },
+  {
+    "case": "Inkthrum",
+    "passed": true
+  },
+  {
+    "case": "All apps",
+    "passed": true
+  }
+]

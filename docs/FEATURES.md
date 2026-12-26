@@ -81,7 +81,7 @@ newest supported stable API before its box can be checked.
 - [ ] Q10 Memory. Done when idle PSS is measured after a defined settling interval on the same emulator profile, with raw output and README numbers.
 - [ ] Q11 Independent usability review. Done when a fresh reviewer given only APK, README and emulator completes main tasks with no unresolved fault; each fix is checked by a new reviewer.
 - [ ] Q12 Code quality and reviews. Done when formatting, warnings-denied clippy and meaningful Rust tests pass, unused code is removed, modules remain small, and two independent reviews have no unresolved findings.
-- [ ] Q13 Push CI. Done when every push builds the Rust library and Android APK and runs formatting, lint and tests successfully.
+- [x] Q13 Push CI. Done when every push builds the Rust library and Android APK and runs formatting, lint and tests successfully. Evidence: [successful CI run](https://github.com/bddap-bot/inkthrum/actions/runs/52018095949).
 - [ ] Q14 Signed tag release. Done when a tag builds a signed APK in CI, verifies its signature, publishes it automatically, and the release URL/size are documented. The key is stored only in CI secrets with a private offline backup; it is never committed or logged.
 - [ ] Q15 Evidence package. Done when four reviewed screenshots and a main-flow demo under 50 MB exist, every checklist item links its proof, and real-phone limitations are explicit.
 - [ ] Q16 Scope accounting. Done when all cuts have names and reasons, all remaining work is listed, and no incomplete feature is represented as released.
