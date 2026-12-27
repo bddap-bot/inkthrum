@@ -623,8 +623,18 @@ changed results and mismatched device/application metadata. Weather now waits
 for Android to report disconnection and verifies the automatic network callback
 without forcing an application refresh. A stale synthetic catalog fixture was
 removed before the managed-profile run because its debug signature differed.
-No application code changed. The other three API/size combinations remain open;
-this phone run alone does not complete Q07 or the independent-writer H03 gate.
+No application code changed.
+
+The [API 30 tablet also passes all 348 checks](validation/matrix-api30-tablet.json)
+at 1440×2560 and 240 dpi (960 dp width), using the same app APK and image. Android
+clamps the requested override width to twice this image's physical width; the
+harness rejected the initial 1600-pixel request before running tests. The final
+tablet profile is checked explicitly. Twenty synthetic launcher aliases make
+the drawer taller than its viewport, so the scrolling assertion requires actual
+row movement. Role checks wait for the selected launcher to resume, and each
+suite resets the default Home fixture after the role suite selects another app.
+The two newest-API combinations remain open; these runs do not complete Q07 or
+the independent-writer H03 gate.
 
 ## Release blockers
 

@@ -59,7 +59,6 @@ for package, apk in [('dev.inkthrum', a.apk), ('dev.inkthrum.tests', a.tests)]:
     installed = run('shell', 'pm', 'path', package).removeprefix('package:')
     actual = subprocess.check_output(adb + ['exec-out', 'cat', installed], timeout=60)
     require(hashlib.sha256(actual).hexdigest() == digest(apk), 'Installed APK differs')
-run('shell', 'cmd', 'package', 'set-home-activity', 'dev.inkthrum/.HomeActivity')
 record = dict(completed=False, api=run('shell','getprop','ro.build.version.sdk'),
               fingerprint=run('shell','getprop','ro.build.fingerprint'),
               size=run('shell','wm','size'), density=run('shell','wm','density'),
@@ -91,6 +90,8 @@ def instrument(component, destination, expected, restore=False):
     return checks
 try:
     for suite in a.suites:
+        # The role suite intentionally leaves another launcher selected.
+        run('shell', 'cmd', 'package', 'set-home-activity', 'dev.inkthrum/.HomeActivity')
         destination = a.out / suite
         destination.mkdir(exist_ok=True)
         (destination/'results.json').unlink(missing_ok=True)
