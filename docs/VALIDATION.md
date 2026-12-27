@@ -3,6 +3,38 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Installed catalog robustness
+
+[Q01's 12 API30 checks](validation/catalog-large-api30-phone.json) use 800 distinct
+installed launcher aliases in one isolated fixture package. Every row is scrolled
+onscreen and checked for a visible, enabled native accessibility click action and
+a target of at least 48dp. A native swipe scrolls the list; entries 0, 399 and 799
+are found through search and launched from the drawer with their exact component
+verified by the destination. Empty search and drawer recovery also pass. This is
+not an 800-package installation or TalkBack certification.
+
+[Q02's 12 API30 checks](validation/catalog-changes-api30-phone.json) install,
+disable, enable, replace and remove a separate signed fixture while Home stays
+open. Both model state and visible rows must update. Captured stale selections
+invoke the production launch handler and fail clearly without increasing learning.
+Installed app/test hashes, fixture hashes and source snapshots identify the run.
+Source snapshots alone are not a source-to-binary derivation proof.
+
+Reproduce after building the app with the README instructions:
+
+```sh
+bash scripts/build-android-tests.sh
+python3 scripts/build-catalog-fixtures.py
+python3 scripts/android-catalog-ui.py --serial emulator-5554 --adb-port 5037 --apk build/inkthrum.apk --tests build/tests.apk --case large --out build/catalog-large
+python3 scripts/android-catalog-ui.py --serial emulator-5554 --adb-port 5037 --apk build/inkthrum.apk --tests build/tests.apk --case changes --out build/catalog-changes
+```
+
+Use an owned API30 emulator at 720×1280 and 320dpi. Fixture signing uses the
+development keystore created by the app build. Test fixtures do not ship in the
+launcher. The shared fixture handles subsequent launch intents, and the test
+reacquires native views after Activity recreation; these test-fixture repairs
+required no launcher changes.
+
 ## Opt-in weather
 
 [26 API30 phone checks](validation/weather-api30-phone.json) exercise the consent

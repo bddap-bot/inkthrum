@@ -78,8 +78,8 @@ Each feature requires Rust logic tests and automated UI coverage on the API 30 p
 
 ## Resilience, performance and delivery
 
-- [ ] Q01 Empty and large catalogs. Done when no results and at least 800 installed launchable entries pass Android UI tests without crashes or inaccessible rows.
-- [ ] Q02 Catalog changes. Done when installing, removing, disabling and replacing an app while open updates results and stale selections fail gracefully.
+- [x] Q01 Empty and large catalogs. Done when no results and at least 800 installed launchable entries pass Android UI tests without crashes or inaccessible rows. Evidence: [12 API30 large-catalog checks](validation/catalog-large-api30-phone.json): 800 distinct installed launcher entries, every native row visible with an accessible click action and 48dp target, native scrolling, empty results and three exact drawer launches.
+- [x] Q02 Catalog changes. Done when installing, removing, disabling and replacing an app while open updates results and stale selections fail gracefully. Evidence: [12 API30 package-lifecycle checks](validation/catalog-changes-api30-phone.json): visible install/disable/enable/replace/remove updates and rejected stale selections without learning.
 - [ ] Q03 Work profiles. Done when work apps launch in the correct profile, badges distinguish duplicates, and locked/paused/removed profiles update live.
 - [ ] Q04 Lifecycle. Done when rotation, dark mode, process death, restore, default-home selection and Home-button behavior pass emulator tests.
 - [ ] Q05 Permissions. Done when microphone, contacts, calendar and location denial/revocation each yield a clear prompt and useful remaining functionality.
