@@ -127,7 +127,7 @@ try:
     # Exactly one MOVE must retain the L corner when the list yields touch ownership.
     left,right,top,bottom=ink_bounds(tree)
     ink([(left,top),(left,bottom),(right,bottom)])
-    check('query is lowercase l', any(n.get('text')=='l' and n.get('class')!='android.widget.Button' for n in ui().iter('node')))
+    check('query displays recognized L', any(n.get('text','').casefold()=='l' and n.get('class')!='android.widget.Button' for n in ui().iter('node')))
     node('l'); check('L over home list commits without confirmation')
     shot('03-ink.png')
     left,right,top,bottom=ink_bounds()

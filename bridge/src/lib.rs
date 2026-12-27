@@ -81,14 +81,22 @@ impl Engine {
         if let Some(warning) = &self.storage_warning {
             if let Some(message) = result.get("message").and_then(Value::as_str) {
                 if !message.contains(warning) {
-                    result["message"] = json!(format!("{message} · {warning}"));
+                    result["message"] = json!(if message.is_empty() {
+                        warning.to_owned()
+                    } else {
+                        format!("{message} · {warning}")
+                    });
                 }
             }
         }
         if let Some(warning) = &self.catalog_warning {
             if let Some(message) = result.get("message").and_then(Value::as_str) {
                 if !message.contains(warning) {
-                    result["message"] = json!(format!("{message} · {warning}"));
+                    result["message"] = json!(if message.is_empty() {
+                        warning.to_owned()
+                    } else {
+                        format!("{message} · {warning}")
+                    });
                 }
             }
         }
@@ -152,7 +160,7 @@ impl Engine {
             Request::Ink { strokes } => {
                 let result = self.input.ink(&self.recognizer, &strokes);
                 let message = match result {
-                    InkResult::Letter => "Swipe left to erase · tap a name to open",
+                    InkResult::Letter => "Swipe left to erase",
                     InkResult::Erased => "Last letter erased",
                     InkResult::Unrecognized => "Letter not recognized. Try again, or use Type.",
                     InkResult::Limit => "The query is full. Swipe left to erase a letter.",
@@ -199,7 +207,7 @@ impl Engine {
         let message = if apps.is_empty() {
             "No matching apps. Try another name or Apps."
         } else if notice.is_empty() {
-            "Tap an app to open it"
+            ""
         } else {
             notice
         };

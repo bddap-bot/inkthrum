@@ -55,6 +55,9 @@ public final class HomeActivity extends Activity {
     private LinearLayout root, letters, heading, navigation;
     private InkSurface ink;
     private TextView inkQuery, queryCaption;
+    private Button appsButton, typeButton;
+    private boolean largeScreen;
+    private int rowHeight, surface;
     private boolean updatingQuery;
     private final Map<String, LauncherActivityInfo> activities = new HashMap<>();
     private final Map<String, Drawable> icons = new HashMap<>();
@@ -87,12 +90,21 @@ public final class HomeActivity extends Activity {
     }
     private Button button(String title, View.OnClickListener click) {
         Button view = new Button(this); view.setText(title); view.setAllCaps(false);
-        view.setTextColor(accent); view.setMinHeight(dp(48)); view.setMinimumWidth(dp(48));
+        view.setTextColor(accent); view.setMinHeight(dp(48)); view.setMinWidth(dp(48)); view.setMinimumWidth(dp(48));
         view.setStateListAnimator(null); view.setElevation(0);
         view.setPadding(dp(12), dp(4), dp(12), dp(4));
         GradientDrawable shape = new GradientDrawable(); shape.setCornerRadius(dp(24)); shape.setColor(background);
         view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x226a9e83), shape, null)); view.setOnClickListener(click);
         return view;
+    }
+    private void navigationStyle(Button view) {
+        GradientDrawable selected = new GradientDrawable(); selected.setColor(accent); selected.setCornerRadius(dp(20));
+        android.graphics.drawable.StateListDrawable states = new android.graphics.drawable.StateListDrawable();
+        states.addState(new int[]{android.R.attr.state_selected}, selected);
+        states.addState(new int[]{}, new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+        view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x336a9e83), states, null));
+        view.setTextColor(new ColorStateList(new int[][]{new int[]{android.R.attr.state_selected}, new int[]{}}, new int[]{background, accent}));
+        view.setPadding(dp(6), dp(4), dp(6), dp(4));
     }
     private void actionLabel(View view, String label) {
         view.setAccessibilityDelegate(new View.AccessibilityDelegate() {
@@ -110,6 +122,10 @@ public final class HomeActivity extends Activity {
         foreground = dark ? 0xfff1eee5 : 0xff24332f;
         background = dark ? 0xff18201e : 0xfff7f4ec;
         accent = dark ? 0xffa1d6ba : 0xff276447;
+        surface = dark ? 0xff26372f : 0xffe8ede5;
+        largeScreen = getResources().getConfiguration().smallestScreenWidthDp >= 600;
+        Paint.FontMetricsInt rowMetrics = text("", 21).getPaint().getFontMetricsInt();
+        rowHeight = Math.max(dp(56), rowMetrics.bottom - rowMetrics.top + dp(16));
         getWindow().setStatusBarColor(background); getWindow().setNavigationBarColor(background);
         getWindow().getDecorView().setSystemUiVisibility(dark ? 0 :
             View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
@@ -117,14 +133,15 @@ public final class HomeActivity extends Activity {
         root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
         root.setFocusableInTouchMode(true);
         root.setDefaultFocusHighlightEnabled(false);
-        int side = Math.max(dp(20), (getResources().getDisplayMetrics().widthPixels - dp(520)) / 2);
+        int side = Math.max(dp(20), (getResources().getDisplayMetrics().widthPixels - dp(480)) / 2);
+        root.setGravity(largeScreen ? Gravity.CENTER_VERTICAL : Gravity.TOP);
         root.setPadding(side, dp(12), side, dp(12)); root.setBackgroundColor(background);
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars());
             v.setPadding(side + bars.left, dp(12) + bars.top, side + bars.right, dp(12) + bars.bottom);
             return insets;
         });
-        heading = new LinearLayout(this); heading.setGravity(Gravity.CENTER_VERTICAL);
+        heading = new LinearLayout(this); heading.setGravity(Gravity.TOP);
         LinearLayout dateTime = new LinearLayout(this); dateTime.setOrientation(LinearLayout.VERTICAL);
         TextClock clock = new TextClock(this); clock.setTextSize(40); clock.setTextColor(foreground);
         clock.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
@@ -141,35 +158,39 @@ public final class HomeActivity extends Activity {
         heading.addView(dateTime, new LinearLayout.LayoutParams(0, -2, 1));
         Button settings = button("⋯", v -> settings()); settings.setTextSize(26); settings.setContentDescription("Launcher settings");
         heading.addView(settings, new LinearLayout.LayoutParams(dp(48), dp(48))); root.addView(heading);
-        queryCaption = text("Your query", 12); queryCaption.setTextColor(accent);
-        queryCaption.setPadding(0, dp(8), 0, 0); queryCaption.setVisibility(View.GONE); root.addView(queryCaption);
-        inkQuery = text("", 26); inkQuery.setTypeface(Typeface.create("monospace", Typeface.NORMAL));
+        queryCaption = text("Scribble", 12); queryCaption.setTextColor(accent);
+        queryCaption.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        queryCaption.setPadding(0, dp(8), 0, dp(8)); root.addView(queryCaption);
+        LinearLayout queryLine = new LinearLayout(this); queryLine.setGravity(Gravity.CENTER_VERTICAL);
+        inkQuery = text("", 28); inkQuery.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         inkQuery.setSingleLine(true); inkQuery.setEllipsize(android.text.TextUtils.TruncateAt.END);
         inkQuery.setMinHeight(dp(48)); inkQuery.setGravity(Gravity.CENTER_VERTICAL); inkQuery.setVisibility(View.GONE);
-        actionLabel(inkQuery, "Edit handwriting query"); inkQuery.setOnClickListener(v -> typing()); root.addView(inkQuery);
+        actionLabel(inkQuery, "Edit handwriting query"); inkQuery.setOnClickListener(v -> typing());
+        queryLine.addView(inkQuery, new LinearLayout.LayoutParams(0, -2, 1));
+        letters = new LinearLayout(this); letters.setGravity(Gravity.CENTER_VERTICAL); letters.setVisibility(View.GONE);
+        queryLine.addView(letters); root.addView(queryLine);
         query = new EditText(this); query.setSingleLine(true); query.setTextSize(20); query.setTextColor(foreground);
         query.setHint("App name"); query.setHintTextColor(accent); query.setContentDescription("Type an app name");
         query.setImeOptions(EditorInfo.IME_FLAG_NO_EXTRACT_UI | EditorInfo.IME_ACTION_SEARCH);
         query.setMinHeight(dp(48)); query.setSelectAllOnFocus(true); query.setVisibility(View.GONE);
         query.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(1024)}); root.addView(query);
         query.setOnEditorActionListener((v, action, e) -> { closeTyping(); return true; });
-        message = text("", 14); message.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        message.setPadding(0, dp(4), 0, dp(8)); root.addView(message);
+        message = text("", 12); message.setTextColor(dark ? 0xffa7b6ac : 0xff5e7366);
+        message.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        message.setPadding(0, dp(10), 0, dp(8));
         list = new ListView(this); list.setDividerHeight(0); list.setBackgroundColor(background);
         list.setAdapter(adapter);
         ink = new InkSurface(); ink.addView(list, new FrameLayout.LayoutParams(-1, -1));
-        root.addView(ink, new LinearLayout.LayoutParams(-1, 0, 1));
         list.setOnItemClickListener((parent, view, position, id) -> launch(rows.optJSONObject(position)));
-        letters = new LinearLayout(this); letters.setGravity(Gravity.CENTER_VERTICAL); letters.setVisibility(View.GONE); root.addView(letters);
         navigation = new LinearLayout(this); navigation.setGravity(Gravity.CENTER_VERTICAL);
-        Button apps = button("Apps", v -> { ink.reset(); closeTyping(); allApps = true; show(event("all")); });
-        apps.setContentDescription("All apps");
-        LinearLayout.LayoutParams compactAction = new LinearLayout.LayoutParams(-2, dp(48));
-        compactAction.setMarginEnd(dp(8)); navigation.addView(apps, compactAction);
-        Button type = button("Type", v -> typing()); type.setContentDescription("Type an app name");
-        LinearLayout.LayoutParams typeAction = new LinearLayout.LayoutParams(-2, dp(48));
-        typeAction.setMarginEnd(dp(8)); navigation.addView(type, typeAction);
-        Button talk = button("Hold to talk", v -> message.setText("Hold this button while speaking, then release. Offline recognition is required."));
+        GradientDrawable navigationSurface = new GradientDrawable(); navigationSurface.setColor(surface); navigationSurface.setCornerRadius(dp(24));
+        navigation.setBackground(navigationSurface); navigation.setPadding(dp(4), dp(4), dp(4), dp(4));
+        appsButton = button("Apps", v -> { ink.reset(); closeTyping(); allApps = true; show(event("all")); });
+        appsButton.setContentDescription("All apps"); navigationStyle(appsButton);
+        navigation.addView(appsButton, new LinearLayout.LayoutParams(0, dp(48), 1));
+        typeButton = button("Type", v -> typing()); typeButton.setContentDescription("Type an app name"); navigationStyle(typeButton);
+        navigation.addView(typeButton, new LinearLayout.LayoutParams(0, dp(48), 1));
+        Button talk = button("Hold to talk", v -> notice("Hold this button while speaking, then release. Offline recognition is required."));
         talk.setContentDescription("Hold to talk. Speak an app name and release.");
         talk.setOnTouchListener((v, touch) -> {
             if (touch.getActionMasked() == MotionEvent.ACTION_DOWN) {
@@ -189,10 +210,9 @@ public final class HomeActivity extends Activity {
             if (touch.getActionMasked() == MotionEvent.ACTION_CANCEL) { permissionRequestPending = false; show(event("cancel")); v.setPressed(false); return true; }
             return true;
         });
-        talk.setTextColor(accent);
-        GradientDrawable talkShape = new GradientDrawable(); talkShape.setColor(background); talkShape.setStroke(dp(1), accent); talkShape.setCornerRadius(dp(24));
-        talk.setBackground(new RippleDrawable(ColorStateList.valueOf(0x446a9e83), talkShape, null));
+        navigationStyle(talk);
         navigation.addView(talk, new LinearLayout.LayoutParams(0, dp(48), 1)); root.addView(navigation);
+        root.addView(message); root.addView(ink, new LinearLayout.LayoutParams(-1, -2));
         setContentView(root);
         root.requestFocus();
         if (Build.VERSION.SDK_INT >= 33) {
@@ -236,7 +256,7 @@ public final class HomeActivity extends Activity {
     }
     private void openSystem(Intent intent) {
         try { startActivity(intent); }
-        catch (RuntimeException error) { message.setText("No app is available for this action."); }
+        catch (RuntimeException error) { notice("No app is available for this action."); }
     }
     private void settings() {
         ink.reset(); closeTyping();
@@ -253,19 +273,29 @@ public final class HomeActivity extends Activity {
             }).setNegativeButton("Close", null).show();
     }
     private void typing() {
-        ink.reset(); inkQuery.setVisibility(View.GONE); queryCaption.setVisibility(View.GONE); query.setVisibility(View.VISIBLE);
-        heading.setVisibility(View.GONE); navigation.setVisibility(View.GONE);
-        message.setVisibility(rows.length() == 0 ? View.VISIBLE : View.GONE); letters.setVisibility(View.GONE);
+        ink.reset(); inkQuery.setVisibility(View.GONE); query.setVisibility(View.VISIBLE);
+        letters.setVisibility(View.GONE); updateChrome();
         query.requestFocus();
         getSystemService(android.view.inputmethod.InputMethodManager.class).showSoftInput(query, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
     }
     private void closeTyping() {
         hideKeyboard(); query.clearFocus(); query.setVisibility(View.GONE);
         root.requestFocus();
-        heading.setVisibility(View.VISIBLE); navigation.setVisibility(View.VISIBLE); message.setVisibility(View.VISIBLE);
         inkQuery.setVisibility(query.length() > 0 ? View.VISIBLE : View.GONE);
-        queryCaption.setVisibility(inkQuery.getVisibility());
+        updateChrome();
     }
+    private void updateChrome() {
+        boolean editing = query.getVisibility() == View.VISIBLE;
+        heading.setVisibility(!editing && query.length() == 0 && !allApps ? View.VISIBLE : View.GONE);
+        queryCaption.setText(editing ? "Typing" : allApps ? "All apps" : query.length() > 0 ? "Search" : "Scribble");
+        queryCaption.setVisibility(editing ? View.GONE : View.VISIBLE);
+        navigation.setVisibility(editing ? View.GONE : View.VISIBLE);
+        message.setVisibility((editing && rows.length() > 0) || message.length() == 0 ? View.GONE : View.VISIBLE);
+        appsButton.setSelected(allApps); typeButton.setSelected(editing);
+        root.setGravity(largeScreen && !editing ? Gravity.CENTER_VERTICAL : Gravity.TOP);
+        ink.requestLayout();
+    }
+    private void notice(String text) { message.setText(text); updateChrome(); }
     private void home() { ink.reset(); closeTyping(); allApps = false; show(event("home", "now", now(), "hour", hour())); }
     private void refresh() {
         show(event("refresh", "apps", installed()));
@@ -287,7 +317,7 @@ public final class HomeActivity extends Activity {
             if (profile == null) throw new IllegalStateException();
             launcher.startMainActivity(ComponentName.unflattenFromString(id.getString("component")), profile, null, null);
             show(event("launched", "id", id, "now", now(), "hour", hour()));
-        } catch (Exception error) { refresh(); message.setText("This app is unavailable. " + message.getText()); }
+        } catch (Exception error) { refresh(); notice("This app is unavailable. " + message.getText()); }
     }
     private final BaseAdapter adapter = new BaseAdapter() {
         public int getCount() { return rows.length(); }
@@ -295,6 +325,7 @@ public final class HomeActivity extends Activity {
         public long getItemId(int position) { return position; }
         public View getView(int position, View reusable, ViewGroup parent) {
             TextView row = reusable instanceof TextView ? (TextView) reusable : text("", 21);
+            row.setSingleLine(true); row.setEllipsize(android.text.TextUtils.TruncateAt.END);
             JSONObject app = rows.optJSONObject(position); String label = app.optString("label");
             JSONObject id = app.optJSONObject("id");
             String key = id.optLong("profile") + ":" + id.optString("component");
@@ -309,7 +340,7 @@ public final class HomeActivity extends Activity {
             }
             icon.setBounds(0, 0, dp(36), dp(36));
             row.setCompoundDrawablesRelative(icon, null, null, null); row.setCompoundDrawablePadding(dp(18));
-            row.setText(label); row.setContentDescription("Open " + label); row.setMinHeight(dp(56));
+            row.setText(label); row.setContentDescription("Open " + label); row.setMinHeight(rowHeight);
             row.setGravity(Gravity.CENTER_VERTICAL); row.setPadding(dp(8), dp(8), dp(8), dp(8)); return row;
         }
     };
@@ -318,27 +349,29 @@ public final class HomeActivity extends Activity {
             rows = result.optJSONArray("apps"); adapter.notifyDataSetChanged();
             if (query.getVisibility() == View.VISIBLE) message.setVisibility(rows.length() == 0 ? View.VISIBLE : View.GONE);
         }
-        if (result.has("message")) message.setText(result.optString("message") + (permissionNotice.isEmpty() ? "" : " · " + permissionNotice));
+        if (result.has("message")) {
+            String status = result.optString("message");
+            message.setText(status + (permissionNotice.isEmpty() ? "" : (status.isEmpty() ? "" : " · ") + permissionNotice));
+        }
         if (result.has("query")) {
             String value = result.optString("query");
             updatingQuery = true;
             if (!query.getText().toString().equals(value)) { query.setText(value); query.setSelection(query.length()); }
             updatingQuery = false;
-            inkQuery.setText(value);
+            inkQuery.setText(value.length() == 1 ? value.toUpperCase(Locale.ROOT) : value);
             inkQuery.setVisibility(!value.isEmpty() && query.getVisibility() != View.VISIBLE ? View.VISIBLE : View.GONE);
-            queryCaption.setVisibility(inkQuery.getVisibility());
         }
         if (result.has("letters")) {
             letters.removeAllViews(); JSONArray values = result.optJSONArray("letters");
             letters.setVisibility(values.length() > 1 ? View.VISIBLE : View.GONE);
             if (values.length() > 1) {
-                TextView hint = text("Change letter", 14); hint.setPadding(0, 0, dp(12), 0); letters.addView(hint);
+                TextView hint = text("Or", 12); hint.setTextColor(accent); hint.setPadding(0, 0, dp(8), 0); letters.addView(hint);
                 for (int i = 0; i < values.length(); ++i) {
                     String value = values.optString(i);
+                    if (query.getText().toString().toUpperCase(Locale.ROOT).endsWith(value)) continue;
                     Button alternative = button(value, v -> { ink.reset(); show(event("correct", "letter", value)); });
-                    alternative.setTypeface(Typeface.create("monospace", Typeface.NORMAL));
                     GradientDrawable choice = new GradientDrawable(); choice.setCornerRadius(dp(16));
-                    choice.setColor(background); choice.setStroke(dp(1), accent);
+                    choice.setColor(surface);
                     alternative.setBackground(new RippleDrawable(ColorStateList.valueOf(0x226a9e83), choice, null));
                     alternative.setContentDescription("Change last letter to " + value);
                     LinearLayout.LayoutParams choiceSize = new LinearLayout.LayoutParams(dp(48), dp(48));
@@ -346,6 +379,7 @@ public final class HomeActivity extends Activity {
                 }
             }
         }
+        updateChrome();
         String effect = result.optString("effect");
         // Opening a system permission window while a pointer is down can strand
         // queued motion events on the old input window. Wait for gesture end.
@@ -359,7 +393,7 @@ public final class HomeActivity extends Activity {
         handler.removeCallbacks(speechTimeout);
         if (old != null) { old.cancel(); old.destroy(); }
     }
-    private final Runnable speechTimeout = () -> { show(event("cancel")); message.setText("Speech timed out. Try again or type an app name."); };
+    private final Runnable speechTimeout = () -> { show(event("cancel")); notice("Speech timed out. Try again or type an app name."); };
     private void startSpeech(long session) {
         destroySpeech();
         if (Build.VERSION.SDK_INT < 31) { show(event("cancel")); return; }
@@ -387,13 +421,13 @@ public final class HomeActivity extends Activity {
             intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
             intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
             speech.startListening(intent); handler.postDelayed(speechTimeout, 15000);
-        } catch (RuntimeException error) { show(event("cancel")); message.setText("Offline speech could not start. Type or draw an app name."); }
+        } catch (RuntimeException error) { show(event("cancel")); notice("Offline speech could not start. Type or draw an app name."); }
     }
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
         if (request == 1) {
             permissionNotice = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED ? "" : "Microphone denied. Typing and drawing still work. Enable access in Android app settings to speak.";
-            message.setText(permissionNotice.isEmpty() ? "Microphone allowed. Hold to talk when ready." : permissionNotice);
+            notice(permissionNotice.isEmpty() ? "Microphone allowed. Hold to talk when ready." : permissionNotice);
         }
     }
     @Override protected void onResume() { super.onResume(); if (ready) { if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
@@ -416,11 +450,15 @@ public final class HomeActivity extends Activity {
             JSONArray complete = strokes; boolean valid = !overflow;
             reset();
             if (valid && complete.length() > 0) { allApps = false; show(event("ink", "strokes", complete)); }
-            else if (!valid) message.setText("Letter too long. Try again with fewer strokes.");
+            else if (!valid) notice("Letter too long. Try again with fewer strokes.");
         };
         InkSurface() {
             super(HomeActivity.this); paint.setColor(accent); paint.setStrokeWidth(dp(3));
             paint.setStyle(Paint.Style.STROKE); paint.setStrokeCap(Paint.Cap.ROUND); paint.setStrokeJoin(Paint.Join.ROUND);
+        }
+        @Override protected void onMeasure(int width, int height) {
+            int desired = Math.max(dp(168), Math.min(800, rows.length()) * rowHeight);
+            super.onMeasure(width, MeasureSpec.makeMeasureSpec(Math.min(MeasureSpec.getSize(height), desired), MeasureSpec.EXACTLY));
         }
         void reset() {
             handler.removeCallbacks(commit); path.reset(); strokes = new JSONArray(); current = null;
