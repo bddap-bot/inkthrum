@@ -1,0 +1,128 @@
+{
+  "scope": "One fresh image-only sanity review of 24 unmodified captures; not the whole-product design gate. The implementer then inspected all 24 images and confirmed the listed concerns.",
+  "apk_sha256": "4acfc5bec64f58aa57f8022d16cd2ec186ed4a7c600ac1a371449c6bd634a0cc",
+  "captures": [
+    {
+      "path": "api30-phone-current-part1/home/01-home.png",
+      "sha256": "57660b66ef3cf19b3f108e494ed4d690d8f0fbce7e02429bf25bba33ebab3d01",
+      "bytes": 91381
+    },
+    {
+      "path": "api30-phone-current-part1/home/02-search.png",
+      "sha256": "1269ec49d8fcf0d6fbf1b02429974113a329f7e200af4260ccba85bb4121c1ac",
+      "bytes": 59008
+    },
+    {
+      "path": "api30-phone-current-part1/home/03-ink.png",
+      "sha256": "eefd5eb65d3792f7f8dd1cfea1fcf68ed6925432ad86877bb6d2f197bff6700f",
+      "bytes": 99828
+    },
+    {
+      "path": "api30-phone-current-part1/home/04-dark.png",
+      "sha256": "31c8e9a6a6bbb2ff4d92fa1e943e41028c29111e351b179866bba9d92217ff2a",
+      "bytes": 96750
+    },
+    {
+      "path": "api30-phone-current-part1/home/05-landscape-typing.png",
+      "sha256": "74f83860399ca23d68fe17ecbc42d1624dcd2e78e835de9bef2310ce45fe46d4",
+      "bytes": 60458
+    },
+    {
+      "path": "api30-phone-current-part1/home/07-landscape-home.png",
+      "sha256": "cb28cb1bc65c8de800152fa1cbec417c7a2f641a6e55d5fe668908ecfa790b7d",
+      "bytes": 96023
+    },
+    {
+      "path": "api30-tablet-current-part1/home/01-home.png",
+      "sha256": "796adcd134d931d77cdd6d18dbe5298f2c4d6070c9e1b4ca0e6f2627dda65e63",
+      "bytes": 91423
+    },
+    {
+      "path": "api30-tablet-current-part1/home/02-search.png",
+      "sha256": "2fc6cf9570e1c71078ac146cfe9d93333e89488c907eac1664923cb0677edf6b",
+      "bytes": 63883
+    },
+    {
+      "path": "api30-tablet-current-part1/home/03-ink.png",
+      "sha256": "df15f6fbb45ea27818d820c681f4dd2b30f17c1aaa5aefa15ecc657f45a40f51",
+      "bytes": 289464
+    },
+    {
+      "path": "api30-tablet-current-part1/home/04-dark.png",
+      "sha256": "07384e0923367fea0d4a9a143e94d0110dc77263ff14ebd1cbe67c20a9288e24",
+      "bytes": 104104
+    },
+    {
+      "path": "api30-tablet-current-part1/home/05-landscape-typing.png",
+      "sha256": "553fd40627969c1ac81365f294ae7314748832c7e1724347003d32e0980da62a",
+      "bytes": 105408
+    },
+    {
+      "path": "api30-tablet-current-part1/home/07-landscape-home.png",
+      "sha256": "ff1c0be56c540f13a6ca1035ecdd665bfe174a8a182599043c69a6e8cb286749",
+      "bytes": 104667
+    },
+    {
+      "path": "api37-phone-current-part4/home/01-home.png",
+      "sha256": "36036cbe40b35b02c311090cc0fd9dbeb8d4f68e2188b67a6c4fd05f78f8ef53",
+      "bytes": 98825
+    },
+    {
+      "path": "api37-phone-current-part4/home/02-search.png",
+      "sha256": "5bf4ce2c1c8403506f36a23bf62bab8517bd38ac70c0f87c0aff9d252fdcfb8f",
+      "bytes": 57787
+    },
+    {
+      "path": "api37-phone-current-part4/home/03-ink.png",
+      "sha256": "e3182f6686e0ecd705adfdef88d6ce0f193cf95e0c3b9d47af2f70692474c9d4",
+      "bytes": 99240
+    },
+    {
+      "path": "api37-phone-current-part4/home/04-dark.png",
+      "sha256": "b05c633a15963bf93f3ca1a0f4e4001891cef9e20d0fe4da144071c2d71761a2",
+      "bytes": 98853
+    },
+    {
+      "path": "api37-phone-current-part4/home/05-landscape-typing.png",
+      "sha256": "fdd1d356baa97187adff102f227f196ef28984c556af9a880f41c784248d4779",
+      "bytes": 70408
+    },
+    {
+      "path": "api37-phone-current-part4/home/07-landscape-home.png",
+      "sha256": "cc56f4efa24c4349f4830cd9e76564c8f0b91c89dcca43f3f371f6dd53340f55",
+      "bytes": 97000
+    },
+    {
+      "path": "api37-tablet-current-part4/home/01-home.png",
+      "sha256": "bfd7083823df6d571e1e7fb6006d09d7647723909ec54b59e29d5eac62cc8f90",
+      "bytes": 100771
+    },
+    {
+      "path": "api37-tablet-current-part4/home/02-search.png",
+      "sha256": "d7fa04e208742268fd2ac7dc6f04e8ec994b0c572a8db4aa8f585c450b878ee6",
+      "bytes": 63967
+    },
+    {
+      "path": "api37-tablet-current-part4/home/03-ink.png",
+      "sha256": "cc03d7132a374be86deaafba0f5d9520218ade6c7db915bd0b25c224d812d4d2",
+      "bytes": 315659
+    },
+    {
+      "path": "api37-tablet-current-part4/home/04-dark.png",
+      "sha256": "8e6666749a834842f6c92d6ff51ca549fdb234b6426fd0f494010ef9fb3f2000",
+      "bytes": 101782
+    },
+    {
+      "path": "api37-tablet-current-part4/home/05-landscape-typing.png",
+      "sha256": "736fc99bc47c978ee4d3fd3386e6bbc65460f5cb297d7ca122e82753ef93bc7f",
+      "bytes": 104791
+    },
+    {
+      "path": "api37-tablet-current-part4/home/07-landscape-home.png",
+      "sha256": "dcca7232d1e9af86235c651e21c5b7a58a9d696797538a7e5739222f1507e952",
+      "bytes": 107402
+    }
+  ],
+  "reviewer_account": "Inspected only the 24 requested PNGs.\n\nAll four profiles visibly show light Home, a `settings` query with two results, an `L` query with “Use ‘i’ instead” / “Use ‘H’ instead” corrections, dark Home, landscape typing with a keyboard, and landscape Home with six suggestions and navigation. The ink captures show the resulting `L` query and correction choices; no drawn stroke remains visible.\n\nThe main visible issue is **landscape typing on both phones**: the keyboard covers the lower portion of the Clock icon and label, leaving only a shallow strip of the result above it. The query, Back and Done controls remain fully visible, but these screenshots do not establish a comfortably reachable result. Both tablet captures show the complete Clock result well above the keyboard; API 30 uses a full-width keyboard and API 37 a split keyboard.\n\nOther observations:\n\n- Light/dark portrait Home, portrait search and landscape Home have no obvious overlapping controls or clipped primary labels.\n- Both phone ink screens wrap “Swipe left to erase” into three short lines beside the correction buttons. It remains legible but looks cramped.\n- Both tablet ink lists end with partially cut-off next rows at the bottom viewport boundary. API 30 also ellipsizes “WebView Browser Te…”. These appear to be list-boundary/truncation treatments, rather than overlapping controls.\n- Tablet Home and search layouts leave substantial unused lower space; landscape tablet content is centered in a relatively narrow region. This is spacious but visually top-heavy.\n- The grid-like header icon is visually tiny compared with the other controls; its meaning is unclear from the image alone.\n- Landscape Home’s microphone-denied explanation runs together with “Suggested apps” and wraps on phones, making the section heading comparatively dense.\n\nAPI 30 and API 37 otherwise have consistent layout structure, with different app inventories, icon shapes and system keyboard styling. No functionality, touch-target size, accessibility behavior or recognition correctness can be inferred from these still images.\n",
+  "disposition": "Phone landscape result occlusion, cramped correction hints, sparse tablet composition, small header icon and dense permission guidance remain for the whole-product design phase. Fixing and validating responsive layout across both APIs/sizes exceeds a ten-minute sanity-review repair. Partial rows at a scroll viewport and ellipsized long names are recorded separately as visible list treatments. No visual acceptance claimed."
+}

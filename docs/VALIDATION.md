@@ -3,6 +3,42 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Current compatibility matrix
+
+The same 49,965,249-byte APK passes all fourteen feature suites on all four
+profiles, 352 checks per profile and 1,408 checks in total. Its SHA-256 is
+`4acfc5bec64f58aa57f8022d16cd2ec186ed4a7c600ac1a371449c6bd634a0cc`.
+
+| Profile | Image | Display | Evidence |
+| --- | --- | --- | --- |
+| Android 11 / API 30 phone | default x86_64 revision 10 | 720×1280, 320 dpi | [352 checks](validation/matrix-api30-phone.json) |
+| Android 11 / API 30 tablet | default x86_64 revision 10 | 1440×2560, 240 dpi | [352 checks](validation/matrix-api30-tablet.json) |
+| Android 17 QPR2 / API 37.2 phone | Google APIs x86_64 revision 8 | 720×1280, 320 dpi | [352 checks](validation/matrix-api37-phone.json) |
+| Android 17 QPR2 / API 37.2 tablet | Google APIs x86_64 revision 8 | 1440×2560, 240 dpi | [352 checks](validation/matrix-api37-tablet.json) |
+
+Both images use two virtual CPUs and SwiftShader OpenGL, with Vulkan disabled.
+Effective guest RAM is 2048 MiB on API 30 and 4096 MiB on API 37.2. Records
+include full image fingerprints, application source hashes, individual test
+APK hashes, source revisions and original result digests. The collector checks
+all fourteen suites, exact assertion counts, successful outcomes and matching
+application/device identity. Test-only repairs may split a profile over several
+invocations; failed attempts are excluded and retained in the raw evidence.
+
+Coverage includes prediction and catalog refresh, preferences and Home roles,
+context, contacts, calendar, media, appearance, widgets, weather, clock, Home
+interactions, handwriting replay, offline speech and managed profiles. H03's
+held-out-writer accuracy floors remain unmet; successful replay does not close
+them. Historical research and Rust ownership are documented separately.
+
+A [fresh image-only account of 24 captures](validation/matrix-capture-review.json)
+precedes the implementer's inspection. The phone landscape keyboard partly
+obscures a result despite the automated tap succeeding. Correction hints are
+cramped, tablet composition is sparse, the header icon is small and permission
+guidance is dense. These require responsive-layout and design work, followed by
+device validation, and remain open for the whole-product review. Q07 establishes
+the feature compatibility matrix, not visual/accessibility approval or release
+readiness. No real phone was tested.
+
 ## Durable preferences
 
 [24 API30 checks](validation/storage-api30-phone.json) cover a partial temporary
@@ -732,8 +768,9 @@ The [current API 30 phone run](validation/matrix-api30-phone.json) also passes
 all 352 checks on the same revised APK, at 720×1280 and 320 dpi. It uses the
 default x86_64 revision 10 image, two virtual CPUs, 2048 MiB effective guest RAM
 and SwiftShader OpenGL with Vulkan disabled. This includes the 22-case catalog
-refresh regression and all 28 ordered weather callback checks. The current
-API 30 tablet run remains required before Q07 can be checked.
+refresh regression and all 28 ordered weather callback checks. The [current
+API 30 tablet run](validation/matrix-api30-tablet.json) also passes all 352
+checks at 1440×2560 and 240 dpi, completing the current compatibility matrix.
 
 ## Release blockers
 
@@ -741,8 +778,8 @@ No release tag exists. The tag workflow deliberately refuses any unchecked
 acceptance item or missing evidence reference. Signing secrets are configured,
 but signed release publication has not been exercised.
 
-Independent-writer handwriting accuracy, the current all-feature API/size matrix,
-TalkBack and large-font testing, measured interactive startup, the zero-miss 60 Hz
+Independent-writer handwriting accuracy, TalkBack and large-font testing,
+measured interactive startup, the zero-miss 60 Hz
 target, whole-product design/usability reviews, two final code reviews, signed
 publication and the complete release evidence package remain open. The epic and
 FEATURES.md are the current completion record; earlier sections above describe

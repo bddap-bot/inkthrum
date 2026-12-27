@@ -52,8 +52,8 @@ instructions below and install it into a disposable emulator with
 settings lets you change it back.
 
 Minimum Android version: Android 11, API 30 (2020). The current manifest targets
-API 36. Current Home regressions pass on API 30 and Android 17 QPR2 (API 37.2)
-phone profiles. The full two-size, all-feature compatibility matrix remains open. The planned production
+API 36. The feature matrix passes on API 30 and Android 17 QPR2 (API 37.2),
+at both phone and tablet sizes. The planned production
 APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 
 ## Screenshots
@@ -63,8 +63,9 @@ APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 | ![Home](docs/screenshots/home.png) | ![Search](docs/screenshots/search.png) | ![Handwriting](docs/screenshots/ink.png) | ![Dark theme](docs/screenshots/dark.png) |
 
 These API30 phone captures show the current development UI. A fresh image-only
-sanity check found the text and controls legible; this is not finished-product
-approval. Synthetic installed-app fixtures are visible in the list. See the [validation record](docs/VALIDATION.md)
+sanity check found portrait controls legible, but identified a partly obscured
+result above the landscape phone keyboard and unfinished tablet composition.
+This is not finished-product approval. Synthetic installed-app fixtures are visible in the list. See the [validation record](docs/VALIDATION.md)
 for the exact binary and the limits of device coverage.
 
 ## Privacy and voice
@@ -171,21 +172,20 @@ and recovery, and voice lifecycle. Independent review found fuzzy-score overflow
 unbounded pre-normalization queries and incomplete Unicode case handling; each
 has a regression test and fix.
 
-The current API 30 phone APK passes **20 prediction/launch/international/header
-checks**, **3 clock-format/date checks**, **20 speech checks** (including
-synthesized audio in airplane mode), and **31 home regression checks**. The
-preceding preference/navigation increment passed 43 checks on its recorded APK. The [validation record](docs/VALIDATION.md) identifies the
-exact tested APKs and coverage. The earlier handwriting-only increment passed
-its home suite on API30/API37 phone and tablet profiles; the expanded product
-has not yet passed that full matrix. Independent-writer recognition, real-phone
-speech accuracy, TalkBack and large-font testing remain open. A reproduced synthesized-input failure was traced to missing decoder alternatives.
+The current APK passes **352 checks across fourteen feature suites on each of
+four profiles**: API 30 and API 37.2, each at 720×1280/320 dpi and
+1440×2560/240 dpi. The [matrix records](docs/VALIDATION.md#current-compatibility-matrix)
+identify the exact APK, image revisions, named assertions and test binaries.
+Speech includes synthesized audio in airplane mode. Independent-writer
+recognition, real-phone speech accuracy, TalkBack and large-font testing remain
+open. A reproduced synthesized-input failure was traced to missing decoder alternatives.
 Vocabulary adaptation now passes 19 direct/replay/microphone checks, including ten
 fresh virtual captures, plus the 20-case held-button suite. This narrow result
 does not establish broad recognition accuracy. Earlier visual
 review withheld finished-product approval; tablet composition and the final
 whole-product design gate remain outstanding.
 
-On that API 30 phone profile, the current build uses **27,898 KiB idle PSS**
+On that API 30 phone profile, the earlier breadth build used **27,898 KiB idle PSS**
 ten seconds after a fresh launch, before speech decoding. This is one emulator
 sample, not peak memory or phone performance; [raw output and APK identity](docs/validation/breadth-memory.json) are recorded.
 
