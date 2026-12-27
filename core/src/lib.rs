@@ -18,3 +18,5 @@ pub mod contacts;
 pub mod calendar;
 
 pub mod media;
+
+pub mod widgets;

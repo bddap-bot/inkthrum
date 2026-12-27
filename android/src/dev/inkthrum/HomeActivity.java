@@ -69,6 +69,7 @@ public final class HomeActivity extends Activity {
     ContactAccess contactAccess;
     CalendarAccess calendarAccess;
     MediaAccess mediaAccess;
+    WidgetAccess widgetAccess;
     private LinearLayout mediaHeader, composition;
     private boolean framedIcons;
     private Button eventHeader;
@@ -196,6 +197,8 @@ public final class HomeActivity extends Activity {
             Uri.withAppendedPath(CalendarContract.CONTENT_URI, "time/" + System.currentTimeMillis()), "time/epoch")));
         dateTime.addView(date, new LinearLayout.LayoutParams(-2, -2));
         heading.addView(dateTime, new LinearLayout.LayoutParams(0, -2, 1));
+        Button widgets = button("▦", v -> widgetAccess.open()); widgets.setContentDescription("Widgets");
+        heading.addView(widgets,new LinearLayout.LayoutParams(dp(48),dp(48)));
         Button settings = button("⋯", v -> settings()); settings.setTextSize(26); settings.setContentDescription("Launcher settings");
         heading.addView(settings, new LinearLayout.LayoutParams(dp(48), dp(48)));
         LinearLayout.LayoutParams headerSize = new LinearLayout.LayoutParams(-1, -2);
@@ -347,6 +350,7 @@ public final class HomeActivity extends Activity {
         contactAccess = new ContactAccess(this);
         calendarAccess = new CalendarAccess(this,eventHeader);
         mediaAccess = new MediaAccess(this,mediaHeader);
+        widgetAccess = new WidgetAccess(this);
         applyAppearance();
         ready = true;
         query.addTextChangedListener(new TextWatcher() {
@@ -600,6 +604,10 @@ public final class HomeActivity extends Activity {
         } catch (RuntimeException error) { show(event("cancel")); destroySpeech(); notice("Microphone could not start. Type or draw an app name."); }
     }
 
+    @Override protected void onActivityResult(int request,int result,Intent data) {
+        super.onActivityResult(request,result,data);
+        if(request==10 || request==11)widgetAccess.result(request,result,data);
+    }
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
         if (request == 5) { calendarAccess.permissionResult(); return; }
@@ -618,8 +626,8 @@ public final class HomeActivity extends Activity {
     }
     private final Runnable settleRefresh = () -> { if (ready && event("settled").optBoolean("refresh")) refresh(); };
     private void flushRefresh() { if (event("pointer", "held", false).optBoolean("refresh")) refresh(); }
-    @Override protected void onResume() { super.onResume(); if (ready) { mediaAccess.start(); calendarAccess.start(); contactAccess.sync(false); locationContext.start(); if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
-    @Override protected void onPause() { if (mediaAccess != null) mediaAccess.stop(); if (calendarAccess != null) calendarAccess.stop(); if (contactAccess != null) contactAccess.close(); if (locationContext != null) locationContext.stop(); ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (ready) { widgetAccess.start(); mediaAccess.start(); calendarAccess.start(); contactAccess.sync(false); locationContext.start(); if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
+    @Override protected void onPause() { if (widgetAccess != null) widgetAccess.stop(); if (mediaAccess != null) mediaAccess.stop(); if (calendarAccess != null) calendarAccess.stop(); if (contactAccess != null) contactAccess.close(); if (locationContext != null) locationContext.stop(); ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
     @Override protected void onDestroy() { launcher.unregisterCallback(changes); destroySpeech(); super.onDestroy(); }
     @Override protected void onSaveInstanceState(Bundle out) { out.putString("query", query.getText().toString()); out.putBoolean("all_apps", allApps); out.putString("permission_notice", permissionNotice); super.onSaveInstanceState(out); }
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); home(); }
@@ -659,7 +667,7 @@ public final class HomeActivity extends Activity {
             int action=e.getActionMasked();
             if(action==MotionEvent.ACTION_DOWN) {
                 edgeX=e.getX();edgeY=e.getY();edgeGesture=false;
-                edgeCandidate=query.getVisibility()!=View.VISIBLE && (allApps ? edgeX<dp(24) : edgeX>getWidth()-dp(24));
+                edgeCandidate=query.getVisibility()!=View.VISIBLE && (edgeX<dp(24) || (!allApps && edgeX>getWidth()-dp(24)));
             }
             if(edgeCandidate && action==MotionEvent.ACTION_MOVE) {
                 float dx=e.getX()-edgeX,dy=e.getY()-edgeY;
@@ -673,7 +681,7 @@ public final class HomeActivity extends Activity {
             if(edgeGesture) {
                 if(action==MotionEvent.ACTION_UP) {
                     float dx=e.getX()-edgeX;edgeGesture=false;
-                    if(allApps && dx>dp(48)) home();else if(!allApps && dx < -dp(48)) drawer();
+                    if(allApps && dx>dp(48)) home();else if(!allApps && dx < -dp(48)) drawer();else if(!allApps && dx>dp(48)) widgetAccess.open();
                 } else if(action==MotionEvent.ACTION_CANCEL) edgeGesture=false;
                 return true;
             }

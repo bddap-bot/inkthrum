@@ -37,7 +37,7 @@ open a chosen search provider in your browser (or Android’s configured link ha
 calendar header shows the next event and opens it in the system-selected calendar
 app. Optional media controls operate active Android playback sessions. Appearance
 settings offer native or framed app icons and system wallpaper behind an opaque
-content panel. Widget and weather interfaces remain unfinished.
+content panel. A widget page supports the system picker, configuration, three sizes, ordering and removal. Weather remains unfinished.
 Do not interpret a working core or a development APK as full feature parity.
 
 ## Install

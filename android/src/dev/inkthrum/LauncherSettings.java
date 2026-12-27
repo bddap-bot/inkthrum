@@ -18,8 +18,9 @@ final class LauncherSettings {
     }
     void open() {
         new AlertDialog.Builder(home).setTitle("Home settings")
-            .setItems(new String[]{"Set as default home","Change default home","Input guide","Favorites","Hidden apps","Web actions","Search provider","Usage insight","Reset learning","Location learning","Contact search","Calendar events","Media controls","Appearance"},(d,which)->{
+            .setItems(new String[]{"Set as default home","Change default home","Input guide","Favorites","Hidden apps","Web actions","Search provider","Usage insight","Reset learning","Location learning","Contact search","Calendar events","Media controls","Appearance","Widgets"},(d,which)->{
                 switch(which) {
+                    case 14:home.widgetAccess.open();break;
                     case 13:appearance();break;
                     case 12:home.mediaAccess.settings();break;
                     case 11:home.calendarAccess.settings();break;

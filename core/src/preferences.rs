@@ -50,6 +50,10 @@ pub enum Change {
     Media { enabled: bool },
     Wallpaper { enabled: bool },
     FramedIcons { enabled: bool },
+    AddWidget { id: i32 },
+    ResizeWidget { id: i32, size: crate::widgets::Size },
+    MoveWidget { id: i32, direction: i8 },
+    RemoveWidget { id: i32 },
     TutorialSeen,
 }
 impl Change {
@@ -117,6 +121,10 @@ impl Preferences {
             Change::Media { enabled } => self.media_enabled = enabled,
             Change::Wallpaper { enabled } => self.wallpaper = enabled,
             Change::FramedIcons { enabled } => self.framed_icons = enabled,
+            Change::AddWidget { id } => self.add_widget(id)?,
+            Change::ResizeWidget { id, size } => self.resize_widget(id, size)?,
+            Change::MoveWidget { id, direction } => self.move_widget(id, direction)?,
+            Change::RemoveWidget { id } => self.remove_widget(id)?,
             Change::TutorialSeen => self.tutorial_seen = true,
         }
         Ok(())

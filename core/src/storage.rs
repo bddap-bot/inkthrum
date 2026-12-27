@@ -34,6 +34,7 @@ pub struct Preferences {
     pub media_enabled: bool,
     pub wallpaper: bool,
     pub framed_icons: bool,
+    pub widgets: Vec<crate::widgets::Widget>,
 }
 
 impl Preferences {
@@ -82,6 +83,9 @@ pub fn load(path: &Path) -> io::Result<Preferences> {
     let snapshot: Snapshot = serde_json::from_slice(&data).map_err(|e| invalid(e.to_string()))?;
     if snapshot.version != SCHEMA {
         return Err(invalid("Unsupported state version"));
+    }
+    if !crate::widgets::validate(&snapshot.preferences.widgets) {
+        return Err(invalid("Invalid widget preferences"));
     }
     Ok(snapshot.preferences)
 }

@@ -3,6 +3,27 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Standard widgets
+
+[Eleven widget cases](validation/widgets-api30-phone.json) cover the visible page,
+system picker, canceled and accepted configuration, actual AppWidgetHostView,
+a second widget, tall sizing, reordering, left-edge navigation, process death,
+restored binding/size and removal. The fixture is a standard AppWidgetProvider
+with a configuration Activity and RemoteViews. Its explicit Cancel button returns
+a null Intent; this is not a claim about Back during configuration.
+
+Rust owns the eight-widget bound, three sizes, ordered preferences and the
+picker/configuration transaction. Android hosts native views and dispatches system
+activities. Testing reproduced an API30 AppWidgetService failure when stopping a
+host with an unbound allocated ID; stopping before allocation avoids it.
+[All 31 Home regression checks](validation/home-widgets-api30-phone.json) pass on
+the same universal APK (48,597,185 bytes), including typing, synthetic incremental
+ink, external launches, dark mode, rotation and visible landscape keyboard.
+The Settings launch oracle accepts the documented entry Activity or its resumed
+homepage task; it still verifies the actual foreground component. Source/APK
+hashes, API30 image fingerprint, 720 × 1280 resolution and 320 dpi are recorded.
+Other profiles, broad widget compatibility and final accessibility remain open.
+
 ## Media and appearance
 
 [Ten media cases](validation/media-api30-phone.json) exercise explicit opt-in and

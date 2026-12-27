@@ -76,6 +76,7 @@ def check(name, condition=True):
     checks.append({'case':name,'passed':True})
 
 def wait_for_activity(package):
+    targets = (package,) if isinstance(package, str) else package
     deadline = time.monotonic() + 15
     while time.monotonic() < deadline:
         try:
@@ -83,7 +84,7 @@ def wait_for_activity(package):
         except subprocess.TimeoutExpired:
             return False
         (args.out / 'launch-activity.txt').write_text(state)
-        if re.search(r'(?:mResumedActivity:|topResumedActivity=|ResumedActivity:).*' + re.escape(package) + r'(?=\s|})', state):
+        if any(re.search(r'(?:mResumedActivity:|topResumedActivity=|ResumedActivity:).*' + re.escape(target) + r'(?=\s|})', state) for target in targets):
             return True
         time.sleep(0.3)
     return False
@@ -183,7 +184,7 @@ try:
     shot('02-search.png'); tap('Home'); tree=ui()
     check('Home control clears an active search', not any(n.get('text')=='settings' for n in tree.iter('node')) and node('Suggested apps',tree) is not None)
     search('settings'); tap('Open Settings')
-    check('row tap launches Settings activity', wait_for_activity('com.android.settings/.Settings'))
+    check('row tap launches Settings activity', wait_for_activity(('com.android.settings/.Settings', 'com.android.settings/.homepage.SettingsHomepageActivity')))
     home(); node('Suggested apps'); check('Home returns to suggestions')
     search('clock'); tap('Type an app name')
     run('shell','input','text','---')

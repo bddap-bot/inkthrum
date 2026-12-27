@@ -1,0 +1,7 @@
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+ android:minWidth="120dp" android:minHeight="80dp"
+ android:minResizeWidth="80dp" android:minResizeHeight="80dp"
+ android:initialLayout="@android:layout/simple_list_item_1"
+ android:configure="dev.inkthrum.tests.WidgetConfig"
+ android:resizeMode="horizontal|vertical" android:updatePeriodMillis="0"
+ android:widgetCategory="home_screen"/>

@@ -68,6 +68,16 @@ enum Request {
         id: String,
         command: String,
     },
+    Widgets,
+    WidgetBegin {
+        id: i32,
+    },
+    WidgetResult {
+        id: i32,
+        configuration: bool,
+        accepted: bool,
+        needs_configuration: bool,
+    },
     Settled,
     Pointer {
         held: bool,
@@ -135,6 +145,7 @@ struct Engine {
     events: inkthrum_core::calendar::Events,
     calendar_notice: Option<String>,
     media: inkthrum_core::media::Media,
+    widgets: inkthrum_core::widgets::Flow,
     voice: Voice,
     storage_warning: Option<String>,
     catalog_warning: Option<String>,
@@ -380,6 +391,42 @@ impl Engine {
             Request::MediaAction { id, command } => {
                 self.media.command(&id, &command)?;
                 Ok(json!({"allowed":true}))
+            }
+            Request::Widgets => Ok(
+                json!({"widgets":self.preferences.widgets,"pending":self.widgets.pending(),"can_reconcile":self.storage_warning.is_none(),
+                "sizes":[{"id":"small","label":"Small"},{"id":"wide","label":"Wide"},{"id":"tall","label":"Tall"}]}),
+            ),
+            Request::WidgetBegin { id } => {
+                if self.preferences.widgets.len() >= 8 {
+                    return Err(
+                        "Eight widgets is the limit. Remove one before adding another.".into(),
+                    );
+                }
+                self.widgets.begin(id)?;
+                Ok(json!({"widget_effect":"pick","id":id}))
+            }
+            Request::WidgetResult {
+                id,
+                configuration,
+                accepted,
+                needs_configuration,
+            } => {
+                use inkthrum_core::widgets::Effect;
+                match self
+                    .widgets
+                    .result(id, configuration, accepted, needs_configuration)?
+                {
+                    Effect::Configure(id) => Ok(json!({"widget_effect":"configure","id":id})),
+                    Effect::Discard(id) => Ok(json!({"widget_effect":"discard","id":id})),
+                    Effect::Commit(id) => match self.dispatch(Request::Preference {
+                        change: Change::AddWidget { id },
+                    }) {
+                        Ok(_) => Ok(json!({"widget_effect":"added","id":id})),
+                        Err(message) => {
+                            Ok(json!({"widget_effect":"discard","id":id,"message":message}))
+                        }
+                    },
+                }
             }
             Request::Settled => Ok(json!({"refresh":self.refresh_gate.settled()})),
             Request::Pointer { held } => Ok(json!({"refresh":self.refresh_gate.pointer(held)})),

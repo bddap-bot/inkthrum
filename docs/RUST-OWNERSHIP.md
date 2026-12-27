@@ -17,8 +17,8 @@ implemented product, not completion of unfinished features.
 | Clock/date | No custom calendar calculation | Android TextClock respects the system locale, format and time updates; standard alarm/calendar intents open native handlers |
 | Presentation and system integration | Semantic results/choices are supplied by Rust | Native Views, icons/profile badges, insets, keyboard, accessibility, orientation, package callbacks, role chooser, details/uninstall and browser intents require Android APIs |
 
-`HomeActivity`, `LauncherSettings` and `OfflineSpeech` are the three production
-Java classes. Test instrumentation is separate and does not ship in the app.
+Production Java classes adapt Android framework APIs; optional providers and
+widget hosting use separate small adapters. Test instrumentation is separate and does not ship in the app.
 The packaged speech model is an acoustic dependency, not application search or
 ranking code. AGENTS.md governs additions to this boundary.
 
@@ -34,3 +34,9 @@ contacts and constructs bounded tel/smsto destinations. core/calendar.rs validat
 event instances and selects the upcoming event. Rust preferences own opt-in state;
 permission changes clear snapshots. ContactAccess/CalendarAccess only adapt native
 providers, permission UI, date formatting and system intent dispatch.
+
+Widget preferences and picker/configuration transitions live in core/widgets.rs
+and the Rust engine. WidgetAccess adapts AppWidgetHost, system activities, native
+RemoteViews and pixel layout. Only accepted configuration is persisted; canceled
+or orphan host IDs are removed. Eight widgets and three explicit sizes bound the
+interface. API30 device checks include process death and actual restored bindings.
