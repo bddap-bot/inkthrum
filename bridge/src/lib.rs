@@ -680,6 +680,7 @@ impl Engine {
             .preferences
             .favorites
             .iter()
+            .take(4)
             .enumerate()
             .map(|(slot, key)| {
                 let mut value = apps
@@ -803,6 +804,16 @@ pub extern "system" fn Java_dev_inkthrum_HomeActivity_call(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn favorite_presentation_remains_bounded_for_invalid_memory_state() {
+        let mut engine = Engine::default();
+        engine.preferences.favorites = (0..5).map(|n| format!("0:test/App{n}")).collect();
+        let view = engine.favorite_view();
+        let rows = view.as_array().unwrap();
+        assert_eq!(rows.len(), 4);
+        assert_eq!(rows[3]["slot"], 3);
+    }
 
     fn app(label: &str) -> App {
         App {

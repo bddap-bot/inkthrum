@@ -35,4 +35,17 @@ impl Area {
     pub fn key(&self) -> &str {
         &self.0
     }
+
+    pub(crate) fn valid_key(key: &str) -> bool {
+        let Some((latitude, longitude)) = key.split_once(':') else {
+            return false;
+        };
+        let (Ok(latitude), Ok(longitude)) = (latitude.parse::<i32>(), longitude.parse::<i32>())
+        else {
+            return false;
+        };
+        (-1800..=1800).contains(&latitude)
+            && (-3600..=3600).contains(&longitude)
+            && format!("{latitude}:{longitude}") == key
+    }
 }

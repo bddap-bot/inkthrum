@@ -40,9 +40,13 @@ public class WidgetInitTests extends PreferenceTests {
             if (phase.equals("prepare")) {
                 if (find(getUiAutomation().getRootInActiveWindow(), "Skip") != null) tap("Skip");
                 tap("Widgets"); tap("Add widget"); tapListChoice("Inkthrum widget");
-                SystemClock.sleep(300);
-                if (find(getUiAutomation().getRootInActiveWindow(), "Create") != null) tap("Create");
-                if (find(getUiAutomation().getRootInActiveWindow(), "Allow") != null) tap("Allow");
+                long deadline = SystemClock.uptimeMillis() + 10000;
+                while (find(getUiAutomation().getRootInActiveWindow(), "Save widget") == null
+                        && SystemClock.uptimeMillis() < deadline) {
+                    if (find(getUiAutomation().getRootInActiveWindow(), "Create") != null) tap("Create");
+                    else if (find(getUiAutomation().getRootInActiveWindow(), "Allow") != null) tap("Allow");
+                    else SystemClock.sleep(100);
+                }
                 node("Save widget"); tap("Save widget"); node("Add widget");
                 JSONArray saved = widgets().getJSONArray("widgets");
                 check("Q06 prepare one confirmed real widget", saved.length() == 1);
@@ -100,6 +104,7 @@ public class WidgetInitTests extends PreferenceTests {
         } catch (Throwable error) {
             result.putString("failure", error.toString());
             result.putString("checks", checks.toString());
+            result.putString("ui", dump(getUiAutomation().getRootInActiveWindow()));
             finish(Activity.RESULT_CANCELED, result);
         }
     }

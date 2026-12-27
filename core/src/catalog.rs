@@ -14,6 +14,17 @@ impl AppId {
     pub fn key(&self) -> String {
         format!("{}:{}", self.profile, self.component)
     }
+
+    pub(crate) fn valid_key(key: &str) -> bool {
+        let Some((profile, component)) = key.split_once(':') else {
+            return false;
+        };
+        !component.is_empty()
+            && component.len() <= 1024
+            && profile
+                .parse::<u64>()
+                .is_ok_and(|serial| serial.to_string() == profile)
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

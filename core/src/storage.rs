@@ -71,6 +71,37 @@ fn invalid(message: impl Into<String>) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, message.into())
 }
 
+fn validate(preferences: &Preferences) -> io::Result<()> {
+    if preferences.favorites.len() > 4
+        || preferences.favorites.iter().collect::<BTreeSet<_>>().len()
+            != preferences.favorites.len()
+    {
+        return Err(invalid("Invalid favorite preferences"));
+    }
+    if !preferences
+        .favorites
+        .iter()
+        .chain(preferences.hidden.iter())
+        .chain(preferences.usage.keys())
+        .all(|key| AppId::valid_key(key))
+    {
+        return Err(invalid("Invalid saved app identity"));
+    }
+    if preferences.usage.values().any(|usage| {
+        usage.areas.len() > 64
+            || !usage
+                .areas
+                .keys()
+                .all(|key| crate::context::Area::valid_key(key))
+    }) {
+        return Err(invalid("Invalid saved location areas"));
+    }
+    if !crate::widgets::validate(&preferences.widgets) {
+        return Err(invalid("Invalid widget preferences"));
+    }
+    Ok(())
+}
+
 pub fn load(path: &Path) -> io::Result<Preferences> {
     let file = match fs::File::open(path) {
         Ok(file) => file,
@@ -86,9 +117,7 @@ pub fn load(path: &Path) -> io::Result<Preferences> {
     if snapshot.version != SCHEMA {
         return Err(invalid("Unsupported state version"));
     }
-    if !crate::widgets::validate(&snapshot.preferences.widgets) {
-        return Err(invalid("Invalid widget preferences"));
-    }
+    validate(&snapshot.preferences)?;
     Ok(snapshot.preferences)
 }
 
@@ -96,6 +125,7 @@ pub fn load(path: &Path) -> io::Result<Preferences> {
 /// future-version state. Stale temporary files from process death are replaced.
 pub fn save(path: &Path, preferences: &Preferences) -> io::Result<()> {
     load(path)?;
+    validate(preferences)?;
     let parent = path
         .parent()
         .filter(|p| !p.as_os_str().is_empty())

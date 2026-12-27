@@ -128,7 +128,10 @@ same emulator. The fixture Activity is part of the test APK, not the application
 
 ## Durable preferences
 
-[24 API30 checks](validation/storage-api30-phone.json) cover a partial temporary
+The [semantic-bounds recovery](REVIEW.md#saved-preference-bounds) adds 11 Android
+checks with a real widget and 43 ordinary preference checks on the same candidate.
+
+[24 API30 checks](validation/storage-preference-bounds-api30-phone.json) cover a partial temporary
 write, a forced replacement failure, corrupt JSON, a future schema, older
 version-one fields and process restarts. The seeded Clock favorite and its complete
 learning record survive. A confirmed provider change persists after migration and
@@ -141,9 +144,8 @@ The tested development APK is non-debuggable. Same-signature test instrumentatio
 injects files with Home stopped; separate UI instrumentation exercises native
 choices and actual launches. The runner verifies installed APK hashes, exact
 case names, committed bytes and cleanup. Two Rust tests independently check
-committed-state recovery, failed replacement and legacy defaults. Test timing
-repairs wait for onboarding, keyboard dismissal and settled dialog/row bounds;
-no production storage change was required.
+committed-state recovery, failed replacement and legacy defaults. Test interactions wait for onboarding, keyboard dismissal and settled
+dialog/row bounds.
 
 This simulates interruption with a partial temporary file and forces save failure
 with a directory at the temporary path. It does not simulate hardware power loss

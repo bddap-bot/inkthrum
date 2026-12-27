@@ -121,4 +121,5 @@
   <instrumentation android:name=".StorageFiles" android:targetPackage="dev.inkthrum" android:label="Storage fault injection"/>
   <instrumentation android:name=".WidgetInitTests" android:targetPackage="dev.inkthrum" android:label="Widget startup recovery tests"/>
   <instrumentation android:name=".OptOutTests" android:targetPackage="dev.inkthrum" android:label="Native opt-out storage failure tests"/>
+  <instrumentation android:name=".PreferenceBoundsTests" android:targetPackage="dev.inkthrum" android:label="Preference bounds recovery"/>
 </manifest>

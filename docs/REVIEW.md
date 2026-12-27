@@ -14,9 +14,9 @@ new Android UI evidence. The table separates reproduced fixes from open work.
 | All-day calendar events are treated as timed UTC instants | Open: provider tests in positive/negative offsets and date-boundary correction required. |
 | Work-profile widget configuration uses the current profile's direct activity launch | Open: allowed managed-provider configuration test and framework host API correction required. |
 | Favorites and app-choice dialogs omit profile identity for duplicate names | Open: native and TalkBack tests with personal/work counterparts required. |
-| Loaded preference JSON validates widgets but not all favorite/identity bounds | Open: semantic-corruption tests and bounded-state validation required. |
+| Loaded preference JSON validates widgets but not all favorite/identity bounds | Reproduced with five saved favorites and a configured real widget. Load/save now validate favorite uniqueness/count, app identity keys and area-map bounds. [11 Android recovery checks](validation/preference-bounds-api30-phone.json) preserve original bytes and the native binding while allowing a selected app launch. |
 
-Six independent-review findings remain open. Failed opt-out writes deliberately
+Five independent-review findings remain open. Failed opt-out writes deliberately
 retain the prior choice and say so; this fix does not claim best-effort privacy
 revocation when persistence fails. The person can retry after storage recovers.
 
@@ -48,6 +48,32 @@ frames: handwriting and correction choices are visible at 36.37 seconds, and
 completed external Android Settings at 84 seconds. These corrections do not
 resolve the remaining design findings. The 91.03-second silent demonstration
 is a presentation recording, not a frame-performance measurement.
+
+## Saved-preference bounds
+
+The pre-fix APK rendered five favorite controls from a valid JSON file that
+exceeded the four-slot limit. Native regressions also showed that saving invalid
+new preferences overwrote valid state. Validation now runs on both loading and
+saving, before any replacement file is opened. It checks at most four unique favorites,
+canonical profile/component keys, the existing 1,024-byte component limit,
+at most 64 area keys per app and the runtime grid ranges. Favorite presentation separately
+caps output at four. Existing widget validation remains in force.
+
+The fixed candidate passes [11 recovery checks](validation/preference-bounds-api30-phone.json),
+[24 storage checks](validation/storage-preference-bounds-api30-phone.json) and
+[43 preference checks](validation/preferences-bounds-api30-phone.json) on API 30.
+Recovery verifies visible native/accessibility text, unchanged malformed bytes,
+a selected Clock launch and the existing configured widget binding. The same APK
+passes legacy-field migration and normal favorite add/move/replace/remove flows.
+[Source and binary identity](validation/preference-bounds-build.json) identify
+this candidate. Other malformed identity/area combinations are native tests,
+not additional Android runs.
+
+Scoped correctness and design reviews found no remaining production defect.
+They strengthened the notice visibility assertion and independent cleanup steps.
+Tests caught 19 deliberate removals of validation checks and three narrower variants after
+adding nonnumeric/overflow area, multibyte-component and nonadjacent-duplicate
+fixtures. These scoped reviews do not close Q12 while five other findings remain.
 
 An APK-only usability review is still outstanding. Neither screenshots nor
 repository reviews substitute for Q11.
