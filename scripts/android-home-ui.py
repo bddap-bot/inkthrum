@@ -149,7 +149,7 @@ try:
     assert len(clock_headers) == 1, 'Expected one clock header in the English emulator locale'
     x1, y1, x2, y2 = bounds(clock_headers[0])
     run('shell', 'input', 'tap', str((x1+x2)//2), str((y1+y2)//2))
-    check('clock shortcut opens the system clock', wait_for_activity('com.android.deskclock/.DeskClock'))
+    check('clock shortcut opens the system clock', wait_for_activity(('com.android.deskclock/.DeskClock', 'com.google.android.deskclock/com.android.deskclock.DeskClock')))
     home()
     tree = ui()
     node('Suggested apps', tree)
@@ -177,7 +177,9 @@ try:
     check('drawer is available through one visible control')
     tree=ui(); area=next(n for n in tree.iter('node') if n.get('class') in ('android.widget.ListView','android.widget.GridView'))
     x1,y1,x2,y2=bounds(area)
-    run('shell','input','swipe',str((x1+x2)//2),str(y2-20),str((x1+x2)//2),str(y1+20),'400')
+    # Keep the drag inside content, away from Android's bottom Home gesture.
+    margin=max(20,(y2-y1)//5)
+    run('shell','input','swipe',str((x1+x2)//2),str(y2-margin),str((x1+x2)//2),str(y1+margin),'400')
     check('drawer swipe keeps alphabetical mode',node('All apps · alphabetical') is not None)
     run('shell','input','keyevent','BACK')
     node('Suggested apps')
@@ -222,7 +224,7 @@ try:
     check('landscape keyboard does not open fullscreen extract editor', not any(n.get('resource-id')=='android:id/inputExtractEditText' for n in tree.iter('node')))
     shot('05-landscape-typing.png')
     tap('Open Clock')
-    check('landscape result launches while keyboard is open',wait_for_activity('com.android.deskclock/.DeskClock'))
+    check('landscape result launches while keyboard is open',wait_for_activity(('com.android.deskclock/.DeskClock', 'com.google.android.deskclock/com.android.deskclock.DeskClock')))
     home(); tree=ui(); app_bounds=bounds(node('All apps',tree))
     scale=int(re.findall(r'\d+',metadata['density'])[-1])/160
     visible_rows=[n for n in tree.iter('node') if n.get('content-desc','').startswith('Open ')]

@@ -52,8 +52,8 @@ instructions below and install it into a disposable emulator with
 settings lets you change it back.
 
 Minimum Android version: Android 11, API 30 (2020). The current manifest targets
-API 36. The bounded home-flow matrix covers API 30 and API 37; full newest-stable
-certification is still pending. The planned production
+API 36. Current Home regressions pass on API 30 and Android 17 QPR2 (API 37.2)
+phone profiles. The full two-size, all-feature compatibility matrix remains open. The planned production
 APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 
 ## Screenshots

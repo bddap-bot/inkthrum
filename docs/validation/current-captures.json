@@ -1,0 +1,74 @@
+{
+  "production_source": "c4a8897d881a93b582a10c7e96256870db7dacae",
+  "capture_source_base": "5c4cbdbd8c9e2aaf47f7320539e70ef77c2e0f38",
+  "apk_sha256": "1d28cde435d8c8d71c458b4875993c4cb13607c19872b15d5a380d0daf06f97c",
+  "apk_bytes": 49961153,
+  "device": {
+    "api": 30,
+    "size": "720x1280",
+    "density": 320,
+    "cpu": 2,
+    "ram_mib": 1536,
+    "graphics": "software"
+  },
+  "screenshots": {
+    "docs/screenshots/search.png": {
+      "bytes": 53859,
+      "sha256": "a1d3aa7373e983457d1a18ded2352bc7b61bb6c0859d3370711e573548224224"
+    },
+    "docs/screenshots/dark.png": {
+      "bytes": 91594,
+      "sha256": "82040f9ae5d9621283c64f2b3c67779a86ce1672d0ee20c5ef7fa7e4f5bd1524"
+    },
+    "docs/screenshots/weather-consent.png": {
+      "bytes": 144072,
+      "sha256": "71b19683f2268f40eb355959614d9ff2226128a90251c97be60116cf72a3ba66"
+    },
+    "docs/screenshots/ink.png": {
+      "bytes": 99799,
+      "sha256": "0253f4b316509eb316b63fe7c4e4d0ccb8e22b53bd7b82d7c1c21390cfcfacb0"
+    },
+    "docs/screenshots/home.png": {
+      "bytes": 90702,
+      "sha256": "0f6cbdbc488a865c1a76f636014c6aa281593815d4d0c052506f9c7eff08b726"
+    }
+  },
+  "demo": {
+    "filename": "demo.mp4",
+    "bytes": 863759,
+    "sha256": "a3dfc80e203aa718996bf55c7e046bda247f320b9f710c44a20dd9195051d6eb",
+    "duration_seconds": 51.0,
+    "audio": false,
+    "edit": "First51seconds of original recording, re-encoded30fps to remove idle tail; no rendering-rate claim."
+  },
+  "review": {
+    "fresh_image_only_first": true,
+    "screenshots": 5,
+    "video_sample_seconds": [
+      0,
+      13,
+      27,
+      44
+    ],
+    "parent_video_windows_seconds": [
+      [
+        0,
+        50
+      ],
+      [
+        22,
+        25
+      ],
+      [
+        48,
+        51
+      ]
+    ],
+    "observations": [
+      "Legible home/search/letter/dark states and complete weather consent; synthetic installed fixtures visible.",
+      "Erase hint wraps into three narrow lines; last result near viewport edge.",
+      "Closer parent video view confirms alphabetical drawer at23\u201324seconds, missed by sparse fresh samples."
+    ],
+    "scope": "One API30 phone sanity check. Not phase-D design, APK-only usability, accessibility, writer-accuracy, speech-recognition or performance approval."
+  }
+}

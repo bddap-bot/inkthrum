@@ -154,21 +154,39 @@ membership is reported separately. The split, selection, fit digest and full
 confusion matrix are committed. [124 API30 replay checks](validation/handwriting-api30-phone.json) cover 40 fixed held-out recordings, exact correction preservation and tap rejection. [All 31 Home regressions](validation/home-trained-ink-api30-phone.json) pass on the same APK. H03 stays open. The classifier and hypothesis
 search replace the geometric prototype; the older baseline below is historical.
 
-## Current phone captures
+## Current phone captures and newest-API smoke
 
-[Capture provenance](validation/provider-widget-captures.json) identifies the
-four current README screenshots and the silent 71.841-second, 1,605,942-byte raw
-demo. A fresh viewer inspected six phone stills, seven sampled video frames and
-two landscape stills before maintainer inspection. Text and controls were legible
-without obvious overlap. Duplicate Settings labels are separate installed
-activities, including a synthetic fixture. The configured widget is deliberately
-plain test content. The sparse video samples missed query and ink; denser
-maintainer inspection confirms typed search at 10.75 seconds and an L result at
-19.394 seconds. The raw video retains a pause in fixture configuration.
+[Capture provenance](validation/current-captures.json) identifies the current
+README screenshots, the [weather-consent capture](screenshots/weather-consent.png)
+and the silent 51-second demo.
+A fresh viewer inspected five stills and four video samples before maintainer
+inspection. Text and controls were legible, without obvious overlap. The erase
+hint wraps into three narrow lines and the last result sits near the viewport
+edge; these remain composition considerations for phase D. Consent is dense but
+complete. Synthetic installed-app fixtures are visible.
 
-This is one bounded phone sanity check. Tablet composition, TalkBack, large fonts,
-whole-product usability and the final design gate remain open. No release or
-complete evidence-package claim follows from these captures.
+Maintainer video inspection confirms typed search, the Clock destination,
+an L result, the alphabetical drawer at 23–24 seconds, weather consent, dark mode
+and the input guide. The recording was trimmed after the final Home return,
+removing the idle tail. It contains no audio. This bounded phone sanity check does
+not establish writer accuracy, speech recognition, TalkBack, tablet composition,
+rendering performance or the final design/usability gates.
+
+[31 current Home checks](validation/home-current-api37-phone.json) pass on
+Android 17 QPR2, API 37.2, Google APIs x86_64 image revision 8, 720×1280 at 320dpi,
+with two virtual CPUs, 2GiB RAM and software graphics. The exact fingerprint and
+installed APK hashes are recorded. Image selection uses the official stable
+[catalog](https://dl.google.com/android/repository/sys-img/google_apis/sys-img2-3.xml)
+and [QPR2 release documentation](https://developer.android.com/about/versions/17/qpr2).
+
+The first installation exceeded the old 45-second harness limit; a separate
+180-second bounded installation succeeded. The tests now accept the exact Google
+Clock component as well as AOSP Clock. An initial drawer swipe started within
+the system Home-gesture region; an interior drag preserves drawer mode. The
+harness uses the middle 60% of list height. This assertion proves mode retention,
+not scroll displacement; Q01 separately exercises actual scrolling. No launcher
+change was required. The adjusted harness also passes [31 API30 phone cases](validation/home-current-api30-phone.json). This is one newest-API Home smoke run, not the all-feature,
+two-size compatibility matrix. Q07 remains open.
 
 ## Standard widgets
 
