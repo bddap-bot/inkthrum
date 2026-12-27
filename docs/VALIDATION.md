@@ -712,7 +712,21 @@ single-task Home startup helper. All twenty speech cases and fourteen
 managed-profile cases pass. H03's writer-accuracy floors remain unmet; the
 124 handwriting cases here establish replay and correction interactions.
 
-This completes one current-APK profile. The newest-API tablet and both API 30
+The [newest-API tablet also passes all 352 checks](validation/matrix-api37-tablet.json)
+on the same APK and image, at 1440×2560 and 240 dpi. The test fixture setup is
+explicit: Google Messages uses its no-account first-run choice, and Etar has
+its own calendar permissions plus exact-alarm access on API 31 and later.
+Without these, the external apps redirected to setup screens. The calendar
+runner records the fixture APK hash and alarm-access mode.
+
+The contact case now requires an enabled, visible editable message field in the
+resolved external app. Post-revocation checks wait for Home guidance, retaining
+each XML sample. The calendar chooser handles its transition to a remembered
+Etar selection while still requiring the actual event title and destination.
+An [18-check phone follow-up](validation/external-apps-api37-phone.json) also
+passes both complete contact and calendar suites with this fixture setup and
+the stronger composer assertion. No account was added, call placed or message
+sent. These runs complete both newest-API sizes; both current-APK API 30
 profiles remain required before Q07 can be checked.
 
 ## Release blockers

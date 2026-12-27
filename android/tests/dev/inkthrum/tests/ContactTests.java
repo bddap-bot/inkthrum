@@ -26,6 +26,20 @@ public class ContactTests extends PreferenceTests {
         } while(SystemClock.uptimeMillis()<deadline);
         return false;
     }
+    private boolean composer(android.view.accessibility.AccessibilityNodeInfo root,String packageName) {
+        if(root==null)return false;
+        if((packageName+":id/compose_message_text").equals(root.getViewIdResourceName()) && root.isEditable() && root.isEnabled() && root.isVisibleToUser())return true;
+        for(int i=0;i<root.getChildCount();i++)if(composer(root.getChild(i),packageName))return true;
+        return false;
+    }
+    private boolean awaitComposer(String packageName) {
+        long deadline=SystemClock.uptimeMillis()+10000;
+        do {
+            if(composer(getUiAutomation().getRootInActiveWindow(),packageName))return true;
+            SystemClock.sleep(100);
+        } while(SystemClock.uptimeMillis()<deadline);
+        return false;
+    }
     private boolean restore;
     public void onCreate(Bundle args) {restore="true".equals(args.getString("restore"));super.onCreate(args);}
     @Override protected void home(){try{main(()->getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));SystemClock.sleep(300);}catch(Exception e){throw new RuntimeException(e);}}
@@ -74,7 +88,7 @@ public class ContactTests extends PreferenceTests {
             do {dial=dump(getUiAutomation().getRootInActiveWindow());if(dial.contains("555") && dial.contains("0100"))break;SystemClock.sleep(100);}while(SystemClock.uptimeMillis()<dialDeadline);
             check("H06 dialer contains the selected synthetic number",dial.contains("555") && dial.contains("0100"));
             home();enter("cafe");tap("Café Friend · 5550100");tap("Message");
-            check("H06 Message opens system messaging composer",awaitHandler(messenger));
+            check("H06 Message opens system messaging composer",awaitHandler(messenger) && awaitComposer(messenger));
             home();
             settings("Contact search");tap("Disable");
             check("H06 disable clears in-memory search data",core(new JSONObject().put("action","contact_search").put("query","cafe")).getJSONArray("contacts").length()==0);

@@ -35,11 +35,18 @@ try:
     run('shell','pm','revoke','dev.inkthrum','android.permission.READ_CONTACTS')
     run('shell','am','force-stop','dev.inkthrum')
     run('shell','am','start','-W','-n','dev.inkthrum/.HomeActivity')
-    time.sleep(1)
-    run('shell','uiautomator','dump','/sdcard/contacts.xml')
-    ui = run('exec-out','cat','/sdcard/contacts.xml')
-    (a.out/'revoked.xml').write_text(ui)
-    assert 'Contacts denied' in ui and 'Open ' in ui
+    deadline=time.monotonic()+15
+    attempt=0
+    while True:
+        run('shell','uiautomator','dump','/sdcard/contacts.xml')
+        ui = run('exec-out','cat','/sdcard/contacts.xml')
+        (a.out/f'revoked-{attempt}.xml').write_text(ui)
+        if 'Contacts denied' in ui and 'Open ' in ui:
+            (a.out/'revoked.xml').write_text(ui)
+            break
+        assert time.monotonic()<deadline, 'Revoked contact guidance did not appear on Home'
+        attempt+=1
+        time.sleep(.2)
     restored = run('shell','am','instrument','-w','-e','restore','true','dev.inkthrum.tests/.ContactTests',timeout=60)
     (a.out/'restore.txt').write_text(restored)
     assert 'INSTRUMENTATION_CODE: -1' in restored and 'failure=' not in restored, restored

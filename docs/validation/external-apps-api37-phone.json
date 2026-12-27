@@ -1,0 +1,297 @@
+{
+  "completed": true,
+  "api": "37",
+  "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys",
+  "size": "Physical size: 720x1280",
+  "density": "Physical density: 320",
+  "apk_sha256": "4acfc5bec64f58aa57f8022d16cd2ec186ed4a7c600ac1a371449c6bd634a0cc",
+  "tests_sha256": "941bee55fbd68f407a00e294d75a2d6bfe2129701ab8a1c28603dfb62ac78b04",
+  "harness_sha256": "71e47f88a88c44c9d0caa7305b977c3286c6da208f8e237d6b37076d02ef0e96",
+  "suites": {
+    "contacts": {
+      "checks": 10,
+      "path": "contacts/results.json",
+      "sha256": "1336e921626cc5fd1deb467d3c1aa4b993294dab44324e261e12a2a351cc60f4",
+      "result": {
+        "completed": true,
+        "api": "37",
+        "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys",
+        "size": "Physical size: 720x1280",
+        "density": "Physical density: 320",
+        "apk_sha256": "4acfc5bec64f58aa57f8022d16cd2ec186ed4a7c600ac1a371449c6bd634a0cc",
+        "apk_bytes": 49965249,
+        "instrumentation_apk_sha256": "941bee55fbd68f407a00e294d75a2d6bfe2129701ab8a1c28603dfb62ac78b04",
+        "harness_sha256": "16c254b796f68a3eb3c90bea2cfbe9dbf0d421339ed7961b9dcd71bce6300647",
+        "source_base": "7f87ece44b00622216835e3652d88958070a087e",
+        "source_sha256": {
+          "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+          "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+          "core/src/ink.rs": "21847a20f02c35273a2c3e1e127f4531b0f6f46b09318066fcbb6aba2413f09e",
+          "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+          "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+          "core/src/weather.rs": "43458861a2285d95193d7553d48f6c57273de4e55fe2c46099b0f7c87c150406",
+          "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+          "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+          "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+          "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+          "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+          "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+          "core/src/catalog.rs": "dca30d6b425a9125123c4b26694a99bf5e413261d13dad168a84ceb1ea15f16b",
+          "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+          "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+          "core/src/storage.rs": "0e6dd5912f39ba25936345dbc961a0b3a65d98e5b4b5563ef109224923d9a8f3",
+          "bridge/src/lib.rs": "d0b5a5e3ea7aed6c42604b12320dc83435bd8981a33c84e30c0546bbc125ef1b",
+          "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+          "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+          "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+          "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+          "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+          "android/src/dev/inkthrum/WeatherAccess.java": "06a72f6bac0cae00cc81c35d7ff81c3ac1a602889a91f81ae485de1e19014e98",
+          "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+          "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+          "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+          "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+          "android/src/dev/inkthrum/HomeActivity.java": "d1fea719b11d0da5ff42bc850adb82b75386c4dd1cf039d84976a5074772dbbc",
+          "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+          "android/tests/dev/inkthrum/tests/MediaTests.java": "dee909ae6fde7b446b22daf2161ce92822ebc128574a695d9414fbb7f0eac26a",
+          "android/tests/dev/inkthrum/tests/ContextTests.java": "33940263f81b4139d1b14a9a9d1cf84ba7f4a0d3a86956c3d2a5ce0899f63a6b",
+          "android/tests/dev/inkthrum/tests/RestoreTests.java": "ab7c75295d6f150bd06901efaa172eda08ad73d37cb9f21cb1c6b4827b09b820",
+          "android/tests/dev/inkthrum/tests/FixtureActivity.java": "b1d8bc164de92f2283905c098344acf1cf59d7bd890976355dd00701f1562e52",
+          "android/tests/dev/inkthrum/tests/InputDriver.java": "f9ade43d3d686507353c802247e09c1e6ae363d00d1a9cf9474b66a5f4b2b53e",
+          "android/tests/dev/inkthrum/tests/PermissionTests.java": "3937ffa3dc3f469858db98233df0c6e45615d9c5397f80c864f6739019886e1d",
+          "android/tests/dev/inkthrum/tests/ContactTests.java": "c0aa26cdfe91821f311025789a5391bf72dcfcf7501901bdd7a90a8b2bac45ec",
+          "android/tests/dev/inkthrum/tests/WeatherTests.java": "eca5622924705164097378188bc7ed274dcd143824422cabc42d159c6efb71ab",
+          "android/tests/dev/inkthrum/tests/FeatureTests.java": "f96cbedb334a4c2e4b17e5ebe9cf08fa1f9e4129a61de8e5c04d240836334838",
+          "android/tests/dev/inkthrum/tests/WidgetTests.java": "0e8bed5812b5a380ee4cd2b869c44b689035cf1f5f7bcc48d8732da807724295",
+          "android/tests/dev/inkthrum/tests/WidgetConfig.java": "5453260b5c0f452897a27a5d1d56e784f015823b582adedd91bb5979822e9be6",
+          "android/tests/dev/inkthrum/tests/PreferenceTests.java": "806cffbc2e444bb4132bf638134651f66c4aa13ec76479a9a34a207aaa0fc030",
+          "android/tests/dev/inkthrum/tests/StorageTests.java": "14d58e2c522ddfefea5009e06870fdf4c6065a47ef79566a957031da303bb694",
+          "android/tests/dev/inkthrum/tests/HandwritingTests.java": "05f837e7730860d2f804c302355284d5afb1cb0d097cc51ab00357dce994329a",
+          "android/tests/dev/inkthrum/tests/SpeechRouteProbe.java": "67ca06f1884d87902a5ea13831fbeefc82731fc39f23b6d3d5a4aec17c903902",
+          "android/tests/dev/inkthrum/tests/ProfileTests.java": "334c89542aacf525fb4d601e400d88be410c00c1284d4d922aefff7ef6a2c7ce",
+          "android/tests/dev/inkthrum/tests/SecondActivity.java": "32250650d96e1573bf7e723e3d5a1d714ae57fbeb9d263b485f6c7909e434c26",
+          "android/tests/dev/inkthrum/tests/StorageFiles.java": "e50a9defee33ea2a48eb7cd1d0c21a430341a3050b0cf78d8ee15b697d18ce40",
+          "android/tests/dev/inkthrum/tests/BreadthTests.java": "3131ed277aae9beafdcda8935897efa41db1e723b7b3adb436f02e44a6ecec84",
+          "android/tests/dev/inkthrum/tests/CalendarTests.java": "52b6c6a73d1f7359a1a92ffb3c7c58cff3b4f8eb8ae80587a15c2d090e1cf8d8",
+          "android/tests/dev/inkthrum/tests/CatalogTests.java": "626cf5e24a6a39ae9874692a63b9bd7071bb168cdbcfcadd3c1f81a7fb3c85b2",
+          "android/tests/dev/inkthrum/tests/AppearanceTests.java": "7bd482e5e8db9125b67e568e97b20d204d55d8a8e9aa22cb5abc04f9f027222b",
+          "android/tests/dev/inkthrum/tests/WidgetFixture.java": "a684d48f5ae821afc122e14cd315075a8912d3bf2d2488741b1f92850aa3bd87",
+          "android/AndroidManifest.xml": "391f830ec953d641b9f589abbbd3213d7b0b3d13abf1e57e736933ed5a0ee397"
+        },
+        "checks": [
+          {
+            "case": "H06 denial has clear guidance and keeps native apps",
+            "passed": true
+          },
+          {
+            "case": "H06 opted-in accent-folded contact search shows real provider row",
+            "passed": true
+          },
+          {
+            "case": "H06 Call opens system dialer for confirmation",
+            "passed": true
+          },
+          {
+            "case": "H06 dialer contains the selected synthetic number",
+            "passed": true
+          },
+          {
+            "case": "H06 Message opens system messaging composer",
+            "passed": true
+          },
+          {
+            "case": "H06 disable clears in-memory search data",
+            "passed": true
+          },
+          {
+            "case": "H06 contact names and phone numbers never enter preferences",
+            "passed": true
+          },
+          {
+            "case": "H06 revocation disables persisted contact opt-in",
+            "passed": true
+          },
+          {
+            "case": "H06 revoked contact data is absent from Rust",
+            "passed": true
+          },
+          {
+            "case": "H06 app search works after revocation",
+            "passed": true
+          }
+        ],
+        "limitations": "Recorded emulator profile only. Synthetic local contact and number; system dialer/composer opened without placing a call or sending a message. No real-phone coverage."
+      }
+    },
+    "calendar": {
+      "checks": 8,
+      "path": "calendar/results.json",
+      "sha256": "16f6cc71927927b1a27e304fee36fbc71ca01c7042c6faab6a47a117dc91bae2",
+      "result": {
+        "completed": true,
+        "api": "37",
+        "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys",
+        "size": "Physical size: 720x1280",
+        "density": "Physical density: 320",
+        "apk_sha256": "4acfc5bec64f58aa57f8022d16cd2ec186ed4a7c600ac1a371449c6bd634a0cc",
+        "apk_bytes": 49965249,
+        "instrumentation_apk_sha256": "941bee55fbd68f407a00e294d75a2d6bfe2129701ab8a1c28603dfb62ac78b04",
+        "harness_sha256": "d24426ff04fca259cc4ed53fd1ac010fc9b1eb44a9d0bd19af3837bcafbaa1f8",
+        "source_base": "7f87ece44b00622216835e3652d88958070a087e",
+        "source_sha256": {
+          "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+          "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+          "core/src/ink.rs": "21847a20f02c35273a2c3e1e127f4531b0f6f46b09318066fcbb6aba2413f09e",
+          "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+          "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+          "core/src/weather.rs": "43458861a2285d95193d7553d48f6c57273de4e55fe2c46099b0f7c87c150406",
+          "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+          "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+          "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+          "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+          "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+          "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+          "core/src/catalog.rs": "dca30d6b425a9125123c4b26694a99bf5e413261d13dad168a84ceb1ea15f16b",
+          "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+          "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+          "core/src/storage.rs": "0e6dd5912f39ba25936345dbc961a0b3a65d98e5b4b5563ef109224923d9a8f3",
+          "bridge/src/lib.rs": "d0b5a5e3ea7aed6c42604b12320dc83435bd8981a33c84e30c0546bbc125ef1b",
+          "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+          "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+          "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+          "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+          "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+          "android/src/dev/inkthrum/WeatherAccess.java": "06a72f6bac0cae00cc81c35d7ff81c3ac1a602889a91f81ae485de1e19014e98",
+          "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+          "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+          "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+          "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+          "android/src/dev/inkthrum/HomeActivity.java": "d1fea719b11d0da5ff42bc850adb82b75386c4dd1cf039d84976a5074772dbbc",
+          "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+          "android/tests/dev/inkthrum/tests/MediaTests.java": "dee909ae6fde7b446b22daf2161ce92822ebc128574a695d9414fbb7f0eac26a",
+          "android/tests/dev/inkthrum/tests/ContextTests.java": "33940263f81b4139d1b14a9a9d1cf84ba7f4a0d3a86956c3d2a5ce0899f63a6b",
+          "android/tests/dev/inkthrum/tests/RestoreTests.java": "ab7c75295d6f150bd06901efaa172eda08ad73d37cb9f21cb1c6b4827b09b820",
+          "android/tests/dev/inkthrum/tests/FixtureActivity.java": "b1d8bc164de92f2283905c098344acf1cf59d7bd890976355dd00701f1562e52",
+          "android/tests/dev/inkthrum/tests/InputDriver.java": "f9ade43d3d686507353c802247e09c1e6ae363d00d1a9cf9474b66a5f4b2b53e",
+          "android/tests/dev/inkthrum/tests/PermissionTests.java": "3937ffa3dc3f469858db98233df0c6e45615d9c5397f80c864f6739019886e1d",
+          "android/tests/dev/inkthrum/tests/ContactTests.java": "c0aa26cdfe91821f311025789a5391bf72dcfcf7501901bdd7a90a8b2bac45ec",
+          "android/tests/dev/inkthrum/tests/WeatherTests.java": "eca5622924705164097378188bc7ed274dcd143824422cabc42d159c6efb71ab",
+          "android/tests/dev/inkthrum/tests/FeatureTests.java": "f96cbedb334a4c2e4b17e5ebe9cf08fa1f9e4129a61de8e5c04d240836334838",
+          "android/tests/dev/inkthrum/tests/WidgetTests.java": "0e8bed5812b5a380ee4cd2b869c44b689035cf1f5f7bcc48d8732da807724295",
+          "android/tests/dev/inkthrum/tests/WidgetConfig.java": "5453260b5c0f452897a27a5d1d56e784f015823b582adedd91bb5979822e9be6",
+          "android/tests/dev/inkthrum/tests/PreferenceTests.java": "806cffbc2e444bb4132bf638134651f66c4aa13ec76479a9a34a207aaa0fc030",
+          "android/tests/dev/inkthrum/tests/StorageTests.java": "14d58e2c522ddfefea5009e06870fdf4c6065a47ef79566a957031da303bb694",
+          "android/tests/dev/inkthrum/tests/HandwritingTests.java": "05f837e7730860d2f804c302355284d5afb1cb0d097cc51ab00357dce994329a",
+          "android/tests/dev/inkthrum/tests/SpeechRouteProbe.java": "67ca06f1884d87902a5ea13831fbeefc82731fc39f23b6d3d5a4aec17c903902",
+          "android/tests/dev/inkthrum/tests/ProfileTests.java": "334c89542aacf525fb4d601e400d88be410c00c1284d4d922aefff7ef6a2c7ce",
+          "android/tests/dev/inkthrum/tests/SecondActivity.java": "32250650d96e1573bf7e723e3d5a1d714ae57fbeb9d263b485f6c7909e434c26",
+          "android/tests/dev/inkthrum/tests/StorageFiles.java": "e50a9defee33ea2a48eb7cd1d0c21a430341a3050b0cf78d8ee15b697d18ce40",
+          "android/tests/dev/inkthrum/tests/BreadthTests.java": "3131ed277aae9beafdcda8935897efa41db1e723b7b3adb436f02e44a6ecec84",
+          "android/tests/dev/inkthrum/tests/CalendarTests.java": "52b6c6a73d1f7359a1a92ffb3c7c58cff3b4f8eb8ae80587a15c2d090e1cf8d8",
+          "android/tests/dev/inkthrum/tests/CatalogTests.java": "626cf5e24a6a39ae9874692a63b9bd7071bb168cdbcfcadd3c1f81a7fb3c85b2",
+          "android/tests/dev/inkthrum/tests/AppearanceTests.java": "7bd482e5e8db9125b67e568e97b20d204d55d8a8e9aa22cb5abc04f9f027222b",
+          "android/tests/dev/inkthrum/tests/WidgetFixture.java": "a684d48f5ae821afc122e14cd315075a8912d3bf2d2488741b1f92850aa3bd87",
+          "android/AndroidManifest.xml": "391f830ec953d641b9f589abbbd3213d7b0b3d13abf1e57e736933ed5a0ee397"
+        },
+        "checks": [
+          {
+            "case": "H14 denial is explained and preserves app suggestions",
+            "passed": true
+          },
+          {
+            "case": "H14 authorized next provider event displays in the header",
+            "passed": true
+          },
+          {
+            "case": "H14 external event handler is available",
+            "passed": true
+          },
+          {
+            "case": "H14 header opens system calendar event",
+            "passed": true
+          },
+          {
+            "case": "H14 header updates after date/time change and event expiry",
+            "passed": true
+          },
+          {
+            "case": "H14 provider deletion removes stale event and shows empty state",
+            "passed": true
+          },
+          {
+            "case": "H14 calendar header can be disabled",
+            "passed": true
+          },
+          {
+            "case": "H14 event titles never enter saved preferences",
+            "passed": true
+          }
+        ],
+        "limitations": "Recorded emulator profile only. Synthetic local calendar with two events; system time changes restored. no real account or phone used.",
+        "calendar_fixture_sha256": "afb086407eca4d9a093763b6563fae2e40323605c87c15b31b9cdf473a052a3f",
+        "calendar_alarm_access": "SCHEDULE_EXACT_ALARM: allow"
+      }
+    }
+  },
+  "requested_suites": [
+    "contacts",
+    "calendar"
+  ],
+  "profile": "phone",
+  "source_revision": "7f87ece44b00622216835e3652d88958070a087e",
+  "source_dirty": true,
+  "app_source_sha256": {
+    "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+    "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+    "core/src/ink.rs": "21847a20f02c35273a2c3e1e127f4531b0f6f46b09318066fcbb6aba2413f09e",
+    "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+    "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+    "core/src/weather.rs": "43458861a2285d95193d7553d48f6c57273de4e55fe2c46099b0f7c87c150406",
+    "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+    "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+    "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+    "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+    "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+    "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+    "core/src/catalog.rs": "dca30d6b425a9125123c4b26694a99bf5e413261d13dad168a84ceb1ea15f16b",
+    "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+    "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+    "core/src/storage.rs": "0e6dd5912f39ba25936345dbc961a0b3a65d98e5b4b5563ef109224923d9a8f3",
+    "bridge/src/lib.rs": "d0b5a5e3ea7aed6c42604b12320dc83435bd8981a33c84e30c0546bbc125ef1b",
+    "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+    "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+    "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+    "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+    "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+    "android/src/dev/inkthrum/WeatherAccess.java": "06a72f6bac0cae00cc81c35d7ff81c3ac1a602889a91f81ae485de1e19014e98",
+    "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+    "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+    "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+    "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+    "android/src/dev/inkthrum/HomeActivity.java": "d1fea719b11d0da5ff42bc850adb82b75386c4dd1cf039d84976a5074772dbbc",
+    "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+    "core/data/README.md": "0d3f487d352d614b8781363897fe2db2167703acd4542faac5f0f2f4743b155b",
+    "core/data/handwriting.bin": "609944ba11c484d1e09875991263715cf7f98310097db09bcb9606d069e73937",
+    "core/data/handwriting-parity.bin": "0fd0d8389f6ddaeb3e4184943117603f7d15f3403e53a11050ce059453e6f93d",
+    "android/AndroidManifest.xml": "391f830ec953d641b9f589abbbd3213d7b0b3d13abf1e57e736933ed5a0ee397",
+    "Cargo.toml": "46485ae30a1dd4b4dae3055bf0ff33d188aa5ef78fc2b8542d2f108a228b4739",
+    "Cargo.lock": "d348b0d369857993d4a2396e894fb498883defaf06907ac5c401e5b66124c417",
+    "core/Cargo.toml": "35f9ecd68a011296feb061f813f1efc3303ddc7650ae32865350e345af874d7e",
+    "bridge/Cargo.toml": "40389457a76ff46ffb806b84a9ded7440a0ca7bfcd443dc05cf59740c2c71694",
+    "bridge/build.rs": "ed312003237736f1029d5390f5c606eb8b2de59d87fe63896001365146526d82"
+  },
+  "image": {
+    "api": "37.2",
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys",
+    "package": "system-images;android-37.2;google_apis;x86_64",
+    "image_revision": 8,
+    "cpus": 2,
+    "ram_mib": 4096,
+    "requested_ram_mib": 2048,
+    "ram_note": "Emulator increases the request to 4096 MiB; confirmed in its startup log and effective hardware configuration.",
+    "renderer": "SwiftShader OpenGL; Vulkan disabled",
+    "source": "https://dl.google.com/android/repository/sys-img/google_apis/sys-img2-3.xml"
+  },
+  "scope": "Supplement to the complete API37 phone matrix after external fixture setup. Contacts requires the visible editable native message composer. Google Messages was configured without an account; Etar has its own calendar grants and exact-alarm access. No call was placed or message sent. This is emulator evidence only.",
+  "check_count": 18
+}

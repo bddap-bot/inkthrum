@@ -34,6 +34,10 @@ try:
     record['calendar_fixture_sha256'] = hashlib.sha256(run('exec-out','cat',calendar_apk,binary=True)).hexdigest()
     run('shell','pm','grant','ws.xsoh.etar','android.permission.READ_CALENDAR')
     run('shell','pm','grant','ws.xsoh.etar','android.permission.WRITE_CALENDAR')
+    if int(record['api']) >= 31:
+        run('shell','appops','set','ws.xsoh.etar','SCHEDULE_EXACT_ALARM','allow')
+        record['calendar_alarm_access'] = run('shell','appops','get','ws.xsoh.etar','SCHEDULE_EXACT_ALARM')
+        assert 'SCHEDULE_EXACT_ALARM: allow' in record['calendar_alarm_access']
     run('shell','pm','clear','dev.inkthrum')
     raw = run('shell','am','instrument','-w','dev.inkthrum.tests/.CalendarTests',timeout=180)
     (a.out/'instrumentation.txt').write_text(raw)

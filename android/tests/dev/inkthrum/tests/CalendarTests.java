@@ -48,7 +48,14 @@ public class CalendarTests extends PreferenceTests {
             tap("Open calendar event Night Plan");
             if(expectedPackage.equals("android")) {
                 node("Just once");
-                if(find(getUiAutomation().getRootInActiveWindow(),"Open with Etar")==null)tap("Etar");
+                if(find(getUiAutomation().getRootInActiveWindow(),"Open with Etar")==null) {
+                    try {tap("Etar");}
+                    catch(AssertionError changed) {
+                        // Android can replace the generic chooser with its
+                        // remembered selection while the target is settling.
+                        if(find(getUiAutomation().getRootInActiveWindow(),"Open with Etar")==null)throw changed;
+                    }
+                }
                 tap("Just once");
                 expectedPackage="ws.xsoh.etar";
             }
