@@ -608,8 +608,8 @@ These are disclosed capture limitations, not a fault-free release verdict.
 
 ## Expanded feature matrix
 
-The expanded product passes [348 checks across fourteen suites on the API 30
-phone](validation/matrix-api30-phone.json), at 720×1280 and 320 dpi. The exact
+The earlier expanded product passed [348 checks across fourteen suites on the API 30
+phone](https://github.com/bddap-bot/inkthrum/blob/0e00050937df1729395f2200d8e7b8b95a28e29e/docs/validation/matrix-api30-phone.json), at 720×1280 and 320 dpi. The exact
 system image is default x86_64 revision 10; its fingerprint and renderer are in
 the record. Suites cover breadth, preferences and restore, context, contacts,
 calendar, media, appearance, widgets, weather, clock, Home, recorded handwriting,
@@ -625,7 +625,7 @@ without forcing an application refresh. A stale synthetic catalog fixture was
 removed before the managed-profile run because its debug signature differed.
 No application code changed.
 
-The [API 30 tablet also passes all 348 checks](validation/matrix-api30-tablet.json)
+The [earlier API 30 tablet also passed all 348 checks](https://github.com/bddap-bot/inkthrum/blob/a9b7e5452bb31aa2e7d70100622d15c0a4395e37/docs/validation/matrix-api30-tablet.json)
 at 1440×2560 and 240 dpi (960 dp width), using the same app APK and image. Android
 clamps the requested override width to twice this image's physical width; the
 harness rejected the initial 1600-pixel request before running tests. The final
@@ -633,7 +633,7 @@ tablet profile is checked explicitly. Twenty synthetic launcher aliases make
 the drawer taller than its viewport, so the scrolling assertion requires actual
 row movement. Role checks wait for the selected launcher to resume, and each
 suite resets the default Home fixture after the role suite selects another app.
-The two newest-API combinations remain open; these runs do not complete Q07 or
+At that revision the two newest-API combinations remained open; these runs did not complete Q07 or
 the independent-writer H03 gate.
 
 ### Empty editor during catalog refresh
@@ -651,7 +651,7 @@ The repaired APK is 49,961,153 bytes, SHA-256
 Its native libraries and bundled models are byte-identical to the preceding
 APK; only Java bytecode and signing metadata changed. The diagnostic record
 identifies the checkout base, patch digest and actual application source hashes.
-The full matrix is being rerun on this APK with 350 checks per profile. The
+The full matrix was restarted on this APK with 350 checks per profile. The
 348-check API 30 records above remain historical evidence for the earlier APK.
 
 The newest-image test harness identifies permission denial by the platform
@@ -726,8 +726,14 @@ Etar selection while still requiring the actual event title and destination.
 An [18-check phone follow-up](validation/external-apps-api37-phone.json) also
 passes both complete contact and calendar suites with this fixture setup and
 the stronger composer assertion. No account was added, call placed or message
-sent. These runs complete both newest-API sizes; both current-APK API 30
-profiles remain required before Q07 can be checked.
+sent. These runs complete both newest-API sizes.
+
+The [current API 30 phone run](validation/matrix-api30-phone.json) also passes
+all 352 checks on the same revised APK, at 720×1280 and 320 dpi. It uses the
+default x86_64 revision 10 image, two virtual CPUs, 2048 MiB effective guest RAM
+and SwiftShader OpenGL with Vulkan disabled. This includes the 22-case catalog
+refresh regression and all 28 ordered weather callback checks. The current
+API 30 tablet run remains required before Q07 can be checked.
 
 ## Release blockers
 
