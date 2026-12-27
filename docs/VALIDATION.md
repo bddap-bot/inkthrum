@@ -3,6 +3,32 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Media and appearance
+
+[Ten media cases](validation/media-api30-phone.json) exercise explicit opt-in and
+Android notification-access settings, discovery of an active MediaSession,
+Pause/Play/Next/Previous callbacks, disappearance after release and usable app
+search afterward. The fixture is silent; no music or household microphone is
+used. Rust selects a playing/paused session and rejects unavailable or stale
+commands. The bridge dispatches validated native transport operations.
+
+[Fourteen appearance cases](validation/appearance-api30-phone.json) verify the
+system wallpaper flag and chooser, opaque content background, actual native
+versus framed icon drawables, persistence after process restart, and native
+light/dark app/action/message text contrast of at least 4.5:1. Framing retains the
+LauncherActivityInfo badged icon. This is API30 phone coverage, not full visual
+acceptance, icon-pack support, TalkBack or managed-profile badge certification.
+
+An [independent handwriting diagnostic](validation/handwriting-independent-baseline.json)
+uses the [UJI Pen Characters dataset](https://doi.org/10.24432/C5731G), supplied by
+its creators through UCI under CC BY 4.0. No corpus data is bundled in the app.
+All 1,144 recorded letters were scored without fitting: 428 first choices and
+518 top-three sets contain the intended letter. Uppercase is 296/572 first
+choices; lowercase is 132/572. These poor results expose a substantial H03
+blocker. This host diagnostic does not replace independent-stroke Android UI
+testing or establish finger-writing accuracy. The original geometric recognizer
+is unchanged; no benchmark result closes H03.
+
 ## Contacts and upcoming events
 
 [Ten contact checks](validation/contacts-api30-phone.json) cover opt-in, denial,

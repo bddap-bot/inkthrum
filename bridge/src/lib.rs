@@ -60,6 +60,14 @@ enum Request {
         start: u64,
         now: u64,
     },
+    Media {
+        permission: bool,
+        sessions: Vec<inkthrum_core::media::Session>,
+    },
+    MediaAction {
+        id: String,
+        command: String,
+    },
     Settled,
     Pointer {
         held: bool,
@@ -126,6 +134,7 @@ struct Engine {
     contacts_notice: Option<String>,
     events: inkthrum_core::calendar::Events,
     calendar_notice: Option<String>,
+    media: inkthrum_core::media::Media,
     voice: Voice,
     storage_warning: Option<String>,
     catalog_warning: Option<String>,
@@ -360,6 +369,18 @@ impl Engine {
                     .ok_or("Event is no longer available. The header has been refreshed.")?;
                 Ok(json!({"event":event}))
             }
+            Request::Media {
+                permission,
+                sessions,
+            } => {
+                self.media
+                    .replace(permission && self.preferences.media_enabled, sessions)?;
+                Ok(json!({"session":self.media.current()}))
+            }
+            Request::MediaAction { id, command } => {
+                self.media.command(&id, &command)?;
+                Ok(json!({"allowed":true}))
+            }
             Request::Settled => Ok(json!({"refresh":self.refresh_gate.settled()})),
             Request::Pointer { held } => Ok(json!({"refresh":self.refresh_gate.pointer(held)})),
             Request::RefreshAllowed { writing } => {
@@ -411,6 +432,9 @@ impl Engine {
                 storage::save(path, &next)
                     .map_err(|_| "Could not save preferences. Existing choices are unchanged.")?;
                 self.preferences = next;
+                if !self.preferences.media_enabled {
+                    self.media.replace(false, vec![])?;
+                }
                 if !self.preferences.calendar_enabled {
                     self.events.replace(false, vec![])?;
                     self.calendar_notice = None;
@@ -514,7 +538,7 @@ impl Engine {
         json!({"favorites":self.favorite_view(), "hidden":hidden, "all_apps":all,
             "web_enabled":self.preferences.web_enabled, "provider":self.preferences.provider,
             "tutorial_seen":self.preferences.tutorial_seen, "launches":launches,
-            "learned_apps":self.preferences.usage.len(), "location_enabled":self.preferences.location_enabled, "contacts_enabled":self.preferences.contacts_enabled, "calendar_enabled":self.preferences.calendar_enabled})
+            "learned_apps":self.preferences.usage.len(), "location_enabled":self.preferences.location_enabled, "contacts_enabled":self.preferences.contacts_enabled, "calendar_enabled":self.preferences.calendar_enabled, "media_enabled":self.preferences.media_enabled, "wallpaper":self.preferences.wallpaper, "framed_icons":self.preferences.framed_icons})
     }
 
     fn search_view(&self, notice: &str) -> Value {

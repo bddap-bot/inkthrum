@@ -82,3 +82,17 @@ Etar 1.0.59 with its calendar permissions granted, because that image's bundled
 Calendar crashes in its own event-info layout. Test clock changes are restored.
 Contact search and calendar selection remain Rust operations; the UI harness
 uses native dialogs, providers, app launches and system permission revocation.
+
+The optional media/appearance suite is android-extra-ui.py with --case media or
+--case appearance plus the same emulator/output/APK arguments. MediaTests uses a
+real, silent MediaSession and validates its transport callbacks; it does not
+generate or play a soundtrack. AppearanceTests waits for row redraw, checks the
+actual drawable and compares native text colors against the opaque panel.
+
+For the independent handwriting diagnostic, obtain the UJI archive from the
+source recorded in handwriting-independent-baseline.json, then run
+python3 scripts/measure-handwriting.py --archive ARCHIVE.zip --out OUTPUT.
+The archive digest is checked before parsing. The Rust ink-evaluate example
+accepts only bounded JSON input. Raw recorded strokes and per-sample predictions
+remain in OUTPUT; no third-party handwriting data is shipped by the app.
+This diagnostic never checks H03's Android UI acceptance box.

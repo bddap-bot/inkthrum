@@ -14,8 +14,10 @@ candidate matching, time-of-day recommendations, profile-aware app identity,
 versioned local learning, and cancellation-safe voice sessions. The geometric
 handwriting prototype appends a letter directly after drawing over the home list.
 Draw another letter to narrow the query, swipe left to erase, or use an optional
-letter alternative to correct it. Type opens the keyboard when preferred. Its real-world recognition
-accuracy has not been established.
+letter alternative to correct it. Type opens the keyboard when preferred. An [independent recorded-letter host baseline](docs/validation/handwriting-independent-baseline.json)
+finds only 428 of 1,144 letters correct as the first choice (132 of 572 lowercase).
+This prototype needs substantial recognition work; it is not ready for reliable
+daily handwriting and has not passed independent-stroke Android UI acceptance.
 
 Typed search handles Unicode labels, case folding and accents. Han labels also
 match joined or spaced pinyin (for example, `ditu` or `di tu` for 地图), using
@@ -33,7 +35,9 @@ The drawer supports scrolling, an alphabet index and edge navigation. Long press
 opens app information and, for personal-profile apps, the system uninstall confirmation. Optional web actions
 open a chosen search provider in your browser (or Android’s configured link handler). Opt-in contact search opens a dialer or message draft for confirmation. An optional
 calendar header shows the next event and opens it in the system-selected calendar
-app. Widget, weather and media interfaces remain unfinished.
+app. Optional media controls operate active Android playback sessions. Appearance
+settings offer native or framed app icons and system wallpaper behind an opaque
+content panel. Widget and weather interfaces remain unfinished.
 Do not interpret a working core or a development APK as full feature parity.
 
 ## Install
@@ -104,6 +108,11 @@ and [small English US 0.15 model](https://alphacephei.com/vosk/models), both
 Apache-2.0. Their pinned downloads are checked by SHA-256 during builds. APKs
 include both supported architectures and the model; no runtime model download
 or account is required. See [third-party notices](docs/THIRD-PARTY.md).
+
+Media controls require an explicit opt-in and Android notification access to
+discover active media sessions. Inkthrum uses session metadata and transport
+controls only; it does not inspect or save notification content. Disable Media
+controls to hide playback, or revoke notification access in Android settings.
 
 ## Build and check
 

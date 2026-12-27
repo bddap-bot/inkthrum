@@ -118,3 +118,23 @@ fn drawer_sections_follow_folded_alphabetical_positions() {
         vec![("#".into(), 0), ("C".into(), 1), ("Z".into(), 3)]
     );
 }
+
+#[test]
+fn appearance_and_media_choices_survive_serialization_and_learning_reset() {
+    let mut prefs = inkthrum_core::storage::Preferences::default();
+    prefs
+        .apply(inkthrum_core::preferences::Change::Wallpaper { enabled: true })
+        .unwrap();
+    prefs
+        .apply(inkthrum_core::preferences::Change::FramedIcons { enabled: true })
+        .unwrap();
+    prefs
+        .apply(inkthrum_core::preferences::Change::Media { enabled: true })
+        .unwrap();
+    prefs
+        .apply(inkthrum_core::preferences::Change::ResetLearning)
+        .unwrap();
+    let restored: inkthrum_core::storage::Preferences =
+        serde_json::from_slice(&serde_json::to_vec(&prefs).unwrap()).unwrap();
+    assert!(restored.wallpaper && restored.framed_icons && restored.media_enabled);
+}

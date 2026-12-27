@@ -35,4 +35,6 @@
   <instrumentation android:name=".ContextTests" android:targetPackage="dev.inkthrum" android:label="Context learning tests"/>
   <instrumentation android:name=".ContactTests" android:targetPackage="dev.inkthrum" android:label="Contact UI tests"/>
   <instrumentation android:name=".CalendarTests" android:targetPackage="dev.inkthrum" android:label="Calendar UI tests"/>
+  <instrumentation android:name=".MediaTests" android:targetPackage="dev.inkthrum" android:label="Media controls tests"/>
+  <instrumentation android:name=".AppearanceTests" android:targetPackage="dev.inkthrum" android:label="Appearance tests"/>
 </manifest>

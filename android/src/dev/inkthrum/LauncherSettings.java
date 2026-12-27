@@ -13,13 +13,15 @@ final class LauncherSettings {
     private JSONObject state() { return home.event("settings"); }
     private void apply(JSONObject change) {
         JSONObject result=home.event("preference","change",change);
-        home.refresh();
+        home.applyAppearance();home.refresh();
         if(result.has("message")) home.notice(result.optString("message"));
     }
     void open() {
         new AlertDialog.Builder(home).setTitle("Home settings")
-            .setItems(new String[]{"Set as default home","Change default home","Input guide","Favorites","Hidden apps","Web actions","Search provider","Usage insight","Reset learning","Location learning","Contact search","Calendar events"},(d,which)->{
+            .setItems(new String[]{"Set as default home","Change default home","Input guide","Favorites","Hidden apps","Web actions","Search provider","Usage insight","Reset learning","Location learning","Contact search","Calendar events","Media controls","Appearance"},(d,which)->{
                 switch(which) {
+                    case 13:appearance();break;
+                    case 12:home.mediaAccess.settings();break;
                     case 11:home.calendarAccess.settings();break;
                     case 10:home.contactAccess.settings();break;
                     case 9:home.locationContext.settings();break;
@@ -44,6 +46,14 @@ final class LauncherSettings {
                         .setPositiveButton("Reset",(x,y)->apply(home.object("op","reset_learning"))).setNegativeButton("Cancel",null).show();break;
                 }
             }).setNegativeButton("Close",null).show();
+    }
+    private void appearance(){
+        JSONObject s=state();
+        new AlertDialog.Builder(home).setTitle("Appearance").setItems(new String[]{"Choose system wallpaper",s.optBoolean("wallpaper")?"Hide wallpaper":"Show wallpaper","Icon style"},(d,n)->{
+            if(n==0)home.openSystem(new Intent(Intent.ACTION_SET_WALLPAPER));
+            else if(n==1)apply(home.object("op","wallpaper","enabled",!s.optBoolean("wallpaper")));
+            else new AlertDialog.Builder(home).setTitle("Icon style").setSingleChoiceItems(new String[]{"Native icons","Framed icons"},s.optBoolean("framed_icons")?1:0,(dialog,choice)->{apply(home.object("op","framed_icons","enabled",choice==1));dialog.dismiss();}).setNegativeButton("Cancel",null).show();
+        }).setNegativeButton("Close",null).show();
     }
     void tutorial(boolean first) {
         AlertDialog.Builder dialog=new AlertDialog.Builder(home).setTitle("Find your next app")

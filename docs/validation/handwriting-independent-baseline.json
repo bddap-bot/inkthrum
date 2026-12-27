@@ -1,0 +1,25 @@
+{
+  "dataset": "UJI Pen Characters",
+  "source": "https://doi.org/10.24432/C5731G",
+  "archive_url": "https://archive.ics.uci.edu/static/public/160/uji+pen+characters.zip",
+  "archive_sha256": "06e484103d21ead80ec7675059d3ffe66f39f51bfcb9c77a00fbbfb1c85546dc",
+  "recognizer_sha256": "3f89f95c31d08730c788f6c89ee6755642d98f8d6b8490deba903e012a6044a5",
+  "groups": {
+    "all": {
+      "samples": 1144,
+      "top1": 428,
+      "top3": 518
+    },
+    "uppercase": {
+      "samples": 572,
+      "top1": 296,
+      "top3": 355
+    },
+    "lowercase": {
+      "samples": 572,
+      "top1": 132,
+      "top3": 163
+    }
+  },
+  "limitations": "Host diagnostic on all eleven recorded writers, no model fitting, labels used only for scoring. Native Android UI acceptance and touch-timing accuracy are not established. H03 remains open. Coordinates have no recorded timing; the corpus consists of stylus input rather than finger input."
+}

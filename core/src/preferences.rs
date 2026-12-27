@@ -47,6 +47,9 @@ pub enum Change {
     Location { enabled: bool },
     Contacts { enabled: bool },
     Calendar { enabled: bool },
+    Media { enabled: bool },
+    Wallpaper { enabled: bool },
+    FramedIcons { enabled: bool },
     TutorialSeen,
 }
 impl Change {
@@ -111,6 +114,9 @@ impl Preferences {
             }
             Change::Contacts { enabled } => self.contacts_enabled = enabled,
             Change::Calendar { enabled } => self.calendar_enabled = enabled,
+            Change::Media { enabled } => self.media_enabled = enabled,
+            Change::Wallpaper { enabled } => self.wallpaper = enabled,
+            Change::FramedIcons { enabled } => self.framed_icons = enabled,
             Change::TutorialSeen => self.tutorial_seen = true,
         }
         Ok(())

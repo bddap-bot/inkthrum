@@ -68,6 +68,9 @@ public final class HomeActivity extends Activity {
     LocationContext locationContext;
     ContactAccess contactAccess;
     CalendarAccess calendarAccess;
+    MediaAccess mediaAccess;
+    private LinearLayout mediaHeader, composition;
+    private boolean framedIcons;
     private Button eventHeader;
     private Button contactsButton;
     private long activeSpeechSession;
@@ -91,11 +94,11 @@ public final class HomeActivity extends Activity {
     private long now() { return System.currentTimeMillis() / 1000; }
     private int hour() { return Calendar.getInstance().get(Calendar.HOUR_OF_DAY); }
     private int dp(float value) { return Math.round(value * getResources().getDisplayMetrics().density); }
-    private TextView text(String content, int size) {
+    TextView text(String content, int size) {
         TextView view = new TextView(this); view.setText(content); view.setTextSize(size);
         view.setTextColor(foreground); return view;
     }
-    private Button button(String title, View.OnClickListener click) {
+    Button button(String title, View.OnClickListener click) {
         Button view = new Button(this); view.setText(title); view.setAllCaps(false);
         view.setTextColor(accent); view.setMinHeight(dp(48)); view.setMinWidth(dp(48)); view.setMinimumWidth(dp(48));
         view.setStateListAnimator(null); view.setElevation(0);
@@ -165,7 +168,7 @@ public final class HomeActivity extends Activity {
             body.setGravity(Gravity.TOP);
             return insets;
         });
-        LinearLayout composition = new LinearLayout(this) {
+        composition = new LinearLayout(this) {
             @Override protected void onMeasure(int widthSpec, int heightSpec) {
                 if (largeScreen) {
                     widthSpec = MeasureSpec.makeMeasureSpec(Math.min(dp(760), MeasureSpec.getSize(widthSpec)), MeasureSpec.EXACTLY);
@@ -199,6 +202,8 @@ public final class HomeActivity extends Activity {
         composition.addView(heading, headerSize);
         eventHeader=button("",null);eventHeader.setTextSize(14);eventHeader.setVisibility(View.GONE);
         composition.addView(eventHeader,new LinearLayout.LayoutParams(-1,-2));
+        mediaHeader=new LinearLayout(this);mediaHeader.setOrientation(LinearLayout.VERTICAL);mediaHeader.setVisibility(View.GONE);
+        composition.addView(mediaHeader,new LinearLayout.LayoutParams(-1,-2));
         body = new LinearLayout(this); body.setOrientation(LinearLayout.VERTICAL);
         composition.addView(body, new LinearLayout.LayoutParams(-1, 0, 1));
         queryBar = new LinearLayout(this); queryBar.setGravity(Gravity.CENTER_VERTICAL);
@@ -341,6 +346,8 @@ public final class HomeActivity extends Activity {
         locationContext = new LocationContext(this);
         contactAccess = new ContactAccess(this);
         calendarAccess = new CalendarAccess(this,eventHeader);
+        mediaAccess = new MediaAccess(this,mediaHeader);
+        applyAppearance();
         ready = true;
         query.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -488,12 +495,29 @@ public final class HomeActivity extends Activity {
                 if (icon == null) icon = getPackageManager().getDefaultActivityIcon();
                 icons.put(key, icon);
             }
+            if(framedIcons){
+                GradientDrawable frame=new GradientDrawable();frame.setShape(GradientDrawable.OVAL);frame.setColor(surface);
+                icon=new android.graphics.drawable.LayerDrawable(new Drawable[]{frame,new android.graphics.drawable.InsetDrawable(icon,dp(4))});
+            }
             icon.setBounds(0, 0, dp(largeScreen ? 48 : 36), dp(largeScreen ? 48 : 36));
             row.setCompoundDrawablesRelative(icon, null, null, null); row.setCompoundDrawablePadding(dp(18));
             row.setText(label); row.setContentDescription("Open " + label); row.setMinHeight(rowHeight);
             row.setGravity(Gravity.CENTER_VERTICAL); row.setPadding(dp(8), dp(8), dp(8), dp(8)); return row;
         }
     };
+    void applyAppearance() {
+        JSONObject preferences=event("settings");
+        framedIcons=preferences.optBoolean("framed_icons");icons.clear();
+        boolean wallpaper=preferences.optBoolean("wallpaper");
+        if(wallpaper)getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);
+        else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);
+        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(wallpaper?android.graphics.Color.TRANSPARENT:background));
+        root.setBackgroundColor(wallpaper?android.graphics.Color.TRANSPARENT:background);
+        GradientDrawable card=new GradientDrawable();card.setColor(background);card.setCornerRadius(wallpaper?dp(24):0);
+        composition.setBackground(card);
+        int padding=dp(wallpaper?8:(largeScreen?8:0));composition.setPadding(padding,wallpaper?dp(8):0,padding,wallpaper?dp(8):0);
+        adapter.notifyDataSetChanged();
+    }
     private void show(JSONObject result) {
         if(result.has("contacts_enabled")) contactsButton.setVisibility(result.optBoolean("contacts_enabled")?View.VISIBLE:View.GONE);
         if (result.has("sections")) sections=result.optJSONArray("sections");
@@ -594,8 +618,8 @@ public final class HomeActivity extends Activity {
     }
     private final Runnable settleRefresh = () -> { if (ready && event("settled").optBoolean("refresh")) refresh(); };
     private void flushRefresh() { if (event("pointer", "held", false).optBoolean("refresh")) refresh(); }
-    @Override protected void onResume() { super.onResume(); if (ready) { calendarAccess.start(); contactAccess.sync(false); locationContext.start(); if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
-    @Override protected void onPause() { if (calendarAccess != null) calendarAccess.stop(); if (contactAccess != null) contactAccess.close(); if (locationContext != null) locationContext.stop(); ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (ready) { mediaAccess.start(); calendarAccess.start(); contactAccess.sync(false); locationContext.start(); if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
+    @Override protected void onPause() { if (mediaAccess != null) mediaAccess.stop(); if (calendarAccess != null) calendarAccess.stop(); if (contactAccess != null) contactAccess.close(); if (locationContext != null) locationContext.stop(); ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
     @Override protected void onDestroy() { launcher.unregisterCallback(changes); destroySpeech(); super.onDestroy(); }
     @Override protected void onSaveInstanceState(Bundle out) { out.putString("query", query.getText().toString()); out.putBoolean("all_apps", allApps); out.putString("permission_notice", permissionNotice); super.onSaveInstanceState(out); }
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); home(); }

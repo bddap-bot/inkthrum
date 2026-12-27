@@ -16,3 +16,5 @@ pub mod context;
 pub mod contacts;
 
 pub mod calendar;
+
+pub mod media;

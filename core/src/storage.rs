@@ -31,6 +31,9 @@ pub struct Preferences {
     pub location_enabled: bool,
     pub contacts_enabled: bool,
     pub calendar_enabled: bool,
+    pub media_enabled: bool,
+    pub wallpaper: bool,
+    pub framed_icons: bool,
 }
 
 impl Preferences {
