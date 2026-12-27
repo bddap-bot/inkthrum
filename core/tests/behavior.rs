@@ -296,3 +296,66 @@ fn speech_interruptions_finish_once_and_allow_a_fresh_hold() {
         assert!(!voice.finish(new));
     }
 }
+
+#[test]
+fn speech_vocabulary_tracks_available_visible_apps_and_preserves_unknown() {
+    let mut unavailable = app("Removed", 0);
+    unavailable.available = false;
+    let hidden = app("Hidden", 0);
+    let catalog = catalog(vec![
+        app("Settings", 0),
+        app("Settings", 1),
+        app("Café", 0),
+        app("時計", 0),
+        hidden.clone(),
+        unavailable,
+    ]);
+    let mut prefs = Preferences::default();
+    prefs.hidden.insert(hidden.id.key());
+    assert_eq!(
+        catalog.speech_phrases(&prefs),
+        vec![
+            "[unk]",
+            "cafe",
+            "launch cafe",
+            "launch settings",
+            "open cafe",
+            "open settings",
+            "settings"
+        ]
+    );
+    assert_eq!(Catalog::default().speech_phrases(&prefs), vec!["[unk]"]);
+}
+
+#[test]
+fn unknown_speech_tokens_are_not_app_names() {
+    let catalog = catalog(vec![
+        app("Unknown", 0),
+        app("Unkilled", 0),
+        app("Settings", 0),
+    ]);
+    let prefs = Preferences::default();
+    for hypothesis in ["[unk]", "open [unk]", "settings [unk]"] {
+        assert!(catalog
+            .voice_matches(&[hypothesis.into()], &prefs)
+            .is_empty());
+    }
+    let matches = catalog.voice_matches(&["[unk]".into(), "open setings".into()], &prefs);
+    assert_eq!(matches[0].label, "Settings");
+}
+
+#[test]
+fn speech_dictionary_never_shortens_an_unknown_app_name() {
+    let phrases = [
+        "[unk]",
+        "settings",
+        "open settings",
+        "open unfamiliar settings",
+    ]
+    .map(str::to_owned);
+    assert_eq!(
+        inkthrum_core::voice::supported_phrases(&phrases, |word| ["open", "settings"]
+            .contains(&word)),
+        vec!["[unk]", "settings", "open settings"]
+    );
+}

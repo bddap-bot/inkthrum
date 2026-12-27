@@ -38,7 +38,7 @@ public class FeatureTests extends Instrumentation {
         // Inject ASR hypotheses at the decoder boundary, then assert rendered native rows.
         JSONObject started=core("{\"action\":\"press\",\"permission\":true,\"on_device\":true}");
         core("{\"action\":\"release\"}");
-        show(core(new JSONObject().put("action","speech").put("session",started.getLong("session")).put("alternatives",new JSONArray().put("open setings")).toString()));
+        show(core(new JSONObject().put("action","speech").put("session",started.getLong("session")).put("alternatives",new JSONArray().put("open settigns")).toString()));
         JSONArray rows=(JSONArray)field("rows");
         check("P03 misheard-only hypothesis renders Settings first", rows.length()>0 && rows.getJSONObject(0).getString("label").equals("Settings"));
         started=core("{\"action\":\"press\",\"permission\":true,\"on_device\":true}");

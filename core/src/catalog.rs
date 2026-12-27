@@ -125,12 +125,29 @@ impl Catalog {
         matches.into_iter().map(|(_, app)| app).collect()
     }
 
+    pub fn speech_phrases(&self, prefs: &Preferences) -> Vec<String> {
+        let mut phrases = std::collections::BTreeSet::from(["[unk]".to_owned()]);
+        for entry in &self.entries {
+            if !entry.app.available || prefs.hidden.contains(&entry.app.id.key()) {
+                continue;
+            }
+            let label = &entry.normalized;
+            if label.is_empty() || !label.is_ascii() {
+                continue;
+            }
+            phrases.insert(label.clone());
+            phrases.insert(format!("open {label}"));
+            phrases.insert(format!("launch {label}"));
+        }
+        phrases.into_iter().collect()
+    }
+
     /// Multiple speech hypotheses share one deduplicated, deterministic ranking.
     pub fn voice_matches(&self, alternatives: &[String], prefs: &Preferences) -> Vec<&App> {
         let queries: Vec<_> = alternatives
             .iter()
             .take(8)
-            .filter(|s| s.len() <= 1024)
+            .filter(|s| s.len() <= 1024 && !s.contains("[unk]"))
             .filter_map(|s| {
                 let s = search::normalize(s);
                 search::Query::new(

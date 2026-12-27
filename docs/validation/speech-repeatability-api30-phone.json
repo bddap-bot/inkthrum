@@ -1,0 +1,712 @@
+{
+  "device": {
+    "revision": "4caaca8ca436c8a3bbb6eeaa215868aed923a0db-speech-vocabulary",
+    "apk_sha256": "1659461ca58a2030bbe17a07860aeef4a6c422fb74398b9f9d5baab0cc05da38",
+    "apk_bytes": 48249025,
+    "tests_sha256": "ee8b5a73f1ab82a0398737f99d176c6118c6d32b0eb516f4b1f62b4866b96c3d",
+    "harness_sha256": "3402cc8563833a07cae7f3be5fb9b3bb285630d831342bf1902d2ce444d01edb",
+    "audio_sha256": "e4a0741b7b0d5f83503e801f281e91957853708d80e16abc7bb037e7fc98627a",
+    "unrelated_sha256": "93d6f1ab1e4058ba8e4502f8de7641c75b9aa0c39f519da601e299ba0453aaaa",
+    "api": "30",
+    "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+    "size": "Physical size: 720x1280",
+    "density": "Physical density: 320"
+  },
+  "completed": true,
+  "checks": [
+    {
+      "case": "direct",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 226.824753,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=45887 peak=19868 rms=1933.7354690365244 nonzero=16791"
+    },
+    {
+      "case": "silence",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 286.896179,
+              "text": ""
+            }
+          ]
+        },
+        "apps": [],
+        "expected": "none",
+        "passed": true
+      },
+      "metrics": "samples=48000 peak=0 rms=0.0 nonzero=0"
+    },
+    {
+      "case": "unrelated",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 214.248108,
+              "text": "verbal elephant"
+            },
+            {
+              "confidence": 214.148895,
+              "text": "purple elephant"
+            },
+            {
+              "confidence": 214.114487,
+              "text": "verbal or live and"
+            },
+            {
+              "confidence": 213.869171,
+              "text": "purple or live and"
+            },
+            {
+              "confidence": 213.835236,
+              "text": "verbal air live and"
+            },
+            {
+              "confidence": 213.736053,
+              "text": "purple air live and"
+            },
+            {
+              "confidence": 213.30162,
+              "text": "variable elephant"
+            },
+            {
+              "confidence": 213.050201,
+              "text": "verbal airlift and"
+            }
+          ]
+        },
+        "apps": [],
+        "expected": "none",
+        "passed": true
+      },
+      "metrics": "samples=45902 peak=18919 rms=1765.2894803442207 nonzero=15683"
+    },
+    {
+      "case": "unfamiliar-app",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 215.642548,
+              "text": "open sandy"
+            },
+            {
+              "confidence": 215.315094,
+              "text": "open sanding"
+            },
+            {
+              "confidence": 215.237732,
+              "text": "open settings"
+            },
+            {
+              "confidence": 215.183914,
+              "text": "open standings"
+            },
+            {
+              "confidence": 215.048767,
+              "text": "oh been standing"
+            },
+            {
+              "confidence": 214.677811,
+              "text": "open standing"
+            },
+            {
+              "confidence": 214.452225,
+              "text": "open sadie"
+            },
+            {
+              "confidence": 214.062897,
+              "text": "open saturday"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Setings",
+        "passed": true
+      },
+      "metrics": "samples=45887 peak=19868 rms=1933.7354690365244 nonzero=16791"
+    },
+    {
+      "case": "replay-route-1",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 559.284302,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=96000 peak=20177 rms=1317.7092708007206 nonzero=16093"
+    },
+    {
+      "case": "replay-route-2",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 566.459351,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=96000 peak=20205 rms=1296.6223389340926 nonzero=16087"
+    },
+    {
+      "case": "replay-route-3",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 563.550781,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=96000 peak=20260 rms=1332.7845833614049 nonzero=16794"
+    },
+    {
+      "case": "replay-route-4",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 558.907898,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=96000 peak=20127 rms=1298.8807351988994 nonzero=16118"
+    },
+    {
+      "case": "replay-route-5",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 561.326782,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=96000 peak=20063 rms=1332.7845367015755 nonzero=16793"
+    },
+    {
+      "case": "live-0",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 565.990723,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=96000 peak=20243 rms=1302.773670769409 nonzero=15910"
+    },
+    {
+      "case": "live-1",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 562.50531,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=96000 peak=20246 rms=1300.9749406895137 nonzero=15977"
+    },
+    {
+      "case": "live-2",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 559.985901,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=96000 peak=19881 rms=1289.1258001064132 nonzero=15688"
+    },
+    {
+      "case": "live-3",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 558.34668,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=96000 peak=19904 rms=1325.1595724037666 nonzero=15893"
+    },
+    {
+      "case": "live-4",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 562.395508,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=96000 peak=19887 rms=1273.9713994328588 nonzero=16210"
+    },
+    {
+      "case": "live-5",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 557.62262,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=96000 peak=19837 rms=1326.0761061893281 nonzero=16579"
+    },
+    {
+      "case": "live-6",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 567.644165,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=96000 peak=20000 rms=1297.235995845269 nonzero=16310"
+    },
+    {
+      "case": "live-7",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 554.417358,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=96000 peak=20052 rms=1265.7187820356924 nonzero=15414"
+    },
+    {
+      "case": "live-8",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 563.474487,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=96000 peak=20087 rms=1314.3760824531919 nonzero=16101"
+    },
+    {
+      "case": "live-9",
+      "passed": true,
+      "report": {
+        "decoded": {
+          "alternatives": [
+            {
+              "confidence": 558.445374,
+              "text": "open settings"
+            }
+          ]
+        },
+        "apps": [
+          {
+            "available": true,
+            "id": {
+              "component": "com.android.settings/com.android.settings.Settings",
+              "profile": 0
+            },
+            "label": "Settings"
+          },
+          {
+            "available": true,
+            "id": {
+              "component": "dev.inkthrum.tests/dev.inkthrum.tests.SpokenAlias",
+              "profile": 0
+            },
+            "label": "Setings"
+          }
+        ],
+        "expected": "Settings",
+        "passed": true
+      },
+      "metrics": "samples=96000 peak=20173 rms=1309.4379791814947 nonzero=16348"
+    }
+  ],
+  "source_sha256": {
+    "core/src/catalog.rs": "17fd07c320b2ceb6b2734952f632df96e035dc5ada7f78388147c4533b983670",
+    "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+    "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+    "bridge/src/lib.rs": "bb6023a5003a6cb04587765096078d88825a35691fd78f91d88f642f19b917e5",
+    "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+    "android/tests/dev/inkthrum/tests/SpeechRouteProbe.java": "67ca06f1884d87902a5ea13831fbeefc82731fc39f23b6d3d5a4aec17c903902",
+    "scripts/android-speech-reliability.py": "3402cc8563833a07cae7f3be5fb9b3bb285630d831342bf1902d2ce444d01edb"
+  },
+  "limitations": [
+    "One English synthesized target phrase and one unrelated phrase; no real-phone or broad accent accuracy claim.",
+    "Direct PCM and AudioRecord probes render native candidates but do not replace the separately recorded hold/release UI suite.",
+    "OOV case selects only the installed Setings alias in a controlled catalog.",
+    "Unknown or unmatched constrained speech falls back to general decoding; a constrained app match suppresses fallback."
+  ]
+}

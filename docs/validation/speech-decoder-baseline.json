@@ -1,0 +1,203 @@
+{
+  "source_revision": "4caaca8ca436c8a3bbb6eeaa215868aed923a0db",
+  "api": 30,
+  "size": "720x1280",
+  "density_dpi": 320,
+  "audio": "eSpeak NG en-us open settings, 130 words/minute, 16 kHz mono PCM; 750 ms leading and 500 ms trailing silence",
+  "observations": [
+    {
+      "case": "direct",
+      "decoded": {
+        "alternatives": [
+          {
+            "confidence": 213.020813,
+            "text": "open sandy"
+          },
+          {
+            "confidence": 212.522491,
+            "text": "open standings"
+          },
+          {
+            "confidence": 212.490479,
+            "text": "open settings"
+          },
+          {
+            "confidence": 212.446106,
+            "text": "open sanding"
+          },
+          {
+            "confidence": 211.93457,
+            "text": "oh been standing"
+          },
+          {
+            "confidence": 211.79216,
+            "text": "open standing"
+          },
+          {
+            "confidence": 211.759964,
+            "text": "open sadie"
+          },
+          {
+            "confidence": 211.374969,
+            "text": "open saturday"
+          }
+        ]
+      },
+      "metrics": "samples=45887 peak=19868 rms=1933.7354690365244 nonzero=16791"
+    },
+    {
+      "case": "microphone-1",
+      "decoded": {
+        "alternatives": [
+          {
+            "confidence": 547.760986,
+            "text": "open standings"
+          },
+          {
+            "confidence": 546.912231,
+            "text": "open sanding"
+          }
+        ]
+      },
+      "metrics": "samples=96000 peak=20177 rms=1317.7092708007206 nonzero=16093",
+      "pcm_sha256": "43c6d64bcb64fc5bda658367c1ead2ec76b389ac24f4e869d79c27b89c12fd94"
+    },
+    {
+      "case": "microphone-2",
+      "decoded": {
+        "alternatives": [
+          {
+            "confidence": 554.067566,
+            "text": "open standings"
+          },
+          {
+            "confidence": 553.525574,
+            "text": "open settings"
+          },
+          {
+            "confidence": 553.04425,
+            "text": "oh been standings"
+          },
+          {
+            "confidence": 552.677917,
+            "text": "oh been standing"
+          },
+          {
+            "confidence": 552.502258,
+            "text": "oh been settings"
+          },
+          {
+            "confidence": 551.812134,
+            "text": "oh and standings"
+          },
+          {
+            "confidence": 551.270264,
+            "text": "oh and settings"
+          },
+          {
+            "confidence": 550.907227,
+            "text": "open standing"
+          }
+        ]
+      },
+      "metrics": "samples=96000 peak=20205 rms=1296.6223389340926 nonzero=16087",
+      "pcm_sha256": "9d811f56f608323a111244da00075cd8306661930d6c7e6c845fd0e462a1dc8e"
+    },
+    {
+      "case": "microphone-3",
+      "decoded": {
+        "alternatives": [
+          {
+            "confidence": 550.224976,
+            "text": "oh been standing"
+          },
+          {
+            "confidence": 549.964539,
+            "text": "open standings"
+          },
+          {
+            "confidence": 549.595947,
+            "text": "open sanding"
+          },
+          {
+            "confidence": 549.270142,
+            "text": "oh been standings"
+          },
+          {
+            "confidence": 549.113281,
+            "text": "open settings"
+          },
+          {
+            "confidence": 548.901611,
+            "text": "oh been sanding"
+          },
+          {
+            "confidence": 548.418945,
+            "text": "oh been settings"
+          }
+        ]
+      },
+      "metrics": "samples=96000 peak=20260 rms=1332.7845833614049 nonzero=16794",
+      "pcm_sha256": "152228edfc7618891c86454bb123fd857581e3785b923ed8050827beaf092a07"
+    },
+    {
+      "case": "microphone-4",
+      "decoded": {
+        "alternatives": [
+          {
+            "confidence": 543.486511,
+            "text": "oh been standing"
+          },
+          {
+            "confidence": 542.772583,
+            "text": "open standings"
+          },
+          {
+            "confidence": 542.461243,
+            "text": "open sanding"
+          },
+          {
+            "confidence": 542.438232,
+            "text": "open standing"
+          },
+          {
+            "confidence": 542.206726,
+            "text": "opens adding"
+          },
+          {
+            "confidence": 541.90033,
+            "text": "open sandy"
+          },
+          {
+            "confidence": 540.170471,
+            "text": "oh been adding"
+          },
+          {
+            "confidence": 539.964783,
+            "text": "open adding"
+          }
+        ]
+      },
+      "metrics": "samples=96000 peak=20127 rms=1298.8807351988994 nonzero=16118",
+      "pcm_sha256": "55cf8eda8f6ef27204effe9fa72df4800c12bac260bac2fda9e5c394a266f402"
+    },
+    {
+      "case": "microphone-5",
+      "decoded": {
+        "alternatives": [
+          {
+            "confidence": 548.075989,
+            "text": "open standings"
+          },
+          {
+            "confidence": 548.041992,
+            "text": "open settings"
+          }
+        ]
+      },
+      "metrics": "samples=96000 peak=20063 rms=1332.7845367015755 nonzero=16793",
+      "pcm_sha256": "6505868dfb344181cf3e7376304f37b2623eb9a5850f66b11bd894562078489f"
+    }
+  ],
+  "interpretation": "Two of five captured-waveform decodes omit Settings from all alternatives. The captured waveforms contain audio; their peaks are below clipping. The original direct waveform includes Settings. Replaying these exact captured waveforms isolates decoder behavior. This does not establish the cause of every historical no-match or real-phone accuracy."
+}

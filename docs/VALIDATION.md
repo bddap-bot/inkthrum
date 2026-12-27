@@ -3,6 +3,31 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Speech repeatability repair
+
+A [baseline decoder probe](validation/speech-decoder-baseline.json) reproduced
+missing Settings alternatives in two of five six-second AudioRecord captures of
+the same synthesized phrase. Audio was present below clipping; the direct
+waveform included Settings, whereas one captured waveform decoded only to
+“open standings” and “open sanding.” This identifies a decoder-vocabulary
+failure in the reproduced attempts, not a cause for every historical failure.
+
+The decoder now uses complete installed-app phrases supported by its dictionary,
+with an unknown-speech escape. Unmatched constrained recognition falls back to
+the general decoder; unknown tokens never become app queries. The matcher and
+explicit selection requirement are unchanged. [Nineteen API30 checks](validation/speech-repeatability-api30-phone.json)
+pass: direct PCM, silence, unrelated speech, an unfamiliar installed alias,
+all five captured-waveform replays, and ten fresh virtual microphone captures.
+The native candidate row is checked. The [20-case held-button suite](validation/speech-vocabulary-api30-phone.json)
+also passes on the same production APK, including actual selection and lifecycle
+recovery. All 41 Rust tests, formatting and warnings-denied clippy pass; both
+Android ABIs build. Independent reviews resolved unknown-token matching and
+unfamiliar-name fallback, and checked the native UI assertions and test timeouts.
+
+This is a narrow repeatability repair, not real-phone, accent or broad ASR
+accuracy certification. One target phrase and one unrelated phrase were tested.
+The test-only alias/capture instrumentation is described in [Speech verification](SPEECH-TESTS.md).
+
 ## Preferences and navigation increment
 
 The [43-case API 30 phone record](validation/features-api30-phone.json) covers

@@ -81,3 +81,12 @@ impl Voice {
         }
     }
 }
+
+/// Keep the unknown escape and whole phrases, never a shortened app name.
+pub fn supported_phrases(phrases: &[String], mut known: impl FnMut(&str) -> bool) -> Vec<&str> {
+    phrases
+        .iter()
+        .map(String::as_str)
+        .filter(|phrase| *phrase == "[unk]" || phrase.split_whitespace().all(&mut known))
+        .collect()
+}

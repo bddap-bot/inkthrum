@@ -7,7 +7,7 @@ native unit test for an Android UI test.
 All search, ranking, handwriting, voice matching, state transitions and storage
 belong in Rust. Android framework access uses a minimal Java bridge because
 Activity lifecycle, native accessible Views, LauncherApps, role requests and
-AudioRecord are Java APIs. OfflineSpeech adapts AudioRecord and packaged asset access only; the Rust JNI module invokes the bundled Apache-2.0 Vosk decoder. Third-party acoustic inference is a native library dependency, not application ranking or matching logic. All hypotheses, session transitions and app matching remain under Rust control. App icons are loaded with profile badges through
+AudioRecord are Java APIs. OfflineSpeech adapts AudioRecord and packaged asset access only; the Rust JNI module invokes the bundled Apache-2.0 Vosk decoder. Third-party acoustic inference is a native library dependency, not application ranking or matching logic. Catalog vocabulary, whole-phrase dictionary validation, conditional general-recognition fallback, hypotheses, session transitions and app matching remain under Rust control. App icons are loaded with profile badges through
 LauncherActivityInfo. TextClock and system intents supply clock/date formatting
 and navigation. Framework Back callbacks, keyboard layout, focus restoration, touch interception,
 stroke batching and native View accessibility

@@ -70,6 +70,8 @@ enum Request {
     },
 }
 
+static ENGINE: OnceLock<Mutex<Engine>> = OnceLock::new();
+
 #[derive(Default)]
 struct Engine {
     catalog: Catalog,
@@ -84,6 +86,27 @@ struct Engine {
 }
 
 impl Engine {
+    #[cfg(any(test, target_os = "android"))]
+    fn speech_has_matches(&self, decoded: &str) -> bool {
+        let Ok(value) = serde_json::from_str::<Value>(decoded) else {
+            return false;
+        };
+        let alternatives: Vec<String> = value
+            .get("alternatives")
+            .and_then(Value::as_array)
+            .map(|items| {
+                items
+                    .iter()
+                    .filter_map(|item| item.get("text").and_then(Value::as_str).map(str::to_owned))
+                    .collect()
+            })
+            .unwrap_or_default();
+        !self
+            .catalog
+            .voice_matches(&alternatives, &self.preferences)
+            .is_empty()
+    }
+
     fn respond(&mut self, request: Request) -> Result<Value, String> {
         let cancellation = if matches!(
             &request,
@@ -347,7 +370,7 @@ fn dispatch(text: &str) -> Value {
     if text.len() > 1024 * 1024 {
         return json!({ "message": "Input is too large" });
     }
-    static ENGINE: OnceLock<Mutex<Engine>> = OnceLock::new();
+
     let result = serde_json::from_str::<Request>(text)
         .map_err(|_| "Invalid input".to_owned())
         .and_then(|request| {
@@ -392,6 +415,26 @@ mod tests {
             label: label.into(),
             available: true,
         }
+    }
+
+    #[test]
+    fn constrained_speech_falls_back_only_without_a_visible_match() {
+        let mut engine = Engine::default();
+        engine
+            .catalog
+            .replace(vec![App {
+                id: AppId {
+                    profile: 0,
+                    component: "settings/Main".into(),
+                },
+                label: "Settings".into(),
+                available: true,
+            }])
+            .unwrap();
+        assert!(engine.speech_has_matches(r#"{"alternatives":[{"text":"open settings"}]}"#));
+        assert!(!engine.speech_has_matches(r#"{"alternatives":[{"text":"[unk]"}]}"#));
+        assert!(!engine.speech_has_matches(r#"{"alternatives":[{"text":"purple elephant"}]}"#));
+        assert!(!engine.speech_has_matches("invalid"));
     }
 
     #[test]
@@ -664,7 +707,19 @@ pub extern "system" fn Java_dev_inkthrum_OfflineSpeech_decode(
             .get_string(&path)
             .map_err(|_| "Invalid model path")?
             .into();
-        decoder::decode(&path, &pcm)
+        let phrases = {
+            let engine = ENGINE
+                .get_or_init(|| Mutex::new(Engine::default()))
+                .lock()
+                .map_err(|_| "Speech catalog unavailable")?;
+            engine.catalog.speech_phrases(&engine.preferences)
+        };
+        decoder::decode(&path, &pcm, &phrases, |decoded| {
+            ENGINE
+                .get()
+                .and_then(|engine| engine.lock().ok())
+                .is_some_and(|engine| engine.speech_has_matches(decoded))
+        })
     })();
     let json = result.unwrap_or_else(|error| json!({"error": error}).to_string());
     env.new_string(json)

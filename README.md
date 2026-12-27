@@ -73,7 +73,10 @@ phone, including when online: Inkthrum has no network permission and calls no
 system or remote speech recognizer. At most 15 seconds of audio is recorded and held only in memory during processing; recording is canceled on interruption or newer input. Microphone denial
 leaves typing and handwriting available. The model is English-only and unfamiliar
 app names may need typing; matching considers several hypotheses and tolerates
-misspellings. The model is extracted from the APK into private storage on first
+misspellings. Recognition first considers installed app names present in the English
+dictionary. When that produces no usable app candidate, general recognition supplies
+fuzzy alternatives; this fallback is conditional and cannot guarantee unfamiliar
+brand names. Unknown speech never opens an app. The model is extracted from the APK into private storage on first
 use, so the first result takes longer.
 
 Speech dependencies: [Vosk Android 0.3.47](https://github.com/alphacep/vosk-api)
@@ -118,9 +121,10 @@ regression checks**. The [validation record](docs/VALIDATION.md) identifies the
 exact tested APKs and coverage. The earlier handwriting-only increment passed
 its home suite on API30/API37 phone and tablet profiles; the expanded product
 has not yet passed that full matrix. Independent-writer recognition, real-phone
-speech accuracy, TalkBack and large-font testing remain open. Intermittent
-no-match results also occurred with synthesized virtual input; the passing suite
-does not establish recognition reliability. Earlier visual
+speech accuracy, TalkBack and large-font testing remain open. A reproduced synthesized-input failure was traced to missing decoder alternatives.
+Vocabulary adaptation now passes 19 direct/replay/microphone checks, including ten
+fresh virtual captures, plus the 20-case held-button suite. This narrow result
+does not establish broad recognition accuracy. Earlier visual
 review withheld finished-product approval; tablet composition and the final
 whole-product design gate remain outstanding.
 
