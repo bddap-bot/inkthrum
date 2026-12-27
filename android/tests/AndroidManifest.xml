@@ -102,6 +102,7 @@
     </activity>
   </application>
   <instrumentation android:name=".FeatureTests" android:targetPackage="dev.inkthrum" android:label="Feature tests"/>
+  <instrumentation android:name=".ConfigurationTests" android:targetPackage="dev.inkthrum" android:label="Input configuration restoration tests"/>
   <instrumentation android:name=".PreferenceTests" android:targetPackage="dev.inkthrum" android:label="Preference UI tests"/>
   <instrumentation android:name=".RestoreTests" android:targetPackage="dev.inkthrum" android:label="Restart and role tests"/>
   <instrumentation android:name=".FrameCountTests" android:targetPackage="dev.inkthrum" android:label="Drawer count before frame measurement"/>

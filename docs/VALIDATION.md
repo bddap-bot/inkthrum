@@ -868,10 +868,9 @@ candidate after the quality gates pass, with only Q11, P07, Q14 and Q15 allowed 
 remain pending. Final tags require every acceptance item and its evidence.
 Signing secrets are configured, but signed release publication has not been exercised.
 
-Independent-writer handwriting accuracy, TalkBack and large-font testing,
-the zero-miss 60 Hz
-target, whole-product design/usability reviews, two final code reviews, signed
-publication and the complete release evidence package remain open. The epic and
+Held-out handwriting retrieval, stock-reference frame parity, whole-product
+design/usability, unresolved code-review findings, signed publication and the
+complete release evidence package remain open. The epic and
 FEATURES.md are the current completion record; earlier sections above describe
 historical increments and retain their original scope and limitations.
 
@@ -898,3 +897,13 @@ and [eleven personal-widget regressions](validation/widgets-managed-personal-api
 pass on one API 30 phone [candidate](validation/widgets-managed-build.json).
 The [review record](REVIEW.md#managed-profile-widget-configuration) distinguishes
 the targeted work-provider configuration test from full personal-picker coverage.
+
+## Configuration restoration follow-up
+
+The [20 configuration checks](validation/configuration-api30-phone.json),
+[31 Home checks](validation/home-configuration-api30-phone.json),
+[124 recorded-handwriting checks](validation/handwriting-configuration-api30-phone.json)
+and [20 speech regression checks](validation/speech-configuration-api30-phone.json)
+pass on one API 30 phone [candidate](validation/configuration-build.json).
+The [review record](REVIEW.md#configuration-restoration) states the same-process
+retention policy, cold-process and audio limits, and remaining source findings.

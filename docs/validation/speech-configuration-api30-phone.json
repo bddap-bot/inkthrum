@@ -1,0 +1,98 @@
+{
+  "device": {
+    "api": "30",
+    "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+    "size": "Physical size: 720x1280",
+    "density": "Physical density: 320",
+    "source_revision": "5a16e718e93ac93abde96ca786364d3a09ed4261+configuration-candidate",
+    "apk_sha256": "d50cf3c1ef1cc0018492dc896ee0beeb16142c0d04d19752eed623a713e540e4",
+    "apk_bytes": 50014401,
+    "audio_sha256": "e4a0741b7b0d5f83503e801f281e91957853708d80e16abc7bb037e7fc98627a",
+    "audio": "eSpeak NG English: open settings; 16 kHz mono PCM with leading/trailing silence",
+    "harness_sha256": "61053183813c22141e896789951a40c78a6d80055f751e24032f97ed5b48ffc4",
+    "installed_apk_sha256": "d50cf3c1ef1cc0018492dc896ee0beeb16142c0d04d19752eed623a713e540e4"
+  },
+  "completed": true,
+  "checks": [
+    {
+      "case": "P01 real synthesized microphone audio produces selectable installed Settings",
+      "passed": true
+    },
+    {
+      "case": "P02 recognition with airplane mode and Wi-Fi/data disabled",
+      "passed": true
+    },
+    {
+      "case": "P01 speech does not automatically launch",
+      "passed": true
+    },
+    {
+      "case": "P01 selecting the speech result launches Settings",
+      "passed": true
+    },
+    {
+      "case": "P03 misheard-only hypothesis renders Settings first",
+      "passed": true
+    },
+    {
+      "case": "P03 multiple hypotheses preserve intended Settings",
+      "passed": true
+    },
+    {
+      "case": "P03 no-match message and empty native adapter",
+      "passed": true
+    },
+    {
+      "case": "P04 delayed result cannot replace newer visible query",
+      "passed": true
+    },
+    {
+      "case": "P04 handwriting in progress invalidates delayed speech",
+      "passed": true
+    },
+    {
+      "case": "P01 press creates recording adapter",
+      "passed": true
+    },
+    {
+      "case": "P04 timeout stops actual AudioRecord",
+      "passed": true
+    },
+    {
+      "case": "P04 timeout closes microphone and shows recovery",
+      "passed": true
+    },
+    {
+      "case": "P04 cancellation stops actual AudioRecord",
+      "passed": true
+    },
+    {
+      "case": "P04 cancellation closes microphone",
+      "passed": true
+    },
+    {
+      "case": "P04 interruption stops actual AudioRecord",
+      "passed": true
+    },
+    {
+      "case": "P04 interruption closes microphone",
+      "passed": true
+    },
+    {
+      "case": "P04 denial leaves clear fallback",
+      "passed": true
+    },
+    {
+      "case": "P04 permanent denial leaves clear fallback",
+      "passed": true
+    },
+    {
+      "case": "P04 permanent denial does not strand recording",
+      "passed": true
+    },
+    {
+      "case": "P04 typing remains useful after permanent denial",
+      "passed": true
+    }
+  ]
+}

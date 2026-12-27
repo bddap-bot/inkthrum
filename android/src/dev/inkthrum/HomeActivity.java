@@ -365,7 +365,9 @@ public final class HomeActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                 android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);
         }
-        show(event("init", "path", new java.io.File(getFilesDir(), "state.json").getAbsolutePath(), "apps", installed(), "now", now(), "hour", hour()));
+        JSONObject initialized=event("init", "path", new java.io.File(getFilesDir(), "state.json").getAbsolutePath(),
+            "apps", installed(), "now", now(), "hour", hour(), "retain_input", Boolean.TRUE.equals(getLastNonConfigurationInstance()));
+        show(initialized);
         locationContext = new LocationContext(this);
         weatherAccess = new WeatherAccess(this,weatherHeader);
         profileAccess = new ProfileAccess(this,users);
@@ -386,7 +388,8 @@ public final class HomeActivity extends Activity {
         if (state != null) {
             permissionNotice = state.getString("permission_notice", "");
             allApps = state.getBoolean("all_apps", false);
-            show(allApps ? event("all") : event("search", "query", state.getString("query", "")));
+            if(allApps)show(event("all"));
+            else if(!initialized.optBoolean("input_retained"))show(event("search", "query", state.getString("query", "")));
         }
         launcher.registerCallback(changes, handler);
         if (!event("settings").optBoolean("tutorial_seen")) new LauncherSettings(this).tutorial(true);
@@ -486,9 +489,7 @@ public final class HomeActivity extends Activity {
         if (!event("refresh_allowed", "writing", ink.waiting || ink.drawing).optBoolean("allowed")) return;
         show(event("refresh", "apps", installed()));
         if (allApps) show(event("all"));
-        else if (query.length() > 0) show(event("current_search"));
-        else if (query.getVisibility() == View.VISIBLE) show(event("home", "now", now(), "hour", hour()));
-        else home();
+        else show(event("current_search", "now", now(), "hour", hour()));
     }
     private final LauncherApps.Callback changes = new LauncherApps.Callback() {
         public void onPackageRemoved(String p, UserHandle u) { refresh(); }
@@ -675,6 +676,7 @@ public final class HomeActivity extends Activity {
     @Override protected void onResume() { super.onResume(); if (ready) { profileAccess.start(); weatherAccess.start(); widgetAccess.start(); mediaAccess.start(); calendarAccess.start(); contactAccess.sync(false); locationContext.start(); if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
     @Override protected void onPause() { if (profileAccess != null) profileAccess.stop(); if (weatherAccess != null) weatherAccess.stop(); if (widgetAccess != null) widgetAccess.stop(); if (mediaAccess != null) mediaAccess.stop(); if (calendarAccess != null) calendarAccess.stop(); if (contactAccess != null) contactAccess.close(); if (locationContext != null) locationContext.stop(); ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
     @Override protected void onDestroy() { if (weatherAccess != null) weatherAccess.close(); launcher.unregisterCallback(changes); destroySpeech(); super.onDestroy(); }
+    @Override public Object onRetainNonConfigurationInstance() { return ready ? Boolean.TRUE : null; }
     @Override protected void onSaveInstanceState(Bundle out) { out.putString("query", query.getText().toString()); out.putBoolean("all_apps", allApps); out.putString("permission_notice", permissionNotice); super.onSaveInstanceState(out); }
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); home(); }
     private void back() { if (query.getVisibility() == View.VISIBLE) closeTyping(); else home(); }

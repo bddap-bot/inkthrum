@@ -27,6 +27,8 @@ enum Request {
         apps: Vec<App>,
         now: u64,
         hour: u8,
+        #[serde(default)]
+        retain_input: bool,
     },
     Location {
         permission: bool,
@@ -120,7 +122,12 @@ enum Request {
     WeatherCancel {
         now: u64,
     },
-    CurrentSearch,
+    CurrentSearch {
+        #[serde(default)]
+        now: Option<u64>,
+        #[serde(default)]
+        hour: Option<u8>,
+    },
     Search {
         query: String,
     },
@@ -177,6 +184,8 @@ struct Engine {
     media: inkthrum_core::media::Media,
     widgets: inkthrum_core::widgets::Flow,
     voice: Voice,
+    // Accepted matches survive Activity recreation, never process persistence.
+    speech_results: Option<Vec<AppId>>,
     storage_warning: Option<String>,
     preferences_initialized: bool,
     catalog_warning: Option<String>,
@@ -282,7 +291,14 @@ impl Engine {
                 apps,
                 now,
                 hour,
+                retain_input,
             } => {
+                let retained = retain_input && self.path.as_ref() == Some(&path);
+                self.voice.cancel();
+                if !retained {
+                    self.input = Input::default();
+                    self.speech_results = None;
+                }
                 self.context = (now, hour);
                 self.path = Some(path.clone());
                 self.preferences_initialized = false;
@@ -296,7 +312,8 @@ impl Engine {
                     .err()
                     .or_else(|| self.catalog.label_warning())
                     .map(str::to_owned);
-                let mut view = self.home(now, hour);
+                let mut view = self.current_view("");
+                view["input_retained"] = json!(retained);
                 self.storage_warning = warning.map(str::to_owned);
                 if let Some(warning) = warning {
                     view["message"] = json!(warning);
@@ -482,14 +499,19 @@ impl Engine {
             Request::Home { now, hour } => {
                 self.context = (now, hour);
                 self.input.set_text(String::new())?;
+                self.speech_results = None;
                 Ok(self.home(now, hour))
             }
-            Request::Search { query } => {
-                let notice = self.input.set_text(query).err().unwrap_or("");
-                Ok(self.search_view(notice))
-            }
+            Request::Search { query } => match self.input.set_text(query) {
+                Ok(()) => {
+                    self.speech_results = None;
+                    Ok(self.search_view(""))
+                }
+                Err(notice) => Ok(self.current_view(notice)),
+            },
             Request::All => {
                 self.input.set_text(String::new())?;
+                self.speech_results = None;
                 Ok(
                     json!({ "query": "", "letters": [], "apps": self.catalog.all(), "message": "All apps · alphabetical", "sections": self.catalog.sections().into_iter().map(|(letter,position)| json!({"letter":letter,"position":position})).collect::<Vec<_>>() }),
                 )
@@ -633,9 +655,15 @@ impl Engine {
                     json!({"weather":self.weather.view(self.preferences.weather_enabled,self.preferences.weather_unit,now)}),
                 )
             }
-            Request::CurrentSearch => Ok(self.search_view("")),
+            Request::CurrentSearch { now, hour } => {
+                if let (Some(now), Some(hour)) = (now, hour) {
+                    self.context = (now, hour);
+                }
+                Ok(self.current_view(""))
+            }
             Request::Ink { strokes } => {
                 let result = self.input.ink(&self.recognizer, &strokes);
+                self.speech_results = None;
                 let message = match result {
                     InkResult::Letter => "Swipe left to erase",
                     InkResult::Erased => "Last letter erased",
@@ -646,10 +674,12 @@ impl Engine {
             }
             Request::Correct { letter } => {
                 self.input.correct(letter)?;
+                self.speech_results = None;
                 Ok(self.search_view("Letter corrected"))
             }
             Request::Erase => {
                 self.input.erase();
+                self.speech_results = None;
                 Ok(self.search_view("Last letter erased"))
             }
             Request::Press {
@@ -666,10 +696,14 @@ impl Engine {
                     return Ok(json!({}));
                 }
                 self.input.set_text(String::new())?;
-                let apps = self.catalog.voice_matches(&alternatives, &self.preferences);
-                Ok(
-                    json!({ "query": "", "letters": [], "apps": apps, "message": if apps.is_empty() { "No speech match. Try again or type an app name." } else { "Closest app names · tap to open" } }),
-                )
+                self.speech_results = Some(
+                    self.catalog
+                        .voice_matches(&alternatives, &self.preferences)
+                        .into_iter()
+                        .map(|app| app.id.clone())
+                        .collect(),
+                );
+                Ok(self.current_view(""))
             }
         }
     }
@@ -711,6 +745,32 @@ impl Engine {
             "web_enabled":self.preferences.web_enabled, "provider":self.preferences.provider,
             "tutorial_seen":self.preferences.tutorial_seen, "launches":launches,
             "learned_apps":self.preferences.usage.len(), "location_enabled":self.preferences.location_enabled, "contacts_enabled":self.preferences.contacts_enabled, "calendar_enabled":self.preferences.calendar_enabled, "media_enabled":self.preferences.media_enabled, "weather_enabled":self.preferences.weather_enabled, "weather_unit":self.preferences.weather_unit, "weather_consent":inkthrum_core::weather::CONSENT, "wallpaper":self.preferences.wallpaper, "framed_icons":self.preferences.framed_icons})
+    }
+
+    fn current_view(&self, notice: &str) -> Value {
+        if let Some(ids) = &self.speech_results {
+            let available = self.catalog.all();
+            let apps: Vec<_> = ids
+                .iter()
+                .filter_map(|id| {
+                    available
+                        .iter()
+                        .find(|app| app.id == *id && !self.preferences.hidden.contains(&id.key()))
+                })
+                .collect();
+            let message = if !notice.is_empty() {
+                notice
+            } else if apps.is_empty() {
+                "No speech match. Try again or type an app name."
+            } else {
+                "Closest app names · tap to open"
+            };
+            json!({"query":"", "letters":[], "apps":apps, "message":message})
+        } else if self.input.query().is_empty() && notice.is_empty() {
+            self.home(self.context.0, self.context.1)
+        } else {
+            self.search_view(notice)
+        }
     }
 
     fn search_view(&self, notice: &str) -> Value {
@@ -805,6 +865,9 @@ pub extern "system" fn Java_dev_inkthrum_HomeActivity_call(
 }
 
 #[cfg(test)]
+mod configuration_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
@@ -833,7 +896,7 @@ mod tests {
         assert_eq!(rows[3]["slot"], 3);
     }
 
-    fn app(label: &str) -> App {
+    pub(super) fn app(label: &str) -> App {
         App {
             id: AppId {
                 profile: 0,
@@ -862,6 +925,7 @@ mod tests {
         });
         storage::save(&path, &prefs).unwrap();
         let init = |apps| Request::Init {
+            retain_input: false,
             path: path.clone(),
             apps,
             now: 0,
@@ -898,6 +962,7 @@ mod tests {
         let mut engine = Engine::default();
         let view = engine
             .respond(Request::Init {
+                retain_input: false,
                 path: path.clone(),
                 apps: vec![app("Clock"), long.clone()],
                 now: 0,
@@ -1181,6 +1246,7 @@ mod tests {
         let mut engine = Engine::default();
         engine
             .respond(Request::Init {
+                retain_input: false,
                 path: path.clone(),
                 apps: vec![app("Clock")],
                 now: 0,
@@ -1210,6 +1276,7 @@ mod tests {
         let id = app("Clock").id;
         engine
             .respond(Request::Init {
+                retain_input: false,
                 path: dir.join("state.json"),
                 apps: vec![app("Clock")],
                 now: 0,
@@ -1307,13 +1374,23 @@ mod handwriting_refresh_tests {
         assert_eq!(view["query"], "l");
         assert_eq!(view["apps"][0]["label"], "Ibis");
         assert!(view["letters"].as_array().unwrap().iter().any(|v| v == "I"));
-        let next = engine.respond(Request::CurrentSearch).unwrap();
+        let next = engine
+            .respond(Request::CurrentSearch {
+                now: None,
+                hour: None,
+            })
+            .unwrap();
         assert_eq!(next["apps"], view["apps"]);
         assert_eq!(next["letters"], view["letters"]);
         engine
             .respond(Request::Search { query: "l".into() })
             .unwrap();
-        let typed = engine.respond(Request::CurrentSearch).unwrap();
+        let typed = engine
+            .respond(Request::CurrentSearch {
+                now: None,
+                hour: None,
+            })
+            .unwrap();
         assert!(typed["apps"].as_array().unwrap().is_empty());
         assert!(typed["letters"].as_array().unwrap().is_empty());
     }

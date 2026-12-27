@@ -8,7 +8,7 @@ new Android UI evidence. The table separates reproduced fixes from open work.
 | Finding | Status and evidence |
 | --- | --- |
 | Cold startup rejects an oversized installed label before loading preferences, then deletes native widget bindings from an empty default list | Reproduced on API 30 with a configured real widget and a 257-character label. Rust now loads preferences independently, requires authoritative state before reconciliation, and shortens oversized labels without discarding app identities. [Device regression](validation/widget-init-api30-phone.json). |
-| Rotation reconstructs handwriting as typed text and loses speech-result presentation | Open: lifecycle reproduction and Rust-owned transient restoration required. |
+| Rotation reconstructs handwriting as typed text and loses speech-result presentation | Reproduced for both ink and accepted speech during actual Activity rotation. Rust now retains transient input during same-process recreation. [20 configuration checks](validation/configuration-api30-phone.json) pass, including night mode, cold restart and recording cancellation. |
 | Failed writes during location/contact/calendar/media opt-out are not visibly reported | Reproduced on all four native controls. Each now shows the Rust failure before refresh can erase it. [32 Android checks](validation/opt-out-api30-phone.json) cover unchanged effective/committed consent on failure, visible explanation, retry and cold restart. |
 | The first release workflow requires publication evidence before it can publish | Fixed policy: a quality-approved candidate may leave Q11, P07, Q14 and Q15 pending and is explicitly published as a prerelease. Final tags still require all 45 items. [Policy controls](RELEASE.md) exercise acceptance and rejection with a local publication stub; no release has been published. |
 | All-day calendar events are treated as timed UTC instants | Reproduced at UTC+14: a later timed event displaced the current all-day event. Local date bounds now drive selection/expiry, while external intents retain provider timestamps. [40 date/provider checks](validation/calendar-dates-api30-phone.json) and [8 timed-event checks](validation/calendar-timed-dates-api30-phone.json) pass on one APK. |
@@ -16,7 +16,7 @@ new Android UI evidence. The table separates reproduced fixes from open work.
 | Favorites and app-choice dialogs omit profile identity for duplicate names | Reproduced with personal/work counterparts: the app menu omitted the selected profile. One shared label now marks work choices and unavailable favorites. [21 choice checks](validation/profile-choices-api30-phone.json) verify visible/accessibility text and exact launched users. |
 | Loaded preference JSON validates widgets but not all favorite/identity bounds | Reproduced with five saved favorites and a configured real widget. Load/save now validate favorite uniqueness/count, app identity keys and area-map bounds. [11 Android recovery checks](validation/preference-bounds-api30-phone.json) preserve original bytes and the native binding while allowing a selected app launch. |
 
-One independent-review finding remains open. Failed opt-out writes deliberately
+All findings in the earlier review table are now fixed. Two later source-review findings remain open below. Failed opt-out writes deliberately
 retain the prior choice and say so; this fix does not claim best-effort privacy
 revocation when persistence fails. The person can retry after storage recovers.
 
@@ -161,5 +161,54 @@ Save-specific RemoteViews marker distinguishes configuration from the provider's
 initial update. An added window-focus condition rejected visible content during
 a transition and was replaced by the active-window assertion. Fresh correctness
 reviews accepted the assertion changes. No additional Android mutants were run.
-Rotation/input restoration is the only remaining listed review finding; Q12 is
-still open pending its fix and final whole-product reviews.
+The configuration follow-up below resolves the remaining rotation/input finding.
+Two additional whole-product source findings keep Q12 open.
+
+## Configuration restoration
+
+Actual rotation kept the ink's displayed letter but removed its correction
+choices; accepted speech results reverted to Home suggestions. A same-process
+Activity recreation token now lets the Rust engine retain its complete input
+state. Accepted speech retains only matched app identities, in order. Rendering
+resolves those identities against the current catalog and hidden-app preferences.
+A fresh initialization or a different state path clears this transient state.
+Audio and raw speech hypotheses are not persisted. Active recording is canceled
+and late results remain rejected.
+
+The [20 configuration checks](validation/configuration-api30-phone.json) cover
+actual landscape and dark-mode recreation, injected touchscreen ink, visible
+results/corrections, a selected correction, an exact Settings launch, saved-state
+privacy, a force-stopped cold process with unchanged preference bytes, and an
+active emulator AudioRecord interrupted by rotation. Speech-result restoration
+uses injected decoder hypotheses; its recording case uses an isolated silent
+monitor source. The separate [20 speech regressions](validation/speech-configuration-api30-phone.json)
+exercise synthesized microphone audio, offline decoding, exact selection and
+permission denial. [31 Home checks](validation/home-configuration-api30-phone.json)
+and [124 recorded-handwriting checks](validation/handwriting-configuration-api30-phone.json)
+also pass on the [same application and test APKs](validation/configuration-build.json).
+These 195 Android checks are API 30 phone evidence; other compatibility profiles
+have not been rerun.
+
+All 88 Rust tests, formatting and warnings-denied Clippy pass. The three initial
+native configuration regressions failed before the fix. Five mutation controls
+were caught immediately; three exposed gaps for same-component profile identity,
+typed input replacing speech, and changed-path retention. Added fixtures now
+catch all eight. The configuration tests have their own small test module. Scoped
+correctness/design reviews and a fresh delta review found no remaining defect
+in this fix. Six phone captures received an independent image-only sanity check
+and subsequent inspection; this did not approve the whole-product design gate.
+
+## Latest independent source reviews
+
+Two fresh reviewers independently examined the configuration candidate's Rust
+logic, Android adapters and relevant tests/workflows, without reading each other's
+report. Neither found another defect in configuration retention. Each reported
+one additional source-level issue. They are not yet Android reproductions:
+
+| Source finding | Current status |
+| --- | --- |
+| An oversized contact refresh is rejected at the JNI request-size boundary before clearing the old contact snapshot; the adapter ignores that failure and can continue with an old action | Open: reproduce a removed contact followed by a real oversized provider snapshot, then verify invalidation and action rejection. |
+| Process death while an external widget configuration Activity is open loses the pending Rust transaction; startup reconciliation can delete its binding before the result is processed | Open: reproduce host process death during configuration, then verify the pending transaction and result survive. Existing widget restart tests cover committed widgets. |
+
+These findings block Q12. The source/binary record above identifies the reviewed
+candidate; neither source review substitutes for the APK-only usability review.
