@@ -27,7 +27,7 @@ record = {'completed': False, 'api': run('shell','getprop','ro.build.version.sdk
           'harness_sha256': hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(),
           'source_base': subprocess.check_output(['git','rev-parse','HEAD']).decode().strip(),
           'source_sha256': {str(f):hashlib.sha256(f.read_bytes()).hexdigest() for pattern in ('core/src/*.rs','bridge/src/*.rs','android/src/dev/inkthrum/*.java','android/tests/dev/inkthrum/tests/*.java','android/AndroidManifest.xml','android/tests/res/xml/*.xml') for f in pathlib.Path('.').glob(pattern)},
-          'checks': [], 'limitations': 'API30 phone emulator only. API30 phone only. MediaSession fixture is silent. Widget fixture is a standard AppWidgetProvider with a configuration activity and real RemoteViews. Appearance tests exercise native controls and contrast; whole-product visual review and TalkBack remain open.'}
+          'checks': [], 'limitations': 'Recorded emulator profile only. MediaSession fixture is silent. Widget fixture is a standard AppWidgetProvider with a configuration activity and real RemoteViews. Appearance tests exercise native controls and contrast; whole-product visual review and TalkBack remain open.'}
 try:
     run('shell','pm','clear','dev.inkthrum')
     raw = run('shell','am','instrument','-w','dev.inkthrum.tests/.'+component,timeout=180)

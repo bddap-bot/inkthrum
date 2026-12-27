@@ -23,7 +23,7 @@ record = {'completed': False, 'api': run('shell','getprop','ro.build.version.sdk
           'apk_bytes': a.apk.stat().st_size,
           'source_base': subprocess.check_output(['git','rev-parse','HEAD']).decode().strip(),
           'source_sha256': {str(f):hashlib.sha256(f.read_bytes()).hexdigest() for pattern in ('core/src/*.rs','bridge/src/*.rs','android/src/dev/inkthrum/*.java','android/tests/dev/inkthrum/tests/ContextTests.java','android/AndroidManifest.xml') for f in pathlib.Path('.').glob(pattern)},
-          'checks': [], 'limitations': 'API30 phone emulator only. Synthetic locations and isolated test apps; system time changes are restored. No real-phone or physical location accuracy claim.'}
+          'checks': [], 'limitations': 'Recorded emulator profile only. Synthetic locations and isolated test apps; system time changes are restored. No real-phone or physical location accuracy claim.'}
 try:
     run('shell','pm','clear','dev.inkthrum')
     raw = run('shell','am','instrument','-w','dev.inkthrum.tests/.ContextTests',timeout=180)
