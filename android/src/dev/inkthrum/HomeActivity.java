@@ -99,6 +99,29 @@ public final class HomeActivity extends Activity {
         view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x226a9e83), shape, null)); view.setOnClickListener(click);
         return view;
     }
+    private Drawable backdrop(boolean dark) {
+        return new Drawable() {
+            private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            private final Path contour = new Path();
+            private int opacity = 255;
+            @Override public void draw(Canvas canvas) {
+                android.graphics.Rect bounds = getBounds();
+                float w = bounds.width(), h = bounds.height();
+                paint.setColor(background); paint.setAlpha(opacity); canvas.drawRect(bounds, paint);
+                contour.reset(); contour.moveTo(0, h * 0.72f);
+                contour.cubicTo(w * 0.28f, h * 0.48f, w * 0.64f, h * 0.91f, w, h * 0.61f);
+                contour.lineTo(w, h); contour.lineTo(0, h); contour.close();
+                paint.setColor(dark ? 0xff203a30 : 0xffe1e8d8); paint.setAlpha(opacity); canvas.drawPath(contour, paint);
+                contour.reset(); contour.moveTo(0, h * 0.91f);
+                contour.cubicTo(w * 0.36f, h * 0.63f, w * 0.71f, h * 0.98f, w, h * 0.79f);
+                contour.lineTo(w, h); contour.lineTo(0, h); contour.close();
+                paint.setColor(dark ? 0xff29483b : 0xffccd9c5); paint.setAlpha(opacity); canvas.drawPath(contour, paint);
+            }
+            @Override public void setAlpha(int value) { opacity = value; invalidateSelf(); }
+            @Override public void setColorFilter(android.graphics.ColorFilter filter) { paint.setColorFilter(filter); invalidateSelf(); }
+            @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
+        };
+    }
     private void navigationStyle(Button view) {
         android.graphics.drawable.LayerDrawable selected = new android.graphics.drawable.LayerDrawable(new Drawable[]{
             new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT),
@@ -131,7 +154,7 @@ public final class HomeActivity extends Activity {
         largeScreen = getResources().getConfiguration().smallestScreenWidthDp >= 720;
         Paint.FontMetricsInt rowMetrics = text("", 21).getPaint().getFontMetricsInt();
         rowHeight = Math.max(dp(56), rowMetrics.bottom - rowMetrics.top + dp(16));
-        getWindow().setStatusBarColor(background); getWindow().setNavigationBarColor(background);
+        getWindow().setStatusBarColor(background); getWindow().setNavigationBarColor(dark ? 0xff29483b : 0xffccd9c5);
         getWindow().getDecorView().setSystemUiVisibility(dark ? 0 :
             View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         launcher = getSystemService(LauncherApps.class); users = getSystemService(UserManager.class);
@@ -140,7 +163,7 @@ public final class HomeActivity extends Activity {
         root.setDefaultFocusHighlightEnabled(false);
         int side = dp(largeScreen ? 48 : 20);
         root.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-        root.setPadding(side, dp(largeScreen ? 48 : 12), side, dp(12)); root.setBackgroundColor(background);
+        root.setPadding(side, dp(largeScreen ? 48 : 12), side, dp(12)); root.setBackground(backdrop(dark));
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars());
             int top = dp(largeScreen ? (query.getVisibility() == View.VISIBLE ? 20 : 48) : 12);
@@ -189,7 +212,7 @@ public final class HomeActivity extends Activity {
         actionLabel(inkQuery, "Edit handwriting query"); inkQuery.setOnClickListener(v -> typing());
         queryBar.addView(inkQuery, new LinearLayout.LayoutParams(0, dp(48), 1));
         letters = new LinearLayout(this); letters.setGravity(Gravity.CENTER_VERTICAL); letters.setVisibility(View.GONE);
-        letters.setPadding(0, dp(8), 0, dp(4));
+        letters.setPadding(0, 0, dp(8), 0);
         query = new EditText(this); query.setSingleLine(true); query.setTextSize(22); query.setTextColor(foreground);
         query.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         query.setBackgroundColor(android.graphics.Color.TRANSPARENT); query.setPadding(0, 0, 0, 0);
@@ -206,9 +229,8 @@ public final class HomeActivity extends Activity {
         message = text("", 12); message.setTextColor(dark ? 0xffa7b6ac : 0xff5e7366);
         message.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         message.setPadding(0, dp(10), 0, dp(8));
-        list = new ListView(this); list.setDividerHeight(0); list.setBackgroundColor(background);
+        list = new ListView(this); list.setDividerHeight(0); list.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         list.setAdapter(adapter);
-        if (largeScreen) list.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         ink = new InkSurface(); ink.addView(list, new FrameLayout.LayoutParams(-1, -1));
         list.setOnItemClickListener((parent, view, position, id) -> launch(rows.optJSONObject(position)));
         navigation = new LinearLayout(this); navigation.setGravity(Gravity.CENTER_VERTICAL);
@@ -248,7 +270,10 @@ public final class HomeActivity extends Activity {
         LinearLayout.LayoutParams talkSize = new LinearLayout.LayoutParams(dp(112), dp(48)); talkSize.setMarginStart(dp(8));
         navigation.addView(talk, talkSize); body.addView(navigation);
         LinearLayout.LayoutParams querySize = new LinearLayout.LayoutParams(-1, -2); querySize.topMargin = dp(12);
-        body.addView(queryBar, querySize); body.addView(letters); body.addView(message); body.addView(ink, new LinearLayout.LayoutParams(-1, -2));
+        body.addView(queryBar, querySize);
+        LinearLayout feedback = new LinearLayout(this); feedback.setGravity(Gravity.CENTER_VERTICAL);
+        feedback.addView(letters); feedback.addView(message, new LinearLayout.LayoutParams(0, -2, 1));
+        body.addView(feedback); body.addView(ink, new LinearLayout.LayoutParams(-1, -2));
         setContentView(root);
         root.requestFocus();
         if (Build.VERSION.SDK_INT >= 33) {
@@ -419,8 +444,9 @@ public final class HomeActivity extends Activity {
                     Button alternative = button(value, v -> { ink.reset(); show(event("correct", "letter", value)); });
                     alternative.setTypeface(Typeface.create("serif", Typeface.NORMAL)); alternative.setTextSize(18);
                     GradientDrawable choice = new GradientDrawable(); choice.setCornerRadius(dp(16));
-                    choice.setColor(surface);
-                    alternative.setBackground(new RippleDrawable(ColorStateList.valueOf(0x226a9e83), choice, null));
+                    choice.setColor(android.graphics.Color.TRANSPARENT); choice.setStroke(dp(1), accent);
+                    Drawable inset = new android.graphics.drawable.InsetDrawable(choice, dp(4), dp(8), dp(4), dp(8));
+                    alternative.setBackground(new RippleDrawable(ColorStateList.valueOf(0x226a9e83), inset, null));
                     alternative.setContentDescription("Change last letter to " + value);
                     LinearLayout.LayoutParams choiceSize = new LinearLayout.LayoutParams(dp(48), dp(48));
                     choiceSize.setMarginEnd(dp(8)); letters.addView(alternative, choiceSize);
@@ -488,7 +514,6 @@ public final class HomeActivity extends Activity {
 
     private final class InkSurface extends FrameLayout {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint hintPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path path = new Path();
         private JSONArray strokes = new JSONArray(), current;
         private int points;
@@ -504,12 +529,7 @@ public final class HomeActivity extends Activity {
         InkSurface() {
             super(HomeActivity.this); paint.setColor(accent); paint.setStrokeWidth(dp(3));
             paint.setStyle(Paint.Style.STROKE); paint.setStrokeCap(Paint.Cap.ROUND); paint.setStrokeJoin(Paint.Join.ROUND);
-            hintPaint.setColor(accent); hintPaint.setAlpha(180); hintPaint.setTextAlign(Paint.Align.CENTER);
-            hintPaint.setTextSize(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 14, getResources().getDisplayMetrics()));
-            if (largeScreen) {
-                GradientDrawable pad = new GradientDrawable(); pad.setColor(surface); pad.setCornerRadius(dp(24));
-                setBackground(pad); setClipToOutline(true); setPadding(dp(12), dp(12), dp(12), dp(12));
-            }
+
         }
         @Override protected void onMeasure(int width, int height) {
             int desired = largeScreen ? MeasureSpec.getSize(height) : Math.min(800, rows.length()) * rowHeight;
@@ -518,16 +538,9 @@ public final class HomeActivity extends Activity {
         }
         void reset() {
             handler.removeCallbacks(commit); path.reset(); strokes = new JSONArray(); current = null;
-            points = 0; drawing = false; waiting = false; overflow = false; invalidate();
+            points = 0; drawing = false; waiting = false; overflow = false; list.setAlpha(1f); invalidate();
         }
-        @Override protected void dispatchDraw(Canvas canvas) {
-            super.dispatchDraw(canvas);
-            int hintY = Math.min(800, rows.length()) * rowHeight + dp(56);
-            if (largeScreen && !allApps && query.getVisibility() != View.VISIBLE && hintY < getHeight() - dp(32)) {
-                canvas.drawText("Draw here or over the list", getWidth() / 2f, hintY, hintPaint);
-            }
-            canvas.drawPath(path, paint);
-        }
+        @Override protected void dispatchDraw(Canvas canvas) { super.dispatchDraw(canvas); canvas.drawPath(path, paint); }
         @Override public boolean onInterceptTouchEvent(MotionEvent e) {
             if (allApps || query.getVisibility() == View.VISIBLE) return false;
             if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
@@ -540,7 +553,7 @@ public final class HomeActivity extends Activity {
         }
         private void begin() {
             if (drawing) return;
-            drawing = true; closeTyping();
+            drawing = true; closeTyping(); list.setAlpha(0.18f);
             if (strokes.length() >= 32) { overflow = true; return; }
             current = new JSONArray(); strokes.put(current); path.moveTo(downX, downY); point(downX, downY);
         }
