@@ -1,0 +1,127 @@
+{
+  "device": {
+    "api": "30",
+    "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+    "size": "Physical size: 720x1280",
+    "density": "Physical density: 320",
+    "source_revision": "382fc709eb2ad29e53dc2aa846179caeb011d995-breadth",
+    "apk_sha256": "0fd7a520916258852c6ef8f6c09ad4e7bbe5054b04500b66e29ceaa1502c84bf",
+    "apk_bytes": 48433345,
+    "audio_sha256": "e4a0741b7b0d5f83503e801f281e91957853708d80e16abc7bb037e7fc98627a",
+    "audio": "eSpeak NG English: open settings; 16 kHz mono PCM with leading/trailing silence",
+    "harness_sha256": "712179036a1e57bf165ffab5debb83e053e9549c2a8b5c7c15a33106edff22bc",
+    "installed_apk_sha256": "0fd7a520916258852c6ef8f6c09ad4e7bbe5054b04500b66e29ceaa1502c84bf"
+  },
+  "completed": true,
+  "checks": [
+    {
+      "case": "H01 six home suggestions are rendered",
+      "passed": true
+    },
+    {
+      "case": "H05 selected activity launches in personal user",
+      "passed": true
+    },
+    {
+      "case": "H05 only confirmed platform launch trains ranking",
+      "passed": true
+    },
+    {
+      "case": "H01 successful launch changes next prediction",
+      "passed": true
+    },
+    {
+      "case": "H05 missing activity fails visibly without training",
+      "passed": true
+    },
+    {
+      "case": "H05 absent profile cannot launch or train another profile",
+      "passed": true
+    },
+    {
+      "case": "H05 distinct activity in same package preserves exact component",
+      "passed": true
+    },
+    {
+      "case": "H01 ranking remains stable while pointer is held",
+      "passed": true
+    },
+    {
+      "case": "H01 deferred refresh applies after pointer cancellation",
+      "passed": true
+    },
+    {
+      "case": "H01 refreshed Clock is the first native row",
+      "passed": true
+    },
+    {
+      "case": "H01 ink completion preserves a newer held pointer",
+      "passed": true
+    },
+    {
+      "case": "H01 hardware Back drains canceled ink refresh",
+      "passed": true
+    },
+    {
+      "case": "H20 native search renders Caf\u00e9",
+      "passed": true
+    },
+    {
+      "case": "H20 native search renders Stra\u00dfe",
+      "passed": true
+    },
+    {
+      "case": "H20 native search renders \u6642\u8a08",
+      "passed": true
+    },
+    {
+      "case": "H20 native search renders \u5730\u56fe",
+      "passed": true
+    },
+    {
+      "case": "H20 native search renders Ditu",
+      "passed": true
+    },
+    {
+      "case": "H20 pinyin also finds installed Han label",
+      "passed": true
+    },
+    {
+      "case": "H13 clock opens system clock",
+      "passed": true
+    },
+    {
+      "case": "H13 date opens system calendar",
+      "passed": true
+    }
+  ],
+  "clock_settings_checks": 3,
+  "rust_tests": 45,
+  "source_sha256": {
+    "core/tests/behavior.rs": "9387fa5f4d8d0e8473e0c354c46bc1ca3be316b55b18d8c428549b974f4ae52e",
+    "core/tests/preferences.rs": "8bf9fc1c21efacb896336334bb26c16e5352cf8e43f6a7d9e8b272041bce3a91",
+    "core/src/input.rs": "3b736c0fd49a1e1f679df0d76a2d48bc2d0892177c416a52506655e343499fa6",
+    "core/src/ink.rs": "3f89f95c31d08730c788f6c89ee6755642d98f8d6b8490deba903e012a6044a5",
+    "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+    "core/src/lib.rs": "92f976336679a9fd4ad1599c5705e3a65cd14dba130d0c663354b48e2d97c080",
+    "core/src/catalog.rs": "1b77714cf6da9f2682853321e6f22551d21277d1af17a0e34bd7c1ac0b160827",
+    "core/src/preferences.rs": "16045d23bf8a92910d885945be214dca4facbdc56239f485bdbcfa11945b5c35",
+    "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+    "core/src/storage.rs": "33bc6d118e9dc34976c297af6de39f8802f9853dc02e729fadee9c9b5cbecb11",
+    "bridge/build.rs": "ed312003237736f1029d5390f5c606eb8b2de59d87fe63896001365146526d82",
+    "bridge/src/lib.rs": "3ef57914d9e18585d95fabfe162091279cee0de4f6a24c64956a09b916f0fa0e",
+    "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+    "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+    "android/src/dev/inkthrum/HomeActivity.java": "14b506791c4652c87288de61588adf33e7c11060600d2aecd830bd5fecb4851b",
+    "android/src/dev/inkthrum/LauncherSettings.java": "418f4c7e390809f3a80df24f7650c47802165efc6db434fb316e698dc189e578"
+  },
+  "instrumentation_sha256": "336abd05e1426e46cbe4f6d63295e7770b14d497876800d94cfdcf29f8eec5ea",
+  "limitations": [
+    "Personal-profile launch and missing-profile error only; managed profile lifecycle remains Q03.",
+    "Controlled confirmed-launch events provoke changed ranking during a native pointer hold; not real concurrent package changes.",
+    "Native header logic uses TextClock and standard Android intents; no duplicate custom date calculation.",
+    "Unicode test aliases are synthetic installed entries, not personal contacts or private names.",
+    "Pinyin uses default character readings, not phrase-context polyphonic disambiguation. Latin A-Z handwriting only; independent-writer accuracy remains H03.",
+    "Explicit returns to the launcher between external destinations; Home-role behavior is a separate suite."
+  ]
+}

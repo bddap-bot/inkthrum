@@ -2,8 +2,9 @@
 
 Build the app and test APK with `scripts/build-android.sh` and
 `scripts/build-android-tests.sh`. Use a disposable API 30 phone emulator at
-720 × 1280 and 320 dpi. The test package contributes one launchable activity,
-**Test Orbit**, for exact launch and system-confirmed uninstall cancellation.
+720 × 1280 and 320 dpi. The test package contributes **Test Orbit**, a second activity with a distinct
+task affinity, and synthetic international-label aliases. They exercise exact
+launch, international search and system-confirmed uninstall cancellation.
 It is separate from the launcher and contains no user data.
 
 Install both APKs, clear Inkthrum's data, set Inkthrum as the emulator's Home,
@@ -39,3 +40,26 @@ The handwriting regression harness also installs the test APK. Its InputDriver
 injects each complete stroke using one down-time and 40 ms spacing, avoiding
 ADB process startup delays that otherwise turn a drawing into a long press.
 It targets the fixture package, so injection does not restart the launcher.
+
+
+## Prediction, international search and native headers
+
+After installing both APKs and clearing launcher data, run
+`adb shell am instrument -w dev.inkthrum.tests/.BreadthTests`.
+The test explicitly returns to Inkthrum between external destinations; it does
+not certify the Home button or role lifecycle (those retain their separate tests).
+It verifies actual launches of two activities in one package, failed component
+and profile selection without training, six native suggestions, prediction after
+a successful launch, and deferred catalog presentation during held input.
+Controlled confirmed-launch events create a different ranking snapshot for the
+mid-touch race; that part is not a concurrent real app launch or Q02 catalog test.
+Additional cases exercise ink settlement during a newer touch and cancellation
+through Back, visible accent/case/native-script/pinyin results, and clicks on the
+actual clock and date header Views.
+
+Run `android-clock-ui.py` on the same APK after completing onboarding. It requires
+Inkthrum to be the active Home and validates the package before reading the
+header. On a disposable root-capable emulator it changes 24/12-hour formatting
+and moves time across midnight, then restores time, time zone and format in a
+finally block. Native TextClock/system intents are Android responsibilities;
+there is no duplicate Rust date formatter to test.

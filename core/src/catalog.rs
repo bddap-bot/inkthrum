@@ -26,6 +26,21 @@ pub struct App {
 struct Entry {
     app: App,
     normalized: String,
+    pinyin: Vec<String>,
+}
+
+impl Entry {
+    fn score(&self, query: &search::Query) -> Option<u32> {
+        query
+            .score(&self.normalized)
+            .into_iter()
+            .chain(
+                self.pinyin
+                    .iter()
+                    .filter_map(|alias| query.score(alias).map(|score| score.saturating_sub(100))),
+            )
+            .max()
+    }
 }
 
 #[derive(Default)]
@@ -53,9 +68,13 @@ impl Catalog {
         }
         let mut entries: Vec<_> = apps
             .into_iter()
-            .map(|app| Entry {
-                normalized: search::normalize(&app.label),
-                app,
+            .map(|app| {
+                let normalized = search::normalize(&app.label);
+                Entry {
+                    pinyin: search::pinyin_aliases(&normalized),
+                    normalized,
+                    app,
+                }
             })
             .collect();
         entries.sort_by(|a, b| {
@@ -119,7 +138,7 @@ impl Catalog {
             .entries
             .iter()
             .filter(|e| e.app.available && !prefs.hidden.contains(&e.app.id.key()))
-            .filter_map(|e| query.score(&e.normalized).map(|score| (score, &e.app)))
+            .filter_map(|e| e.score(&query).map(|score| (score, &e.app)))
             .collect();
         matches.sort_by_key(|(score, _)| std::cmp::Reverse(*score));
         matches.into_iter().map(|(_, app)| app).collect()
@@ -164,7 +183,7 @@ impl Catalog {
             .filter_map(|e| {
                 queries
                     .iter()
-                    .filter_map(|q| q.score(&e.normalized))
+                    .filter_map(|q| e.score(q))
                     .max()
                     .map(|score| (score, &e.app))
             })

@@ -17,6 +17,14 @@ Draw another letter to narrow the query, swipe left to erase, or use an optional
 letter alternative to correct it. Type opens the keyboard when preferred. Its real-world recognition
 accuracy has not been established.
 
+Typed search handles Unicode labels, case folding and accents. Han labels also
+match joined or spaced pinyin (for example, `ditu` or `di tu` for 地图), using
+one default reading per character. Polyphonic phrases may need their native
+spelling. Exact original labels rank above transliteration. Handwriting currently
+offers Latin A–Z candidates only; it does not recognize Han, kana or other scripts,
+and independent uppercase/lowercase writer accuracy remains unverified. Use the
+system keyboard for those names. UI text and the speech model remain English.
+
 The home screen shows time, date, app icons and compact navigation. Clock/date
 open system actions; home-role setup and the input guide are in Launcher settings.
 The Android bridge displays native controls, enumerates apps through
@@ -115,9 +123,10 @@ and recovery, and voice lifecycle. Independent review found fuzzy-score overflow
 unbounded pre-normalization queries and incomplete Unicode case handling; each
 has a regression test and fix.
 
-The current API 30 phone APK passes **43 preference/navigation checks**, **20
-speech checks** (including synthesized audio in airplane mode), and **31 home
-regression checks**. The [validation record](docs/VALIDATION.md) identifies the
+The current API 30 phone APK passes **20 prediction/launch/international/header
+checks**, **3 clock-format/date checks**, **20 speech checks** (including
+synthesized audio in airplane mode), and **31 home regression checks**. The
+preceding preference/navigation increment passed 43 checks on its recorded APK. The [validation record](docs/VALIDATION.md) identifies the
 exact tested APKs and coverage. The earlier handwriting-only increment passed
 its home suite on API30/API37 phone and tablet profiles; the expanded product
 has not yet passed that full matrix. Independent-writer recognition, real-phone
@@ -128,9 +137,9 @@ does not establish broad recognition accuracy. Earlier visual
 review withheld finished-product approval; tablet composition and the final
 whole-product design gate remain outstanding.
 
-On that API 30 phone profile, the current build uses **28,313 KiB idle PSS**
+On that API 30 phone profile, the current build uses **27,898 KiB idle PSS**
 ten seconds after a fresh launch, before speech decoding. This is one emulator
-sample, not peak memory or phone performance; [raw output and APK identity](docs/validation/features-api30-memory.json) are recorded.
+sample, not peak memory or phone performance; [raw output and APK identity](docs/validation/breadth-memory.json) are recorded.
 
 The following historical measurements use the earlier handwriting-only APK
 identified in the linked record. They do not measure the expanded speech and

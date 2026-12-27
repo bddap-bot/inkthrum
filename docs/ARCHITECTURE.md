@@ -18,7 +18,8 @@ platform documentation must be checked again at release time.
 Ranking combines successful launches with recency and local time-of-day buckets.
 Only the launching profile/component counts as the identity; a package can have
 several activities and appear in more than one profile. Search folds Unicode case
-and accents; fuzzy results must clear a similarity threshold. Ranking must not
+and accents and caches joined/spaced pinyin aliases for Han labels; exact original-label
+matches outrank transliteration; fuzzy results must clear a similarity threshold. Ranking must not
 turn an unrelated name into a search result. No query means recommendations;
 empty spoken results must never mean recommendations.
 
@@ -27,10 +28,9 @@ It must reject taps, invalid coordinates, and ambiguous inputs. Real handwriting
 accuracy across independent writers remains an acceptance requirement; geometric
 self-tests alone are insufficient.
 
-Voice recognition is an integration boundary. Prefer a strictly on-device Android
-service on versions where one exists; never substitute a remote service silently.
-A device without a suitable service needs a bundled local decoder before full
-voice compatibility can be claimed. Rust owns candidate matching and the
+Voice recognition uses a bundled on-device Vosk decoder. Rust builds supported
+app-name vocabulary and conditionally falls back to general recognition when no
+visible app matches; there is no remote service. Rust owns candidate matching and the
 press/release/cancel state machine, including stale callbacks.
 
 State uses a versioned JSON snapshot written to a temporary file, synchronized,

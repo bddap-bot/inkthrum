@@ -187,3 +187,63 @@ mod tests {
         assert_eq!(input.query(), "a".repeat(64));
     }
 }
+
+#[derive(Default)]
+pub struct RefreshGate {
+    held: bool,
+    pending: bool,
+}
+
+impl RefreshGate {
+    pub fn pointer(&mut self, held: bool) -> bool {
+        self.held = held;
+        self.settled()
+    }
+
+    pub fn settled(&mut self) -> bool {
+        !self.held && std::mem::take(&mut self.pending)
+    }
+
+    pub fn request(&mut self, writing: bool) -> bool {
+        self.pending = self.held || writing;
+        !self.pending
+    }
+}
+
+#[cfg(test)]
+mod refresh_tests {
+    use super::RefreshGate;
+
+    #[test]
+    fn catalog_refresh_waits_for_pointer_and_completed_ink() {
+        let mut gate = RefreshGate::default();
+        assert!(gate.request(false));
+        assert!(!gate.pointer(true));
+        assert!(!gate.request(false));
+        assert!(!gate.request(false));
+        assert!(gate.pointer(false));
+        assert!(!gate.request(true));
+        assert!(gate.pointer(false));
+        assert!(gate.request(false));
+        assert!(!gate.pointer(false));
+    }
+
+    #[test]
+    fn settling_ink_cannot_release_a_newer_pointer() {
+        let mut gate = RefreshGate::default();
+        assert!(!gate.request(true));
+        assert!(!gate.pointer(true));
+        assert!(!gate.settled());
+        assert!(!gate.request(false));
+        assert!(gate.pointer(false));
+        assert!(gate.request(false));
+    }
+
+    #[test]
+    fn cancelled_ink_can_drain_without_another_touch() {
+        let mut gate = RefreshGate::default();
+        assert!(!gate.request(true));
+        assert!(gate.settled());
+        assert!(gate.request(false));
+    }
+}

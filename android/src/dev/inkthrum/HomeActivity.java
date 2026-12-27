@@ -184,8 +184,8 @@ public final class HomeActivity extends Activity {
         String datePattern = android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEE MMM d");
         date.setFormat12Hour(datePattern); date.setFormat24Hour(datePattern);
         actionLabel(date, "Open calendar"); date.setMinHeight(dp(48)); date.setGravity(Gravity.CENTER_VERTICAL);
-        date.setOnClickListener(v -> openSystem(new Intent(Intent.ACTION_VIEW,
-            Uri.withAppendedPath(CalendarContract.CONTENT_URI, "time/" + System.currentTimeMillis()))));
+        date.setOnClickListener(v -> openSystem(new Intent(Intent.ACTION_VIEW).setDataAndType(
+            Uri.withAppendedPath(CalendarContract.CONTENT_URI, "time/" + System.currentTimeMillis()), "time/epoch")));
         dateTime.addView(date, new LinearLayout.LayoutParams(-2, -2));
         heading.addView(dateTime, new LinearLayout.LayoutParams(0, -2, 1));
         Button settings = button("⋯", v -> settings()); settings.setTextSize(26); settings.setContentDescription("Launcher settings");
@@ -433,6 +433,7 @@ public final class HomeActivity extends Activity {
     void notice(String text) { message.setText(text); feedbackRequired = true; updateChrome(); }
     private void home() { ink.reset(); closeTyping(); allApps = false; show(event("home", "now", now(), "hour", hour())); }
     void refresh() {
+        if (!event("refresh_allowed", "writing", ink.waiting || ink.drawing).optBoolean("allowed")) return;
         show(event("refresh", "apps", installed()));
         if (allApps) show(event("all"));
         else if (query.length() > 0) show(event("search", "query", query.getText().toString()));
@@ -567,8 +568,16 @@ public final class HomeActivity extends Activity {
             notice(permissionNotice.isEmpty() ? "Microphone allowed. Hold to talk when ready." : permissionNotice);
         }
     }
+    @Override public boolean dispatchTouchEvent(MotionEvent event) {
+        if (ready && event.getActionMasked() == MotionEvent.ACTION_DOWN) event("pointer", "held", true);
+        boolean handled = super.dispatchTouchEvent(event);
+        if (ready && (event.getActionMasked() == MotionEvent.ACTION_UP || event.getActionMasked() == MotionEvent.ACTION_CANCEL)) flushRefresh();
+        return handled;
+    }
+    private final Runnable settleRefresh = () -> { if (ready && event("settled").optBoolean("refresh")) refresh(); };
+    private void flushRefresh() { if (event("pointer", "held", false).optBoolean("refresh")) refresh(); }
     @Override protected void onResume() { super.onResume(); if (ready) { if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
-    @Override protected void onPause() { ink.reset(); permissionRequestPending = false; if (ready) show(event("cancel")); destroySpeech(); super.onPause(); }
+    @Override protected void onPause() { ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
     @Override protected void onDestroy() { launcher.unregisterCallback(changes); destroySpeech(); super.onDestroy(); }
     @Override protected void onSaveInstanceState(Bundle out) { out.putString("query", query.getText().toString()); out.putBoolean("all_apps", allApps); out.putString("permission_notice", permissionNotice); super.onSaveInstanceState(out); }
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); home(); }
@@ -597,7 +606,9 @@ public final class HomeActivity extends Activity {
 
         }
         void reset() {
-            handler.removeCallbacks(commit); path.reset(); strokes = new JSONArray(); current = null;
+            handler.removeCallbacks(commit);
+            handler.removeCallbacks(settleRefresh); handler.post(settleRefresh);
+            path.reset(); strokes = new JSONArray(); current = null;
             points = 0; drawing = false; waiting = false; overflow = false; list.setAlpha(1f);
             writingPrompt.setText("Write anywhere to find an app"); message.setAlpha(1f); invalidate();
         }

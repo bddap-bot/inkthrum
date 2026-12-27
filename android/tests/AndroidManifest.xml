@@ -7,10 +7,29 @@
     <activity-alias android:name=".SpokenAlias" android:targetActivity=".FixtureActivity" android:exported="true" android:label="Setings">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity-alias>
+    <activity-alias android:name=".Accent" android:targetActivity=".FixtureActivity" android:exported="true" android:label="Café">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".CaseFold" android:targetActivity=".FixtureActivity" android:exported="true" android:label="Straße">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Japanese" android:targetActivity=".FixtureActivity" android:exported="true" android:label="時計">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Chinese" android:targetActivity=".FixtureActivity" android:exported="true" android:label="地图">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Pinyin" android:targetActivity=".FixtureActivity" android:exported="true" android:label="Ditu">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity android:name=".SecondActivity" android:taskAffinity="dev.inkthrum.tests.second" android:exported="true" android:label="Test Twin">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
   </application>
   <instrumentation android:name=".FeatureTests" android:targetPackage="dev.inkthrum" android:label="Feature tests"/>
   <instrumentation android:name=".PreferenceTests" android:targetPackage="dev.inkthrum" android:label="Preference UI tests"/>
   <instrumentation android:name=".RestoreTests" android:targetPackage="dev.inkthrum" android:label="Restart and role tests"/>
   <instrumentation android:name=".InputDriver" android:targetPackage="dev.inkthrum.tests" android:label="Timed stroke driver"/>
   <instrumentation android:name=".SpeechRouteProbe" android:targetPackage="dev.inkthrum" android:label="Synthetic route probe"/>
+  <instrumentation android:name=".BreadthTests" android:targetPackage="dev.inkthrum" android:label="Prediction and search tests"/>
 </manifest>

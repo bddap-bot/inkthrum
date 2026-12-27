@@ -1,0 +1,58 @@
+{
+  "api": 30,
+  "screen": "720x1280 at 320 dpi",
+  "apk_sha256": "0fd7a520916258852c6ef8f6c09ad4e7bbe5054b04500b66e29ceaa1502c84bf",
+  "duration_seconds": 44.942989,
+  "demo_bytes": 1197901,
+  "demo_sha256": "1a73e1fcf08b5271bec55f44750626bd3dbfc28a9e4ad9a263bb5cc47d553f42",
+  "silent": true,
+  "screenshots": {
+    "01-home.png": "a8459f687375d5cd67af624e2ae49a982775c117119b8a1a3fea717c7a1ffdf5",
+    "02-search.png": "ca3354455328e19288300c62c9f0f08e4c6ccea97fcce25b457098ed9f6e9189",
+    "03-ink.png": "5b1a984f7118864d053d3b7f86853e429e14916fac4541c20606aaa6a02d9dd7",
+    "04-dark.png": "2acbd24ecc07d67383fca6368122fddefe395d745b63c0788476cf8fd87059e0"
+  },
+  "recording_events": [
+    {
+      "at": 1.12,
+      "capture": "01-home.png"
+    },
+    {
+      "at": 4.4,
+      "capture": "drawer.png"
+    },
+    {
+      "at": 10.99,
+      "capture": "02-search.png"
+    },
+    {
+      "at": 29.58,
+      "capture": "speech.png"
+    },
+    {
+      "at": 31.16,
+      "speech": "Selectable Settings after actual held virtual microphone input"
+    },
+    {
+      "at": 37.68,
+      "capture": "04-dark.png"
+    },
+    {
+      "at": 44.3,
+      "capture": "03-ink.png"
+    },
+    {
+      "at": 46.3,
+      "end": "main flows complete"
+    }
+  ],
+  "limits": "Capture-event times are measured from starting the recorder process; encoded-video time starts later. The silent recording is not an audio or frame-timing measurement. Screenshot sanity review is separate from final design acceptance.",
+  "review": {
+    "fresh_image_only_reviewers": 1,
+    "screenshots_reviewed": 4,
+    "sampled_demo_frames_reviewed": 5,
+    "primary_worker_viewed": "Four screenshots and sparse silent-video windows spanning 0\u201344.94 seconds",
+    "result": "Readable; duplicate Settings labels distinguished only by icons. No final design approval.",
+    "fixtures": "Synthetic emulator app entries are visible."
+  }
+}

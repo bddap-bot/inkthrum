@@ -3,6 +3,40 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Prediction, launch, international input and clock increment
+
+The [20-case API30 feature record](validation/breadth-api30-phone.json) verifies
+six native predictions, changed ranking after successful launches, exact targets
+for two activities in one package, and rejection of absent activities/profiles
+without training. A controlled new ranking snapshot previously changed rows
+while a pointer was held. Rust now defers catalog refresh until pointer and ink
+settle; tests include a newer touch during ink completion and cancellation via
+Back. These do not close work-profile or live package-change robustness.
+
+Visible installed fixtures cover accent/case folding, Japanese and Chinese
+labels, and Latin pinyin finding a Han label. Cached pinyin aliases use default
+character readings, with exact original labels ranked higher. Polyphonic phrase
+pronunciation and non-Latin handwriting are unsupported; independent Latin
+writer accuracy remains open. The [ownership audit](RUST-OWNERSHIP.md) maps each
+implemented behavior to Rust and justifies the Android framework adapters.
+
+The date shortcut previously failed to resolve the installed Calendar handler;
+it now supplies the standard time MIME type. Actual header clicks open Clock
+and Calendar. [Three system-setting checks](validation/clock-api30-phone.json)
+verify live 24/12-hour changes and time/date crossing midnight, restoring the
+emulator's settings afterward. No custom Rust date calculation is involved.
+
+All 45 Rust tests, formatting and warnings-denied clippy pass. The same
+48,433,345-byte universal APK passes [20 held-speech checks](validation/speech-breadth-api30-phone.json)
+and [31 handwriting/home checks](validation/home-breadth-api30-phone.json).
+A [fresh-process ten-second idle sample](validation/breadth-memory.json) records
+27,898 KiB PSS before speech decoding on the same profile; it is not peak
+memory or a phone/performance claim. The test fixtures and controlled-race limits are described in
+[Feature tests](FEATURE-TESTS.md). Independent reviews fixed the two ink-drain
+edge cases and strengthened native-view assertions; three host mutations fail
+their intended regressions. This remains a feature increment, not whole-product
+review or release approval.
+
 ## Speech repeatability repair
 
 A [baseline decoder probe](validation/speech-decoder-baseline.json) reproduced

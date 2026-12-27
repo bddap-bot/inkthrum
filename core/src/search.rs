@@ -1,4 +1,5 @@
 //! Bounded Unicode search shared by typing and speech candidates.
+use pinyin::ToPinyin;
 use unicode_casefold::UnicodeCaseFold;
 use unicode_normalization::{char::is_combining_mark, UnicodeNormalization};
 
@@ -13,6 +14,32 @@ pub fn normalize(text: &str) -> String {
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
+}
+
+pub fn pinyin_aliases(normalized: &str) -> Vec<String> {
+    let mut joined = String::new();
+    let mut spaced = String::new();
+    let mut converted = false;
+    for character in normalized.chars() {
+        if let Some(pinyin) = character.to_pinyin() {
+            converted = true;
+            joined.push_str(pinyin.plain());
+            if !spaced.is_empty() && !spaced.ends_with(' ') {
+                spaced.push(' ');
+            }
+            spaced.push_str(pinyin.plain());
+            spaced.push(' ');
+        } else {
+            joined.push(character);
+            spaced.push(character);
+        }
+    }
+    if !converted {
+        return Vec::new();
+    }
+    let mut aliases = vec![normalize(&joined), normalize(&spaced)];
+    aliases.dedup();
+    aliases
 }
 
 /// Optimal string alignment distance, with adjacent transposition tolerance.

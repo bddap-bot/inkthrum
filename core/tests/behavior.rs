@@ -359,3 +359,22 @@ fn speech_dictionary_never_shortens_an_unknown_app_name() {
         vec!["[unk]", "settings", "open settings"]
     );
 }
+
+#[test]
+fn pinyin_finds_han_labels_without_replacing_native_names() {
+    let c = catalog(vec![
+        app("地图", 0),
+        app("Ditu", 0),
+        app("地图 HD", 0),
+        app("時計", 0),
+    ]);
+    let prefs = Preferences::default();
+    let matches = c.search("DITU", &prefs);
+    assert_eq!(matches[0].label, "Ditu");
+    assert!(matches.iter().any(|app| app.label == "地图"));
+    assert_eq!(c.search("di tu", &prefs)[0].label, "地图");
+    assert_eq!(c.search("ditu hd", &prefs)[0].label, "地图 HD");
+    assert_eq!(c.search("地图", &prefs)[0].label, "地图");
+    assert_eq!(c.search("時計", &prefs)[0].label, "時計");
+    assert!(inkthrum_core::search::pinyin_aliases("cafe").is_empty());
+}

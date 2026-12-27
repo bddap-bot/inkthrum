@@ -2,7 +2,7 @@
 use inkthrum_core::{
     catalog::{App, AppId, Catalog},
     ink::{Recognizer, Stroke},
-    input::{InkResult, Input},
+    input::{InkResult, Input, RefreshGate},
     preferences::Change,
     storage::{self, Preferences},
     voice::{Effect, Voice},
@@ -27,6 +27,13 @@ enum Request {
         apps: Vec<App>,
         now: u64,
         hour: u8,
+    },
+    Settled,
+    Pointer {
+        held: bool,
+    },
+    RefreshAllowed {
+        writing: bool,
     },
     Refresh {
         apps: Vec<App>,
@@ -79,6 +86,7 @@ struct Engine {
     path: Option<PathBuf>,
     recognizer: Recognizer,
     input: Input,
+    refresh_gate: RefreshGate,
     context: (u64, u8),
     voice: Voice,
     storage_warning: Option<String>,
@@ -179,6 +187,11 @@ impl Engine {
                     view["message"] = json!(warning);
                 }
                 Ok(view)
+            }
+            Request::Settled => Ok(json!({"refresh":self.refresh_gate.settled()})),
+            Request::Pointer { held } => Ok(json!({"refresh":self.refresh_gate.pointer(held)})),
+            Request::RefreshAllowed { writing } => {
+                Ok(json!({"allowed":self.refresh_gate.request(writing)}))
             }
             Request::Refresh { apps } => {
                 self.catalog_warning = self.catalog.replace(apps).err().map(str::to_owned);

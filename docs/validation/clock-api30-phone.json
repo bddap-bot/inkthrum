@@ -1,0 +1,31 @@
+{
+  "completed": true,
+  "apk_sha256": "0fd7a520916258852c6ef8f6c09ad4e7bbe5054b04500b66e29ceaa1502c84bf",
+  "api": "30",
+  "checks": [
+    {
+      "case": "H13 system 24-hour format",
+      "shown": {
+        "Open clock": "23:58",
+        "Open calendar": "Sat, Dec 26"
+      },
+      "passed": true
+    },
+    {
+      "case": "H13 live 12-hour setting update",
+      "shown": {
+        "Open clock": "11:58 PM",
+        "Open calendar": "Sat, Dec 26"
+      },
+      "passed": true
+    },
+    {
+      "case": "H13 time and date update across midnight",
+      "shown": {
+        "Open clock": "12:01 AM",
+        "Open calendar": "Sun, Dec 27"
+      },
+      "passed": true
+    }
+  ]
+}
