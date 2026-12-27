@@ -35,6 +35,31 @@ enum Request {
         fix: Option<inkthrum_core::context::Fix>,
         now: u64,
     },
+    Contacts {
+        permission: bool,
+        requested: bool,
+        entries: Vec<inkthrum_core::contacts::Contact>,
+        error: String,
+    },
+    ContactSearch {
+        query: String,
+    },
+    ContactAction {
+        id: u64,
+        message: bool,
+    },
+    Calendar {
+        permission: bool,
+        requested: bool,
+        entries: Vec<inkthrum_core::calendar::Event>,
+        error: String,
+        now: u64,
+    },
+    CalendarAction {
+        id: u64,
+        start: u64,
+        now: u64,
+    },
     Settled,
     Pointer {
         held: bool,
@@ -97,6 +122,10 @@ struct Engine {
     context: (u64, u8),
     location: Option<inkthrum_core::context::Fix>,
     location_notice: Option<String>,
+    contacts: inkthrum_core::contacts::Contacts,
+    contacts_notice: Option<String>,
+    events: inkthrum_core::calendar::Events,
+    calendar_notice: Option<String>,
     voice: Voice,
     storage_warning: Option<String>,
     catalog_warning: Option<String>,
@@ -144,12 +173,27 @@ impl Engine {
             result["session"] = json!(session);
         }
         if result.get("apps").is_some() {
+            result["contacts_enabled"] = json!(self.preferences.contacts_enabled);
             result["favorites"] = self.favorite_view();
             result["web_url"] = if self.preferences.web_enabled {
                 json!(self.preferences.provider.search_url(self.input.query()))
             } else {
                 Value::Null
             };
+        }
+        if let Some(warning) = &self.calendar_notice {
+            if let Some(message) = result.get("message").and_then(Value::as_str) {
+                if !message.contains(warning) {
+                    result["message"] = json!(format!("{message} · {warning}"));
+                }
+            }
+        }
+        if let Some(warning) = &self.contacts_notice {
+            if let Some(message) = result.get("message").and_then(Value::as_str) {
+                if !message.contains(warning) {
+                    result["message"] = json!(format!("{message} · {warning}"));
+                }
+            }
         }
         if let Some(warning) = &self.location_notice {
             if let Some(message) = result.get("message").and_then(Value::as_str) {
@@ -230,6 +274,92 @@ impl Engine {
                 }
                 Ok(json!({}))
             }
+            Request::Contacts {
+                permission,
+                requested,
+                entries,
+                error,
+            } => {
+                if !permission && (requested || self.preferences.contacts_enabled) {
+                    self.contacts_notice = Some("Contacts denied. App search still works. Enable access in Android app settings and opt in again to search contacts.".into());
+                    self.preferences.contacts_enabled = false;
+                    if let Some(path) = &self.path {
+                        if storage::save(path, &self.preferences).is_err() {
+                            self.storage_warning =
+                                Some("Could not save contact permission change.".into());
+                        }
+                    }
+                } else if permission {
+                    self.contacts_notice = None;
+                }
+                let enabled = permission && self.preferences.contacts_enabled;
+                let problem = self
+                    .contacts
+                    .replace(enabled && error.is_empty(), entries)
+                    .err();
+                if let Some(problem) = problem {
+                    self.contacts_notice = Some(problem.into());
+                } else if !error.is_empty() {
+                    self.contacts_notice = Some(error);
+                }
+                Ok(json!({}))
+            }
+            Request::ContactSearch { query } => {
+                let contacts = self.contacts.search(&query);
+                let message = if !self.preferences.contacts_enabled {
+                    "Enable Contact search in Launcher settings."
+                } else if query.trim().is_empty() {
+                    "Type a contact name."
+                } else if contacts.is_empty() {
+                    "No matching contacts."
+                } else {
+                    "Choose a contact, then Call or Message."
+                };
+                Ok(json!({"contacts": contacts, "message": message}))
+            }
+            Request::ContactAction { id, message } => {
+                Ok(json!({"uri":self.contacts.action(id,message)?}))
+            }
+            Request::Calendar {
+                permission,
+                requested,
+                entries,
+                error,
+                now,
+            } => {
+                if !permission && (requested || self.preferences.calendar_enabled) {
+                    self.calendar_notice = Some("Calendar denied. App search and the calendar shortcut still work. Enable access in Android app settings and opt in again to show events.".into());
+                    self.preferences.calendar_enabled = false;
+                    if let Some(path) = &self.path {
+                        if storage::save(path, &self.preferences).is_err() {
+                            self.storage_warning =
+                                Some("Could not save calendar permission change.".into());
+                        }
+                    }
+                } else if permission {
+                    self.calendar_notice = None;
+                }
+                let enabled = permission && self.preferences.calendar_enabled;
+                let problem = self
+                    .events
+                    .replace(enabled && error.is_empty(), entries)
+                    .err();
+                if let Some(problem) = problem {
+                    self.calendar_notice = Some(problem.into());
+                } else if !error.is_empty() {
+                    self.calendar_notice = Some(error);
+                }
+                Ok(
+                    json!({"enabled":enabled,"event":self.events.next(now),"message":"No upcoming events"}),
+                )
+            }
+            Request::CalendarAction { id, start, now } => {
+                let event = self
+                    .events
+                    .action(id, start, now)
+                    .ok_or("Event is no longer available. The header has been refreshed.")?;
+                Ok(json!({"event":event}))
+            }
             Request::Settled => Ok(json!({"refresh":self.refresh_gate.settled()})),
             Request::Pointer { held } => Ok(json!({"refresh":self.refresh_gate.pointer(held)})),
             Request::RefreshAllowed { writing } => {
@@ -281,6 +411,14 @@ impl Engine {
                 storage::save(path, &next)
                     .map_err(|_| "Could not save preferences. Existing choices are unchanged.")?;
                 self.preferences = next;
+                if !self.preferences.calendar_enabled {
+                    self.events.replace(false, vec![])?;
+                    self.calendar_notice = None;
+                }
+                if !self.preferences.contacts_enabled {
+                    self.contacts.replace(false, vec![])?;
+                    self.contacts_notice = None;
+                }
                 if location_change {
                     self.location_notice = None;
                     self.location = None;
@@ -376,7 +514,7 @@ impl Engine {
         json!({"favorites":self.favorite_view(), "hidden":hidden, "all_apps":all,
             "web_enabled":self.preferences.web_enabled, "provider":self.preferences.provider,
             "tutorial_seen":self.preferences.tutorial_seen, "launches":launches,
-            "learned_apps":self.preferences.usage.len(), "location_enabled":self.preferences.location_enabled})
+            "learned_apps":self.preferences.usage.len(), "location_enabled":self.preferences.location_enabled, "contacts_enabled":self.preferences.contacts_enabled, "calendar_enabled":self.preferences.calendar_enabled})
     }
 
     fn search_view(&self, notice: &str) -> Value {

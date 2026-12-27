@@ -99,7 +99,15 @@ public class PreferenceTests extends Instrumentation {
     protected void swipe(int x,int y,int end,int ey){touch(MotionEvent.ACTION_DOWN,x,y);for(int i=1;i<8;i++){touch(MotionEvent.ACTION_MOVE,x+(end-x)*i/8,y+(ey-y)*i/8);SystemClock.sleep(25);}touch(MotionEvent.ACTION_UP,end,ey);waitForIdleSync();}
     protected void home(){getUiAutomation().injectInputEvent(new KeyEvent(KeyEvent.ACTION_DOWN,KeyEvent.KEYCODE_HOME),true);getUiAutomation().injectInputEvent(new KeyEvent(KeyEvent.ACTION_UP,KeyEvent.KEYCODE_HOME),true);waitForIdleSync();SystemClock.sleep(200);}
     protected void search(String label)throws Exception{home();tap("Type an app name");main(()->((EditText)field("query")).setText(label));tap("Done");}
-    protected void settings(String choice)throws Exception{home();tap("Launcher settings");tap(choice);}
+    private AccessibilityNodeInfo scrollable(AccessibilityNodeInfo n){if(n==null)return null;if(n.isScrollable())return n;for(int i=0;i<n.getChildCount();i++){AccessibilityNodeInfo found=scrollable(n.getChild(i));if(found!=null)return found;}return null;}
+    protected void settings(String choice)throws Exception{
+        home();tap("Launcher settings");node("Home settings");
+        for(int i=0;i<3 && find(getUiAutomation().getRootInActiveWindow(),choice)==null;i++){
+            AccessibilityNodeInfo list=scrollable(getUiAutomation().getRootInActiveWindow());
+            if(list==null)break;list.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD);SystemClock.sleep(200);
+        }
+        tap(choice);
+    }
     protected void pin(String label,int slot)throws Exception{search(label);longPress("Open "+label);tap("Pin favorite");tap("Slot "+slot+" · Empty");check("H09 add favorite "+label,fav(slot-1).equals(label));}
     protected String shell(String command)throws Exception{try(ParcelFileDescriptor p=getUiAutomation().executeShellCommand(command);InputStream in=new FileInputStream(p.getFileDescriptor());ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1)out.write(b,0,n);return out.toString("UTF-8");}}
 }

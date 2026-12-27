@@ -45,6 +45,8 @@ pub enum Change {
     Provider { provider: Provider },
     ResetLearning,
     Location { enabled: bool },
+    Contacts { enabled: bool },
+    Calendar { enabled: bool },
     TutorialSeen,
 }
 impl Change {
@@ -107,6 +109,8 @@ impl Preferences {
                     }
                 }
             }
+            Change::Contacts { enabled } => self.contacts_enabled = enabled,
+            Change::Calendar { enabled } => self.calendar_enabled = enabled,
             Change::TutorialSeen => self.tutorial_seen = true,
         }
         Ok(())

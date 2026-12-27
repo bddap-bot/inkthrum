@@ -63,3 +63,22 @@ header. On a disposable root-capable emulator it changes 24/12-hour formatting
 and moves time across midnight, then restores time, time zone and format in a
 finally block. Native TextClock/system intents are Android responsibilities;
 there is no duplicate Rust date formatter to test.
+
+
+## Optional device providers
+
+Build the production and instrumentation APKs with the documented scripts.
+Install them on an explicitly owned emulator and run android-contact-ui.py and
+android-calendar-ui.py with --serial, --adb-port, --out and --apk. Each suite
+clears launcher preferences and uses synthetic local provider records.
+ContactTests temporarily adopts shell provider-write permission for its fixture;
+the launcher itself requests only READ_CONTACTS. CalendarTests similarly writes
+a local calendar only from instrumentation. No provider-write permission is
+declared by the launcher. These fixtures are not personal data.
+
+The calendar suite needs a functioning external event handler and asserts the
+actual resolved package and visible event title. The recorded API30 run uses
+Etar 1.0.59 with its calendar permissions granted, because that image's bundled
+Calendar crashes in its own event-info layout. Test clock changes are restored.
+Contact search and calendar selection remain Rust operations; the UI harness
+uses native dialogs, providers, app launches and system permission revocation.

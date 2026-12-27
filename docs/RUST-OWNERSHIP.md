@@ -28,3 +28,9 @@ prediction, launch, Unicode/pinyin and clock behavior. The
 [current held-speech regression](validation/speech-breadth-api30-phone.json)
 checks recording, decoder, matching and lifecycle. Rust regression tests cover
 ranking/time buckets, handwriting, search, preferences/storage and speech state.
+
+Optional provider data: core/contacts.rs validates and searches ephemeral phone
+contacts and constructs bounded tel/smsto destinations. core/calendar.rs validates
+event instances and selects the upcoming event. Rust preferences own opt-in state;
+permission changes clear snapshots. ContactAccess/CalendarAccess only adapt native
+providers, permission UI, date formatting and system intent dispatch.

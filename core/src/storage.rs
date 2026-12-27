@@ -29,6 +29,8 @@ pub struct Preferences {
     pub provider: crate::preferences::Provider,
     pub tutorial_seen: bool,
     pub location_enabled: bool,
+    pub contacts_enabled: bool,
+    pub calendar_enabled: bool,
 }
 
 impl Preferences {

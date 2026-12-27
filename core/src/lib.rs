@@ -12,3 +12,7 @@ pub mod input;
 pub mod preferences;
 
 pub mod context;
+
+pub mod contacts;
+
+pub mod calendar;

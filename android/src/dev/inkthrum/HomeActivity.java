@@ -66,6 +66,10 @@ public final class HomeActivity extends Activity {
     private JSONArray rows = new JSONArray();
     private OfflineSpeech speech;
     LocationContext locationContext;
+    ContactAccess contactAccess;
+    CalendarAccess calendarAccess;
+    private Button eventHeader;
+    private Button contactsButton;
     private long activeSpeechSession;
     private int foreground, background, accent;
     private boolean ready;
@@ -193,6 +197,8 @@ public final class HomeActivity extends Activity {
         heading.addView(settings, new LinearLayout.LayoutParams(dp(48), dp(48)));
         LinearLayout.LayoutParams headerSize = new LinearLayout.LayoutParams(-1, -2);
         composition.addView(heading, headerSize);
+        eventHeader=button("",null);eventHeader.setTextSize(14);eventHeader.setVisibility(View.GONE);
+        composition.addView(eventHeader,new LinearLayout.LayoutParams(-1,-2));
         body = new LinearLayout(this); body.setOrientation(LinearLayout.VERTICAL);
         composition.addView(body, new LinearLayout.LayoutParams(-1, 0, 1));
         queryBar = new LinearLayout(this); queryBar.setGravity(Gravity.CENTER_VERTICAL);
@@ -310,6 +316,8 @@ public final class HomeActivity extends Activity {
         body.addView(alphabetButton, new LinearLayout.LayoutParams(-1, dp(48)));
         webButton = button("Search web", v -> { if (!webUrl.isEmpty()) openSystem(new Intent(Intent.ACTION_VIEW, Uri.parse(webUrl))); });
         body.addView(webButton, new LinearLayout.LayoutParams(-1, dp(48)));
+        contactsButton=button("Find contact",v->contactAccess.open(query.getText().toString()));
+        contactsButton.setVisibility(View.GONE);body.addView(contactsButton,new LinearLayout.LayoutParams(-1,dp(48)));
         body.addView(ink, new LinearLayout.LayoutParams(-1, 0, 1));
         favoriteDock = new LinearLayout(this);
         composition.addView(favoriteDock, new LinearLayout.LayoutParams(-1, -2));
@@ -331,6 +339,8 @@ public final class HomeActivity extends Activity {
         }
         show(event("init", "path", new java.io.File(getFilesDir(), "state.json").getAbsolutePath(), "apps", installed(), "now", now(), "hour", hour()));
         locationContext = new LocationContext(this);
+        contactAccess = new ContactAccess(this);
+        calendarAccess = new CalendarAccess(this,eventHeader);
         ready = true;
         query.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -485,6 +495,7 @@ public final class HomeActivity extends Activity {
         }
     };
     private void show(JSONObject result) {
+        if(result.has("contacts_enabled")) contactsButton.setVisibility(result.optBoolean("contacts_enabled")?View.VISIBLE:View.GONE);
         if (result.has("sections")) sections=result.optJSONArray("sections");
         if (result.has("web_url")) webUrl=result.isNull("web_url") ? "" : result.optString("web_url");
         if (result.has("favorites")) {
@@ -567,6 +578,8 @@ public final class HomeActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
+        if (request == 5) { calendarAccess.permissionResult(); return; }
+        if (request == 4) { contactAccess.permissionResult(); return; }
         if (request == 3) { locationContext.permissionResult(); return; }
         if (request == 1) {
             permissionNotice = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED ? "" : "Microphone denied. Typing and drawing still work. Enable access in Android app settings to speak.";
@@ -581,8 +594,8 @@ public final class HomeActivity extends Activity {
     }
     private final Runnable settleRefresh = () -> { if (ready && event("settled").optBoolean("refresh")) refresh(); };
     private void flushRefresh() { if (event("pointer", "held", false).optBoolean("refresh")) refresh(); }
-    @Override protected void onResume() { super.onResume(); if (ready) { locationContext.start(); if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
-    @Override protected void onPause() { if (locationContext != null) locationContext.stop(); ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (ready) { calendarAccess.start(); contactAccess.sync(false); locationContext.start(); if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
+    @Override protected void onPause() { if (calendarAccess != null) calendarAccess.stop(); if (contactAccess != null) contactAccess.close(); if (locationContext != null) locationContext.stop(); ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
     @Override protected void onDestroy() { launcher.unregisterCallback(changes); destroySpeech(); super.onDestroy(); }
     @Override protected void onSaveInstanceState(Bundle out) { out.putString("query", query.getText().toString()); out.putBoolean("all_apps", allApps); out.putString("permission_notice", permissionNotice); super.onSaveInstanceState(out); }
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); home(); }

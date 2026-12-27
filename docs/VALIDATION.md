@@ -3,6 +3,32 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Contacts and upcoming events
+
+[Ten contact checks](validation/contacts-api30-phone.json) cover opt-in, denial,
+accent-folded matching of a synthetic provider contact, selection of its number
+in the system dialer, opening the message composer, disable, and revocation with
+a fresh process. No call or message is sent. Private-state assertions confirm
+that contact content is absent from the preferences file. Rust bounds the
+snapshot to 2,000 phone records and prevents service codes or URI control
+characters from entering destinations.
+
+[Eight calendar checks](validation/calendar-api30-phone.json) cover opt-in and
+denial, the next provider event in the header, actual external event opening,
+local date/time changes and expiry, live provider deletion, disable and absence
+of event titles in preferences. Rust bounds snapshots to 512 instances over the
+next 31 days. The Android provider observer is registered only after permission
+and opt-in; testing reproduced and fixed a startup permission exception.
+
+The API30 image's bundled Calendar crashes on event opening with a missing
+ExpandableTextView class. The event-opening case therefore uses
+[Etar 1.0.59](https://github.com/Etar-Group/Etar-Calendar/releases/tag/v1.0.59),
+downloaded from F-Droid; the evidence identifies its APK and source. This is a
+real external calendar handler, not a test stub. No compatibility claim is made
+for the image's broken Calendar. Both suites use the production universal APK
+identified in their records, API30 at 720 × 1280 and 320 dpi. No real contacts,
+calendar account or phone are used. Other API/size profiles remain Q07.
+
 ## Optional location and time learning
 
 [API30 phone context cases](validation/context-api30-phone.json) exercise denial,

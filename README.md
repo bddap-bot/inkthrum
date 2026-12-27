@@ -31,8 +31,9 @@ The Android bridge displays native controls, enumerates apps through
 LauncherApps, forwards input to Rust, and requests the system home role. Four favorites can be pinned and managed; hidden suggestions can be restored in settings.
 The drawer supports scrolling, an alphabet index and edge navigation. Long press
 opens app information and, for personal-profile apps, the system uninstall confirmation. Optional web actions
-open a chosen search provider in your browser (or Android’s configured link handler). Widget, contact, weather, calendar
-and media interfaces remain unfinished.
+open a chosen search provider in your browser (or Android’s configured link handler). Opt-in contact search opens a dialer or message draft for confirmation. An optional
+calendar header shows the next event and opens it in the system-selected calendar
+app. Widget, weather and media interfaces remain unfinished.
 Do not interpret a working core or a development APK as full feature parity.
 
 ## Install
@@ -62,7 +63,12 @@ for the exact binary and the limits of device coverage.
 
 There is no account, telemetry or internet permission. Learning stays in the
 app's private storage, and Reset learning removes launch history while preserving favorites, hidden apps and settings; clearing app data resets all of them. No speech audio is saved.
-Microphone and optional foreground location access are requested only on interaction.
+Microphone and optional contacts, calendar and foreground location access are
+requested only on interaction. Contact names/numbers and event titles remain in
+memory and are never saved by Inkthrum. Disable a feature or revoke its permission
+to remove its cached data. Contact actions only open a dialer or message draft;
+the other app requires your confirmation before calling or sending. Calendar
+events come from your visible device calendars; Inkthrum does not sync an account.
 Location learning is disabled by default. Enable it in Launcher settings to learn
 which apps you launch in nearby areas. Rust rounds fixes to a 0.05° latitude/longitude
 grid (about 5.6 km north/south); only area counts attached to confirmed launches
