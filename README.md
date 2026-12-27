@@ -182,9 +182,10 @@ fixes and actual TalkBack checks are recorded separately in the
 [accessibility validation](docs/ACCESSIBILITY.md); finished-product approval remains open. A reproduced synthesized-input failure was traced to missing decoder alternatives.
 Vocabulary adaptation now passes 19 direct/replay/microphone checks, including ten
 fresh virtual captures, plus the 20-case held-button suite. This narrow result
-does not establish broad recognition accuracy. Earlier visual
-review withheld finished-product approval; tablet composition and the final
-whole-product design gate remain outstanding.
+does not establish broad recognition accuracy. The first whole-product visual review remains **No, 6/10**;
+[review findings](docs/REVIEW.md) document the remaining design and code issues.
+A reproduced oversized-label startup failure now preserves configured widget
+bindings and saved preferences; its Android regression is linked there.
 
 Ten force-stop launches on the API 30 phone profile measured **2,176.3 ms median /
 2,569.0 ms p95** to verified interaction. An observer in a separate process

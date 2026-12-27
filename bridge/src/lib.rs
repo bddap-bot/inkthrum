@@ -178,6 +178,7 @@ struct Engine {
     widgets: inkthrum_core::widgets::Flow,
     voice: Voice,
     storage_warning: Option<String>,
+    preferences_initialized: bool,
     catalog_warning: Option<String>,
 }
 
@@ -283,12 +284,18 @@ impl Engine {
                 hour,
             } => {
                 self.context = (now, hour);
-                self.catalog.replace(apps)?;
                 self.path = Some(path.clone());
+                self.preferences_initialized = false;
                 let warning = match storage::load(&path) {
-                    Ok(prefs) => { self.preferences = prefs; None },
+                    Ok(prefs) => { self.preferences = prefs; self.preferences_initialized = true; None },
                     Err(_) => Some("Saved preferences could not be read. Your original file has been preserved."),
                 };
+                self.catalog_warning = self
+                    .catalog
+                    .replace(apps)
+                    .err()
+                    .or_else(|| self.catalog.label_warning())
+                    .map(str::to_owned);
                 let mut view = self.home(now, hour);
                 self.storage_warning = warning.map(str::to_owned);
                 if let Some(warning) = warning {
@@ -423,7 +430,7 @@ impl Engine {
                 Ok(json!({"allowed":true}))
             }
             Request::Widgets => Ok(
-                json!({"widgets":self.preferences.widgets,"pending":self.widgets.pending(),"can_reconcile":self.storage_warning.is_none(),
+                json!({"widgets":self.preferences.widgets,"pending":self.widgets.pending(),"can_reconcile":self.preferences_initialized && self.storage_warning.is_none(),
                 "sizes":[{"id":"small","label":"Small"},{"id":"wide","label":"Wide"},{"id":"tall","label":"Tall"}]}),
             ),
             Request::WidgetBegin { id } => {
@@ -464,7 +471,12 @@ impl Engine {
                 Ok(json!({"allowed":self.refresh_gate.request(writing)}))
             }
             Request::Refresh { apps } => {
-                self.catalog_warning = self.catalog.replace(apps).err().map(str::to_owned);
+                self.catalog_warning = self
+                    .catalog
+                    .replace(apps)
+                    .err()
+                    .or_else(|| self.catalog.label_warning())
+                    .map(str::to_owned);
                 Ok(json!({}))
             }
             Request::Home { now, hour } => {
@@ -509,6 +521,7 @@ impl Engine {
                 storage::save(path, &next)
                     .map_err(|_| "Could not save preferences. Existing choices are unchanged.")?;
                 self.preferences = next;
+                self.preferences_initialized = true;
                 if !self.preferences.weather_enabled {
                     self.weather.synchronize(false, false, false);
                 }
@@ -801,6 +814,87 @@ mod tests {
             label: label.into(),
             available: true,
         }
+    }
+
+    #[test]
+    fn widget_reconciliation_requires_authoritative_preferences_even_with_bad_catalog() {
+        let dir = std::env::temp_dir().join(format!("inkthrum-widget-init-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("state.json");
+        let mut engine = Engine::default();
+        assert_eq!(
+            engine.respond(Request::Widgets).unwrap()["can_reconcile"],
+            false
+        );
+        let mut prefs = Preferences::default();
+        prefs.widgets.push(inkthrum_core::widgets::Widget {
+            id: 7,
+            width: 1,
+            height: 160,
+        });
+        storage::save(&path, &prefs).unwrap();
+        let init = |apps| Request::Init {
+            path: path.clone(),
+            apps,
+            now: 0,
+            hour: 0,
+        };
+        let view = engine
+            .respond(init(vec![app("Duplicate"), app("Duplicate")]))
+            .unwrap();
+        assert!(view["message"]
+            .as_str()
+            .unwrap()
+            .contains("Invalid or duplicate"));
+        let widgets = engine.respond(Request::Widgets).unwrap();
+        assert_eq!(widgets["widgets"][0]["id"], 7);
+        assert_eq!(widgets["can_reconcile"], true);
+        assert_eq!(storage::load(&path).unwrap(), prefs);
+        std::fs::write(&path, "broken").unwrap();
+        engine.respond(init(vec![])).unwrap();
+        assert_eq!(
+            engine.respond(Request::Widgets).unwrap()["can_reconcile"],
+            false
+        );
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "broken");
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn oversized_label_keeps_catalog_and_preferences_usable() {
+        let dir = std::env::temp_dir().join(format!("inkthrum-label-init-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("state.json");
+        let mut long = app("Long");
+        long.label = "界".repeat(257);
+        let mut engine = Engine::default();
+        let view = engine
+            .respond(Request::Init {
+                path: path.clone(),
+                apps: vec![app("Clock"), long.clone()],
+                now: 0,
+                hour: 0,
+            })
+            .unwrap();
+        assert!(view["message"].as_str().unwrap().contains("shortened"));
+        let catalog = engine.catalog.all();
+        assert_eq!(catalog.len(), 2);
+        let bounded = catalog.iter().find(|app| app.id == long.id).unwrap();
+        assert_eq!(bounded.label.chars().count(), 256);
+        assert!(bounded.label.ends_with('…'));
+        engine
+            .respond(Request::Preference {
+                change: Change::TutorialSeen,
+            })
+            .unwrap();
+        assert!(storage::load(&path).unwrap().tutorial_seen);
+        engine
+            .respond(Request::Refresh {
+                apps: vec![app("Clock")],
+            })
+            .unwrap();
+        assert!(engine.catalog.label_warning().is_none());
+        std::fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]

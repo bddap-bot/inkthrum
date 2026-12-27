@@ -46,6 +46,7 @@ impl Entry {
 #[derive(Default)]
 pub struct Catalog {
     entries: Vec<Entry>,
+    shortened_labels: bool,
 }
 
 impl Catalog {
@@ -59,16 +60,21 @@ impl Catalog {
         for app in &apps {
             if app.id.component.is_empty()
                 || app.id.component.len() > 1024
-                || app.label.chars().count() > MAX_LABEL_CHARS
                 || app.label.trim().is_empty()
                 || !ids.insert(app.id.clone())
             {
                 return Err("Invalid or duplicate app entry");
             }
         }
+        let mut shortened_labels = false;
         let mut entries: Vec<_> = apps
             .into_iter()
-            .map(|app| {
+            .map(|mut app| {
+                if app.label.chars().count() > MAX_LABEL_CHARS {
+                    app.label = app.label.chars().take(MAX_LABEL_CHARS - 1).collect();
+                    app.label.push('…');
+                    shortened_labels = true;
+                }
                 let normalized = search::normalize(&app.label);
                 Entry {
                     pinyin: search::pinyin_aliases(&normalized),
@@ -83,7 +89,13 @@ impl Catalog {
                 .then(a.app.id.cmp(&b.app.id))
         });
         self.entries = entries;
+        self.shortened_labels = shortened_labels;
         Ok(())
+    }
+
+    pub fn label_warning(&self) -> Option<&'static str> {
+        self.shortened_labels
+            .then_some("Some app labels were shortened for display.")
     }
 
     pub fn all(&self) -> Vec<&App> {

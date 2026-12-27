@@ -1,0 +1,49 @@
+# Whole-product review status
+
+The release gates remain open. Two independent repository reviews examined
+revision `f71ab0abf302f1d9a005c2a343730afa195fc309`; neither had access to the
+other's report. Findings were initially source/control-flow observations, not
+new Android UI evidence. The table separates reproduced fixes from open work.
+
+| Finding | Status and evidence |
+| --- | --- |
+| Cold startup rejects an oversized installed label before loading preferences, then deletes native widget bindings from an empty default list | Reproduced on API 30 with a configured real widget and a 257-character label. Rust now loads preferences independently, requires authoritative state before reconciliation, and shortens oversized labels without discarding app identities. [Device regression](validation/widget-init-api30-phone.json). |
+| Rotation reconstructs handwriting as typed text and loses speech-result presentation | Open: lifecycle reproduction and Rust-owned transient restoration required. |
+| Failed writes during location/contact/calendar/media opt-out are not visibly reported | Open: storage-fault UI reproduction and consent/error handling required. |
+| The first release workflow requires publication evidence before it can publish | Open: distinguish pre-publication quality checks from actual delivery outcomes without prematurely accepting either. |
+| All-day calendar events are treated as timed UTC instants | Open: provider tests in positive/negative offsets and date-boundary correction required. |
+| Work-profile widget configuration uses the current profile's direct activity launch | Open: allowed managed-provider configuration test and framework host API correction required. |
+| Favorites and app-choice dialogs omit profile identity for duplicate names | Open: native and TalkBack tests with personal/work counterparts required. |
+| Loaded preference JSON validates widgets but not all favorite/identity bounds | Open: semantic-corruption tests and bounded-state validation required. |
+
+The two native startup regressions cover rejected snapshots, unreadable saved
+state, Unicode-safe label shortening and subsequent preference writes. They
+supplement the configured-widget Android case; they do not replace it. The
+[24-case Android storage suite](validation/storage-after-init-api30-phone.json)
+also passes on the fixed APK, including interruption, failed replacement,
+corruption, future schema, migration and restart. Both independent reviewers
+accepted the scoped startup fix after matching source digests and reading the
+12-case device evidence, including committed launch/widget storage readback. Q12 is
+not approved while the other findings remain unresolved.
+
+## First visual review
+
+A fresh viewer received only 32 screenshots (light/dark, phone/tablet, Home,
+drawer, typed search, handwriting, settings, widgets and landscape states) and
+sampled demo frames. The layout APK was
+`0106492b472dfe2ab41df0a9f0d801e26a6fd36fbf89ea5927e8d23f9c531e3f`.
+The final round-one judgment was **No, 6/10**. Remaining findings concern phone
+header height and disabled-weather prominence, flat settings without grouping
+or current values, the untitled sparse widgets panel, excessive tablet empty
+space, wrapped handwriting guidance, unclear navigation/action distinction,
+ambiguous result labels and weak drawer organization. P06 remains open.
+
+Reinspection of individual original images retracted an apparent dark-icon
+corruption finding. Two initially mistimed demo samples were replaced by exact
+frames: handwriting and correction choices are visible at 36.37 seconds, and
+completed external Android Settings at 84 seconds. These corrections do not
+resolve the remaining design findings. The 91.03-second silent demonstration
+is a presentation recording, not a frame-performance measurement.
+
+An APK-only usability review is still outstanding. Neither screenshots nor
+repository reviews substitute for Q11.

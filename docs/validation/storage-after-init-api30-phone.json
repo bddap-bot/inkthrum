@@ -1,0 +1,188 @@
+{
+  "completed": true,
+  "api": "30",
+  "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+  "size": "Physical size: 720x1280",
+  "density": "Physical density: 320",
+  "apk_sha256": "22de8389c39e7359f2b61597eb1fcac08e3132114221d6cfdf25ffa8a9826ef9",
+  "tests_apk_sha256": "8533f4dce97129a3a7f9e1f912731e83c2dfe1711a9c8f18861d4ea9528c69b8",
+  "source_base": "b74c181de178bb98c3bb9702df9d63d4be276923",
+  "source_sha256": {
+    "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+    "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+    "core/src/ink.rs": "21847a20f02c35273a2c3e1e127f4531b0f6f46b09318066fcbb6aba2413f09e",
+    "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+    "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+    "core/src/weather.rs": "43458861a2285d95193d7553d48f6c57273de4e55fe2c46099b0f7c87c150406",
+    "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+    "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+    "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+    "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+    "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+    "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+    "core/src/catalog.rs": "10e2043a52eb6da2dbee6798b021891287f124e3189a583be90f023447f56ed3",
+    "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+    "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+    "core/src/storage.rs": "0e6dd5912f39ba25936345dbc961a0b3a65d98e5b4b5563ef109224923d9a8f3",
+    "core/tests/context.rs": "ed7c8772bb888b34b5816fdae8468961d97a29b7437ee626f314363b7373457c",
+    "core/tests/behavior.rs": "4bff2911770fdd4b64eafa36140b9ce7f9e907048a91cf5b0f40993abe824b95",
+    "core/tests/preferences.rs": "697276000ca0823d26443a04e5f5b7819a81836ee9482870105173153ec351e1",
+    "bridge/src/lib.rs": "bfc54655467755e9b3ee07e107d86abf37c08410d50d29e881a024e10daf04fc",
+    "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+    "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+    "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+    "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+    "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+    "android/src/dev/inkthrum/WeatherAccess.java": "06a72f6bac0cae00cc81c35d7ff81c3ac1a602889a91f81ae485de1e19014e98",
+    "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+    "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+    "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+    "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+    "android/src/dev/inkthrum/HomeActivity.java": "eacb7f9f45b2115b0f5379d8c6de60451ff800c1c18fc6092f4930a1e73386ed",
+    "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+    "android/tests/dev/inkthrum/tests/MediaTests.java": "dee909ae6fde7b446b22daf2161ce92822ebc128574a695d9414fbb7f0eac26a",
+    "android/tests/dev/inkthrum/tests/ContextTests.java": "33940263f81b4139d1b14a9a9d1cf84ba7f4a0d3a86956c3d2a5ce0899f63a6b",
+    "android/tests/dev/inkthrum/tests/RestoreTests.java": "ab7c75295d6f150bd06901efaa172eda08ad73d37cb9f21cb1c6b4827b09b820",
+    "android/tests/dev/inkthrum/tests/FixtureActivity.java": "b1d8bc164de92f2283905c098344acf1cf59d7bd890976355dd00701f1562e52",
+    "android/tests/dev/inkthrum/tests/KernelTouch.java": "7d218d3e5eba394fb9088f827b5c2f64fc8dee03a11f1d23152969eff09c21a4",
+    "android/tests/dev/inkthrum/tests/LargeTextTests.java": "a666e3086fc3171fb04b1e888c7ac8bca83b7cceaca830b4c814eb9947085b5c",
+    "android/tests/dev/inkthrum/tests/InputDriver.java": "f9ade43d3d686507353c802247e09c1e6ae363d00d1a9cf9474b66a5f4b2b53e",
+    "android/tests/dev/inkthrum/tests/StartupTests.java": "24b83184e1b425e4dda871ef735032305dfe76a347c3bb731d207094c0bd7b2b",
+    "android/tests/dev/inkthrum/tests/PermissionTests.java": "3937ffa3dc3f469858db98233df0c6e45615d9c5397f80c864f6739019886e1d",
+    "android/tests/dev/inkthrum/tests/ContactTests.java": "c0aa26cdfe91821f311025789a5391bf72dcfcf7501901bdd7a90a8b2bac45ec",
+    "android/tests/dev/inkthrum/tests/WeatherTests.java": "eca5622924705164097378188bc7ed274dcd143824422cabc42d159c6efb71ab",
+    "android/tests/dev/inkthrum/tests/WidgetInitTests.java": "9115483b2e7f877b9711b0159a409f22071e1d85a9a6fb6fc4fdc3aa60b95a7d",
+    "android/tests/dev/inkthrum/tests/FeatureTests.java": "f96cbedb334a4c2e4b17e5ebe9cf08fa1f9e4129a61de8e5c04d240836334838",
+    "android/tests/dev/inkthrum/tests/WidgetTests.java": "0e8bed5812b5a380ee4cd2b869c44b689035cf1f5f7bcc48d8732da807724295",
+    "android/tests/dev/inkthrum/tests/WidgetConfig.java": "5453260b5c0f452897a27a5d1d56e784f015823b582adedd91bb5979822e9be6",
+    "android/tests/dev/inkthrum/tests/PreferenceTests.java": "806cffbc2e444bb4132bf638134651f66c4aa13ec76479a9a34a207aaa0fc030",
+    "android/tests/dev/inkthrum/tests/StockListActivity.java": "35dcc2b15bb28366d2f9c0b23e5817ad5c46804dd5ccc2b1437e78585f896420",
+    "android/tests/dev/inkthrum/tests/StorageTests.java": "14d58e2c522ddfefea5009e06870fdf4c6065a47ef79566a957031da303bb694",
+    "android/tests/dev/inkthrum/tests/HandwritingTests.java": "05f837e7730860d2f804c302355284d5afb1cb0d097cc51ab00357dce994329a",
+    "android/tests/dev/inkthrum/tests/TalkBackTests.java": "d769c496337b01efc8b412cbb7c9da4b4f0b4fc60e246ec9d10a4c681b91d352",
+    "android/tests/dev/inkthrum/tests/SpeechRouteProbe.java": "67ca06f1884d87902a5ea13831fbeefc82731fc39f23b6d3d5a4aec17c903902",
+    "android/tests/dev/inkthrum/tests/ProfileTests.java": "334c89542aacf525fb4d601e400d88be410c00c1284d4d922aefff7ef6a2c7ce",
+    "android/tests/dev/inkthrum/tests/SecondActivity.java": "32250650d96e1573bf7e723e3d5a1d714ae57fbeb9d263b485f6c7909e434c26",
+    "android/tests/dev/inkthrum/tests/StorageFiles.java": "e50a9defee33ea2a48eb7cd1d0c21a430341a3050b0cf78d8ee15b697d18ce40",
+    "android/tests/dev/inkthrum/tests/BreadthTests.java": "3131ed277aae9beafdcda8935897efa41db1e723b7b3adb436f02e44a6ecec84",
+    "android/tests/dev/inkthrum/tests/CalendarTests.java": "52b6c6a73d1f7359a1a92ffb3c7c58cff3b4f8eb8ae80587a15c2d090e1cf8d8",
+    "android/tests/dev/inkthrum/tests/CatalogTests.java": "626cf5e24a6a39ae9874692a63b9bd7071bb168cdbcfcadd3c1f81a7fb3c85b2",
+    "android/tests/dev/inkthrum/tests/AppearanceTests.java": "7bd482e5e8db9125b67e568e97b20d204d55d8a8e9aa22cb5abc04f9f027222b",
+    "android/tests/dev/inkthrum/tests/WidgetFixture.java": "a684d48f5ae821afc122e14cd315075a8912d3bf2d2488741b1f92850aa3bd87",
+    "android/tests/AndroidManifest.xml": "2786e14dad62450c882f8ee69e3a05603f7213c4ea7030c1700f1955b24484c1",
+    "scripts/android-storage-ui.py": "54a73bae9c8dbc06d427c9640a31f3a0d4e2484967114a2f4b191ffce2e2e50f"
+  },
+  "checks": [
+    {
+      "case": "Q06 favorite is set through native UI",
+      "passed": true
+    },
+    {
+      "case": "Q06 a confirmed launch is learned",
+      "passed": true
+    },
+    {
+      "case": "Q06 preferences persist before interruption",
+      "passed": true
+    },
+    {
+      "case": "Q06 restore restores favorite and confirmed learning",
+      "passed": true
+    },
+    {
+      "case": "Q06 restore keeps app search usable",
+      "passed": true
+    },
+    {
+      "case": "Q06 interrupted temporary file leaves committed state byte-identical",
+      "passed": true
+    },
+    {
+      "case": "Q06 write_failure restores favorite and confirmed learning",
+      "passed": true
+    },
+    {
+      "case": "Q06 write_failure keeps app search usable",
+      "passed": true
+    },
+    {
+      "case": "Q06 failed replacement reports unchanged choices",
+      "passed": true
+    },
+    {
+      "case": "Q06 failed replacement preserves the committed bytes",
+      "passed": true
+    },
+    {
+      "case": "Q06 corrupt state gives a visible preservation notice",
+      "passed": true
+    },
+    {
+      "case": "Q06 corrupt state still permits a real app launch",
+      "passed": true
+    },
+    {
+      "case": "Q06 corrupt original bytes are never overwritten",
+      "passed": true
+    },
+    {
+      "case": "Q06 future state gives a visible preservation notice",
+      "passed": true
+    },
+    {
+      "case": "Q06 future state still permits a real app launch",
+      "passed": true
+    },
+    {
+      "case": "Q06 future-schema original bytes are never overwritten",
+      "passed": true
+    },
+    {
+      "case": "Q06 legacy restores favorite and confirmed learning",
+      "passed": true
+    },
+    {
+      "case": "Q06 legacy keeps app search usable",
+      "passed": true
+    },
+    {
+      "case": "Q06 missing newer fields load with safe defaults",
+      "passed": true
+    },
+    {
+      "case": "Q06 migrated state accepts a new confirmed preference",
+      "passed": true
+    },
+    {
+      "case": "Q06 upgraded snapshot retains favorites and learning with new defaults",
+      "passed": true
+    },
+    {
+      "case": "Q06 committed preference file remains private mode 600",
+      "passed": true
+    },
+    {
+      "case": "Q06 upgrade_restart restores favorite and confirmed learning",
+      "passed": true
+    },
+    {
+      "case": "Q06 upgrade_restart keeps app search usable",
+      "passed": true
+    }
+  ],
+  "limitations": "API30 phone emulator only. Interrupted-write recovery is represented by a partial temporary file beside the committed snapshot; a temporary-path directory forces a real failed replacement. Corrupt and future state bytes are preserved. Legacy version-one field shape is upgraded through serde defaults and a real preference save. No power-loss, disk-hardware or real-phone claim.",
+  "checks_passed": true,
+  "cleanup_errors": [],
+  "cleanup_verified": true,
+  "original_result_sha256": "6f669205974fda2c2cc82c38f338f92064d272a6cfdf8c1f08c126f337bb2c5d",
+  "image": {
+    "api": "30",
+    "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+    "package": "system-images;android-30;default;x86_64",
+    "image_revision": 10,
+    "cpus": 2,
+    "ram_mib": 2048,
+    "renderer": "SwiftShader OpenGL; Vulkan disabled",
+    "source": "https://dl.google.com/android/repository/sys-img/android/sys-img2-1.xml"
+  }
+}
