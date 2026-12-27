@@ -1,0 +1,1858 @@
+{
+  "scroll": {
+    "apk_sha256": "9e1bc7e7f731e6c312b0a749da5b6c4760e0a4399af912a3dd1de5342483a1cc",
+    "tests_sha256": "83d6093a6c589cbf773873d52f82b15651532ed03d69b6e47985fe61c300fc6a",
+    "raw_method_trace_sha256": "c6ba810edff6e3354b1e61a364718be5578f45d28afa8f7a95e068fc1f54a579",
+    "analysis": {
+      "version": 3,
+      "record_size": 14,
+      "options": {
+        "data-file-overflow": "false",
+        "clock": "dual",
+        "elapsed-time-usec": "20410118",
+        "num-method-calls": "1819",
+        "clock-call-overhead-nsec": "397",
+        "vm": "art",
+        "pid": "11962"
+      },
+      "records": 1819,
+      "stack_mismatches": 0,
+      "threads": {
+        "11962": "main",
+        "11970": "Signal Catcher",
+        "11972": "ADB-JDWP Connection Control Thread",
+        "11971": "perfetto_hprof_listener",
+        "11973": "Jit thread pool worker thread 0",
+        "11974": "HeapTaskDaemon",
+        "11975": "ReferenceQueueDaemon",
+        "11976": "FinalizerDaemon",
+        "11977": "FinalizerWatchdogDaemon",
+        "11978": "Binder:11962_1",
+        "11980": "Profile Saver",
+        "11979": "Binder:11962_2",
+        "11981": "RenderThread",
+        "12003": "Binder:11962_3"
+      },
+      "scope": "1ms method sampling; inclusive times overlap and sampled entries are not exact allocation or call counts. Separate diagnostic run, not frame-gate timing.",
+      "top_main": [
+        {
+          "thread": "main",
+          "method": "android.os.MessageQueue.nativePollOnce (JI)V",
+          "inclusive_sampled_wall_ms": 17431.731000000003,
+          "inclusive_sampled_thread_cpu_ms": 48.554,
+          "sampled_entries": 24
+        },
+        {
+          "thread": "main",
+          "method": "android.os.MessageQueue.next ()Landroid/os/Message;",
+          "inclusive_sampled_wall_ms": 17431.731000000003,
+          "inclusive_sampled_thread_cpu_ms": 48.554,
+          "sampled_entries": 24
+        },
+        {
+          "thread": "main",
+          "method": "android.os.Handler.dispatchMessage (Landroid/os/Message;)V",
+          "inclusive_sampled_wall_ms": 2960.079,
+          "inclusive_sampled_thread_cpu_ms": 61.431,
+          "sampled_entries": 24
+        },
+        {
+          "thread": "main",
+          "method": "android.os.Handler.handleCallback (Landroid/os/Message;)V",
+          "inclusive_sampled_wall_ms": 2958.386,
+          "inclusive_sampled_thread_cpu_ms": 60.872,
+          "sampled_entries": 22
+        },
+        {
+          "thread": "main",
+          "method": "android.view.Choreographer.doCallbacks (IJ)V",
+          "inclusive_sampled_wall_ms": 2697.9559999999997,
+          "inclusive_sampled_thread_cpu_ms": 59.47,
+          "sampled_entries": 15
+        },
+        {
+          "thread": "main",
+          "method": "android.view.Choreographer.doFrame (JI)V",
+          "inclusive_sampled_wall_ms": 2697.9559999999997,
+          "inclusive_sampled_thread_cpu_ms": 59.47,
+          "sampled_entries": 15
+        },
+        {
+          "thread": "main",
+          "method": "android.view.Choreographer$FrameDisplayEventReceiver.run ()V",
+          "inclusive_sampled_wall_ms": 2697.9559999999997,
+          "inclusive_sampled_thread_cpu_ms": 59.47,
+          "sampled_entries": 15
+        },
+        {
+          "thread": "main",
+          "method": "android.view.Choreographer$CallbackRecord.run (J)V",
+          "inclusive_sampled_wall_ms": 2692.4019999999996,
+          "inclusive_sampled_thread_cpu_ms": 54.688,
+          "sampled_entries": 16
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.performTraversals ()V",
+          "inclusive_sampled_wall_ms": 2573.892,
+          "inclusive_sampled_thread_cpu_ms": 22.986,
+          "sampled_entries": 16
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.doTraversal ()V",
+          "inclusive_sampled_wall_ms": 2573.892,
+          "inclusive_sampled_thread_cpu_ms": 22.986,
+          "sampled_entries": 16
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$TraversalRunnable.run ()V",
+          "inclusive_sampled_wall_ms": 2573.892,
+          "inclusive_sampled_thread_cpu_ms": 22.986,
+          "sampled_entries": 16
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.draw (Z)Z",
+          "inclusive_sampled_wall_ms": 2572.7039999999997,
+          "inclusive_sampled_thread_cpu_ms": 22.759,
+          "sampled_entries": 15
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.performDraw ()V",
+          "inclusive_sampled_wall_ms": 2572.7039999999997,
+          "inclusive_sampled_thread_cpu_ms": 22.759,
+          "sampled_entries": 15
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ThreadedRenderer.draw (Landroid/view/View;Landroid/view/View$AttachInfo;Landroid/view/ThreadedRenderer$DrawCallbacks;)V",
+          "inclusive_sampled_wall_ms": 2571.352,
+          "inclusive_sampled_thread_cpu_ms": 21.492,
+          "sampled_entries": 16
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.HardwareRenderer.nSyncAndDrawFrame (J[JI)I",
+          "inclusive_sampled_wall_ms": 2546.5319999999997,
+          "inclusive_sampled_thread_cpu_ms": 21.01,
+          "sampled_entries": 17
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.HardwareRenderer.syncAndDrawFrame (Landroid/graphics/FrameInfo;)I",
+          "inclusive_sampled_wall_ms": 2546.5319999999997,
+          "inclusive_sampled_thread_cpu_ms": 21.01,
+          "sampled_entries": 17
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewGroup.dispatchTouchEvent (Landroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 844.8029999999999,
+          "inclusive_sampled_thread_cpu_ms": 251.48500000000024,
+          "sampled_entries": 33
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewGroup.dispatchTransformedTouchEvent (Landroid/view/MotionEvent;ZLandroid/view/View;I)Z",
+          "inclusive_sampled_wall_ms": 842.7839999999999,
+          "inclusive_sampled_thread_cpu_ms": 251.32800000000023,
+          "sampled_entries": 32
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$InputStage.deliver (Landroid/view/ViewRootImpl$QueuedInputEvent;)V",
+          "inclusive_sampled_wall_ms": 374.7489999999999,
+          "inclusive_sampled_thread_cpu_ms": 95.863,
+          "sampled_entries": 19
+        },
+        {
+          "thread": "main",
+          "method": "android.os.BinderProxy.transactNative (ILandroid/os/Parcel;Landroid/os/Parcel;I)Z",
+          "inclusive_sampled_wall_ms": 337.14,
+          "inclusive_sampled_thread_cpu_ms": 9.854,
+          "sampled_entries": 10
+        },
+        {
+          "thread": "main",
+          "method": "android.os.BinderProxy.transact (ILandroid/os/Parcel;Landroid/os/Parcel;I)Z",
+          "inclusive_sampled_wall_ms": 337.14,
+          "inclusive_sampled_thread_cpu_ms": 9.854,
+          "sampled_entries": 10
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$InputStage.onDeliverToNext (Landroid/view/ViewRootImpl$QueuedInputEvent;)V",
+          "inclusive_sampled_wall_ms": 267.382,
+          "inclusive_sampled_thread_cpu_ms": 64.28999999999999,
+          "sampled_entries": 14
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$InputStage.forward (Landroid/view/ViewRootImpl$QueuedInputEvent;)V",
+          "inclusive_sampled_wall_ms": 267.382,
+          "inclusive_sampled_thread_cpu_ms": 64.28999999999999,
+          "sampled_entries": 14
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$AccessibilityInteractionConnectionManager.onAccessibilityStateChanged (Z)V",
+          "inclusive_sampled_wall_ms": 260.43,
+          "inclusive_sampled_thread_cpu_ms": 1.402,
+          "sampled_entries": 7
+        },
+        {
+          "thread": "main",
+          "method": "android.view.accessibility.AccessibilityManager.lambda$notifyAccessibilityStateChanged$0 (Landroid/view/accessibility/AccessibilityManager$AccessibilityStateChangeListener;Z)V",
+          "inclusive_sampled_wall_ms": 260.43,
+          "inclusive_sampled_thread_cpu_ms": 1.402,
+          "sampled_entries": 7
+        },
+        {
+          "thread": "main",
+          "method": "android.view.accessibility.-$$Lambda$AccessibilityManager$yzw5NYY7_MfAQ9gLy3mVllchaXo.run ()V",
+          "inclusive_sampled_wall_ms": 260.43,
+          "inclusive_sampled_thread_cpu_ms": 1.402,
+          "sampled_entries": 7
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$InputStage.apply (Landroid/view/ViewRootImpl$QueuedInputEvent;I)V",
+          "inclusive_sampled_wall_ms": 254.22000000000003,
+          "inclusive_sampled_thread_cpu_ms": 64.00399999999999,
+          "sampled_entries": 13
+        },
+        {
+          "thread": "main",
+          "method": "android.view.View.updateDisplayListIfDirty ()Landroid/graphics/RenderNode;",
+          "inclusive_sampled_wall_ms": 213.55899999999997,
+          "inclusive_sampled_thread_cpu_ms": 4.1320000000000014,
+          "sampled_entries": 34
+        },
+        {
+          "thread": "main",
+          "method": "android.view.accessibility.IAccessibilityManager$Stub$Proxy.removeAccessibilityInteractionConnection (Landroid/view/IWindow;)V",
+          "inclusive_sampled_wall_ms": 204.309,
+          "inclusive_sampled_thread_cpu_ms": 0.218,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.view.accessibility.AccessibilityManager.removeAccessibilityInteractionConnection (Landroid/view/IWindow;)V",
+          "inclusive_sampled_wall_ms": 204.309,
+          "inclusive_sampled_thread_cpu_ms": 0.218,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$AccessibilityInteractionConnectionManager.ensureNoConnection ()V",
+          "inclusive_sampled_wall_ms": 204.309,
+          "inclusive_sampled_thread_cpu_ms": 0.218,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewGroup.recreateChildDisplayList (Landroid/view/View;)V",
+          "inclusive_sampled_wall_ms": 165.05499999999995,
+          "inclusive_sampled_thread_cpu_ms": 3.206,
+          "sampled_entries": 27
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewGroup.dispatchGetDisplayList ()V",
+          "inclusive_sampled_wall_ms": 165.05499999999995,
+          "inclusive_sampled_thread_cpu_ms": 3.206,
+          "sampled_entries": 27
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$AsyncInputStage.forward (Landroid/view/ViewRootImpl$QueuedInputEvent;)V",
+          "inclusive_sampled_wall_ms": 120.52900000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.859000000000005,
+          "sampled_entries": 6
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$AsyncInputStage.apply (Landroid/view/ViewRootImpl$QueuedInputEvent;I)V",
+          "inclusive_sampled_wall_ms": 120.52900000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.859000000000005,
+          "sampled_entries": 6
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.deliverInputEvent (Landroid/view/ViewRootImpl$QueuedInputEvent;)V",
+          "inclusive_sampled_wall_ms": 120.52900000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.859000000000005,
+          "sampled_entries": 6
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.doProcessInputEvents ()V",
+          "inclusive_sampled_wall_ms": 120.52900000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.859000000000005,
+          "sampled_entries": 6
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.enqueueInputEvent (Landroid/view/InputEvent;Landroid/view/InputEventReceiver;IZ)V",
+          "inclusive_sampled_wall_ms": 120.52900000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.859000000000005,
+          "sampled_entries": 6
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$WindowInputEventReceiver.onInputEvent (Landroid/view/InputEvent;)V",
+          "inclusive_sampled_wall_ms": 120.52900000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.859000000000005,
+          "sampled_entries": 6
+        },
+        {
+          "thread": "main",
+          "method": "android.view.InputEventReceiver.dispatchInputEvent (ILandroid/view/InputEvent;)V",
+          "inclusive_sampled_wall_ms": 120.52900000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.859000000000005,
+          "sampled_entries": 6
+        },
+        {
+          "thread": "main",
+          "method": "android.view.InputEventReceiver.nativeConsumeBatchedInputEvents (JJ)Z",
+          "inclusive_sampled_wall_ms": 118.51,
+          "inclusive_sampled_thread_cpu_ms": 31.702000000000005,
+          "sampled_entries": 5
+        },
+        {
+          "thread": "main",
+          "method": "android.view.InputEventReceiver.consumeBatchedInputEvents (J)Z",
+          "inclusive_sampled_wall_ms": 118.51,
+          "inclusive_sampled_thread_cpu_ms": 31.702000000000005,
+          "sampled_entries": 5
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.doConsumeBatchedInput (J)Z",
+          "inclusive_sampled_wall_ms": 118.51,
+          "inclusive_sampled_thread_cpu_ms": 31.702000000000005,
+          "sampled_entries": 5
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$ConsumeBatchedInputRunnable.run ()V",
+          "inclusive_sampled_wall_ms": 118.51,
+          "inclusive_sampled_thread_cpu_ms": 31.702000000000005,
+          "sampled_entries": 5
+        },
+        {
+          "thread": "main",
+          "method": "com.android.internal.policy.DecorView.superDispatchTouchEvent (Landroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 107.36700000000002,
+          "inclusive_sampled_thread_cpu_ms": 31.573000000000004,
+          "sampled_entries": 5
+        },
+        {
+          "thread": "main",
+          "method": "com.android.internal.policy.PhoneWindow.superDispatchTouchEvent (Landroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 107.36700000000002,
+          "inclusive_sampled_thread_cpu_ms": 31.573000000000004,
+          "sampled_entries": 5
+        },
+        {
+          "thread": "main",
+          "method": "android.app.Activity.dispatchTouchEvent (Landroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 107.36700000000002,
+          "inclusive_sampled_thread_cpu_ms": 31.573000000000004,
+          "sampled_entries": 5
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.dispatchTouchEvent (Landroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 107.36700000000002,
+          "inclusive_sampled_thread_cpu_ms": 31.573000000000004,
+          "sampled_entries": 5
+        },
+        {
+          "thread": "main",
+          "method": "com.android.internal.policy.DecorView.dispatchTouchEvent (Landroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 107.36700000000002,
+          "inclusive_sampled_thread_cpu_ms": 31.573000000000004,
+          "sampled_entries": 5
+        },
+        {
+          "thread": "main",
+          "method": "android.view.View.dispatchPointerEvent (Landroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 107.36700000000002,
+          "inclusive_sampled_thread_cpu_ms": 31.573000000000004,
+          "sampled_entries": 5
+        }
+      ],
+      "rendering": [
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.performTraversals ()V",
+          "inclusive_sampled_wall_ms": 2573.892,
+          "inclusive_sampled_thread_cpu_ms": 22.986,
+          "sampled_entries": 16
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.draw (Z)Z",
+          "inclusive_sampled_wall_ms": 2572.7039999999997,
+          "inclusive_sampled_thread_cpu_ms": 22.759,
+          "sampled_entries": 15
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.performDraw ()V",
+          "inclusive_sampled_wall_ms": 2572.7039999999997,
+          "inclusive_sampled_thread_cpu_ms": 22.759,
+          "sampled_entries": 15
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ThreadedRenderer.draw (Landroid/view/View;Landroid/view/View$AttachInfo;Landroid/view/ThreadedRenderer$DrawCallbacks;)V",
+          "inclusive_sampled_wall_ms": 2571.352,
+          "inclusive_sampled_thread_cpu_ms": 21.492,
+          "sampled_entries": 16
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.HardwareRenderer.nSyncAndDrawFrame (J[JI)I",
+          "inclusive_sampled_wall_ms": 2546.5319999999997,
+          "inclusive_sampled_thread_cpu_ms": 21.01,
+          "sampled_entries": 17
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.HardwareRenderer.syncAndDrawFrame (Landroid/graphics/FrameInfo;)I",
+          "inclusive_sampled_wall_ms": 2546.5319999999997,
+          "inclusive_sampled_thread_cpu_ms": 21.01,
+          "sampled_entries": 17
+        },
+        {
+          "thread": "main",
+          "method": "android.os.BinderProxy.transactNative (ILandroid/os/Parcel;Landroid/os/Parcel;I)Z",
+          "inclusive_sampled_wall_ms": 337.14,
+          "inclusive_sampled_thread_cpu_ms": 9.854,
+          "sampled_entries": 10
+        },
+        {
+          "thread": "main",
+          "method": "android.os.BinderProxy.transact (ILandroid/os/Parcel;Landroid/os/Parcel;I)Z",
+          "inclusive_sampled_wall_ms": 337.14,
+          "inclusive_sampled_thread_cpu_ms": 9.854,
+          "sampled_entries": 10
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.dispatchTouchEvent (Landroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 107.36700000000002,
+          "inclusive_sampled_thread_cpu_ms": 31.573000000000004,
+          "sampled_entries": 5
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity$7.getView (ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;",
+          "inclusive_sampled_wall_ms": 105.34800000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.416000000000004,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.AbsListView.obtainView (I[Z)Landroid/view/View;",
+          "inclusive_sampled_wall_ms": 105.34800000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.416000000000004,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.ListView.makeAndAddView (IIZIZ)Landroid/view/View;",
+          "inclusive_sampled_wall_ms": 105.34800000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.416000000000004,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.ListView.fillGap (Z)V",
+          "inclusive_sampled_wall_ms": 105.34800000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.416000000000004,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.AbsListView.trackMotionScroll (II)Z",
+          "inclusive_sampled_wall_ms": 105.34800000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.416000000000004,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.ListView.trackMotionScroll (II)Z",
+          "inclusive_sampled_wall_ms": 105.34800000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.416000000000004,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.AbsListView.scrollIfNeeded (IILandroid/view/MotionEvent;)V",
+          "inclusive_sampled_wall_ms": 105.34800000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.416000000000004,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.AbsListView.onTouchMove (Landroid/view/MotionEvent;Landroid/view/MotionEvent;)V",
+          "inclusive_sampled_wall_ms": 105.34800000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.416000000000004,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.AbsListView.onTouchEvent (Landroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 105.34800000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.416000000000004,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity$InkSurface.dispatchTouchEvent (Landroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 105.34800000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.416000000000004,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.ListView.fillDown (II)Landroid/view/View;",
+          "inclusive_sampled_wall_ms": 100.98700000000001,
+          "inclusive_sampled_thread_cpu_ms": 31.005000000000003,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.os.IUserManager$Stub$Proxy.getUserSerialNumber (I)I",
+          "inclusive_sampled_wall_ms": 80.569,
+          "inclusive_sampled_thread_cpu_ms": 8.505999999999998,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.os.UserManager.getUserSerialNumber (I)I",
+          "inclusive_sampled_wall_ms": 80.569,
+          "inclusive_sampled_thread_cpu_ms": 8.505999999999998,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.os.UserManager.getSerialNumberForUser (Landroid/os/UserHandle;)J",
+          "inclusive_sampled_wall_ms": 80.569,
+          "inclusive_sampled_thread_cpu_ms": 8.505999999999998,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.view.View.draw (Landroid/graphics/Canvas;)V",
+          "inclusive_sampled_wall_ms": 29.998,
+          "inclusive_sampled_thread_cpu_ms": 0.5519999999999999,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.AbsListView.draw (Landroid/graphics/Canvas;)V",
+          "inclusive_sampled_wall_ms": 24.819999999999997,
+          "inclusive_sampled_thread_cpu_ms": 0.48199999999999993,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ThreadedRenderer.updateRootDisplayList (Landroid/view/View;Landroid/view/ThreadedRenderer$DrawCallbacks;)V",
+          "inclusive_sampled_wall_ms": 24.819999999999997,
+          "inclusive_sampled_thread_cpu_ms": 0.48199999999999993,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.view.View.draw (Landroid/graphics/Canvas;Landroid/view/ViewGroup;J)Z",
+          "inclusive_sampled_wall_ms": 23.683999999999997,
+          "inclusive_sampled_thread_cpu_ms": 0.44399999999999995,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewGroup.drawChild (Landroid/graphics/Canvas;Landroid/view/View;J)Z",
+          "inclusive_sampled_wall_ms": 23.683999999999997,
+          "inclusive_sampled_thread_cpu_ms": 0.44399999999999995,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewGroup.dispatchDraw (Landroid/graphics/Canvas;)V",
+          "inclusive_sampled_wall_ms": 23.683999999999997,
+          "inclusive_sampled_thread_cpu_ms": 0.44399999999999995,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.AbsListView.startScrollIfNeeded (IILandroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 21.286,
+          "inclusive_sampled_thread_cpu_ms": 20.321,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.Drawable.setBounds (Landroid/graphics/Rect;)V",
+          "inclusive_sampled_wall_ms": 17.332,
+          "inclusive_sampled_thread_cpu_ms": 16.789,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.AdaptiveIconDrawable.updateLayerBoundsInternal (Landroid/graphics/Rect;)V",
+          "inclusive_sampled_wall_ms": 17.332,
+          "inclusive_sampled_thread_cpu_ms": 16.789,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.AdaptiveIconDrawable.updateLayerBounds (Landroid/graphics/Rect;)V",
+          "inclusive_sampled_wall_ms": 17.332,
+          "inclusive_sampled_thread_cpu_ms": 16.789,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.AdaptiveIconDrawable.onBoundsChange (Landroid/graphics/Rect;)V",
+          "inclusive_sampled_wall_ms": 17.332,
+          "inclusive_sampled_thread_cpu_ms": 16.789,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.Drawable.setBounds (IIII)V",
+          "inclusive_sampled_wall_ms": 17.332,
+          "inclusive_sampled_thread_cpu_ms": 16.789,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.BaseCanvas.nDrawBitmap (JJFFFFFFFFJII)V",
+          "inclusive_sampled_wall_ms": 14.998999999999999,
+          "inclusive_sampled_thread_cpu_ms": 0.27599999999999997,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.BaseCanvas.drawBitmap (Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Paint;)V",
+          "inclusive_sampled_wall_ms": 14.998999999999999,
+          "inclusive_sampled_thread_cpu_ms": 0.27599999999999997,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.Canvas.drawBitmap (Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Paint;)V",
+          "inclusive_sampled_wall_ms": 14.998999999999999,
+          "inclusive_sampled_thread_cpu_ms": 0.27599999999999997,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.BitmapDrawable.draw (Landroid/graphics/Canvas;)V",
+          "inclusive_sampled_wall_ms": 14.998999999999999,
+          "inclusive_sampled_thread_cpu_ms": 0.27599999999999997,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.AdaptiveIconDrawable.draw (Landroid/graphics/Canvas;)V",
+          "inclusive_sampled_wall_ms": 14.998999999999999,
+          "inclusive_sampled_thread_cpu_ms": 0.27599999999999997,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.TextView.onDraw (Landroid/graphics/Canvas;)V",
+          "inclusive_sampled_wall_ms": 14.998999999999999,
+          "inclusive_sampled_thread_cpu_ms": 0.27599999999999997,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.ListView.drawChild (Landroid/graphics/Canvas;Landroid/view/View;J)Z",
+          "inclusive_sampled_wall_ms": 14.998999999999999,
+          "inclusive_sampled_thread_cpu_ms": 0.27599999999999997,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.AbsListView.dispatchDraw (Landroid/graphics/Canvas;)V",
+          "inclusive_sampled_wall_ms": 14.998999999999999,
+          "inclusive_sampled_thread_cpu_ms": 0.27599999999999997,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.ListView.dispatchDraw (Landroid/graphics/Canvas;)V",
+          "inclusive_sampled_wall_ms": 14.998999999999999,
+          "inclusive_sampled_thread_cpu_ms": 0.27599999999999997,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.AbsListView.invalidateTopGlow ()V",
+          "inclusive_sampled_wall_ms": 9.821,
+          "inclusive_sampled_thread_cpu_ms": 0.20600000000000002,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.EdgeEffect.getMaxHeight ()I",
+          "inclusive_sampled_wall_ms": 8.685,
+          "inclusive_sampled_thread_cpu_ms": 0.168,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity$InkSurface.dispatchDraw (Landroid/graphics/Canvas;)V",
+          "inclusive_sampled_wall_ms": 8.685,
+          "inclusive_sampled_thread_cpu_ms": 0.168,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.ListView.fillUp (II)Landroid/view/View;",
+          "inclusive_sampled_wall_ms": 4.361,
+          "inclusive_sampled_thread_cpu_ms": 0.411,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.content.pm.LauncherActivityInfo.getIcon (I)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 3.474,
+          "inclusive_sampled_thread_cpu_ms": 3.101,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.content.pm.LauncherActivityInfo.getBadgedIcon (I)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 3.474,
+          "inclusive_sampled_thread_cpu_ms": 3.101,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.TextView.setText (Ljava/lang/CharSequence;)V",
+          "inclusive_sampled_wall_ms": 2.798,
+          "inclusive_sampled_thread_cpu_ms": 2.474,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.text (Ljava/lang/String;I)Landroid/widget/TextView;",
+          "inclusive_sampled_wall_ms": 2.798,
+          "inclusive_sampled_thread_cpu_ms": 2.474,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.content.res.Resources.getDrawableForDensity (IILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 2.309,
+          "inclusive_sampled_thread_cpu_ms": 2.0460000000000003,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.content.res.Resources.getDrawableForDensity (II)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 2.309,
+          "inclusive_sampled_thread_cpu_ms": 2.0460000000000003,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.content.res.ResourcesImpl.loadDrawableForCookie (Landroid/content/res/Resources;Landroid/util/TypedValue;II)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 2.306,
+          "inclusive_sampled_thread_cpu_ms": 1.976,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.content.res.ResourcesImpl.loadDrawable (Landroid/content/res/Resources;Landroid/util/TypedValue;IILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 2.306,
+          "inclusive_sampled_thread_cpu_ms": 1.976,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.content.res.Resources.loadDrawable (Landroid/util/TypedValue;IILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 2.306,
+          "inclusive_sampled_thread_cpu_ms": 1.976,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.AbsListView.onInitializeAccessibilityNodeInfoInternal (Landroid/view/accessibility/AccessibilityNodeInfo;)V",
+          "inclusive_sampled_wall_ms": 1.693,
+          "inclusive_sampled_thread_cpu_ms": 0.559,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.ListView.onInitializeAccessibilityNodeInfoInternal (Landroid/view/accessibility/AccessibilityNodeInfo;)V",
+          "inclusive_sampled_wall_ms": 1.693,
+          "inclusive_sampled_thread_cpu_ms": 0.559,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.TextView.setCompoundDrawablePadding (I)V",
+          "inclusive_sampled_wall_ms": 1.175,
+          "inclusive_sampled_thread_cpu_ms": 0.546,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.ImageDecoder.nDecodeBitmap (JLandroid/graphics/ImageDecoder;ZIILandroid/graphics/Rect;ZIZZZJZ)Landroid/graphics/Bitmap;",
+          "inclusive_sampled_wall_ms": 1.153,
+          "inclusive_sampled_thread_cpu_ms": 0.988,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.ImageDecoder.decodeBitmapInternal ()Landroid/graphics/Bitmap;",
+          "inclusive_sampled_wall_ms": 1.153,
+          "inclusive_sampled_thread_cpu_ms": 0.988,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.ImageDecoder.decodeDrawableImpl (Landroid/graphics/ImageDecoder$Source;Landroid/graphics/ImageDecoder$OnHeaderDecodedListener;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 1.153,
+          "inclusive_sampled_thread_cpu_ms": 0.988,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.ImageDecoder.decodeDrawable (Landroid/graphics/ImageDecoder$Source;Landroid/graphics/ImageDecoder$OnHeaderDecodedListener;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 1.153,
+          "inclusive_sampled_thread_cpu_ms": 0.988,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.content.res.ResourcesImpl.decodeImageDrawable (Landroid/content/res/AssetManager$AssetInputStream;Landroid/content/res/Resources;Landroid/util/TypedValue;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 1.153,
+          "inclusive_sampled_thread_cpu_ms": 0.988,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.content.res.TypedArray.getDrawableForDensity (II)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 1.153,
+          "inclusive_sampled_thread_cpu_ms": 0.988,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.AdaptiveIconDrawable.updateLayerFromTypedArray (Landroid/graphics/drawable/AdaptiveIconDrawable$ChildDrawable;Landroid/content/res/TypedArray;)V",
+          "inclusive_sampled_wall_ms": 1.153,
+          "inclusive_sampled_thread_cpu_ms": 0.988,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.AdaptiveIconDrawable.inflateLayers (Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)V",
+          "inclusive_sampled_wall_ms": 1.153,
+          "inclusive_sampled_thread_cpu_ms": 0.988,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.AdaptiveIconDrawable.inflate (Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)V",
+          "inclusive_sampled_wall_ms": 1.153,
+          "inclusive_sampled_thread_cpu_ms": 0.988,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.DrawableInflater.inflateFromXmlForDensity (Ljava/lang/String;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;ILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 1.153,
+          "inclusive_sampled_thread_cpu_ms": 0.988,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.Drawable.createFromXmlInnerForDensity (Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;ILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 1.153,
+          "inclusive_sampled_thread_cpu_ms": 0.988,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.Drawable.createFromXmlForDensity (Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;ILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 1.153,
+          "inclusive_sampled_thread_cpu_ms": 0.988,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.content.res.ResourcesImpl.loadXmlDrawable (Landroid/content/res/Resources;Landroid/util/TypedValue;IILjava/lang/String;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 1.153,
+          "inclusive_sampled_thread_cpu_ms": 0.988,
+          "sampled_entries": 1
+        }
+      ]
+    }
+  },
+  "draw": {
+    "apk_sha256": "9e1bc7e7f731e6c312b0a749da5b6c4760e0a4399af912a3dd1de5342483a1cc",
+    "tests_sha256": "83d6093a6c589cbf773873d52f82b15651532ed03d69b6e47985fe61c300fc6a",
+    "raw_method_trace_sha256": "476a6e6fca1e292294ee79c7d173d3802817443a861670538228f4159b80d421",
+    "analysis": {
+      "version": 3,
+      "record_size": 14,
+      "options": {
+        "data-file-overflow": "false",
+        "clock": "dual",
+        "elapsed-time-usec": "35811834",
+        "num-method-calls": "4379",
+        "clock-call-overhead-nsec": "1028",
+        "vm": "art",
+        "pid": "12334"
+      },
+      "records": 4379,
+      "stack_mismatches": 0,
+      "threads": {
+        "12334": "main",
+        "12342": "Signal Catcher",
+        "12343": "perfetto_hprof_listener",
+        "12350": "Binder:12334_1",
+        "12349": "FinalizerWatchdogDaemon",
+        "12348": "FinalizerDaemon",
+        "12347": "ReferenceQueueDaemon",
+        "12351": "Binder:12334_2",
+        "12346": "HeapTaskDaemon",
+        "12345": "Jit thread pool worker thread 0",
+        "12344": "ADB-JDWP Connection Control Thread",
+        "12352": "Binder:12334_3",
+        "12353": "Binder:12334_4",
+        "12354": "Profile Saver",
+        "12355": "RenderThread",
+        "12549": "hwuiTask0",
+        "12550": "hwuiTask1"
+      },
+      "scope": "1ms method sampling; inclusive times overlap and sampled entries are not exact allocation or call counts. Separate diagnostic run, not frame-gate timing.",
+      "top_main": [
+        {
+          "thread": "main",
+          "method": "android.os.MessageQueue.nativePollOnce (JI)V",
+          "inclusive_sampled_wall_ms": 27858.094999999987,
+          "inclusive_sampled_thread_cpu_ms": 235.0949999999999,
+          "sampled_entries": 83
+        },
+        {
+          "thread": "main",
+          "method": "android.os.MessageQueue.next ()Landroid/os/Message;",
+          "inclusive_sampled_wall_ms": 27858.094999999987,
+          "inclusive_sampled_thread_cpu_ms": 235.0949999999999,
+          "sampled_entries": 83
+        },
+        {
+          "thread": "main",
+          "method": "android.os.Handler.dispatchMessage (Landroid/os/Message;)V",
+          "inclusive_sampled_wall_ms": 7006.1709999999985,
+          "inclusive_sampled_thread_cpu_ms": 315.97300000000007,
+          "sampled_entries": 83
+        },
+        {
+          "thread": "main",
+          "method": "android.os.Handler.handleCallback (Landroid/os/Message;)V",
+          "inclusive_sampled_wall_ms": 6991.9969999999985,
+          "inclusive_sampled_thread_cpu_ms": 313.713,
+          "sampled_entries": 82
+        },
+        {
+          "thread": "main",
+          "method": "android.view.Choreographer.doFrame (JI)V",
+          "inclusive_sampled_wall_ms": 5690.762999999998,
+          "inclusive_sampled_thread_cpu_ms": 197.62900000000005,
+          "sampled_entries": 70
+        },
+        {
+          "thread": "main",
+          "method": "android.view.Choreographer$FrameDisplayEventReceiver.run ()V",
+          "inclusive_sampled_wall_ms": 5690.762999999998,
+          "inclusive_sampled_thread_cpu_ms": 197.62900000000005,
+          "sampled_entries": 70
+        },
+        {
+          "thread": "main",
+          "method": "android.view.Choreographer.doCallbacks (IJ)V",
+          "inclusive_sampled_wall_ms": 5675.5909999999985,
+          "inclusive_sampled_thread_cpu_ms": 197.08300000000006,
+          "sampled_entries": 70
+        },
+        {
+          "thread": "main",
+          "method": "android.view.Choreographer$CallbackRecord.run (J)V",
+          "inclusive_sampled_wall_ms": 5625.1979999999985,
+          "inclusive_sampled_thread_cpu_ms": 196.73400000000004,
+          "sampled_entries": 71
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$TraversalRunnable.run ()V",
+          "inclusive_sampled_wall_ms": 5369.556999999999,
+          "inclusive_sampled_thread_cpu_ms": 187.03900000000002,
+          "sampled_entries": 68
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.performTraversals ()V",
+          "inclusive_sampled_wall_ms": 5367.578999999999,
+          "inclusive_sampled_thread_cpu_ms": 186.93300000000002,
+          "sampled_entries": 68
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.doTraversal ()V",
+          "inclusive_sampled_wall_ms": 5367.578999999999,
+          "inclusive_sampled_thread_cpu_ms": 186.93300000000002,
+          "sampled_entries": 68
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.draw (Z)Z",
+          "inclusive_sampled_wall_ms": 5342.640999999999,
+          "inclusive_sampled_thread_cpu_ms": 165.37000000000003,
+          "sampled_entries": 68
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.performDraw ()V",
+          "inclusive_sampled_wall_ms": 5342.640999999999,
+          "inclusive_sampled_thread_cpu_ms": 165.37000000000003,
+          "sampled_entries": 68
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ThreadedRenderer.draw (Landroid/view/View;Landroid/view/View$AttachInfo;Landroid/view/ThreadedRenderer$DrawCallbacks;)V",
+          "inclusive_sampled_wall_ms": 5339.120999999999,
+          "inclusive_sampled_thread_cpu_ms": 165.26200000000003,
+          "sampled_entries": 68
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.HardwareRenderer.nSyncAndDrawFrame (J[JI)I",
+          "inclusive_sampled_wall_ms": 5332.407999999999,
+          "inclusive_sampled_thread_cpu_ms": 164.98300000000003,
+          "sampled_entries": 68
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.HardwareRenderer.syncAndDrawFrame (Landroid/graphics/FrameInfo;)I",
+          "inclusive_sampled_wall_ms": 5332.407999999999,
+          "inclusive_sampled_thread_cpu_ms": 164.98300000000003,
+          "sampled_entries": 68
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewGroup.dispatchTouchEvent (Landroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 1089.0319999999997,
+          "inclusive_sampled_thread_cpu_ms": 34.967000000000006,
+          "sampled_entries": 52
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewGroup.dispatchTransformedTouchEvent (Landroid/view/MotionEvent;ZLandroid/view/View;I)Z",
+          "inclusive_sampled_wall_ms": 1026.6039999999998,
+          "inclusive_sampled_thread_cpu_ms": 28.995,
+          "sampled_entries": 47
+        },
+        {
+          "thread": "main",
+          "method": "android.os.BinderProxy.transactNative (ILandroid/os/Parcel;Landroid/os/Parcel;I)Z",
+          "inclusive_sampled_wall_ms": 901.6850000000002,
+          "inclusive_sampled_thread_cpu_ms": 20.750999999999998,
+          "sampled_entries": 18
+        },
+        {
+          "thread": "main",
+          "method": "android.os.BinderProxy.transact (ILandroid/os/Parcel;Landroid/os/Parcel;I)Z",
+          "inclusive_sampled_wall_ms": 901.6850000000002,
+          "inclusive_sampled_thread_cpu_ms": 20.750999999999998,
+          "sampled_entries": 18
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$AccessibilityInteractionConnectionManager.onAccessibilityStateChanged (Z)V",
+          "inclusive_sampled_wall_ms": 882.9640000000002,
+          "inclusive_sampled_thread_cpu_ms": 3.5309999999999997,
+          "sampled_entries": 14
+        },
+        {
+          "thread": "main",
+          "method": "android.view.accessibility.AccessibilityManager.lambda$notifyAccessibilityStateChanged$0 (Landroid/view/accessibility/AccessibilityManager$AccessibilityStateChangeListener;Z)V",
+          "inclusive_sampled_wall_ms": 882.9640000000002,
+          "inclusive_sampled_thread_cpu_ms": 3.5309999999999997,
+          "sampled_entries": 14
+        },
+        {
+          "thread": "main",
+          "method": "android.view.accessibility.-$$Lambda$AccessibilityManager$yzw5NYY7_MfAQ9gLy3mVllchaXo.run ()V",
+          "inclusive_sampled_wall_ms": 882.9640000000002,
+          "inclusive_sampled_thread_cpu_ms": 3.5309999999999997,
+          "sampled_entries": 14
+        },
+        {
+          "thread": "main",
+          "method": "android.view.accessibility.IAccessibilityManager$Stub$Proxy.removeAccessibilityInteractionConnection (Landroid/view/IWindow;)V",
+          "inclusive_sampled_wall_ms": 718.1809999999999,
+          "inclusive_sampled_thread_cpu_ms": 0.9929999999999999,
+          "sampled_entries": 8
+        },
+        {
+          "thread": "main",
+          "method": "android.view.accessibility.AccessibilityManager.removeAccessibilityInteractionConnection (Landroid/view/IWindow;)V",
+          "inclusive_sampled_wall_ms": 718.1809999999999,
+          "inclusive_sampled_thread_cpu_ms": 0.9929999999999999,
+          "sampled_entries": 8
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$AccessibilityInteractionConnectionManager.ensureNoConnection ()V",
+          "inclusive_sampled_wall_ms": 718.1809999999999,
+          "inclusive_sampled_thread_cpu_ms": 0.9929999999999999,
+          "sampled_entries": 8
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$InputStage.deliver (Landroid/view/ViewRootImpl$QueuedInputEvent;)V",
+          "inclusive_sampled_wall_ms": 558.9169999999999,
+          "inclusive_sampled_thread_cpu_ms": 22.00999999999999,
+          "sampled_entries": 31
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.event (Ljava/lang/String;[Ljava/lang/Object;)Lorg/json/JSONObject;",
+          "inclusive_sampled_wall_ms": 401.328,
+          "inclusive_sampled_thread_cpu_ms": 102.03,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$InputStage.onDeliverToNext (Landroid/view/ViewRootImpl$QueuedInputEvent;)V",
+          "inclusive_sampled_wall_ms": 379.28200000000004,
+          "inclusive_sampled_thread_cpu_ms": 14.883999999999999,
+          "sampled_entries": 22
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$InputStage.forward (Landroid/view/ViewRootImpl$QueuedInputEvent;)V",
+          "inclusive_sampled_wall_ms": 379.28200000000004,
+          "inclusive_sampled_thread_cpu_ms": 14.883999999999999,
+          "sampled_entries": 22
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$InputStage.apply (Landroid/view/ViewRootImpl$QueuedInputEvent;I)V",
+          "inclusive_sampled_wall_ms": 374.279,
+          "inclusive_sampled_thread_cpu_ms": 14.725999999999999,
+          "sampled_entries": 21
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.call (Ljava/lang/String;)Ljava/lang/String;",
+          "inclusive_sampled_wall_ms": 334.163,
+          "inclusive_sampled_thread_cpu_ms": 93.43,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.home ()V",
+          "inclusive_sampled_wall_ms": 242.94,
+          "inclusive_sampled_thread_cpu_ms": 36.452,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.lambda$onCreate$11$dev-inkthrum-HomeActivity (Landroid/view/View;)V",
+          "inclusive_sampled_wall_ms": 242.94,
+          "inclusive_sampled_thread_cpu_ms": 36.452,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity$$ExternalSyntheticLambda2.onClick (Landroid/view/View;)V",
+          "inclusive_sampled_wall_ms": 242.94,
+          "inclusive_sampled_thread_cpu_ms": 36.452,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.view.View.performClick ()Z",
+          "inclusive_sampled_wall_ms": 242.94,
+          "inclusive_sampled_thread_cpu_ms": 36.452,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.view.View.performClickInternal ()Z",
+          "inclusive_sampled_wall_ms": 242.94,
+          "inclusive_sampled_thread_cpu_ms": 36.452,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.view.View.access$3600 (Landroid/view/View;)Z",
+          "inclusive_sampled_wall_ms": 242.94,
+          "inclusive_sampled_thread_cpu_ms": 36.452,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.view.View$PerformClick.run ()V",
+          "inclusive_sampled_wall_ms": 242.94,
+          "inclusive_sampled_thread_cpu_ms": 36.452,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.view.InputEventReceiver.nativeConsumeBatchedInputEvents (JJ)Z",
+          "inclusive_sampled_wall_ms": 185.659,
+          "inclusive_sampled_thread_cpu_ms": 9.131,
+          "sampled_entries": 9
+        },
+        {
+          "thread": "main",
+          "method": "android.view.InputEventReceiver.consumeBatchedInputEvents (J)Z",
+          "inclusive_sampled_wall_ms": 185.659,
+          "inclusive_sampled_thread_cpu_ms": 9.131,
+          "sampled_entries": 9
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.doConsumeBatchedInput (J)Z",
+          "inclusive_sampled_wall_ms": 185.659,
+          "inclusive_sampled_thread_cpu_ms": 9.131,
+          "sampled_entries": 9
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$ConsumeBatchedInputRunnable.run ()V",
+          "inclusive_sampled_wall_ms": 185.659,
+          "inclusive_sampled_thread_cpu_ms": 9.131,
+          "sampled_entries": 9
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$AsyncInputStage.forward (Landroid/view/ViewRootImpl$QueuedInputEvent;)V",
+          "inclusive_sampled_wall_ms": 184.63799999999998,
+          "inclusive_sampled_thread_cpu_ms": 7.284000000000001,
+          "sampled_entries": 10
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$AsyncInputStage.apply (Landroid/view/ViewRootImpl$QueuedInputEvent;I)V",
+          "inclusive_sampled_wall_ms": 184.63799999999998,
+          "inclusive_sampled_thread_cpu_ms": 7.284000000000001,
+          "sampled_entries": 10
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.deliverInputEvent (Landroid/view/ViewRootImpl$QueuedInputEvent;)V",
+          "inclusive_sampled_wall_ms": 184.63799999999998,
+          "inclusive_sampled_thread_cpu_ms": 7.284000000000001,
+          "sampled_entries": 10
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.doProcessInputEvents ()V",
+          "inclusive_sampled_wall_ms": 184.63799999999998,
+          "inclusive_sampled_thread_cpu_ms": 7.284000000000001,
+          "sampled_entries": 10
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.enqueueInputEvent (Landroid/view/InputEvent;Landroid/view/InputEventReceiver;IZ)V",
+          "inclusive_sampled_wall_ms": 184.63799999999998,
+          "inclusive_sampled_thread_cpu_ms": 7.284000000000001,
+          "sampled_entries": 10
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl$WindowInputEventReceiver.onInputEvent (Landroid/view/InputEvent;)V",
+          "inclusive_sampled_wall_ms": 184.63799999999998,
+          "inclusive_sampled_thread_cpu_ms": 7.284000000000001,
+          "sampled_entries": 10
+        },
+        {
+          "thread": "main",
+          "method": "android.view.InputEventReceiver.dispatchInputEvent (ILandroid/view/InputEvent;)V",
+          "inclusive_sampled_wall_ms": 184.63799999999998,
+          "inclusive_sampled_thread_cpu_ms": 7.284000000000001,
+          "sampled_entries": 10
+        }
+      ],
+      "rendering": [
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.performTraversals ()V",
+          "inclusive_sampled_wall_ms": 5367.578999999999,
+          "inclusive_sampled_thread_cpu_ms": 186.93300000000002,
+          "sampled_entries": 68
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.draw (Z)Z",
+          "inclusive_sampled_wall_ms": 5342.640999999999,
+          "inclusive_sampled_thread_cpu_ms": 165.37000000000003,
+          "sampled_entries": 68
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewRootImpl.performDraw ()V",
+          "inclusive_sampled_wall_ms": 5342.640999999999,
+          "inclusive_sampled_thread_cpu_ms": 165.37000000000003,
+          "sampled_entries": 68
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ThreadedRenderer.draw (Landroid/view/View;Landroid/view/View$AttachInfo;Landroid/view/ThreadedRenderer$DrawCallbacks;)V",
+          "inclusive_sampled_wall_ms": 5339.120999999999,
+          "inclusive_sampled_thread_cpu_ms": 165.26200000000003,
+          "sampled_entries": 68
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.HardwareRenderer.nSyncAndDrawFrame (J[JI)I",
+          "inclusive_sampled_wall_ms": 5332.407999999999,
+          "inclusive_sampled_thread_cpu_ms": 164.98300000000003,
+          "sampled_entries": 68
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.HardwareRenderer.syncAndDrawFrame (Landroid/graphics/FrameInfo;)I",
+          "inclusive_sampled_wall_ms": 5332.407999999999,
+          "inclusive_sampled_thread_cpu_ms": 164.98300000000003,
+          "sampled_entries": 68
+        },
+        {
+          "thread": "main",
+          "method": "android.os.BinderProxy.transactNative (ILandroid/os/Parcel;Landroid/os/Parcel;I)Z",
+          "inclusive_sampled_wall_ms": 901.6850000000002,
+          "inclusive_sampled_thread_cpu_ms": 20.750999999999998,
+          "sampled_entries": 18
+        },
+        {
+          "thread": "main",
+          "method": "android.os.BinderProxy.transact (ILandroid/os/Parcel;Landroid/os/Parcel;I)Z",
+          "inclusive_sampled_wall_ms": 901.6850000000002,
+          "inclusive_sampled_thread_cpu_ms": 20.750999999999998,
+          "sampled_entries": 18
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.event (Ljava/lang/String;[Ljava/lang/Object;)Lorg/json/JSONObject;",
+          "inclusive_sampled_wall_ms": 401.328,
+          "inclusive_sampled_thread_cpu_ms": 102.03,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.call (Ljava/lang/String;)Ljava/lang/String;",
+          "inclusive_sampled_wall_ms": 334.163,
+          "inclusive_sampled_thread_cpu_ms": 93.43,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.home ()V",
+          "inclusive_sampled_wall_ms": 242.94,
+          "inclusive_sampled_thread_cpu_ms": 36.452,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.lambda$onCreate$11$dev-inkthrum-HomeActivity (Landroid/view/View;)V",
+          "inclusive_sampled_wall_ms": 242.94,
+          "inclusive_sampled_thread_cpu_ms": 36.452,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity$$ExternalSyntheticLambda2.onClick (Landroid/view/View;)V",
+          "inclusive_sampled_wall_ms": 242.94,
+          "inclusive_sampled_thread_cpu_ms": 36.452,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.dispatchTouchEvent (Landroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 179.635,
+          "inclusive_sampled_thread_cpu_ms": 7.126,
+          "sampled_entries": 9
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.object ([Ljava/lang/Object;)Lorg/json/JSONObject;",
+          "inclusive_sampled_wall_ms": 178.893,
+          "inclusive_sampled_thread_cpu_ms": 7.739,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity$InkSurface.dispatchTouchEvent (Landroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 149.547,
+          "inclusive_sampled_thread_cpu_ms": 4.2090000000000005,
+          "sampled_entries": 7
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity$InkSurface.onTouchEvent (Landroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 117.207,
+          "inclusive_sampled_thread_cpu_ms": 1.154,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity$InkSurface.movement (Landroid/view/MotionEvent;)V",
+          "inclusive_sampled_wall_ms": 116.101,
+          "inclusive_sampled_thread_cpu_ms": 0.955,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity$InkSurface.point (FF)V",
+          "inclusive_sampled_wall_ms": 112.993,
+          "inclusive_sampled_thread_cpu_ms": 0.366,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity$InkSurface.lambda$new$0$dev-inkthrum-HomeActivity$InkSurface ()V",
+          "inclusive_sampled_wall_ms": 98.126,
+          "inclusive_sampled_thread_cpu_ms": 61.857,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity$InkSurface$$ExternalSyntheticLambda0.run ()V",
+          "inclusive_sampled_wall_ms": 98.126,
+          "inclusive_sampled_thread_cpu_ms": 61.857,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.LinearLayout.setChildFrame (Landroid/view/View;IIII)V",
+          "inclusive_sampled_wall_ms": 81.41600000000001,
+          "inclusive_sampled_thread_cpu_ms": 73.012,
+          "sampled_entries": 8
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.LinearLayout.layoutVertical (IIII)V",
+          "inclusive_sampled_wall_ms": 81.41600000000001,
+          "inclusive_sampled_thread_cpu_ms": 73.012,
+          "sampled_entries": 8
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.LinearLayout.onLayout (ZIIII)V",
+          "inclusive_sampled_wall_ms": 81.41600000000001,
+          "inclusive_sampled_thread_cpu_ms": 73.012,
+          "sampled_entries": 8
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.lambda$new$27$dev-inkthrum-HomeActivity ()V",
+          "inclusive_sampled_wall_ms": 65.9,
+          "inclusive_sampled_thread_cpu_ms": 7.373,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity$$ExternalSyntheticLambda22.run ()V",
+          "inclusive_sampled_wall_ms": 65.9,
+          "inclusive_sampled_thread_cpu_ms": 7.373,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.FrameLayout.layoutChildren (IIIIZ)V",
+          "inclusive_sampled_wall_ms": 61.06199999999999,
+          "inclusive_sampled_thread_cpu_ms": 54.759,
+          "sampled_entries": 6
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.FrameLayout.onLayout (ZIIII)V",
+          "inclusive_sampled_wall_ms": 61.06199999999999,
+          "inclusive_sampled_thread_cpu_ms": 54.759,
+          "sampled_entries": 6
+        },
+        {
+          "thread": "main",
+          "method": "android.view.View.draw (Landroid/graphics/Canvas;Landroid/view/ViewGroup;J)Z",
+          "inclusive_sampled_wall_ms": 33.565,
+          "inclusive_sampled_thread_cpu_ms": 1.395,
+          "sampled_entries": 5
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewGroup.drawChild (Landroid/graphics/Canvas;Landroid/view/View;J)Z",
+          "inclusive_sampled_wall_ms": 33.565,
+          "inclusive_sampled_thread_cpu_ms": 1.395,
+          "sampled_entries": 5
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ViewGroup.dispatchDraw (Landroid/graphics/Canvas;)V",
+          "inclusive_sampled_wall_ms": 33.565,
+          "inclusive_sampled_thread_cpu_ms": 1.395,
+          "sampled_entries": 5
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.ListView.makeAndAddView (IIZIZ)Landroid/view/View;",
+          "inclusive_sampled_wall_ms": 29.371000000000002,
+          "inclusive_sampled_thread_cpu_ms": 25.044,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.ListView.fillSpecific (II)Landroid/view/View;",
+          "inclusive_sampled_wall_ms": 29.371,
+          "inclusive_sampled_thread_cpu_ms": 25.044,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.ListView.layoutChildren ()V",
+          "inclusive_sampled_wall_ms": 29.371,
+          "inclusive_sampled_thread_cpu_ms": 25.044,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity$7.getView (ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;",
+          "inclusive_sampled_wall_ms": 20.354000000000003,
+          "inclusive_sampled_thread_cpu_ms": 18.253,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.AbsListView.obtainView (I[Z)Landroid/view/View;",
+          "inclusive_sampled_wall_ms": 20.354000000000003,
+          "inclusive_sampled_thread_cpu_ms": 18.253,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.AbsListView.onLayout (ZIIII)V",
+          "inclusive_sampled_wall_ms": 20.354,
+          "inclusive_sampled_thread_cpu_ms": 18.253,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.view.View.draw (Landroid/graphics/Canvas;)V",
+          "inclusive_sampled_wall_ms": 20.139,
+          "inclusive_sampled_thread_cpu_ms": 0.8370000000000001,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.os.IUserManager$Stub$Proxy.getUserSerialNumber (I)I",
+          "inclusive_sampled_wall_ms": 16.362000000000002,
+          "inclusive_sampled_thread_cpu_ms": 15.186,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.os.UserManager.getUserSerialNumber (I)I",
+          "inclusive_sampled_wall_ms": 16.362000000000002,
+          "inclusive_sampled_thread_cpu_ms": 15.186,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.os.UserManager.getSerialNumberForUser (Landroid/os/UserHandle;)J",
+          "inclusive_sampled_wall_ms": 16.362000000000002,
+          "inclusive_sampled_thread_cpu_ms": 15.186,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.LinearLayout.measureVertical (II)V",
+          "inclusive_sampled_wall_ms": 9.292,
+          "inclusive_sampled_thread_cpu_ms": 5.684,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.LinearLayout.onMeasure (II)V",
+          "inclusive_sampled_wall_ms": 9.292,
+          "inclusive_sampled_thread_cpu_ms": 5.684,
+          "sampled_entries": 4
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.ListView.setupChild (Landroid/view/View;IIZIZZ)V",
+          "inclusive_sampled_wall_ms": 9.017,
+          "inclusive_sampled_thread_cpu_ms": 6.791,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.AbsListView$CheckForTap.run ()V",
+          "inclusive_sampled_wall_ms": 9.017,
+          "inclusive_sampled_thread_cpu_ms": 6.791,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.FrameLayout.onMeasure (II)V",
+          "inclusive_sampled_wall_ms": 6.968999999999999,
+          "inclusive_sampled_thread_cpu_ms": 4.263,
+          "sampled_entries": 3
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.Canvas.translate (FF)V",
+          "inclusive_sampled_wall_ms": 6.713,
+          "inclusive_sampled_thread_cpu_ms": 0.279,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "com.android.internal.policy.DecorView.draw (Landroid/graphics/Canvas;)V",
+          "inclusive_sampled_wall_ms": 6.713,
+          "inclusive_sampled_thread_cpu_ms": 0.279,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.view.ThreadedRenderer.updateRootDisplayList (Landroid/view/View;Landroid/view/ThreadedRenderer$DrawCallbacks;)V",
+          "inclusive_sampled_wall_ms": 6.713,
+          "inclusive_sampled_thread_cpu_ms": 0.279,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.TextView.checkForRelayout ()V",
+          "inclusive_sampled_wall_ms": 6.2989999999999995,
+          "inclusive_sampled_thread_cpu_ms": 1.687,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.TextView.setText (Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;ZI)V",
+          "inclusive_sampled_wall_ms": 6.2989999999999995,
+          "inclusive_sampled_thread_cpu_ms": 1.687,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.TextView.setText (Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V",
+          "inclusive_sampled_wall_ms": 6.2989999999999995,
+          "inclusive_sampled_thread_cpu_ms": 1.687,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.TextView.setText (Ljava/lang/CharSequence;)V",
+          "inclusive_sampled_wall_ms": 6.2989999999999995,
+          "inclusive_sampled_thread_cpu_ms": 1.687,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.TextView.makeSingleLayout (ILandroid/text/BoringLayout$Metrics;ILandroid/text/Layout$Alignment;ZLandroid/text/TextUtils$TruncateAt;Z)Landroid/text/Layout;",
+          "inclusive_sampled_wall_ms": 6.273,
+          "inclusive_sampled_thread_cpu_ms": 3.496,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.TextView.makeNewLayout (IILandroid/text/BoringLayout$Metrics;Landroid/text/BoringLayout$Metrics;IZ)V",
+          "inclusive_sampled_wall_ms": 6.273,
+          "inclusive_sampled_thread_cpu_ms": 3.496,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.ListView.fillDown (II)Landroid/view/View;",
+          "inclusive_sampled_wall_ms": 5.194,
+          "inclusive_sampled_thread_cpu_ms": 3.895,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity$InkSurface.begin ()V",
+          "inclusive_sampled_wall_ms": 5.161,
+          "inclusive_sampled_thread_cpu_ms": 2.516,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity$InkSurface.onInterceptTouchEvent (Landroid/view/MotionEvent;)Z",
+          "inclusive_sampled_wall_ms": 5.161,
+          "inclusive_sampled_thread_cpu_ms": 2.516,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.content.res.ResourcesImpl.loadDrawableForCookie (Landroid/content/res/Resources;Landroid/util/TypedValue;II)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 5.148,
+          "inclusive_sampled_thread_cpu_ms": 4.336,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.content.res.ResourcesImpl.loadDrawable (Landroid/content/res/Resources;Landroid/util/TypedValue;IILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 5.148,
+          "inclusive_sampled_thread_cpu_ms": 4.336,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.content.res.Resources.loadDrawable (Landroid/util/TypedValue;IILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 5.148,
+          "inclusive_sampled_thread_cpu_ms": 4.336,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.closeTyping ()V",
+          "inclusive_sampled_wall_ms": 5.074,
+          "inclusive_sampled_thread_cpu_ms": 2.9800000000000004,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.LinearLayout.measureChildBeforeLayout (Landroid/view/View;IIIII)V",
+          "inclusive_sampled_wall_ms": 4.646,
+          "inclusive_sampled_thread_cpu_ms": 2.842,
+          "sampled_entries": 2
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.Paint.nGetRunAdvance (J[CIIIIZI)F",
+          "inclusive_sampled_wall_ms": 4.012,
+          "inclusive_sampled_thread_cpu_ms": 1.607,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.Paint.getRunAdvance ([CIIIIZI)F",
+          "inclusive_sampled_wall_ms": 4.012,
+          "inclusive_sampled_thread_cpu_ms": 1.607,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.Paint.getRunAdvance (Ljava/lang/CharSequence;IIIIZI)F",
+          "inclusive_sampled_wall_ms": 4.012,
+          "inclusive_sampled_thread_cpu_ms": 1.607,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.widget.LinearLayout.setGravity (I)V",
+          "inclusive_sampled_wall_ms": 2.715,
+          "inclusive_sampled_thread_cpu_ms": 0.946,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "dev.inkthrum.HomeActivity.updateChrome ()V",
+          "inclusive_sampled_wall_ms": 2.715,
+          "inclusive_sampled_thread_cpu_ms": 0.946,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.ImageDecoder.nDecodeBitmap (JLandroid/graphics/ImageDecoder;ZIILandroid/graphics/Rect;ZIZZZJZ)Landroid/graphics/Bitmap;",
+          "inclusive_sampled_wall_ms": 2.574,
+          "inclusive_sampled_thread_cpu_ms": 2.168,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.ImageDecoder.decodeBitmapInternal ()Landroid/graphics/Bitmap;",
+          "inclusive_sampled_wall_ms": 2.574,
+          "inclusive_sampled_thread_cpu_ms": 2.168,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.ImageDecoder.decodeDrawableImpl (Landroid/graphics/ImageDecoder$Source;Landroid/graphics/ImageDecoder$OnHeaderDecodedListener;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 2.574,
+          "inclusive_sampled_thread_cpu_ms": 2.168,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.ImageDecoder.decodeDrawable (Landroid/graphics/ImageDecoder$Source;Landroid/graphics/ImageDecoder$OnHeaderDecodedListener;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 2.574,
+          "inclusive_sampled_thread_cpu_ms": 2.168,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.content.res.ResourcesImpl.decodeImageDrawable (Landroid/content/res/AssetManager$AssetInputStream;Landroid/content/res/Resources;Landroid/util/TypedValue;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 2.574,
+          "inclusive_sampled_thread_cpu_ms": 2.168,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.content.res.TypedArray.getDrawableForDensity (II)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 2.574,
+          "inclusive_sampled_thread_cpu_ms": 2.168,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.AdaptiveIconDrawable.updateLayerFromTypedArray (Landroid/graphics/drawable/AdaptiveIconDrawable$ChildDrawable;Landroid/content/res/TypedArray;)V",
+          "inclusive_sampled_wall_ms": 2.574,
+          "inclusive_sampled_thread_cpu_ms": 2.168,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.AdaptiveIconDrawable.inflateLayers (Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)V",
+          "inclusive_sampled_wall_ms": 2.574,
+          "inclusive_sampled_thread_cpu_ms": 2.168,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.AdaptiveIconDrawable.inflate (Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)V",
+          "inclusive_sampled_wall_ms": 2.574,
+          "inclusive_sampled_thread_cpu_ms": 2.168,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.DrawableInflater.inflateFromXmlForDensity (Ljava/lang/String;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;ILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 2.574,
+          "inclusive_sampled_thread_cpu_ms": 2.168,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.Drawable.createFromXmlInnerForDensity (Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;ILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 2.574,
+          "inclusive_sampled_thread_cpu_ms": 2.168,
+          "sampled_entries": 1
+        },
+        {
+          "thread": "main",
+          "method": "android.graphics.drawable.Drawable.createFromXmlForDensity (Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;ILandroid/content/res/Resources$Theme;)Landroid/graphics/drawable/Drawable;",
+          "inclusive_sampled_wall_ms": 2.574,
+          "inclusive_sampled_thread_cpu_ms": 2.168,
+          "sampled_entries": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "device": {
+    "api": "30",
+    "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+    "size": "Physical size: 720x1280",
+    "density": "Physical density: 320",
+    "build_revision": "7ed9a35-with-raster-icons",
+    "harness_sha256": "1283da39d213d9caa0ad07dbe3baa1ac6d40d8407e5466ab43ecf3d1998a2d57",
+    "instrumentation_apk_sha256": "b91fffc813ce0164657924215e282a38fa2b866c367da7deb1d5ce03fce7eba3",
+    "apk_sha256": "bcad2711767859effa4eff9b0fa2f71c418a0aead8af5cfb43a38fab8b1613fd",
+    "installed_apk_sha256": "bcad2711767859effa4eff9b0fa2f71c418a0aead8af5cfb43a38fab8b1613fd",
+    "show_ime_with_hard_keyboard": "1"
+  },
+  "completed": true,
+  "checks": [
+    {
+      "case": "home offers direct handwriting and compact navigation",
+      "passed": true
+    },
+    {
+      "case": "home has no branding, Draw, Clear or Set home button",
+      "passed": true
+    },
+    {
+      "case": "typing is initially secondary",
+      "passed": true
+    },
+    {
+      "case": "clock shortcut opens the system clock",
+      "passed": true
+    },
+    {
+      "case": "query displays recognized L",
+      "passed": true
+    },
+    {
+      "case": "L over home list commits without confirmation",
+      "passed": true
+    },
+    {
+      "case": "sequential ambiguous vertical letter appends and I correction works",
+      "passed": true
+    },
+    {
+      "case": "handwritten query hides the resting writing prompt",
+      "passed": true
+    },
+    {
+      "case": "leftward gesture erases last character and restores a matching app",
+      "passed": true
+    },
+    {
+      "case": "erasing final character restores useful rows",
+      "passed": true
+    },
+    {
+      "case": "drawer is available through one visible control",
+      "passed": true
+    },
+    {
+      "case": "drawer swipe keeps alphabetical mode",
+      "passed": true
+    },
+    {
+      "case": "Back exits alphabetical drawer",
+      "passed": true
+    },
+    {
+      "case": "typed search finds Settings",
+      "passed": true
+    },
+    {
+      "case": "Home control clears an active search",
+      "passed": true
+    },
+    {
+      "case": "row tap launches Settings activity",
+      "passed": true
+    },
+    {
+      "case": "Home returns to suggestions",
+      "passed": true
+    },
+    {
+      "case": "punctuation edit shows no stale Clock results",
+      "passed": true
+    },
+    {
+      "case": "unmatched typing shows guidance while editing",
+      "passed": true
+    },
+    {
+      "case": "reopening an unmatched query preserves guidance",
+      "passed": true
+    },
+    {
+      "case": "dark mode preserves navigation",
+      "passed": true
+    },
+    {
+      "case": "microphone denial retains useful fallback",
+      "passed": true
+    },
+    {
+      "case": "typing works after microphone denial",
+      "passed": true
+    },
+    {
+      "case": "device actually rotates to landscape",
+      "passed": true
+    },
+    {
+      "case": "rotation preserves query and result",
+      "passed": true
+    },
+    {
+      "case": "landscape typing leaves a selectable result with software keyboard visible",
+      "passed": true
+    },
+    {
+      "case": "landscape keyboard does not open fullscreen extract editor",
+      "passed": true
+    },
+    {
+      "case": "landscape result launches while keyboard is open",
+      "passed": true
+    },
+    {
+      "case": "landscape home keeps six suggestions and Apps tappable",
+      "passed": true
+    },
+    {
+      "case": "force-stop relaunch remains usable",
+      "passed": true
+    },
+    {
+      "case": "input guide is reachable in settings",
+      "passed": true
+    }
+  ]
+}

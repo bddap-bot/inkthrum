@@ -248,25 +248,18 @@ after a further fresh launch. [All ten samples, raw memory output and exact
 APK/image identities](docs/validation/startup-api30-phone.json) are recorded.
 No real-phone, boot-cold, first-install or peak-memory claim is made.
 
-Frame timing on the same API 30 profile does **not** pass the performance gate.
-A stock Android list was measured first; it also missed most deadlines. The
-required host-rendering attempt failed before boot because no valid GLES context
-could be created. After restoring SwiftShader, the reference and app were
-measured in the same emulator session:
+Frame timing still fails the performance gate after caching rasterized app icons
+and removing redundant background fills. On one API 30 software-rendered boot,
+the app drawer measured **183.57 / 557.49 ms p50/p95** and drawing a letter
+**85.78 / 481.50 ms**. Stock-list references before and after measured
+**76.74 / 310.07 ms** and **171.77 / 513.12 ms**. Scrolling is slower than either;
+drawing fails against the faster reference. No fitting or builds overlapped
+these runs, but other host load was uncontrolled. A causal speedup is not claimed.
 
-| Flow | Frames | p50 / p95 / p99 (ms) | Over 16.67 ms |
-| --- | ---: | --- | ---: |
-| Stock list, 12 swipes | 488 | 51.75 / 90.22 / 118.88 | 444 (90.98%) |
-| App drawer, 12 identical swipes | 265 | 117.73 / 204.95 / 253.34 | 246 (92.83%) |
-| Draw and recognize L, 10 trials | 419 | 21.30 / 181.87 / 271.79 | 244 (58.23%) |
-
-The app scroll is slower than the reference, and drawing has worse tail times,
-so neither the zero-missed-frame target nor the allowed relative emulator gate
-is met. **Real-phone frame timing was not measured.** The reference has 40 plain
-text rows; the app retains its icons and header. Frames use `FrameCompleted`
-minus `IntendedVsync`, with per-gesture resets to avoid ring-buffer rollover.
-[Raw traces, flagged-row counts, the host-rendering failure and comparison](docs/validation/frames-api30-comparison.json)
-retain all results. These measurements do not establish a performance improvement.
+**Real-phone frame timing was not measured.** The [rendering investigation](docs/PERFORMANCE.md)
+contains frame counts, p99, missed deadlines, raw traces, profiles, exact binary
+identities and the previous failed host-GPU attempt. These emulator results do
+not establish a smooth 60 Hz experience.
 
 [CI builds and tests](https://github.com/bddap-bot/inkthrum/actions/workflows/checks.yml)
 produce a development APK for arm64 and x86_64. A tag workflow is configured for

@@ -119,6 +119,7 @@ def summarize(trials):
 
 
 assert run('shell', 'getprop', 'ro.kernel.qemu') == '1'
+assert re.findall(r'UserInfo\{(\d+):', run('shell', 'pm', 'list', 'users')) == ['0'], 'Benchmark requires a single personal profile'
 record = {'completed': False, 'case': a.case, 'trials': [],
           'api': run('shell', 'getprop', 'ro.build.version.sdk'),
           'fingerprint': run('shell', 'getprop', 'ro.build.fingerprint'),
@@ -126,6 +127,7 @@ record = {'completed': False, 'case': a.case, 'trials': [],
           'apk_sha256': digest(a.apk), 'tests_sha256': digest(a.tests),
           'harness_sha256': digest(pathlib.Path(__file__)),
           'reference_source_sha256': digest(pathlib.Path('android/tests/dev/inkthrum/tests/StockListActivity.java')),
+          'count_probe_source_sha256': digest(pathlib.Path('android/tests/dev/inkthrum/tests/FrameCountTests.java')),
           'source_revision': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
           'source_dirty': bool(subprocess.check_output(['git', 'status', '--porcelain'])),
           'metric': 'FrameCompleted minus IntendedVsync for completed Flags=0 frames, '
@@ -153,7 +155,9 @@ try:
         assert hashlib.sha256(run('exec-out', 'cat', installed, binary=True)).hexdigest() == digest(apk)
     catalog = run('shell', 'cmd', 'package', 'query-activities', '--brief', '--components',
                   '-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.LAUNCHER')
-    record['catalog_components'] = re.findall(r'^[\w.]+/[\w.$]+$', catalog, re.M)
+    # The launcher excludes its own entry from the catalog. Match that count.
+    record['catalog_components'] = [c for c in re.findall(r'^[\w.]+/[\w.$]+$', catalog, re.M)
+                                    if not c.startswith('dev.inkthrum/')]
     count = len(record['catalog_components'])
     assert 20 <= count <= 200
     record['launcher_activity_count'] = count
@@ -173,6 +177,18 @@ try:
     tap('All apps', tree)
     tree = await_ui('All apps · alphabetical', 'drawer')
     node('All apps · alphabetical', tree)
+    probe = run('shell', 'am', 'instrument', '-w', 'dev.inkthrum.tests/.FrameCountTests')
+    (a.out / 'drawer-count.txt').write_text(probe + '\n')
+    observed = re.search(r'INSTRUMENTATION_RESULT: rows=(\d+)', probe)
+    assert 'INSTRUMENTATION_CODE: -1' in probe and 'failure=' not in probe and observed, 'Drawer count probe failed'
+    record['drawer_row_count'] = int(observed[1])
+    assert record['drawer_row_count'] == count, 'Reference count differs from the actual drawer'
+    # Target-process instrumentation can restart Home. Re-establish the drawer
+    # before deriving geometry, warming frames, or collecting any timing.
+    run('shell', 'am', 'start', '-W', '-n', 'dev.inkthrum/.HomeActivity')
+    tree = await_ui('All apps', 'home-after-count')
+    tap('All apps', tree)
+    tree = await_ui('All apps · alphabetical', 'drawer-after-count')
     listing = next(n for n in tree.iter('node') if n.get('class') == 'android.widget.ListView')
     left, top, right, bottom = bounds(listing)
     x, low, high = (left + right) // 2, bottom - (bottom - top) // 5, top + (bottom - top) // 5

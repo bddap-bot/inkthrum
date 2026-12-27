@@ -1,0 +1,106 @@
+{
+  "completed": true,
+  "runs": {
+    "before-reference": {
+      "report_sha256": "751b8c139fcf6546fc8f395dcdae8eb7776e835b1e1da86d9bf1d307f3d2b10e",
+      "apk_sha256": "9e1bc7e7f731e6c312b0a749da5b6c4760e0a4399af912a3dd1de5342483a1cc",
+      "summary": {
+        "frames": 193,
+        "p50_ms": 162.216631,
+        "p95_ms": 403.634343,
+        "p99_ms": 754.259254,
+        "over_60hz_budget": 180,
+        "over_60hz_fraction": 0.9326424870466321,
+        "excluded_flagged_rows": 0,
+        "invalid_or_incomplete_rows": 0
+      }
+    },
+    "before-scroll": {
+      "report_sha256": "e379f298977df96649a9ce59099132f22e9d9a92920fd4f65b4bad3fa741820e",
+      "apk_sha256": "9e1bc7e7f731e6c312b0a749da5b6c4760e0a4399af912a3dd1de5342483a1cc",
+      "summary": {
+        "frames": 148,
+        "p50_ms": 224.666439,
+        "p95_ms": 546.22794,
+        "p99_ms": 724.698728,
+        "over_60hz_budget": 146,
+        "over_60hz_fraction": 0.9864864864864865,
+        "excluded_flagged_rows": 0,
+        "invalid_or_incomplete_rows": 0
+      }
+    },
+    "before-draw": {
+      "report_sha256": "cacaf1f535ab54090cc45dfbc316dcf8150e55812f6eef763f8b1762952bb5b0",
+      "apk_sha256": "9e1bc7e7f731e6c312b0a749da5b6c4760e0a4399af912a3dd1de5342483a1cc",
+      "summary": {
+        "frames": 394,
+        "p50_ms": 93.585109,
+        "p95_ms": 535.158239,
+        "p99_ms": 869.020238,
+        "over_60hz_budget": 353,
+        "over_60hz_fraction": 0.8959390862944162,
+        "excluded_flagged_rows": 4,
+        "invalid_or_incomplete_rows": 0
+      }
+    },
+    "after-reference": {
+      "report_sha256": "1e89853685c31fe3485b3b3f05d9c9e957ed9341086eebc94a3423b15a5c7d67",
+      "apk_sha256": "bcad2711767859effa4eff9b0fa2f71c418a0aead8af5cfb43a38fab8b1613fd",
+      "summary": {
+        "frames": 349,
+        "p50_ms": 76.738367,
+        "p95_ms": 310.065038,
+        "p99_ms": 548.438033,
+        "over_60hz_budget": 320,
+        "over_60hz_fraction": 0.9169054441260746,
+        "excluded_flagged_rows": 2,
+        "invalid_or_incomplete_rows": 0
+      }
+    },
+    "after-scroll": {
+      "report_sha256": "f7a0b82d2fe61311fe885a7aec20161e2016db4279ce74582fd4d38f3a7f0235",
+      "apk_sha256": "bcad2711767859effa4eff9b0fa2f71c418a0aead8af5cfb43a38fab8b1613fd",
+      "summary": {
+        "frames": 193,
+        "p50_ms": 183.572254,
+        "p95_ms": 557.485661,
+        "p99_ms": 867.22406,
+        "over_60hz_budget": 184,
+        "over_60hz_fraction": 0.9533678756476683,
+        "excluded_flagged_rows": 0,
+        "invalid_or_incomplete_rows": 0
+      }
+    },
+    "after-draw": {
+      "report_sha256": "51ba2eccbb9f5051fcb97dd454968f4eca194810208a71d2e5d64901b8ee2b34",
+      "apk_sha256": "bcad2711767859effa4eff9b0fa2f71c418a0aead8af5cfb43a38fab8b1613fd",
+      "summary": {
+        "frames": 400,
+        "p50_ms": 85.784085,
+        "p95_ms": 481.496357,
+        "p99_ms": 642.327339,
+        "over_60hz_budget": 346,
+        "over_60hz_fraction": 0.865,
+        "excluded_flagged_rows": 6,
+        "invalid_or_incomplete_rows": 0
+      }
+    },
+    "after-reference-after": {
+      "report_sha256": "804a99669e2850ec165ab0a669e88df05b54033630cd2e1347d39ed45b41ee00",
+      "apk_sha256": "bcad2711767859effa4eff9b0fa2f71c418a0aead8af5cfb43a38fab8b1613fd",
+      "summary": {
+        "frames": 192,
+        "p50_ms": 171.772714,
+        "p95_ms": 513.123029,
+        "p99_ms": 850.439995,
+        "over_60hz_budget": 187,
+        "over_60hz_fraction": 0.9739583333333334,
+        "excluded_flagged_rows": 0,
+        "invalid_or_incomplete_rows": 0
+      }
+    }
+  },
+  "relative_gate_pass": false,
+  "criterion": "Both app flows must be no worse at p50 and p95 than the faster bracketing reference. Scroll fails even against the slower reference.",
+  "scope": "Same API30 software-rendered boot, actual 2048MiB guest RAM (emulator raised configured1536),2virtual CPUs,720x1280/320dpi,40entries. No fitting/builds concurrent with timing. Other host workloads uncontrolled. First-change causal speedup is not established. Real-phone frame timing not measured."
+}

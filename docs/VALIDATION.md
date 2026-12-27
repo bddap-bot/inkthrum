@@ -81,9 +81,13 @@ is inferred.
 python3 scripts/android-startup-ui.py --serial emulator-5554 --adb-port 5037 --apk build/inkthrum.apk --tests build/tests.apk --image-info docs/validation/matrix-image-api30.json --out build/startup-evidence
 ```
 
-## Frame reference and unmet performance gate
+## Earlier frame reference and unmet performance gate
 
-The [current frame comparison](validation/frames-api30-comparison.json) retains
+The newer [rendering investigation](PERFORMANCE.md) records the current candidate,
+its bracketing references and regression checks. The measurements below describe
+the earlier APK and remain historical evidence.
+
+The [earlier frame comparison](validation/frames-api30-comparison.json) retains
 all raw per-gesture traces. A plain framework `ListView` with 40 text-only rows
 first measured 293 misses among 316 frames. A host-rendering attempt under an
 isolated display then exited before boot: the emulator reported no usable
@@ -107,7 +111,7 @@ after visible row movement or the L result is verified. Buffers remain below
 retained. The existing independent summary script reproduces every reported
 frame count, percentile and missed-deadline count from the concatenated traces.
 
-The comparison uses the current APK on API 30, 720×1280/320 dpi, two virtual CPUs,
+The comparison uses the earlier APK on API 30, 720×1280/320 dpi, two virtual CPUs,
 2048 MiB guest RAM, SwiftShader and Vulkan disabled. It does not pass Q09: app
 scroll percentiles and missed-frame fraction exceed the reference, and drawing
 has worse p95/p99 despite its lower median. Neither absolute zero misses nor the

@@ -46,6 +46,7 @@ public final class HomeActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private LauncherApps launcher;
     private UserManager users;
+    private long personalProfileSerial;
     private EditText query;
     private TextView message, writingPrompt;
     private AbsListView list;
@@ -62,7 +63,7 @@ public final class HomeActivity extends Activity {
     private int rowHeight, surface;
     private boolean updatingQuery;
     private final Map<String, LauncherActivityInfo> activities = new HashMap<>();
-    private final Map<String, Drawable> icons = new HashMap<>();
+    private final android.util.LruCache<String, Drawable> icons = new android.util.LruCache<>(96);
     private JSONArray rows = new JSONArray();
     private OfflineSpeech speech;
     LocationContext locationContext;
@@ -157,6 +158,7 @@ public final class HomeActivity extends Activity {
         getWindow().getDecorView().setSystemUiVisibility(dark ? 0 :
             View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         launcher = getSystemService(LauncherApps.class); users = getSystemService(UserManager.class);
+        personalProfileSerial = users.getSerialNumberForUser(android.os.Process.myUserHandle());
         root = new LinearLayout(this) {
             @Override public boolean requestFocus(int direction, android.graphics.Rect previous) {
                 if (query != null && query.getVisibility() == View.VISIBLE) return query.requestFocus(direction, previous);
@@ -390,7 +392,7 @@ public final class HomeActivity extends Activity {
         if (!event("settings").optBoolean("tutorial_seen")) new LauncherSettings(this).tutorial(true);
     }
     private JSONArray installed() {
-        JSONArray apps = new JSONArray(); activities.clear(); icons.clear();
+        JSONArray apps = new JSONArray(); activities.clear(); icons.evictAll();
         for (UserHandle profile : launcher.getProfiles()) {
             try {
                 long serial = users.getSerialNumberForUser(profile);
@@ -515,20 +517,29 @@ public final class HomeActivity extends Activity {
             JSONObject app = rows.optJSONObject(position); String label = app.optString("label");
             JSONObject id = app.optJSONObject("id");
             String key = id.optLong("profile") + ":" + id.optString("component");
-            if (id.optLong("profile") != users.getSerialNumberForUser(android.os.Process.myUserHandle())) label += " · Work";
+            if (id.optLong("profile") != personalProfileSerial) label += " · Work";
             Drawable icon = icons.get(key);
             if (icon == null) {
                 LauncherActivityInfo info = activities.get(key);
                 try { if (info != null) icon = info.getBadgedIcon(getResources().getDisplayMetrics().densityDpi); }
                 catch (RuntimeException ignored) { }
                 if (icon == null) icon = getPackageManager().getDefaultActivityIcon();
+                int size = dp(largeScreen ? 48 : 36), inset = framedIcons ? dp(4) : 0;
+                // Flatten the badged platform icon once, preserving its profile badge.
+                // Row drawing then uses a small bitmap rather than adaptive-icon paths.
+                android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(size - 2 * inset, size - 2 * inset, android.graphics.Bitmap.Config.ARGB_8888);
+                bitmap.setDensity(getResources().getDisplayMetrics().densityDpi);
+                android.graphics.Rect previous = new android.graphics.Rect(icon.getBounds());
+                icon.setBounds(0, 0, bitmap.getWidth(), bitmap.getHeight());
+                icon.draw(new Canvas(bitmap)); icon.setBounds(previous);
+                icon = new android.graphics.drawable.BitmapDrawable(getResources(), bitmap);
+                if (framedIcons) {
+                    GradientDrawable frame = new GradientDrawable(); frame.setShape(GradientDrawable.OVAL); frame.setColor(surface);
+                    icon = new android.graphics.drawable.LayerDrawable(new Drawable[]{frame, new android.graphics.drawable.InsetDrawable(icon, inset)});
+                }
+                icon.setBounds(0, 0, size, size);
                 icons.put(key, icon);
             }
-            if(framedIcons){
-                GradientDrawable frame=new GradientDrawable();frame.setShape(GradientDrawable.OVAL);frame.setColor(surface);
-                icon=new android.graphics.drawable.LayerDrawable(new Drawable[]{frame,new android.graphics.drawable.InsetDrawable(icon,dp(4))});
-            }
-            icon.setBounds(0, 0, dp(largeScreen ? 48 : 36), dp(largeScreen ? 48 : 36));
             row.setCompoundDrawablesRelative(icon, null, null, null); row.setCompoundDrawablePadding(dp(18));
             row.setText(label); row.setContentDescription("Open " + label); row.setMinHeight(rowHeight);
             row.setGravity(Gravity.CENTER_VERTICAL); row.setPadding(dp(8), dp(8), dp(8), dp(8)); return row;
@@ -536,13 +547,16 @@ public final class HomeActivity extends Activity {
     };
     void applyAppearance() {
         JSONObject preferences=event("settings");
-        framedIcons=preferences.optBoolean("framed_icons");icons.clear();
+        framedIcons=preferences.optBoolean("framed_icons");icons.evictAll();
         boolean wallpaper=preferences.optBoolean("wallpaper");
         if(wallpaper)getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);
         else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);
         getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(wallpaper?android.graphics.Color.TRANSPARENT:background));
-        root.setBackgroundColor(wallpaper?android.graphics.Color.TRANSPARENT:background);
-        GradientDrawable card=new GradientDrawable();card.setColor(background);card.setCornerRadius(wallpaper?dp(24):0);
+        root.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        GradientDrawable card = null;
+        if (wallpaper) {
+            card = new GradientDrawable(); card.setColor(background); card.setCornerRadius(dp(24));
+        }
         composition.setBackground(card);
         int padding=dp(wallpaper?8:(largeScreen?8:0));composition.setPadding(padding,wallpaper?dp(8):0,padding,wallpaper?dp(8):0);
         adapter.notifyDataSetChanged();
