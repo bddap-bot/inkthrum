@@ -165,14 +165,14 @@ public final class HomeActivity extends Activity {
         clock.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
         actionLabel(clock, "Open clock"); clock.setMinHeight(dp(48));
         clock.setOnClickListener(v -> openSystem(new Intent(AlarmClock.ACTION_SHOW_ALARMS)));
-        dateTime.addView(clock);
+        dateTime.addView(clock, new LinearLayout.LayoutParams(-2, -2));
         date = new TextClock(this); date.setTextColor(accent); date.setTextSize(16);
         String datePattern = android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEE MMM d");
         date.setFormat12Hour(datePattern); date.setFormat24Hour(datePattern);
         actionLabel(date, "Open calendar"); date.setMinHeight(dp(48)); date.setGravity(Gravity.CENTER_VERTICAL);
         date.setOnClickListener(v -> openSystem(new Intent(Intent.ACTION_VIEW,
             Uri.withAppendedPath(CalendarContract.CONTENT_URI, "time/" + System.currentTimeMillis()))));
-        dateTime.addView(date);
+        dateTime.addView(date, new LinearLayout.LayoutParams(-2, -2));
         heading.addView(dateTime, new LinearLayout.LayoutParams(0, -2, 1));
         Button settings = button("⋯", v -> settings()); settings.setTextSize(26); settings.setContentDescription("Launcher settings");
         heading.addView(settings, new LinearLayout.LayoutParams(dp(48), dp(48)));
