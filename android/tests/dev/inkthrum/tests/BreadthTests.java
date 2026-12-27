@@ -24,7 +24,7 @@ public class BreadthTests extends PreferenceTests {
     private void tapHeader(String name)throws Exception{android.graphics.Rect r=new android.graphics.Rect();((View)field(name)).getGlobalVisibleRect(r);touch(MotionEvent.ACTION_DOWN,r.centerX(),r.centerY());touch(MotionEvent.ACTION_UP,r.centerX(),r.centerY());waitForIdleSync();SystemClock.sleep(700);}
     public void onStart(){Bundle result=new Bundle();try{
         home=startActivitySync(new Intent().setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        waitForIdleSync();if(find(getUiAutomation().getRootInActiveWindow(),"Skip")!=null)tap("Skip");
+        waitForIdleSync();if(!state().getBoolean("tutorial_seen"))tap("Skip");
         home();check("H01 six home suggestions are rendered",((JSONArray)field("rows")).length()==6 && ((AbsListView)field("list")).getChildCount()==6);
         tap("Type an app name");node("Done");
         String installed=shell("pm install -r --user 0 /data/local/tmp/inkthrum-refresh.apk");
