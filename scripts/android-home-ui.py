@@ -137,7 +137,14 @@ try:
     check('home has no branding, Draw, Clear or Set home button', not any(n.get('text') in ('Inkthrum','Draw','Clear','Set home','Use ink') for n in tree.iter('node')))
     check('typing is initially secondary',not any(n.get('class')=='android.widget.EditText' for n in tree.iter('node')))
     shot('01-home.png')
-    tap('Open clock')
+    # The header's accessibility click-action label is not its XML content-desc.
+    # Match its displayed time, not the separate app row named "Open Clock".
+    clock_headers = [n for n in tree.iter('node')
+                     if n.get('class') == 'android.widget.TextView'
+                     and re.fullmatch(r'\d{1,2}:\d{2}(?:\s*[AP]M)?', n.get('text', ''))]
+    assert len(clock_headers) == 1, 'Expected one clock header in the English emulator locale'
+    x1, y1, x2, y2 = bounds(clock_headers[0])
+    run('shell', 'input', 'tap', str((x1+x2)//2), str((y1+y2)//2))
     check('clock shortcut opens the system clock', wait_for_activity('com.android.deskclock/.DeskClock'))
     home()
     tree = ui()
