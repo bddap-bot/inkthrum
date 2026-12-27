@@ -285,7 +285,18 @@ public final class HomeActivity extends Activity {
         navigation.addView(talk, talkSize);
         if (landscape) {
             composition.removeView(heading);
-            LinearLayout toolbar = new LinearLayout(this); toolbar.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout toolbar = new LinearLayout(this) {
+                @Override protected void onMeasure(int widthSpec, int heightSpec) {
+                    boolean stacked = MeasureSpec.getSize(widthSpec) < dp(504);
+                    int orientation = stacked ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL;
+                    if (getOrientation() != orientation) {
+                        setOrientation(orientation);
+                        heading.setLayoutParams(new LinearLayout.LayoutParams(stacked ? -1 : dp(240), -2));
+                        navigation.setLayoutParams(new LinearLayout.LayoutParams(stacked ? -1 : 0, -2, stacked ? 0 : 1));
+                    }
+                    super.onMeasure(widthSpec, heightSpec);
+                }
+            }; toolbar.setGravity(Gravity.CENTER_VERTICAL);
             toolbar.addView(heading, new LinearLayout.LayoutParams(dp(240), -2));
             toolbar.addView(navigation, new LinearLayout.LayoutParams(0, -2, 1));
             composition.addView(toolbar, 0, new LinearLayout.LayoutParams(-1, -2));

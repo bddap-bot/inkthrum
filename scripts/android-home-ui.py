@@ -191,7 +191,7 @@ try:
     home(); tree=ui(); app_bounds=bounds(node('All apps',tree))
     scale=int(re.findall(r'\d+',metadata['density'])[-1])/160
     visible_rows=[n for n in tree.iter('node') if n.get('content-desc','').startswith('Open ')]
-    check('landscape home keeps six suggestions and Apps tappable', len(visible_rows)==6 and all(bounds(n)[3]-bounds(n)[1] >= 48*scale for n in visible_rows) and app_bounds[3]-app_bounds[1] >= 48*scale)
+    check('landscape home keeps six suggestions and Apps tappable', len(visible_rows)==6 and all(bounds(n)[3]-bounds(n)[1] >= 48*scale for n in visible_rows) and app_bounds[3]-app_bounds[1] >= 48*scale and app_bounds[2]-app_bounds[0] >= 48*scale)
     shot('07-landscape-home.png')
     run('shell','settings','put','system','user_rotation','0')
     run('shell','am','force-stop','dev.inkthrum'); run('shell','am','start','-W','-n','dev.inkthrum/.HomeActivity')
