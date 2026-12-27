@@ -25,6 +25,67 @@
     <activity android:name=".SecondActivity" android:taskAffinity="dev.inkthrum.tests.second" android:exported="true" android:label="Test Twin">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity>
+    <!-- Keep the tablet drawer taller than its viewport for real scroll checks. -->
+    <activity-alias android:name=".Scroll01" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 01">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll02" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 02">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll03" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 03">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll04" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 04">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll05" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 05">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll06" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 06">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll07" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 07">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll08" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 08">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll09" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 09">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll10" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 10">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll11" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 11">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll12" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 12">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll13" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 13">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll14" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 14">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll15" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 15">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll16" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 16">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll17" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 17">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll18" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 18">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll19" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 19">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
+    <activity-alias android:name=".Scroll20" android:targetActivity=".SecondActivity" android:exported="true" android:label="Zebra fixture 20">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity-alias>
     <receiver android:name=".WidgetFixture" android:label="Inkthrum widget" android:exported="true">
       <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>

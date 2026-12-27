@@ -6,6 +6,15 @@ import android.widget.*;
 import org.json.*;
 
 public class RestoreTests extends PreferenceTests {
+    private boolean awaitResumed(String componentPattern)throws Exception {
+        java.util.regex.Pattern expected=java.util.regex.Pattern.compile("mResumedActivity:[^\\n]*"+componentPattern);
+        long deadline=SystemClock.uptimeMillis()+10000;
+        do {
+            if(expected.matcher(shell("dumpsys activity activities")).find())return true;
+            SystemClock.sleep(100);
+        } while(SystemClock.uptimeMillis()<deadline);
+        return false;
+    }
     @Override public void onStart() {
         Bundle result=new Bundle();
         try {
@@ -20,9 +29,9 @@ public class RestoreTests extends PreferenceTests {
             settings("Search provider");check("H17 persisted provider is selected in native settings",node("Bing").isChecked());tap("Cancel");
             home();shell("cmd package set-home-activity com.android.launcher3/.Launcher");
             tap("Launcher settings");tap("Set as default home");tap("Inkthrum");tap("Set as default");
-            home();check("H19 system home-role chooser and Home return to Inkthrum",java.util.regex.Pattern.compile("mResumedActivity:[^\\n]*dev\\.inkthrum/\\.HomeActivity").matcher(shell("dumpsys activity activities")).find());
+            home();check("H19 system home-role chooser and Home return to Inkthrum",awaitResumed("dev\\.inkthrum/\\.HomeActivity"));
             settings("Change default home");tap("Quickstep");home();
-            check("H19 another launcher can be selected and Home returns there",java.util.regex.Pattern.compile("mResumedActivity:[^\\n]*com\\.android\\.launcher3/").matcher(shell("dumpsys activity activities")).find());
+            check("H19 another launcher can be selected and Home returns there",awaitResumed("com\\.android\\.launcher3/"));
             result.putString("checks",checks.toString());finish(Activity.RESULT_OK,result);
         }catch(Throwable e){result.putString("failure",e.toString());try{result.putString("ui",dump(getUiAutomation().getRootInActiveWindow()));}catch(Exception ignored){}result.putString("checks",checks.toString());finish(Activity.RESULT_CANCELED,result);}
     }
