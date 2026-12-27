@@ -14,7 +14,7 @@ public class WidgetTests extends PreferenceTests {
         final String[] out={null};main(()->{java.lang.reflect.Method m=home.getClass().getDeclaredMethod("call",String.class);m.setAccessible(true);out[0]=(String)m.invoke(null,"{\"action\":\"widgets\"}");});return new JSONObject(out[0]);
     }
     private void add(boolean save)throws Exception{
-        tap("Add widget");tap("Inkthrum widget");
+        tap("Add widget");tapListChoice("Inkthrum widget");
         SystemClock.sleep(300);
         if(find(getUiAutomation().getRootInActiveWindow(),"Create")!=null)tap("Create");
         if(find(getUiAutomation().getRootInActiveWindow(),"Allow")!=null)tap("Allow");

@@ -664,6 +664,13 @@ Inkthrum's denial and opt-in assertions remain separate. Each calendar result
 records the external fixture APK hash. These are test adaptations, with no
 additional application behavior change.
 
+Appearance checks also resolve the actual wallpaper destination through the
+test shell and wait for it to resume. The newest image's longer widget picker
+requires scrolling to the fixture. Its configuration Activity now uses a
+title-free theme and explicit system-bar insets: the previous fixture placed
+Save underneath the action bar on the newest API, despite exposing the button
+in the accessibility tree. Widget tests continue to use injected touch input.
+
 ## Release blockers
 
 No release tag exists. The tag workflow deliberately refuses any unchecked

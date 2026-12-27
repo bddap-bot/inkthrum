@@ -41,10 +41,21 @@ public class AppearanceTests extends PreferenceTests {
             while(!wallpaperShown() && SystemClock.uptimeMillis()<wallpaperDeadline)SystemClock.sleep(50);
             check("H18 system wallpaper enabled behind transparent margin",wallpaperShown());
             check("H18 content panel keeps opaque contrast",((GradientDrawable)((View)field("composition")).getBackground()).getColor().getDefaultColor()==(Integer)field("background"));
-            android.content.pm.ResolveInfo wallpaper=getTargetContext().getPackageManager().resolveActivity(new Intent(Intent.ACTION_SET_WALLPAPER),android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
+            ComponentName wallpaper=null;
+            for(String line:shell("cmd package resolve-activity --brief -a android.intent.action.SET_WALLPAPER").split("\\r?\\n")) {
+                ComponentName candidate=ComponentName.unflattenFromString(line.trim());
+                if(candidate!=null)wallpaper=candidate;
+            }
             check("H18 Android has a system wallpaper handler",wallpaper!=null);
-            settings("Appearance");tap("Choose system wallpaper");SystemClock.sleep(500);
-            check("H18 wallpaper action opens Android chooser",java.util.regex.Pattern.compile("(?:mResumedActivity:|topResumedActivity=)[^\n]*"+java.util.regex.Pattern.quote(wallpaper.activityInfo.packageName)+"/").matcher(shell("dumpsys activity activities")).find());
+            settings("Appearance");tap("Choose system wallpaper");
+            java.util.regex.Pattern destination=java.util.regex.Pattern.compile("(?:mResumedActivity:|topResumedActivity=)[^\n]*u0 "+java.util.regex.Pattern.quote(wallpaper.getPackageName())+"/");
+            long chooserDeadline=SystemClock.uptimeMillis()+10000;boolean opened=false;
+            do {
+                opened=destination.matcher(shell("dumpsys activity activities")).find();
+                if(opened)break;
+                SystemClock.sleep(100);
+            } while(SystemClock.uptimeMillis()<chooserDeadline);
+            check("H18 wallpaper action opens Android chooser",opened);
             home();icon("Framed icons");check("H18 framed style changes actual row icon; preference="+state().optBoolean("framed_icons")+" field="+field("framedIcons")+" drawable="+firstIcon().getClass().getName(),firstIcon() instanceof LayerDrawable);
             icon("Native icons");check("H18 native style restores actual row icon",!state().getBoolean("framed_icons")&&!(firstIcon() instanceof LayerDrawable));
             icon("Framed icons");palette("light");
