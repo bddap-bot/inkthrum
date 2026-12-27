@@ -5,7 +5,7 @@ FEATURES.md remain release requirements; no signed release is published.
 
 ## Current compatibility matrix
 
-The same 49,965,249-byte APK passes all fourteen feature suites on all four
+The compatibility baseline is the same 49,965,249-byte APK passing all fourteen feature suites on all four
 profiles, 352 checks per profile and 1,408 checks in total. Its SHA-256 is
 `4acfc5bec64f58aa57f8022d16cd2ec186ed4a7c600ac1a371449c6bd634a0cc`.
 
@@ -38,6 +38,15 @@ guidance is dense. These require responsive-layout and design work, followed by
 device validation, and remain open for the whole-product review. Q07 establishes
 the feature compatibility matrix, not visual/accessibility approval or release
 readiness. No real phone was tested.
+
+## Accessibility follow-up
+
+The [accessibility validation](ACCESSIBILITY.md) records subsequent Java layout
+fixes and their exact APK identity. The matrix and performance numbers above and
+below identify the earlier binary; they are not relabeled as measurements of a
+new APK. Native libraries, model assets and runtime logic are unchanged by these
+presentation fixes. TalkBack gestures, enlarged native controls and keyboard
+clearance have separate device evidence; the visual gate remains open.
 
 ## Interactive cold startup
 

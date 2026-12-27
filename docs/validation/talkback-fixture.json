@@ -1,0 +1,19 @@
+{
+  "source": "https://github.com/google/talkback",
+  "revision": "229212fdf5842191d0a93fc95d9ca1423b346866",
+  "version": "TfPu_release_16_2",
+  "apk_sha256": "86507aafe015bf0bdb2df753372f46c5c2de573d9d05187eeca0d1ca857acc20",
+  "apk_bytes": 63494474,
+  "build": "Gradle 8.13, AGP 8.11.1, Java 17, API 36, Build Tools 35.0.1, NDK 28.1.13356709",
+  "fixture_changes": [
+    "Build x86_64 only instead of the upstream ARM ABI filters",
+    "Use installed public NDK 28.1.13356709 and Build Tools 35.0.1",
+    "Limit native build parallelism to two jobs",
+    "Enable Android core-library desugaring with desugar_jdk_libs 2.1.5 for Java APIs used by upstream on API 30"
+  ],
+  "application_logic_modified": false,
+  "espeak": {
+    "source": "https://github.com/espeak-ng/espeak-ng/releases/download/1.52.0/espeak-1.52.0-signed.apk",
+    "sha256": "741b46abf84d843f9b0cce80136f60ffee9b9fe591601b9701aa2a9ff99c9ddf"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "baseline_apk_sha256": "4acfc5bec64f58aa57f8022d16cd2ec186ed4a7c600ac1a371449c6bd634a0cc",
+  "layout_apk_sha256": "0106492b472dfe2ab41df0a9f0d801e26a6fd36fbf89ea5927e8d23f9c531e3f",
+  "apk_bytes": 49965249,
+  "changed_zip_entries": [
+    "META-INF/ANDROIDD.RSA",
+    "META-INF/ANDROIDD.SF",
+    "META-INF/MANIFEST.MF",
+    "classes.dex"
+  ],
+  "native_libraries_and_assets_identical": true
+}

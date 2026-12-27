@@ -1,0 +1,2335 @@
+{
+  "completed": true,
+  "api": "37",
+  "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys",
+  "image": {
+    "api": "37.2",
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys",
+    "package": "system-images;android-37.2;google_apis;x86_64",
+    "image_revision": 8,
+    "cpus": 2,
+    "ram_mib": 4096,
+    "requested_ram_mib": 2048,
+    "ram_note": "Emulator increases the request to 4096 MiB; confirmed in its startup log and effective hardware configuration.",
+    "renderer": "SwiftShader OpenGL; Vulkan disabled",
+    "source": "https://dl.google.com/android/repository/sys-img/google_apis/sys-img2-3.xml"
+  },
+  "apk_sha256": "0106492b472dfe2ab41df0a9f0d801e26a6fd36fbf89ea5927e8d23f9c531e3f",
+  "tests_sha256": "cb37d9a2a8b629d6acc2ec00b47c1f5de648aa6b5d2327f83004c86356eaaa0d",
+  "harness_sha256": "84b8e80b344858a32c83b485168382df6d99ea2abe55c7db3e8c5e20f682ae16",
+  "test_source_sha256": "a666e3086fc3171fb04b1e888c7ac8bca83b7cceaca830b4c814eb9947085b5c",
+  "revision": "c9dcedc15b5ef7a55d93abd645a05278507aeed0",
+  "app_source_sha256": {
+    "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+    "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+    "android/src/dev/inkthrum/HomeActivity.java": "eacb7f9f45b2115b0f5379d8c6de60451ff800c1c18fc6092f4930a1e73386ed",
+    "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+    "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+    "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+    "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+    "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+    "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+    "android/src/dev/inkthrum/WeatherAccess.java": "06a72f6bac0cae00cc81c35d7ff81c3ac1a602889a91f81ae485de1e19014e98",
+    "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866"
+  },
+  "font_scale": 2.0,
+  "profile": "tablet",
+  "orientations": {
+    "portrait": {
+      "checks": [
+        {
+          "case": "P06 home target: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home exposes a 48dp app result",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Jump to a letter (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Jump to a letter (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer exposes a 48dp app result",
+          "pass": true
+        },
+        {
+          "case": "P06 typing keeps the native editor visible",
+          "pass": true
+        },
+        {
+          "case": "P06 typing shows the system keyboard",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Type an app name (EditText)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Type an app name (EditText)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Done (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Done (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typed result exposes a 48dp target above keyboard",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Clock (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Clock (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search exposes a 48dp app result",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes a query",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes correction choices",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: L (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: L (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Change last letter to I (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Change last letter to I (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Change last letter to H (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Change last letter to H (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes a 48dp app result",
+          "pass": true
+        }
+      ],
+      "controls": [
+        {
+          "screen": "home",
+          "label": "8:47\u202fAM",
+          "text": "8:47\u202fAM",
+          "text_px": 59.657142639160156,
+          "bounds_px": "[162,72][375,153]",
+          "width_dp": 142,
+          "height_dp": 54,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Sun, Dec 27",
+          "text": "Sun, Dec 27",
+          "text_px": 39,
+          "bounds_px": "[375,76][599,148]",
+          "width_dp": 149.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Widgets",
+          "text": "\u25a6",
+          "text_px": 39,
+          "bounds_px": "[1134,72][1206,144]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Launcher settings",
+          "text": "\u22ef",
+          "text_px": 33,
+          "bounds_px": "[1206,72][1278,144]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Weather unavailable \u00b7 enable in settings. Weather settings",
+          "text": "Weather unavailable \u00b7 enable in settings",
+          "text_px": 37.5,
+          "bounds_px": "[162,153][1278,225]",
+          "width_dp": 744,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Home suggestions",
+          "text": "Home",
+          "text_px": 37.5,
+          "bounds_px": "[162,225][382,297]",
+          "width_dp": 146.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "All apps",
+          "text": "Apps",
+          "text_px": 37.5,
+          "bounds_px": "[382,225][603,297]",
+          "width_dp": 147.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 37.5,
+          "bounds_px": "[615,225][1066,297]",
+          "width_dp": 300.6666564941406,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 37.5,
+          "bounds_px": "[1066,225][1278,297]",
+          "width_dp": 141.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "8:47\u202fAM",
+          "text": "8:47\u202fAM",
+          "text_px": 59.657142639160156,
+          "bounds_px": "[162,72][375,153]",
+          "width_dp": 142,
+          "height_dp": 54,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Sun, Dec 27",
+          "text": "Sun, Dec 27",
+          "text_px": 39,
+          "bounds_px": "[375,76][599,148]",
+          "width_dp": 149.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Widgets",
+          "text": "\u25a6",
+          "text_px": 39,
+          "bounds_px": "[1134,72][1206,144]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Launcher settings",
+          "text": "\u22ef",
+          "text_px": 33,
+          "bounds_px": "[1206,72][1278,144]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Weather unavailable \u00b7 enable in settings. Weather settings",
+          "text": "Weather unavailable \u00b7 enable in settings",
+          "text_px": 37.5,
+          "bounds_px": "[162,153][1278,225]",
+          "width_dp": 744,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Home suggestions",
+          "text": "Home",
+          "text_px": 37.5,
+          "bounds_px": "[162,225][382,297]",
+          "width_dp": 146.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "All apps",
+          "text": "Apps",
+          "text_px": 37.5,
+          "bounds_px": "[382,225][603,297]",
+          "width_dp": 147.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 37.5,
+          "bounds_px": "[615,225][1066,297]",
+          "width_dp": 300.6666564941406,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 37.5,
+          "bounds_px": "[1066,225][1278,297]",
+          "width_dp": 141.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Jump to a letter",
+          "text": "A\u2013Z",
+          "text_px": 39,
+          "bounds_px": "[162,373][1278,445]",
+          "width_dp": 744,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "8:47\u202fAM",
+          "text": "8:47\u202fAM",
+          "text_px": 59.657142639160156,
+          "bounds_px": "[162,72][375,153]",
+          "width_dp": 142,
+          "height_dp": 54,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Sun, Dec 27",
+          "text": "Sun, Dec 27",
+          "text_px": 39,
+          "bounds_px": "[375,76][599,148]",
+          "width_dp": 149.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Widgets",
+          "text": "\u25a6",
+          "text_px": 39,
+          "bounds_px": "[1134,72][1206,144]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Launcher settings",
+          "text": "\u22ef",
+          "text_px": 33,
+          "bounds_px": "[1206,72][1278,144]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Weather unavailable \u00b7 enable in settings. Weather settings",
+          "text": "Weather unavailable \u00b7 enable in settings",
+          "text_px": 37.5,
+          "bounds_px": "[162,153][1278,225]",
+          "width_dp": 744,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Home suggestions",
+          "text": "Home",
+          "text_px": 37.5,
+          "bounds_px": "[162,225][382,297]",
+          "width_dp": 146.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "All apps",
+          "text": "Apps",
+          "text_px": 37.5,
+          "bounds_px": "[382,225][603,297]",
+          "width_dp": 147.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 37.5,
+          "bounds_px": "[615,225][1066,297]",
+          "width_dp": 300.6666564941406,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 37.5,
+          "bounds_px": "[1066,225][1278,297]",
+          "width_dp": 141.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Return home",
+          "text": "\u2039",
+          "text_px": 33,
+          "bounds_px": "[180,315][252,387]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Type an app name",
+          "text": "Clock",
+          "text_px": 52.5,
+          "bounds_px": "[339,315][1158,387]",
+          "width_dp": 546,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Done",
+          "text": "Done",
+          "text_px": 39,
+          "bounds_px": "[1158,315][1272,387]",
+          "width_dp": 76,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "8:47\u202fAM",
+          "text": "8:47\u202fAM",
+          "text_px": 59.657142639160156,
+          "bounds_px": "[162,72][375,153]",
+          "width_dp": 142,
+          "height_dp": 54,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Sun, Dec 27",
+          "text": "Sun, Dec 27",
+          "text_px": 39,
+          "bounds_px": "[375,76][599,148]",
+          "width_dp": 149.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Widgets",
+          "text": "\u25a6",
+          "text_px": 39,
+          "bounds_px": "[1134,72][1206,144]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Launcher settings",
+          "text": "\u22ef",
+          "text_px": 33,
+          "bounds_px": "[1206,72][1278,144]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Weather unavailable \u00b7 enable in settings. Weather settings",
+          "text": "Weather unavailable \u00b7 enable in settings",
+          "text_px": 37.5,
+          "bounds_px": "[162,153][1278,225]",
+          "width_dp": 744,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Home suggestions",
+          "text": "Home",
+          "text_px": 37.5,
+          "bounds_px": "[162,225][382,297]",
+          "width_dp": 146.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "All apps",
+          "text": "Apps",
+          "text_px": 37.5,
+          "bounds_px": "[382,225][603,297]",
+          "width_dp": 147.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 37.5,
+          "bounds_px": "[615,225][1066,297]",
+          "width_dp": 300.6666564941406,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 37.5,
+          "bounds_px": "[1066,225][1278,297]",
+          "width_dp": 141.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Return home",
+          "text": "\u2039",
+          "text_px": 33,
+          "bounds_px": "[180,315][252,387]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Clock",
+          "text": "Clock",
+          "text_px": 52.5,
+          "bounds_px": "[339,315][1158,387]",
+          "width_dp": 546,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Edit",
+          "text": "Edit",
+          "text_px": 39,
+          "bounds_px": "[1158,315][1272,387]",
+          "width_dp": 76,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "8:47\u202fAM",
+          "text": "8:47\u202fAM",
+          "text_px": 59.657142639160156,
+          "bounds_px": "[162,72][375,153]",
+          "width_dp": 142,
+          "height_dp": 54,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Sun, Dec 27",
+          "text": "Sun, Dec 27",
+          "text_px": 39,
+          "bounds_px": "[375,76][599,148]",
+          "width_dp": 149.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Widgets",
+          "text": "\u25a6",
+          "text_px": 39,
+          "bounds_px": "[1134,72][1206,144]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Launcher settings",
+          "text": "\u22ef",
+          "text_px": 33,
+          "bounds_px": "[1206,72][1278,144]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Weather unavailable \u00b7 enable in settings. Weather settings",
+          "text": "Weather unavailable \u00b7 enable in settings",
+          "text_px": 37.5,
+          "bounds_px": "[162,153][1278,225]",
+          "width_dp": 744,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Home suggestions",
+          "text": "Home",
+          "text_px": 37.5,
+          "bounds_px": "[162,225][382,297]",
+          "width_dp": 146.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "All apps",
+          "text": "Apps",
+          "text_px": 37.5,
+          "bounds_px": "[382,225][603,297]",
+          "width_dp": 147.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 37.5,
+          "bounds_px": "[615,225][1066,297]",
+          "width_dp": 300.6666564941406,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 37.5,
+          "bounds_px": "[1066,225][1278,297]",
+          "width_dp": 141.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Return home",
+          "text": "\u2039",
+          "text_px": 33,
+          "bounds_px": "[180,315][252,387]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "L",
+          "text": "L",
+          "text_px": 52.5,
+          "bounds_px": "[339,315][1158,387]",
+          "width_dp": 546,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Edit",
+          "text": "Edit",
+          "text_px": 39,
+          "bounds_px": "[1158,315][1272,387]",
+          "width_dp": 76,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Change last letter to I",
+          "text": "i",
+          "text_px": 37.5,
+          "bounds_px": "[162,387][234,462]",
+          "width_dp": 48,
+          "height_dp": 50,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Change last letter to H",
+          "text": "H",
+          "text_px": 37.5,
+          "bounds_px": "[246,387][318,462]",
+          "width_dp": 48,
+          "height_dp": 50,
+          "text_fits": true,
+          "target_48dp": true
+        }
+      ],
+      "phases": [
+        {
+          "phase": "after Type tap",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": false
+        },
+        {
+          "phase": "after query input",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": true
+        },
+        {
+          "phase": "after settling",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": true
+        }
+      ],
+      "raw_sha256": "489bf37080cca27164b25cfedc8fd80b79fe3f4a0652cc3ff065374197526e6d"
+    },
+    "landscape": {
+      "checks": [
+        {
+          "case": "P06 home target: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home exposes a 48dp app result",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Jump to a letter (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Jump to a letter (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer exposes a 48dp app result",
+          "pass": true
+        },
+        {
+          "case": "P06 typing keeps the native editor visible",
+          "pass": true
+        },
+        {
+          "case": "P06 typing shows the system keyboard",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Type an app name (EditText)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Type an app name (EditText)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Done (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Done (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typed result exposes a 48dp target above keyboard",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Clock (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Clock (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search exposes a 48dp app result",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes a query",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes correction choices",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: 8:47\u202fAM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: L (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: L (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Change last letter to I (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Change last letter to I (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Change last letter to H (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Change last letter to H (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes a 48dp app result",
+          "pass": true
+        }
+      ],
+      "controls": [
+        {
+          "screen": "home",
+          "label": "8:47\u202fAM",
+          "text": "8:47\u202fAM",
+          "text_px": 59.657142639160156,
+          "bounds_px": "[722,66][935,147]",
+          "width_dp": 142,
+          "height_dp": 54,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Sun, Dec 27",
+          "text": "Sun, Dec 27",
+          "text_px": 39,
+          "bounds_px": "[935,70][1153,142]",
+          "width_dp": 145.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Widgets",
+          "text": "\u25a6",
+          "text_px": 39,
+          "bounds_px": "[1694,66][1766,138]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Launcher settings",
+          "text": "\u22ef",
+          "text_px": 33,
+          "bounds_px": "[1766,66][1838,138]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Weather unavailable \u00b7 enable in settings. Weather settings",
+          "text": "Weather unavailable \u00b7 enable in settings",
+          "text_px": 37.5,
+          "bounds_px": "[722,147][1838,219]",
+          "width_dp": 744,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Home suggestions",
+          "text": "Home",
+          "text_px": 37.5,
+          "bounds_px": "[722,219][942,291]",
+          "width_dp": 146.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "All apps",
+          "text": "Apps",
+          "text_px": 37.5,
+          "bounds_px": "[942,219][1163,291]",
+          "width_dp": 147.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 37.5,
+          "bounds_px": "[1175,219][1626,291]",
+          "width_dp": 300.6666564941406,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 37.5,
+          "bounds_px": "[1626,219][1838,291]",
+          "width_dp": 141.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "8:47\u202fAM",
+          "text": "8:47\u202fAM",
+          "text_px": 59.657142639160156,
+          "bounds_px": "[722,66][935,147]",
+          "width_dp": 142,
+          "height_dp": 54,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Sun, Dec 27",
+          "text": "Sun, Dec 27",
+          "text_px": 39,
+          "bounds_px": "[935,70][1153,142]",
+          "width_dp": 145.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Widgets",
+          "text": "\u25a6",
+          "text_px": 39,
+          "bounds_px": "[1694,66][1766,138]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Launcher settings",
+          "text": "\u22ef",
+          "text_px": 33,
+          "bounds_px": "[1766,66][1838,138]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Weather unavailable \u00b7 enable in settings. Weather settings",
+          "text": "Weather unavailable \u00b7 enable in settings",
+          "text_px": 37.5,
+          "bounds_px": "[722,147][1838,219]",
+          "width_dp": 744,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Home suggestions",
+          "text": "Home",
+          "text_px": 37.5,
+          "bounds_px": "[722,219][942,291]",
+          "width_dp": 146.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "All apps",
+          "text": "Apps",
+          "text_px": 37.5,
+          "bounds_px": "[942,219][1163,291]",
+          "width_dp": 147.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 37.5,
+          "bounds_px": "[1175,219][1626,291]",
+          "width_dp": 300.6666564941406,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 37.5,
+          "bounds_px": "[1626,219][1838,291]",
+          "width_dp": 141.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Jump to a letter",
+          "text": "A\u2013Z",
+          "text_px": 39,
+          "bounds_px": "[722,367][1838,439]",
+          "width_dp": 744,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "8:47\u202fAM",
+          "text": "8:47\u202fAM",
+          "text_px": 59.657142639160156,
+          "bounds_px": "[722,66][935,147]",
+          "width_dp": 142,
+          "height_dp": 54,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Sun, Dec 27",
+          "text": "Sun, Dec 27",
+          "text_px": 39,
+          "bounds_px": "[935,70][1153,142]",
+          "width_dp": 145.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Widgets",
+          "text": "\u25a6",
+          "text_px": 39,
+          "bounds_px": "[1694,66][1766,138]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Launcher settings",
+          "text": "\u22ef",
+          "text_px": 33,
+          "bounds_px": "[1766,66][1838,138]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Weather unavailable \u00b7 enable in settings. Weather settings",
+          "text": "Weather unavailable \u00b7 enable in settings",
+          "text_px": 37.5,
+          "bounds_px": "[722,147][1838,219]",
+          "width_dp": 744,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Home suggestions",
+          "text": "Home",
+          "text_px": 37.5,
+          "bounds_px": "[722,219][942,291]",
+          "width_dp": 146.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "All apps",
+          "text": "Apps",
+          "text_px": 37.5,
+          "bounds_px": "[942,219][1163,291]",
+          "width_dp": 147.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 37.5,
+          "bounds_px": "[1175,219][1626,291]",
+          "width_dp": 300.6666564941406,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 37.5,
+          "bounds_px": "[1626,219][1838,291]",
+          "width_dp": 141.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Return home",
+          "text": "\u2039",
+          "text_px": 33,
+          "bounds_px": "[740,309][812,381]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Type an app name",
+          "text": "Clock",
+          "text_px": 52.5,
+          "bounds_px": "[899,309][1718,381]",
+          "width_dp": 546,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Done",
+          "text": "Done",
+          "text_px": 39,
+          "bounds_px": "[1718,309][1832,381]",
+          "width_dp": 76,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "8:47\u202fAM",
+          "text": "8:47\u202fAM",
+          "text_px": 59.657142639160156,
+          "bounds_px": "[722,66][935,147]",
+          "width_dp": 142,
+          "height_dp": 54,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Sun, Dec 27",
+          "text": "Sun, Dec 27",
+          "text_px": 39,
+          "bounds_px": "[935,70][1153,142]",
+          "width_dp": 145.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Widgets",
+          "text": "\u25a6",
+          "text_px": 39,
+          "bounds_px": "[1694,66][1766,138]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Launcher settings",
+          "text": "\u22ef",
+          "text_px": 33,
+          "bounds_px": "[1766,66][1838,138]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Weather unavailable \u00b7 enable in settings. Weather settings",
+          "text": "Weather unavailable \u00b7 enable in settings",
+          "text_px": 37.5,
+          "bounds_px": "[722,147][1838,219]",
+          "width_dp": 744,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Home suggestions",
+          "text": "Home",
+          "text_px": 37.5,
+          "bounds_px": "[722,219][942,291]",
+          "width_dp": 146.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "All apps",
+          "text": "Apps",
+          "text_px": 37.5,
+          "bounds_px": "[942,219][1163,291]",
+          "width_dp": 147.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 37.5,
+          "bounds_px": "[1175,219][1626,291]",
+          "width_dp": 300.6666564941406,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 37.5,
+          "bounds_px": "[1626,219][1838,291]",
+          "width_dp": 141.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Return home",
+          "text": "\u2039",
+          "text_px": 33,
+          "bounds_px": "[740,309][812,381]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Clock",
+          "text": "Clock",
+          "text_px": 52.5,
+          "bounds_px": "[899,309][1718,381]",
+          "width_dp": 546,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Edit",
+          "text": "Edit",
+          "text_px": 39,
+          "bounds_px": "[1718,309][1832,381]",
+          "width_dp": 76,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "8:47\u202fAM",
+          "text": "8:47\u202fAM",
+          "text_px": 59.657142639160156,
+          "bounds_px": "[722,66][935,147]",
+          "width_dp": 142,
+          "height_dp": 54,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Sun, Dec 27",
+          "text": "Sun, Dec 27",
+          "text_px": 39,
+          "bounds_px": "[935,70][1153,142]",
+          "width_dp": 145.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Widgets",
+          "text": "\u25a6",
+          "text_px": 39,
+          "bounds_px": "[1694,66][1766,138]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Launcher settings",
+          "text": "\u22ef",
+          "text_px": 33,
+          "bounds_px": "[1766,66][1838,138]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Weather unavailable \u00b7 enable in settings. Weather settings",
+          "text": "Weather unavailable \u00b7 enable in settings",
+          "text_px": 37.5,
+          "bounds_px": "[722,147][1838,219]",
+          "width_dp": 744,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Home suggestions",
+          "text": "Home",
+          "text_px": 37.5,
+          "bounds_px": "[722,219][942,291]",
+          "width_dp": 146.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "All apps",
+          "text": "Apps",
+          "text_px": 37.5,
+          "bounds_px": "[942,219][1163,291]",
+          "width_dp": 147.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 37.5,
+          "bounds_px": "[1175,219][1626,291]",
+          "width_dp": 300.6666564941406,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 37.5,
+          "bounds_px": "[1626,219][1838,291]",
+          "width_dp": 141.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Return home",
+          "text": "\u2039",
+          "text_px": 33,
+          "bounds_px": "[740,309][812,381]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "L",
+          "text": "L",
+          "text_px": 52.5,
+          "bounds_px": "[899,309][1718,381]",
+          "width_dp": 546,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Edit",
+          "text": "Edit",
+          "text_px": 39,
+          "bounds_px": "[1718,309][1832,381]",
+          "width_dp": 76,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Change last letter to I",
+          "text": "i",
+          "text_px": 37.5,
+          "bounds_px": "[722,381][794,456]",
+          "width_dp": 48,
+          "height_dp": 50,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Change last letter to H",
+          "text": "H",
+          "text_px": 37.5,
+          "bounds_px": "[806,381][878,456]",
+          "width_dp": 48,
+          "height_dp": 50,
+          "text_fits": true,
+          "target_48dp": true
+        }
+      ],
+      "phases": [
+        {
+          "phase": "after Type tap",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": false
+        },
+        {
+          "phase": "after query input",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": true
+        },
+        {
+          "phase": "after settling",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": true
+        }
+      ],
+      "raw_sha256": "3fec0ad1f64ffd13b4327c2d82838cd0f93fb4fcd100c0e2cbba6cd793a4fa7d"
+    }
+  },
+  "limitations": "Native layout and actual UI navigation only. This is not a TalkBack or visual-design approval. Partially scrolled app rows may be clipped; main controls must expose a 48 dp target. A typed Clock result must expose at least 48 dp above the system keyboard.",
+  "size": "Physical size: 720x1280\nOverride size: 1440x2560",
+  "density": "Physical density: 320\nOverride density: 240",
+  "original_result_sha256": "69cd0761312a77be1ef175b1cf0f301fddd8c1b163df71a686770474ce11eb31"
+}

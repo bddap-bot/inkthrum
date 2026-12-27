@@ -62,7 +62,7 @@ APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 | --- | --- | --- | --- |
 | ![Home](docs/screenshots/home.png) | ![Search](docs/screenshots/search.png) | ![Handwriting](docs/screenshots/ink.png) | ![Dark theme](docs/screenshots/dark.png) |
 
-These API30 phone captures show the current development UI. A fresh image-only
+These API30 phone captures record the compatibility baseline. A fresh image-only
 sanity check found portrait controls legible, but identified a partly obscured
 result above the landscape phone keyboard and unfinished tablet composition.
 This is not finished-product approval. Synthetic installed-app fixtures are visible in the list. See the [validation record](docs/VALIDATION.md)
@@ -172,13 +172,14 @@ and recovery, and voice lifecycle. Independent review found fuzzy-score overflow
 unbounded pre-normalization queries and incomplete Unicode case handling; each
 has a regression test and fix.
 
-The current APK passes **352 checks across fourteen feature suites on each of
+The compatibility-matrix APK passes **352 checks across fourteen feature suites on each of
 four profiles**: API 30 and API 37.2, each at 720×1280/320 dpi and
 1440×2560/240 dpi. The [matrix records](docs/VALIDATION.md#current-compatibility-matrix)
 identify the exact APK, image revisions, named assertions and test binaries.
 Speech includes synthesized audio in airplane mode. Independent-writer
-recognition, real-phone speech accuracy, TalkBack and large-font testing remain
-open. A reproduced synthesized-input failure was traced to missing decoder alternatives.
+recognition and real-phone speech accuracy remain open. Accessibility layout
+fixes and actual TalkBack checks are recorded separately in the
+[accessibility validation](docs/ACCESSIBILITY.md); finished-product approval remains open. A reproduced synthesized-input failure was traced to missing decoder alternatives.
 Vocabulary adaptation now passes 19 direct/replay/microphone checks, including ten
 fresh virtual captures, plus the 20-case held-button suite. This narrow result
 does not establish broad recognition accuracy. Earlier visual
