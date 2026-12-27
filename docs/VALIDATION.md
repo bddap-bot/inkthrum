@@ -890,3 +890,11 @@ The [21-check choice suite](validation/profile-choices-api30-phone.json) and
 pass on the [same API 30 phone APK](validation/profile-choices-build.json).
 The [review record](REVIEW.md#profile-identity-in-choices) describes the original
 menu failure, exact-user launches and accessibility/compatibility limits.
+
+## Managed-widget follow-up
+
+[Seven managed configuration checks](validation/widgets-managed-api30-phone.json)
+and [eleven personal-widget regressions](validation/widgets-managed-personal-api30-phone.json)
+pass on one API 30 phone [candidate](validation/widgets-managed-build.json).
+The [review record](REVIEW.md#managed-profile-widget-configuration) distinguishes
+the targeted work-provider configuration test from full personal-picker coverage.

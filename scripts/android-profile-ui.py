@@ -16,7 +16,7 @@ p.add_argument('--apk',type=pathlib.Path,required=True)
 p.add_argument('--tests',type=pathlib.Path,required=True)
 p.add_argument('--expected-api', choices=['30', '37'], default='30')
 p.add_argument('--profile', choices=['phone', 'tablet'], default='phone')
-p.add_argument('--suite',choices=['lifecycle','choices'],default='lifecycle')
+p.add_argument('--suite',choices=['lifecycle','choices','widgets'],default='lifecycle')
 a=p.parse_args()
 def require(value,message):
     if not value: raise RuntimeError(message)
@@ -36,16 +36,19 @@ require(run('shell','getprop','ro.build.version.sdk')==a.expected_api,'Expected 
 require(run('shell','wm','size').endswith('720x1280' if a.profile=='phone' else '1440x2560') and run('shell','wm','density').endswith('320' if a.profile=='phone' else '240'),'Expected screen profile required')
 record={'suite':a.suite,'completed':False,'api':a.expected_api,'fingerprint':run('shell','getprop','ro.build.fingerprint'),'size':run('shell','wm','size'),'density':run('shell','wm','density'),
         'apk_sha256':digest(a.apk),'tests_apk_sha256':digest(a.tests),'source_base':subprocess.check_output(['git','rev-parse','HEAD']).decode().strip(),
-        'source_sha256':{str(f):digest(f) for pattern in ('core/src/*.rs','bridge/src/*.rs','android/src/dev/inkthrum/*.java','android/tests/dev/inkthrum/tests/*.java','android/tests/AndroidManifest.xml','scripts/android-profile-ui.py') for f in pathlib.Path('.').glob(pattern)},
+        'source_sha256':{str(f):digest(f) for pattern in ('core/src/*.rs','bridge/src/*.rs','android/src/dev/inkthrum/*.java','android/tests/dev/inkthrum/tests/*.java','android/tests/AndroidManifest.xml','android/tests/res/xml/*.xml','scripts/android-profile-ui.py') for f in pathlib.Path('.').glob(pattern)},
         'checks':[],'limitations':'Recorded emulator profile only. Synthetic managed profile and duplicate fixture app; paused, stopped/locked, restarted and removed with real Android APIs. Stopped/locked means UserManager reports not unlocked, not a credential-entry test. Native icon rendering is compared for profile badging; TalkBack and real enterprise policies remain outside this run.'}
+if a.suite=='widgets': record['limitations']='Recorded emulator only. Actual allowed work-profile widget provider, real binding and configuration Activity, exact resumed user and RemoteViews. Binding and picker result are injected to isolate post-picker configuration; standard picker coverage is a separate suite. No enterprise deployment claim.'
 if a.suite=='choices': record['limitations']='Recorded emulator profile only. Real isolated managed-profile duplicate, native visible/accessibility labels and exact resumed users. Accessibility-tree checks, not spoken TalkBack output or enterprise-policy coverage.'
 profile=None
 creation_attempted=False
 try:
     require(re.findall(r'UserInfo\{(\d+):',run('shell','pm','list','users'))==['0'],'Start with only the isolated emulator personal user')
-    for package,apk in [('dev.inkthrum',a.apk),('dev.inkthrum.tests',a.tests),('dev.inkthrum.changefixture',pathlib.Path('build/catalog-fixtures/change-new.apk'))]:
+    packages=[('dev.inkthrum',a.apk),('dev.inkthrum.tests',a.tests)]
+    if a.suite!='widgets': packages.append(('dev.inkthrum.changefixture',pathlib.Path('build/catalog-fixtures/change-new.apk')))
+    for package,apk in packages:
         run('install','--no-incremental','-r',str(apk));verify(package,apk)
-    record['fixture_apk_sha256']=digest(pathlib.Path('build/catalog-fixtures/change-new.apk'))
+    if a.suite!='widgets': record['fixture_apk_sha256']=digest(pathlib.Path('build/catalog-fixtures/change-new.apk'))
     if run('shell','pm','list','packages','dev.inkthrum.catalogfixture')=='package:dev.inkthrum.catalogfixture':
         require('Success' in run('uninstall','dev.inkthrum.catalogfixture'),'Large fixture removal failed')
     creation_attempted=True
@@ -55,10 +58,16 @@ try:
     (a.out/'create-user.txt').write_text(created)
     run('shell','am','start-user','-w',str(profile))
     run('shell','settings','--user',str(profile),'put','secure','user_setup_complete','1')
-    run('shell','cmd','package','install-existing','--user',str(profile),'dev.inkthrum.changefixture')
+    if a.suite=='widgets':
+        run('shell','cmd','package','install-existing','--user',str(profile),'dev.inkthrum.tests')
+        owner=run('shell','dpm','set-profile-owner','--user',str(profile),'dev.inkthrum.tests/.WidgetAdmin')
+        (a.out/'profile-owner.txt').write_text(owner);require('Success' in owner,'Profile owner setup failed')
+        run('shell','am','start','-W','--user',str(profile),'-n','dev.inkthrum.tests/.WidgetPolicy')
+        (a.out/'device-policy.txt').write_text(run('shell','dumpsys','device_policy'))
+    else: run('shell','cmd','package','install-existing','--user',str(profile),'dev.inkthrum.changefixture')
     run('shell','settings','put','system','accelerometer_rotation','0');run('shell','settings','put','system','user_rotation','0')
     run('shell','cmd','uimode','night','no');run('shell','cmd','package','set-home-activity','dev.inkthrum/.HomeActivity');run('shell','pm','clear','dev.inkthrum')
-    raw=run('shell','am','instrument','-w','-e','profile',str(profile),'dev.inkthrum.tests/.'+('ProfileChoiceTests' if a.suite=='choices' else 'ProfileTests'),timeout=300)
+    raw=run('shell','am','instrument','-w','-e','profile',str(profile),'dev.inkthrum.tests/.'+{'choices':'ProfileChoiceTests','lifecycle':'ProfileTests','widgets':'ManagedWidgetTests'}[a.suite],timeout=300)
     (a.out/'instrumentation.txt').write_text(raw)
     match=re.search(r'INSTRUMENTATION_RESULT: checks=(.*)',raw)
     if match:record['checks']=json.loads(match[1])
@@ -102,6 +111,16 @@ try:
             'Q03 restored choice launches the work user',
             'Q03 unavailable work favorite retains identity without launch action',
             'Q03 resumed favorite restores its work label',
+        }
+    if a.suite=='widgets':
+        expected={
+            'H12 allowed work widget is exposed by Android',
+            'H12 work widget configuration opens in its provider user',
+            'H12 canceled work widget removes pending state and native binding',
+            'H12 repeated work configuration retains its provider user',
+            'H12 accepted work widget commits the exact host identity',
+            'H12 work RemoteViews render in the personal host',
+            'H12 work widget removal deletes preference and binding',
         }
     require(len(record['checks'])==len(expected) and {c['case'] for c in record['checks']}==expected and all(c.get('passed') is True for c in record['checks']),'Incomplete profile checks')
     record['checks_passed']=True

@@ -1,6 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.inkthrum.tests">
   <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="36"/>
   <application android:label="Inkthrum test cases">
+    <receiver android:name=".WidgetAdmin" android:permission="android.permission.BIND_DEVICE_ADMIN" android:exported="true">
+      <meta-data android:name="android.app.device_admin" android:resource="@xml/widget_admin"/>
+      <intent-filter><action android:name="android.app.action.DEVICE_ADMIN_ENABLED"/></intent-filter>
+    </receiver>
+    <activity android:name=".WidgetPolicy" android:exported="true"/>
     <activity android:name=".StockListActivity" android:exported="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar" android:label="Stock list reference"/>
     <activity android:name=".FixtureActivity" android:exported="true" android:label="Test Orbit">
@@ -113,6 +118,7 @@
   <instrumentation android:name=".MediaTests" android:targetPackage="dev.inkthrum" android:label="Media controls tests"/>
   <instrumentation android:name=".AppearanceTests" android:targetPackage="dev.inkthrum" android:label="Appearance tests"/>
   <instrumentation android:name=".WidgetTests" android:targetPackage="dev.inkthrum" android:label="Widget host tests"/>
+  <instrumentation android:name=".ManagedWidgetTests" android:targetPackage="dev.inkthrum" android:label="Managed widget configuration tests"/>
   <instrumentation android:name=".HandwritingTests" android:targetPackage="dev.inkthrum" android:label="Recorded handwriting tests"/>
   <instrumentation android:name=".WeatherTests" android:targetPackage="dev.inkthrum" android:label="Weather consent and network tests"/>
   <instrumentation android:name=".CatalogTests" android:targetPackage="dev.inkthrum" android:label="Large catalog and live changes"/>

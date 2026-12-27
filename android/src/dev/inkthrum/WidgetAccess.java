@@ -52,14 +52,9 @@ final class WidgetAccess {
         int id=result.optInt("id");String effect=result.optString("widget_effect");
         if(effect.equals("pick") || effect.equals("configure")){
             try{
-                Intent intent;
-                if(effect.equals("pick"))intent=new Intent(AppWidgetManager.ACTION_APPWIDGET_PICK);
-                else{
-                    AppWidgetProviderInfo info=manager.getAppWidgetInfo(id);
-                    if(info==null || info.configure==null)throw new IllegalStateException();
-                    intent=new Intent(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE).setComponent(info.configure);
-                }
-                home.startActivityForResult(intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,id),effect.equals("pick")?10:11);
+                if(effect.equals("pick"))home.startActivityForResult(new Intent(AppWidgetManager.ACTION_APPWIDGET_PICK)
+                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,id),10);
+                else host.startAppWidgetConfigureActivityForResult(home,id,0,11,null);
             }catch(RuntimeException unavailable){
                 handle(home.event("widget_result","id",id,"configuration",effect.equals("configure"),"accepted",false,"needs_configuration",false));
                 error("This widget cannot be opened. Try another widget.");

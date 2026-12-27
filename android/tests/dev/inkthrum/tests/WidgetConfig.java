@@ -15,7 +15,7 @@ public class WidgetConfig extends Activity {
             view.setPadding(bars.left,bars.top,bars.right,bars.bottom);return insets;
         });
         TextView title=new TextView(this);title.setText("Configure test widget");root.addView(title);
-        Button save=new Button(this);save.setText("Save widget");save.setOnClickListener(v->{WidgetFixture.update(this,id);setResult(RESULT_OK,new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,id));finish();});root.addView(save);
+        Button save=new Button(this);save.setText("Save widget");save.setOnClickListener(v->{WidgetFixture.update(this,id,true);setResult(RESULT_OK,new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,id));finish();});root.addView(save);
         Button cancel=new Button(this);cancel.setText("Cancel widget");cancel.setOnClickListener(v->{setResult(RESULT_CANCELED);finish();});root.addView(cancel);
         setContentView(root);
     }

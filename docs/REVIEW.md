@@ -12,11 +12,11 @@ new Android UI evidence. The table separates reproduced fixes from open work.
 | Failed writes during location/contact/calendar/media opt-out are not visibly reported | Reproduced on all four native controls. Each now shows the Rust failure before refresh can erase it. [32 Android checks](validation/opt-out-api30-phone.json) cover unchanged effective/committed consent on failure, visible explanation, retry and cold restart. |
 | The first release workflow requires publication evidence before it can publish | Fixed policy: a quality-approved candidate may leave Q11, P07, Q14 and Q15 pending and is explicitly published as a prerelease. Final tags still require all 45 items. [Policy controls](RELEASE.md) exercise acceptance and rejection with a local publication stub; no release has been published. |
 | All-day calendar events are treated as timed UTC instants | Reproduced at UTC+14: a later timed event displaced the current all-day event. Local date bounds now drive selection/expiry, while external intents retain provider timestamps. [40 date/provider checks](validation/calendar-dates-api30-phone.json) and [8 timed-event checks](validation/calendar-timed-dates-api30-phone.json) pass on one APK. |
-| Work-profile widget configuration uses the current profile's direct activity launch | Open: allowed managed-provider configuration test and framework host API correction required. |
+| Work-profile widget configuration uses the current profile's direct activity launch | Reproduced: an allowed work widget opened its configuration in the personal user. The framework host API now routes it to its provider. [7 managed checks](validation/widgets-managed-api30-phone.json) and [11 personal regressions](validation/widgets-managed-personal-api30-phone.json) pass on the same APK. |
 | Favorites and app-choice dialogs omit profile identity for duplicate names | Reproduced with personal/work counterparts: the app menu omitted the selected profile. One shared label now marks work choices and unavailable favorites. [21 choice checks](validation/profile-choices-api30-phone.json) verify visible/accessibility text and exact launched users. |
 | Loaded preference JSON validates widgets but not all favorite/identity bounds | Reproduced with five saved favorites and a configured real widget. Load/save now validate favorite uniqueness/count, app identity keys and area-map bounds. [11 Android recovery checks](validation/preference-bounds-api30-phone.json) preserve original bytes and the native binding while allowing a selected app launch. |
 
-Two independent-review findings remain open. Failed opt-out writes deliberately
+One independent-review finding remains open. Failed opt-out writes deliberately
 retain the prior choice and say so; this fix does not claim best-effort privacy
 revocation when persistence fails. The person can retry after storage recovers.
 
@@ -132,4 +132,34 @@ Review strengthened dialog visibility checks and the expected check inventory.
 Four native mutation controls failed as expected; a fifth exposed a single-serial
 fixture gap, then failed after the fixture covered serials 0, 7 and 42. No Android
 mutants were run. A fresh correctness review accepted the strengthened delta.
-Rotation restoration and managed-profile widget configuration still keep Q12 open.
+At this stage, rotation restoration and managed-profile widget configuration remained open; the widget follow-up below resolves the latter.
+
+## Managed-profile widget configuration
+
+An allowed widget from a real isolated managed profile was bound to the personal
+host, but the original APK opened its configuration Activity in personal user 0.
+The adapter now uses [AppWidgetHost's configuration API](https://developer.android.com/reference/android/appwidget/AppWidgetHost#startAppWidgetConfigureActivityForResult(android.app.Activity,int,int,int,android.os.Bundle)),
+which routes through the bound provider. Existing Rust configuration, cancellation
+and persistence transitions are unchanged.
+
+The [seven managed-provider checks](validation/widgets-managed-api30-phone.json)
+verify the provider's actual resumed user, cancellation cleanup, exact committed
+widget ID, visible saved RemoteViews and removal. A test-only profile owner allows
+the provider package. These cases bind the real provider and inject the picker
+result to isolate configuration; they do not exercise the work-profile picker UI.
+The separate [eleven personal-widget checks](validation/widgets-managed-personal-api30-phone.json)
+exercise the system picker, configuration, resize/reorder, removal and fresh-process
+restoration on the [same APK and test APK](validation/widgets-managed-build.json).
+The isolated managed profile was removed and cleanup verified. These are API 30
+phone results; other compatibility profiles have not been rerun.
+
+Scoped correctness, security and design reviews accepted the host API change.
+Test review verified that the original-runtime control fails in the wrong user.
+It also strengthened rendering checks to require exact visible text in the active
+accessibility window, native visibility and clipped bounds within the host. A
+Save-specific RemoteViews marker distinguishes configuration from the provider's
+initial update. An added window-focus condition rejected visible content during
+a transition and was replaced by the active-window assertion. Fresh correctness
+reviews accepted the assertion changes. No additional Android mutants were run.
+Rotation/input restoration is the only remaining listed review finding; Q12 is
+still open pending its fix and final whole-product reviews.
