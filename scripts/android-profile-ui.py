@@ -16,6 +16,7 @@ p.add_argument('--apk',type=pathlib.Path,required=True)
 p.add_argument('--tests',type=pathlib.Path,required=True)
 p.add_argument('--expected-api', choices=['30', '37'], default='30')
 p.add_argument('--profile', choices=['phone', 'tablet'], default='phone')
+p.add_argument('--suite',choices=['lifecycle','choices'],default='lifecycle')
 a=p.parse_args()
 def require(value,message):
     if not value: raise RuntimeError(message)
@@ -33,10 +34,11 @@ def verify(package,apk):
 require(run('shell','getprop','ro.kernel.qemu')=='1','Target must be emulator')
 require(run('shell','getprop','ro.build.version.sdk')==a.expected_api,'Expected API required')
 require(run('shell','wm','size').endswith('720x1280' if a.profile=='phone' else '1440x2560') and run('shell','wm','density').endswith('320' if a.profile=='phone' else '240'),'Expected screen profile required')
-record={'completed':False,'api':a.expected_api,'fingerprint':run('shell','getprop','ro.build.fingerprint'),'size':run('shell','wm','size'),'density':run('shell','wm','density'),
+record={'suite':a.suite,'completed':False,'api':a.expected_api,'fingerprint':run('shell','getprop','ro.build.fingerprint'),'size':run('shell','wm','size'),'density':run('shell','wm','density'),
         'apk_sha256':digest(a.apk),'tests_apk_sha256':digest(a.tests),'source_base':subprocess.check_output(['git','rev-parse','HEAD']).decode().strip(),
         'source_sha256':{str(f):digest(f) for pattern in ('core/src/*.rs','bridge/src/*.rs','android/src/dev/inkthrum/*.java','android/tests/dev/inkthrum/tests/*.java','android/tests/AndroidManifest.xml','scripts/android-profile-ui.py') for f in pathlib.Path('.').glob(pattern)},
         'checks':[],'limitations':'Recorded emulator profile only. Synthetic managed profile and duplicate fixture app; paused, stopped/locked, restarted and removed with real Android APIs. Stopped/locked means UserManager reports not unlocked, not a credential-entry test. Native icon rendering is compared for profile badging; TalkBack and real enterprise policies remain outside this run.'}
+if a.suite=='choices': record['limitations']='Recorded emulator profile only. Real isolated managed-profile duplicate, native visible/accessibility labels and exact resumed users. Accessibility-tree checks, not spoken TalkBack output or enterprise-policy coverage.'
 profile=None
 creation_attempted=False
 try:
@@ -56,7 +58,7 @@ try:
     run('shell','cmd','package','install-existing','--user',str(profile),'dev.inkthrum.changefixture')
     run('shell','settings','put','system','accelerometer_rotation','0');run('shell','settings','put','system','user_rotation','0')
     run('shell','cmd','uimode','night','no');run('shell','cmd','package','set-home-activity','dev.inkthrum/.HomeActivity');run('shell','pm','clear','dev.inkthrum')
-    raw=run('shell','am','instrument','-w','-e','profile',str(profile),'dev.inkthrum.tests/.ProfileTests',timeout=300)
+    raw=run('shell','am','instrument','-w','-e','profile',str(profile),'dev.inkthrum.tests/.'+('ProfileChoiceTests' if a.suite=='choices' else 'ProfileTests'),timeout=300)
     (a.out/'instrumentation.txt').write_text(raw)
     match=re.search(r'INSTRUMENTATION_RESULT: checks=(.*)',raw)
     if match:record['checks']=json.loads(match[1])
@@ -77,6 +79,30 @@ try:
         'Q03 isolated work profile removal succeeds',
         'Q03 removed profile disappears live without removing personal duplicate',
     }
+    if a.suite=='choices':
+        expected={
+            'H09 add favorite Clock',
+            'H09 add favorite Contacts',
+            'Q03 work app menu identifies the chosen profile',
+            'Q03 pin dialog identifies its work target',
+            'Q03 personal app menu remains distinct',
+            'Q03 occupied slot names retain work identity',
+            'Q03 duplicate favorites have distinct visible and accessible labels',
+            'Q03 work identity remains visible before favorite truncation',
+            'Q03 favorite launches exact work user',
+            'Q03 favorite launches exact personal user',
+            'Q03 favorite slot dialog distinguishes both profile copies',
+            'Q03 favorite management list distinguishes both profiles',
+            'Q03 favorite management title retains work identity',
+            'Q03 replacement choices distinguish both profiles',
+            'Q03 replacement saves the selected work identity',
+            'Q03 replacement launches the selected work user',
+            'Q03 hidden choices distinguish both profiles',
+            'Q03 restore changes only the selected profile',
+            'Q03 restored choice launches the work user',
+            'Q03 unavailable work favorite retains identity without launch action',
+            'Q03 resumed favorite restores its work label',
+        }
     require(len(record['checks'])==len(expected) and {c['case'] for c in record['checks']}==expected and all(c.get('passed') is True for c in record['checks']),'Incomplete profile checks')
     record['checks_passed']=True
 finally:

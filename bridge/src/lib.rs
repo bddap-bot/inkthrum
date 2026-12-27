@@ -686,7 +686,10 @@ impl Engine {
                 let mut value = apps
                     .iter()
                     .find(|app| app.id.key() == *key)
-                    .map_or(json!({"label":"Unavailable app"}), |app| json!(app));
+                    .map_or_else(
+                        || json!({"label":"Unavailable app", "profile":key.split_once(':').and_then(|(profile,_)|profile.parse::<u64>().ok())}),
+                        |app| json!(app),
+                    );
                 value["slot"] = json!(slot);
                 value
             })
@@ -804,6 +807,21 @@ pub extern "system" fn Java_dev_inkthrum_HomeActivity_call(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn unavailable_favorite_keeps_display_profile_without_becoming_launchable() {
+        for profile in [0, 7, 42] {
+            let mut engine = Engine::default();
+            engine
+                .preferences
+                .favorites
+                .push(format!("{profile}:example/.Main"));
+            let view = engine.favorite_view();
+            assert_eq!(view[0]["profile"], profile);
+            assert_eq!(view[0]["label"], "Unavailable app");
+            assert!(view[0].get("id").is_none());
+        }
+    }
 
     #[test]
     fn favorite_presentation_remains_bounded_for_invalid_memory_state() {

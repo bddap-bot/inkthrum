@@ -66,7 +66,7 @@ final class LauncherSettings {
     }
     void appMenu(JSONObject app) {
         if(app==null || !app.has("id")) return;
-        new AlertDialog.Builder(home).setTitle(app.optString("label"))
+        new AlertDialog.Builder(home).setTitle(home.appLabel(app))
             .setItems(new String[]{"Pin favorite","Hide from suggestions","App information","Uninstall"},(d,w)->{
                 if(w==0) chooseSlot(app);
                 else if(w==1) apply(home.object("op","hide","id",app.optJSONObject("id")));
@@ -77,25 +77,25 @@ final class LauncherSettings {
         JSONArray slots=home.event("favorite_slots","id",app.optJSONObject("id")).optJSONArray("slots");
         if(slots==null) { home.notice("Favorite choices unavailable. Try again."); return; }
         String[] names=new String[slots.length()];
-        for(int i=0;i<names.length;i++) names[i]="Slot "+(slots.optJSONObject(i).optInt("slot")+1)+" · "+slots.optJSONObject(i).optString("label");
-        new AlertDialog.Builder(home).setTitle("Choose favorite slot").setItems(names,(d,n)->apply(home.object("op","favorite","id",app.optJSONObject("id"),"slot",slots.optJSONObject(n).optInt("slot")))).setNegativeButton("Cancel",null).show();
+        for(int i=0;i<names.length;i++) names[i]="Slot "+(slots.optJSONObject(i).optInt("slot")+1)+" · "+home.appLabel(slots.optJSONObject(i));
+        new AlertDialog.Builder(home).setTitle("Pin "+home.appLabel(app)).setItems(names,(d,n)->apply(home.object("op","favorite","id",app.optJSONObject("id"),"slot",slots.optJSONObject(n).optInt("slot")))).setNegativeButton("Cancel",null).show();
     }
 
     private void favorites() {
         JSONArray favorites=state().optJSONArray("favorites");
         if(favorites.length()==0) { home.notice("No favorites yet. Long press an app to pin it.");return; }
-        String[] names=new String[favorites.length()];for(int i=0;i<names.length;i++) names[i]=(i+1)+" · "+favorites.optJSONObject(i).optString("label");
+        String[] names=new String[favorites.length()];for(int i=0;i<names.length;i++) names[i]=(i+1)+" · "+home.appLabel(favorites.optJSONObject(i));
         new AlertDialog.Builder(home).setTitle("Favorites").setItems(names,(d,slot)->{
             java.util.ArrayList<String> choices=new java.util.ArrayList<>();
             if(slot>0) choices.add("Move left");if(slot+1<favorites.length()) choices.add("Move right");choices.add("Replace");choices.add("Remove");
-            new AlertDialog.Builder(home).setTitle(favorites.optJSONObject(slot).optString("label"))
+            new AlertDialog.Builder(home).setTitle(home.appLabel(favorites.optJSONObject(slot)))
                 .setItems(choices.toArray(new String[0]),(x,index)->{
                     String choice=choices.get(index);
                     if(choice.equals("Move left") || choice.equals("Move right")) apply(home.object("op","move_favorite","from",slot,"to",slot+(choice.equals("Move left")?-1:1)));
                     else if(choice.equals("Remove")) apply(home.object("op","remove_favorite","slot",slot));
                     else {
                         JSONArray apps=state().optJSONArray("all_apps");String[] labels=new String[apps.length()];
-                        for(int i=0;i<labels.length;i++) labels[i]=apps.optJSONObject(i).optString("label");
+                        for(int i=0;i<labels.length;i++) labels[i]=home.appLabel(apps.optJSONObject(i));
                         new AlertDialog.Builder(home).setTitle("Replace favorite").setItems(labels,(a,n)->apply(home.object("op","favorite","id",apps.optJSONObject(n).optJSONObject("id"),"slot",slot))).setNegativeButton("Cancel",null).show();
                     }
                 }).setNegativeButton("Cancel",null).show();
@@ -104,7 +104,7 @@ final class LauncherSettings {
     private void hidden() {
         JSONArray apps=state().optJSONArray("hidden");
         if(apps.length()==0) { home.notice("No hidden apps. Long press an app to hide it from suggestions.");return; }
-        String[] labels=new String[apps.length()];for(int i=0;i<labels.length;i++) labels[i]=apps.optJSONObject(i).optString("label");
+        String[] labels=new String[apps.length()];for(int i=0;i<labels.length;i++) labels[i]=home.appLabel(apps.optJSONObject(i));
         new AlertDialog.Builder(home).setTitle("Restore hidden app").setItems(labels,(d,n)->apply(home.object("op","unhide","id",apps.optJSONObject(n).optJSONObject("id")))).setNegativeButton("Close",null).show();
     }
     private void provider() {

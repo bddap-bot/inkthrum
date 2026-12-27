@@ -882,3 +882,11 @@ The [40-check API 30 date suite](validation/calendar-dates-api30-phone.json) and
 pass on the [same APK](validation/calendar-dates-build.json). The
 [review record](REVIEW.md#all-day-calendar-dates) describes the reproduced bug,
 expired-history query controls and current compatibility limits.
+
+## Profile-choice follow-up
+
+The [21-check choice suite](validation/profile-choices-api30-phone.json) and
+[14-check profile lifecycle suite](validation/profile-lifecycle-choices-api30-phone.json)
+pass on the [same API 30 phone APK](validation/profile-choices-build.json).
+The [review record](REVIEW.md#profile-identity-in-choices) describes the original
+menu failure, exact-user launches and accessibility/compatibility limits.

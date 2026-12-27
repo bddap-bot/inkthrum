@@ -507,6 +507,11 @@ public final class HomeActivity extends Activity {
             show(event("launched", "id", id, "now", now(), "hour", hour()));
         } catch (Exception error) { refresh(); notice("This app is unavailable. " + message.getText()); }
     }
+    String appLabel(JSONObject app) {
+        JSONObject id=app.optJSONObject("id");
+        long profile=id==null?app.optLong("profile",personalProfileSerial):id.optLong("profile",personalProfileSerial);
+        return (profile==personalProfileSerial?"":"Work · ")+app.optString("label");
+    }
     private final BaseAdapter adapter = new BaseAdapter() {
         public int getCount() { return rows.length(); }
         public Object getItem(int position) { return rows.optJSONObject(position); }
@@ -514,10 +519,9 @@ public final class HomeActivity extends Activity {
         public View getView(int position, View reusable, ViewGroup parent) {
             TextView row = reusable instanceof TextView ? (TextView) reusable : text("", largeScreen ? 28 : 21);
             row.setSingleLine(true); row.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            JSONObject app = rows.optJSONObject(position); String label = app.optString("label");
+            JSONObject app = rows.optJSONObject(position); String label = appLabel(app);
             JSONObject id = app.optJSONObject("id");
             String key = id.optLong("profile") + ":" + id.optString("component");
-            if (id.optLong("profile") != personalProfileSerial) label += " · Work";
             Drawable icon = icons.get(key);
             if (icon == null) {
                 LauncherActivityInfo info = activities.get(key);
@@ -569,9 +573,9 @@ public final class HomeActivity extends Activity {
             favoriteDock.removeAllViews(); JSONArray favorites=result.optJSONArray("favorites");
             for(int i=0;i<favorites.length();i++) {
                 JSONObject app=favorites.optJSONObject(i);
-                Button favorite=button(app.optString("label"),v->launch(app));
+                Button favorite=button(appLabel(app),v->launch(app));
                 favorite.setTextSize(11);favorite.setSingleLine(true);favorite.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                favorite.setContentDescription("Favorite "+app.optString("label"));favorite.setEnabled(app.has("id"));
+                favorite.setContentDescription("Favorite "+appLabel(app));favorite.setEnabled(app.has("id"));
                 favorite.setOnLongClickListener(v->{show(event("cancel"));new LauncherSettings(this).appMenu(app);return true;});
                 favoriteDock.addView(favorite,new LinearLayout.LayoutParams(0,dp(48),1));
             }

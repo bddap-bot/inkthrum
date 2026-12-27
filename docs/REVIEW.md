@@ -13,10 +13,10 @@ new Android UI evidence. The table separates reproduced fixes from open work.
 | The first release workflow requires publication evidence before it can publish | Fixed policy: a quality-approved candidate may leave Q11, P07, Q14 and Q15 pending and is explicitly published as a prerelease. Final tags still require all 45 items. [Policy controls](RELEASE.md) exercise acceptance and rejection with a local publication stub; no release has been published. |
 | All-day calendar events are treated as timed UTC instants | Reproduced at UTC+14: a later timed event displaced the current all-day event. Local date bounds now drive selection/expiry, while external intents retain provider timestamps. [40 date/provider checks](validation/calendar-dates-api30-phone.json) and [8 timed-event checks](validation/calendar-timed-dates-api30-phone.json) pass on one APK. |
 | Work-profile widget configuration uses the current profile's direct activity launch | Open: allowed managed-provider configuration test and framework host API correction required. |
-| Favorites and app-choice dialogs omit profile identity for duplicate names | Open: native and TalkBack tests with personal/work counterparts required. |
+| Favorites and app-choice dialogs omit profile identity for duplicate names | Reproduced with personal/work counterparts: the app menu omitted the selected profile. One shared label now marks work choices and unavailable favorites. [21 choice checks](validation/profile-choices-api30-phone.json) verify visible/accessibility text and exact launched users. |
 | Loaded preference JSON validates widgets but not all favorite/identity bounds | Reproduced with five saved favorites and a configured real widget. Load/save now validate favorite uniqueness/count, app identity keys and area-map bounds. [11 Android recovery checks](validation/preference-bounds-api30-phone.json) preserve original bytes and the native binding while allowing a selected app launch. |
 
-Three independent-review findings remain open. Failed opt-out writes deliberately
+Two independent-review findings remain open. Failed opt-out writes deliberately
 retain the prior choice and say so; this fix does not claim best-effort privacy
 revocation when persistence fails. The person can retry after storage recovers.
 
@@ -106,4 +106,30 @@ Both native calendar regressions failed on the original code and pass after the
 fix. Original-runtime and twelve targeted native mutation controls fail as
 expected. Independent reviews found the expired-history query issue and an
 installed-test-APK identity gap; both are fixed. A fresh correctness reviewer
-accepted the delta. Three other whole-product findings keep Q12 open.
+accepted the delta. The profile-choice follow-up below leaves two whole-product findings open.
+
+## Profile identity in choices
+
+Work apps now use a leading “Work · ” marker in results, favorites, app menus,
+pin slots, replacement choices and hidden-app choices. The prefix stays visible
+when a narrow favorite truncates its label. Personal app labels remain unchanged.
+Unavailable favorites retain display-only profile metadata and stay disabled;
+they receive no launch identity until their app becomes available again.
+
+The original APK failed the managed-profile app-menu title assertion. The fixed
+APK passes [21 choice checks](validation/profile-choices-api30-phone.json) and
+[14 lifecycle checks](validation/profile-lifecycle-choices-api30-phone.json) on
+the same API 30 phone. Duplicate personal/work names exercise visible text,
+accessibility descriptions, exact launched users, replacement persistence,
+hide/restore isolation and paused-profile recovery. Dialog assertions require
+visible text in the focused window. Both isolated test profiles were removed
+and their cleanup verified. [Source and binary identity](validation/profile-choices-build.json)
+ties these runs to the candidate. Accessibility-tree assertions do not measure
+spoken TalkBack output. Other compatibility profiles have not been rerun.
+
+Independent correctness and design reviews accepted the production change.
+Review strengthened dialog visibility checks and the expected check inventory.
+Four native mutation controls failed as expected; a fifth exposed a single-serial
+fixture gap, then failed after the fixture covered serials 0, 7 and 42. No Android
+mutants were run. A fresh correctness review accepted the strengthened delta.
+Rotation restoration and managed-profile widget configuration still keep Q12 open.
