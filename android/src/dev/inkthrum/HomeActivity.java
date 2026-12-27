@@ -282,6 +282,16 @@ public final class HomeActivity extends Activity {
         feedback.addView(letters); feedback.addView(message, new LinearLayout.LayoutParams(0, -2, 1));
         body.addView(feedback); body.addView(ink, new LinearLayout.LayoutParams(-1, -2));
         setContentView(root);
+        root.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+            View current = root.findFocus();
+            if (query.isShown() && root.hasWindowFocus() && (current == null || current == root)) {
+                query.post(() -> {
+                    View focused = root.findFocus();
+                    if (query.isShown() && query.getWidth() > 0 && query.getHeight() > 0 && root.hasWindowFocus()
+                            && (focused == null || focused == root)) query.requestFocus();
+                });
+            }
+        });
         root.requestFocus();
         if (Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
