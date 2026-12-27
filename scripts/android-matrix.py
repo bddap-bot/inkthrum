@@ -43,8 +43,10 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 require(run('shell', 'getprop', 'ro.kernel.qemu') == '1', 'Emulator required')
 require(run('shell', 'getprop', 'sys.boot_completed') == '1', 'Emulator not booted')
-run('shell', 'wm', 'size', '720x1280' if a.size == 'phone' else '1600x2560')
-run('shell', 'wm', 'density', '320')
+expected_size = '720x1280' if a.size == 'phone' else '1440x2560'
+expected_density = '320' if a.size == 'phone' else '240'
+run('shell', 'wm', 'size', expected_size)
+run('shell', 'wm', 'density', expected_density)
 run('shell', 'settings', 'put', 'system', 'font_scale', '1.0')
 run('shell', 'settings', 'put', 'secure', 'show_ime_with_hard_keyboard', '1')
 run('shell', 'cmd', 'connectivity', 'airplane-mode', 'disable')
@@ -66,8 +68,8 @@ record = dict(completed=False, api=run('shell','getprop','ro.build.version.sdk')
               profile=a.size, source_revision=subprocess.check_output(['git','rev-parse','HEAD']).decode().strip(),
               image=json.loads(a.image_info.read_text()),
               scope='Requested suites on the recorded emulator profile only. Full Q07 requires all feature suites at both sizes/APIs. Writer accuracy, whole-product accessibility, visual approval and release checks are separate gates.')
-require(re.findall(r'\d+x\d+', record['size'])[-1] == ('720x1280' if a.size == 'phone' else '1600x2560'), 'Effective screen size differs')
-require(re.findall(r'\d+', record['density'])[-1] == '320', 'Effective density differs')
+require(re.findall(r'\d+x\d+', record['size'])[-1] == expected_size, 'Effective screen size differs')
+require(re.findall(r'\d+', record['density'])[-1] == expected_density, 'Effective density differs')
 require(str(record['image']['api']).split('.')[0] == record['api'], 'Image API differs')
 require(record['image']['fingerprint'] == record['fingerprint'], 'Image fingerprint differs')
 def validate_checks(checks, expected):

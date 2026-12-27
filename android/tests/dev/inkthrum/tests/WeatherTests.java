@@ -17,6 +17,16 @@ public class WeatherTests extends PreferenceTests {
     private Object request()throws Exception {Object access=field("weatherAccess");Field f=access.getClass().getDeclaredField("request");f.setAccessible(true);return f.get(access);}
     private void sync()throws Exception{main(()->{Object access=field("weatherAccess");Method m=access.getClass().getDeclaredMethod("sync");m.setAccessible(true);m.invoke(access);});}
     private void await(String part)throws Exception{long end=SystemClock.uptimeMillis()+25000;do{if(header().contains(part))return;SystemClock.sleep(100);}while(SystemClock.uptimeMillis()<end);throw new AssertionError("Weather missing "+part+": "+header());}
+    private boolean platformOnline() {
+        android.net.ConnectivityManager manager=getTargetContext().getSystemService(android.net.ConnectivityManager.class);
+        android.net.NetworkCapabilities capabilities=manager.getNetworkCapabilities(manager.getActiveNetwork());
+        return capabilities!=null && capabilities.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET);
+    }
+    private void awaitOffline() {
+        long deadline=SystemClock.uptimeMillis()+15000;
+        while(platformOnline() && SystemClock.uptimeMillis()<deadline)SystemClock.sleep(100);
+        if(platformOnline())throw new AssertionError("Emulator radios did not disconnect");
+    }
     private JSONObject call(JSONObject command)throws Exception {final String[] result={null};main(()->{Method m=home.getClass().getDeclaredMethod("call",String.class);m.setAccessible(true);result[0]=(String)m.invoke(null,command.toString());});return new JSONObject(result[0]);}
     private JSONObject fix()throws Exception{return new JSONObject().put("latitude",10.1234).put("longitude",20.5678).put("accuracy",10).put("time",System.currentTimeMillis()/1000);}
     private JSONObject begin()throws Exception{return call(new JSONObject().put("action","weather_refresh").put("permission",true).put("online",true).put("fix",fix()).put("now",System.currentTimeMillis()/1000));}
@@ -85,7 +95,7 @@ public class WeatherTests extends PreferenceTests {
         settings("Weather");tap("Units");tap("Fahrenheit");await("°F");String fahrenheit=header();
         int c=Integer.parseInt(celsius.substring(0,celsius.indexOf('°'))),f=Integer.parseInt(fahrenheit.substring(0,fahrenheit.indexOf('°')));
         check("H15 Fahrenheit conversion is local and makes no new request",request()==fetched&&Math.abs(f-(c*1.8+32))<=1.5);result.putString("live_fahrenheit",fahrenheit);
-        shell("cmd connectivity airplane-mode enable");shell("svc wifi disable");shell("svc data disable");sync();await("offline");
+        shell("cmd connectivity airplane-mode enable");shell("svc wifi disable");shell("svc data disable");awaitOffline();await("offline");
         check("H15 offline clears the temperature to unavailable",header().contains("unavailable")&&!header().contains("°"));
         settings("Weather");tap("Refresh");check("H15 offline refresh sends no request",request()==fetched);
         shell("cmd connectivity airplane-mode disable");shell("svc wifi enable");shell("svc data enable");long recovery=SystemClock.uptimeMillis()+15000;do{sync();if(!header().contains("offline"))break;SystemClock.sleep(200);}while(SystemClock.uptimeMillis()<recovery);check("H15 network recovers on emulator",!header().contains("offline"));
@@ -100,6 +110,8 @@ public class WeatherTests extends PreferenceTests {
         String saved=saved();check("H15 coordinates and readings are absent from saved state",!saved.contains("latitude")&&!saved.contains("longitude")&&!saved.contains("temperature_2m")&&!saved.contains("10.1234"));
         call(new JSONObject().put("action","preference").put("change",new JSONObject().put("op","weather").put("enabled",true)));
         result.putString("checks",checks.toString());finish(Activity.RESULT_OK,result);
-    }catch(Throwable error){result.putString("failure",error.toString());result.putString("checks",checks.toString());result.putString("ui",dump(getUiAutomation().getRootInActiveWindow()));finish(Activity.RESULT_CANCELED,result);
+    }catch(Throwable error){
+        try {Object access=field("weatherAccess");Field visible=access.getClass().getDeclaredField("visible"),registered=access.getClass().getDeclaredField("registered");visible.setAccessible(true);registered.setAccessible(true);result.putString("weather_debug","online="+platformOnline()+" visible="+visible.get(access)+" registered="+registered.get(access));}catch(Exception ignored){}
+        result.putString("failure",error.toString());result.putString("checks",checks.toString());result.putString("ui",dump(getUiAutomation().getRootInActiveWindow()));finish(Activity.RESULT_CANCELED,result);
     }finally{try{shell("cmd connectivity airplane-mode disable");shell("svc wifi enable");shell("svc data enable");}catch(Exception ignored){}if(locations!=null)try{locations.removeTestProvider(LocationManager.GPS_PROVIDER);}catch(Exception ignored){}}}
 }

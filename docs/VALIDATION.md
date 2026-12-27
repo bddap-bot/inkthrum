@@ -606,6 +606,26 @@ launch target. Restart is established by the command log, not by video alone.
 Partial rows at the list viewport edge and landscape letterboxing remain visible.
 These are disclosed capture limitations, not a fault-free release verdict.
 
+## Expanded feature matrix
+
+The expanded product passes [348 checks across fourteen suites on the API 30
+phone](validation/matrix-api30-phone.json), at 720×1280 and 320 dpi. The exact
+system image is default x86_64 revision 10; its fingerprint and renderer are in
+the record. Suites cover breadth, preferences and restore, context, contacts,
+calendar, media, appearance, widgets, weather, clock, Home, recorded handwriting,
+speech, and managed profiles. The app APK is 49,961,153 bytes, SHA-256
+`56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c`.
+
+Completed suites were collected from separate invocations after test-only
+repairs. Each retains its test APK hash, source revision, named assertions and
+original result digest. The collector rejects missing, duplicate, failed or
+changed results and mismatched device/application metadata. Weather now waits
+for Android to report disconnection and verifies the automatic network callback
+without forcing an application refresh. A stale synthetic catalog fixture was
+removed before the managed-profile run because its debug signature differed.
+No application code changed. The other three API/size combinations remain open;
+this phone run alone does not complete Q07 or the independent-writer H03 gate.
+
 ## Release blockers
 
 No release tag exists. The tag workflow deliberately refuses any unchecked

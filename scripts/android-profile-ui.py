@@ -32,7 +32,7 @@ def verify(package,apk):
     require(hashlib.sha256(run('exec-out','cat',path.removeprefix('package:'),binary=True)).hexdigest()==digest(apk),'Installed APK differs')
 require(run('shell','getprop','ro.kernel.qemu')=='1','Target must be emulator')
 require(run('shell','getprop','ro.build.version.sdk')==a.expected_api,'Expected API required')
-require(run('shell','wm','size').endswith('720x1280' if a.profile=='phone' else '1600x2560') and run('shell','wm','density').endswith('320'),'Expected screen profile required')
+require(run('shell','wm','size').endswith('720x1280' if a.profile=='phone' else '1440x2560') and run('shell','wm','density').endswith('320' if a.profile=='phone' else '240'),'Expected screen profile required')
 record={'completed':False,'api':a.expected_api,'fingerprint':run('shell','getprop','ro.build.fingerprint'),'size':run('shell','wm','size'),'density':run('shell','wm','density'),
         'apk_sha256':digest(a.apk),'tests_apk_sha256':digest(a.tests),'source_base':subprocess.check_output(['git','rev-parse','HEAD']).decode().strip(),
         'source_sha256':{str(f):digest(f) for pattern in ('core/src/*.rs','bridge/src/*.rs','android/src/dev/inkthrum/*.java','android/tests/dev/inkthrum/tests/*.java','android/tests/AndroidManifest.xml','scripts/android-profile-ui.py') for f in pathlib.Path('.').glob(pattern)},

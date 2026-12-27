@@ -1,0 +1,2564 @@
+{
+  "api": "30",
+  "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+  "size": "Physical size: 720x1280",
+  "density": "Physical density: 320",
+  "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+  "profile": "phone",
+  "image": {
+    "api": "30",
+    "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+    "package": "system-images;android-30;default;x86_64",
+    "image_revision": 10,
+    "cpus": 2,
+    "ram_mib": 2048,
+    "renderer": "SwiftShader OpenGL; Vulkan disabled",
+    "source": "https://dl.google.com/android/repository/sys-img/android/sys-img2-1.xml"
+  },
+  "completed": true,
+  "suites": {
+    "breadth": {
+      "checks": 20,
+      "result_sha256": "8d4631d8e20f5bf2c6740accfafab9b06e180facf751560138c66d559c531b03",
+      "tests_sha256": "0233468aa7f595badd908099da6e73170fce61975b220689b2998ce30a4d6af1",
+      "source_revision": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+      "matrix_harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+      "result": {
+        "completed": true,
+        "api": "30",
+        "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+        "size": "Physical size: 720x1280",
+        "density": "Physical density: 320",
+        "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+        "tests_sha256": "0233468aa7f595badd908099da6e73170fce61975b220689b2998ce30a4d6af1",
+        "harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+        "requested_suites": [
+          "breadth",
+          "preferences",
+          "context",
+          "contacts",
+          "calendar",
+          "media",
+          "appearance",
+          "widgets",
+          "weather",
+          "clock",
+          "home",
+          "handwriting",
+          "speech",
+          "profiles"
+        ],
+        "profile": "phone",
+        "source_revision": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+        "image": {
+          "api": "30",
+          "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+          "package": "system-images;android-30;default;x86_64",
+          "image_revision": 10,
+          "cpus": 2,
+          "ram_mib": 2048,
+          "renderer": "SwiftShader OpenGL; Vulkan disabled",
+          "source": "https://dl.google.com/android/repository/sys-img/android/sys-img2-1.xml"
+        },
+        "scope": "Requested suites on the recorded emulator profile only. Full Q07 requires all feature suites at both sizes/APIs. Writer accuracy, whole-product accessibility, visual approval and release checks are separate gates.",
+        "checks": [
+          {
+            "case": "H01 six home suggestions are rendered",
+            "passed": true
+          },
+          {
+            "case": "H05 selected activity launches in personal user",
+            "passed": true
+          },
+          {
+            "case": "H05 only confirmed platform launch trains ranking",
+            "passed": true
+          },
+          {
+            "case": "H01 successful launch changes next prediction",
+            "passed": true
+          },
+          {
+            "case": "H05 missing activity fails visibly without training",
+            "passed": true
+          },
+          {
+            "case": "H05 absent profile cannot launch or train another profile",
+            "passed": true
+          },
+          {
+            "case": "H05 distinct activity in same package preserves exact component",
+            "passed": true
+          },
+          {
+            "case": "H01 ranking remains stable while pointer is held",
+            "passed": true
+          },
+          {
+            "case": "H01 deferred refresh applies after pointer cancellation",
+            "passed": true
+          },
+          {
+            "case": "H01 refreshed Clock is the first native row",
+            "passed": true
+          },
+          {
+            "case": "H01 ink completion preserves a newer held pointer",
+            "passed": true
+          },
+          {
+            "case": "H01 hardware Back drains canceled ink refresh",
+            "passed": true
+          },
+          {
+            "case": "H20 native search renders Caf\u00e9",
+            "passed": true
+          },
+          {
+            "case": "H20 native search renders Stra\u00dfe",
+            "passed": true
+          },
+          {
+            "case": "H20 native search renders \u6642\u8a08",
+            "passed": true
+          },
+          {
+            "case": "H20 native search renders \u5730\u56fe",
+            "passed": true
+          },
+          {
+            "case": "H20 native search renders Ditu",
+            "passed": true
+          },
+          {
+            "case": "H20 pinyin also finds installed Han label",
+            "passed": true
+          },
+          {
+            "case": "H13 clock opens system clock",
+            "passed": true
+          },
+          {
+            "case": "H13 date opens system calendar",
+            "passed": true
+          }
+        ]
+      }
+    },
+    "preferences": {
+      "checks": 43,
+      "result_sha256": "783edbe1a3d6e7f2ec50682a02d0178242bc8f2560208f7c3b0571bae04d691b",
+      "tests_sha256": "0233468aa7f595badd908099da6e73170fce61975b220689b2998ce30a4d6af1",
+      "source_revision": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+      "matrix_harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+      "result": {
+        "completed": true,
+        "api": "30",
+        "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+        "size": "Physical size: 720x1280",
+        "density": "Physical density: 320",
+        "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+        "tests_sha256": "0233468aa7f595badd908099da6e73170fce61975b220689b2998ce30a4d6af1",
+        "harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+        "requested_suites": [
+          "breadth",
+          "preferences",
+          "context",
+          "contacts",
+          "calendar",
+          "media",
+          "appearance",
+          "widgets",
+          "weather",
+          "clock",
+          "home",
+          "handwriting",
+          "speech",
+          "profiles"
+        ],
+        "profile": "phone",
+        "source_revision": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+        "image": {
+          "api": "30",
+          "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+          "package": "system-images;android-30;default;x86_64",
+          "image_revision": 10,
+          "cpus": 2,
+          "ram_mib": 2048,
+          "renderer": "SwiftShader OpenGL; Vulkan disabled",
+          "source": "https://dl.google.com/android/repository/sys-img/android/sys-img2-1.xml"
+        },
+        "scope": "Requested suites on the recorded emulator profile only. Full Q07 requires all feature suites at both sizes/APIs. Writer accuracy, whole-product accessibility, visual approval and release checks are separate gates.",
+        "checks": [
+          {
+            "case": "H19 first-run input tutorial is skippable",
+            "passed": true
+          },
+          {
+            "case": "H09 add favorite Test Twin",
+            "passed": true
+          },
+          {
+            "case": "H09 already-pinned app is offered no impossible empty slot",
+            "passed": true
+          },
+          {
+            "case": "H09 add favorite Clock",
+            "passed": true
+          },
+          {
+            "case": "H09 add favorite Contacts",
+            "passed": true
+          },
+          {
+            "case": "H09 add favorite Files",
+            "passed": true
+          },
+          {
+            "case": "H09 four favorites are visible in native dock",
+            "passed": true
+          },
+          {
+            "case": "H09 editing favorites never trains suggestions",
+            "passed": true
+          },
+          {
+            "case": "H09 reorder favorite",
+            "passed": true
+          },
+          {
+            "case": "H09 replace favorite",
+            "passed": true
+          },
+          {
+            "case": "H09 remove favorite",
+            "passed": true
+          },
+          {
+            "case": "H09 learned ordering remains unchanged after edits",
+            "passed": true
+          },
+          {
+            "case": "H10 fixture is a learned home suggestion before hiding",
+            "passed": true
+          },
+          {
+            "case": "H10 hidden result disappears from search",
+            "passed": true
+          },
+          {
+            "case": "H10 hidden favorite disappears from dock",
+            "passed": true
+          },
+          {
+            "case": "H10 hidden app disappears from home suggestions",
+            "passed": true
+          },
+          {
+            "case": "H08 drawer includes every available activity",
+            "passed": true
+          },
+          {
+            "case": "H08 hidden activities remain reachable by alphabetical jump",
+            "passed": true
+          },
+          {
+            "case": "H08 changed alphabet section fails gracefully",
+            "passed": true
+          },
+          {
+            "case": "H08 left drawer edge returns home",
+            "passed": true
+          },
+          {
+            "case": "H08 right home edge opens drawer",
+            "passed": true
+          },
+          {
+            "case": "H08 actual vertical scrolling from edge strip moves rows",
+            "passed": true
+          },
+          {
+            "case": "H08 edge-strip tap still launches the selected row",
+            "passed": true
+          },
+          {
+            "case": "H10 settings restores hidden app",
+            "passed": true
+          },
+          {
+            "case": "H07 Rust builds explicit provider URL",
+            "passed": true
+          },
+          {
+            "case": "H07 system resolves the selected browser",
+            "passed": true
+          },
+          {
+            "case": "H07 explicit web action opens browser",
+            "passed": true
+          },
+          {
+            "case": "H07 web actions can be disabled",
+            "passed": true
+          },
+          {
+            "case": "H11 long press opens system app information",
+            "passed": true
+          },
+          {
+            "case": "H11 uninstall is a system package-installer prompt for the fixture",
+            "passed": true
+          },
+          {
+            "case": "H11 canceled uninstall leaves exact app usable",
+            "passed": true
+          },
+          {
+            "case": "H17 usage insight is reachable",
+            "passed": true
+          },
+          {
+            "case": "H17 reset clears only learning",
+            "passed": true
+          },
+          {
+            "case": "H19 input guide remains reachable",
+            "passed": true
+          },
+          {
+            "case": "H09 favorites retain order after process restart",
+            "passed": true
+          },
+          {
+            "case": "H10 hidden choice survives process restart",
+            "passed": true
+          },
+          {
+            "case": "H17 provider, web choice and reset survive process restart",
+            "passed": true
+          },
+          {
+            "case": "H19 skipped tutorial stays dismissed after process restart",
+            "passed": true
+          },
+          {
+            "case": "H10 hidden app remains absent from search after restart",
+            "passed": true
+          },
+          {
+            "case": "H10 persisted hiding is recoverable through UI",
+            "passed": true
+          },
+          {
+            "case": "H17 persisted provider is selected in native settings",
+            "passed": true
+          },
+          {
+            "case": "H19 system home-role chooser and Home return to Inkthrum",
+            "passed": true
+          },
+          {
+            "case": "H19 another launcher can be selected and Home returns there",
+            "passed": true
+          }
+        ]
+      }
+    },
+    "context": {
+      "checks": 14,
+      "result_sha256": "70f9f4b58181adea9857732f831affb5fbe9b1436ee14d4b831feba7a4491d3a",
+      "tests_sha256": "c396ccf532d76282d9073e071cf49aceef4efc264aeedebf825a59bc9eec9577",
+      "source_revision": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+      "matrix_harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+      "result": {
+        "completed": true,
+        "api": "30",
+        "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+        "size": "Physical size: 720x1280",
+        "density": "Physical density: 320",
+        "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+        "apk_bytes": 49961153,
+        "source_base": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+        "source_sha256": {
+          "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+          "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+          "core/src/ink.rs": "21847a20f02c35273a2c3e1e127f4531b0f6f46b09318066fcbb6aba2413f09e",
+          "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+          "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+          "core/src/weather.rs": "f9c5a5b6638ba7b90a46fc9888896feda781ff565193fb92dc561399c9d76fb9",
+          "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+          "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+          "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+          "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+          "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+          "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+          "core/src/catalog.rs": "dca30d6b425a9125123c4b26694a99bf5e413261d13dad168a84ceb1ea15f16b",
+          "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+          "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+          "core/src/storage.rs": "0e6dd5912f39ba25936345dbc961a0b3a65d98e5b4b5563ef109224923d9a8f3",
+          "bridge/src/lib.rs": "b06e347eb9f00612097ab9a4bfef2335cdfcece7ecfed8886d10fd75023b431f",
+          "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+          "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+          "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+          "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+          "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+          "android/src/dev/inkthrum/WeatherAccess.java": "9055f501f4e0b09bde8d42233c8356b5ac313856b67200ec3e4e9b3c4e52ab16",
+          "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+          "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+          "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+          "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+          "android/src/dev/inkthrum/HomeActivity.java": "5c6c8ae9a27789c59f1b9159abd1f1d031084638cc3d97a1c5c7b335e5bd51c6",
+          "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+          "android/tests/dev/inkthrum/tests/ContextTests.java": "28003bdc2362b49e817660b8a21374b87961212f4587fff98ed6c3a12df4e2e4",
+          "android/AndroidManifest.xml": "391f830ec953d641b9f589abbbd3213d7b0b3d13abf1e57e736933ed5a0ee397"
+        },
+        "checks": [
+          {
+            "case": "H02 denied location explains time-based fallback",
+            "passed": true
+          },
+          {
+            "case": "H02 location denial leaves six native app suggestions",
+            "passed": true
+          },
+          {
+            "case": "H02 location learning requires explicit opt-in",
+            "passed": true
+          },
+          {
+            "case": "H02 system location on return Home ranks area A launch first",
+            "passed": true
+          },
+          {
+            "case": "H02 system location on return Home ranks area B launch first",
+            "passed": true
+          },
+          {
+            "case": "H02 disable forgets opt-in",
+            "passed": true
+          },
+          {
+            "case": "H02 disable clears persisted learned areas",
+            "passed": true
+          },
+          {
+            "case": "H02 morning system time renders morning launch",
+            "passed": true
+          },
+          {
+            "case": "H02 evening system time renders evening launch",
+            "passed": true
+          },
+          {
+            "case": "H02 confirmed launch persists coarse area only",
+            "passed": true
+          },
+          {
+            "case": "H02 revocation restart disables location learning",
+            "passed": true
+          },
+          {
+            "case": "H02 revocation clears saved areas for 0:dev.inkthrum.tests/dev.inkthrum.tests.FixtureActivity",
+            "passed": true
+          },
+          {
+            "case": "H02 revocation clears saved areas for 0:dev.inkthrum.tests/dev.inkthrum.tests.SecondActivity",
+            "passed": true
+          },
+          {
+            "case": "H02 revocation retains useful native suggestions",
+            "passed": true
+          }
+        ],
+        "limitations": "Recorded emulator profile only. Synthetic locations and isolated test apps; system time changes are restored. No real-phone or physical location accuracy claim."
+      }
+    },
+    "contacts": {
+      "checks": 10,
+      "result_sha256": "5de217ca6aa7f965ca8bc25bef136fae56a9bfa701d9a5cc53e15c2cdb8e3765",
+      "tests_sha256": "1d4f4ccc843f6a3cc14811fbb31ddcd81cfa89c5162db15fba7db97985d71a53",
+      "source_revision": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+      "matrix_harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+      "result": {
+        "completed": true,
+        "api": "30",
+        "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+        "size": "Physical size: 720x1280",
+        "density": "Physical density: 320",
+        "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+        "apk_bytes": 49961153,
+        "instrumentation_apk_sha256": "1d4f4ccc843f6a3cc14811fbb31ddcd81cfa89c5162db15fba7db97985d71a53",
+        "harness_sha256": "820de5abe072758d05d23ee07d62575f8660a959b0fc00966d729b89c765a0d3",
+        "source_base": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+        "source_sha256": {
+          "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+          "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+          "core/src/ink.rs": "21847a20f02c35273a2c3e1e127f4531b0f6f46b09318066fcbb6aba2413f09e",
+          "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+          "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+          "core/src/weather.rs": "f9c5a5b6638ba7b90a46fc9888896feda781ff565193fb92dc561399c9d76fb9",
+          "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+          "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+          "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+          "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+          "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+          "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+          "core/src/catalog.rs": "dca30d6b425a9125123c4b26694a99bf5e413261d13dad168a84ceb1ea15f16b",
+          "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+          "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+          "core/src/storage.rs": "0e6dd5912f39ba25936345dbc961a0b3a65d98e5b4b5563ef109224923d9a8f3",
+          "bridge/src/lib.rs": "b06e347eb9f00612097ab9a4bfef2335cdfcece7ecfed8886d10fd75023b431f",
+          "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+          "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+          "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+          "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+          "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+          "android/src/dev/inkthrum/WeatherAccess.java": "9055f501f4e0b09bde8d42233c8356b5ac313856b67200ec3e4e9b3c4e52ab16",
+          "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+          "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+          "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+          "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+          "android/src/dev/inkthrum/HomeActivity.java": "5c6c8ae9a27789c59f1b9159abd1f1d031084638cc3d97a1c5c7b335e5bd51c6",
+          "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+          "android/tests/dev/inkthrum/tests/MediaTests.java": "b0d2aaa2ca9eacc3dd2ba05ad418c10252aa376dcae0503c64507b38a046f428",
+          "android/tests/dev/inkthrum/tests/ContextTests.java": "28003bdc2362b49e817660b8a21374b87961212f4587fff98ed6c3a12df4e2e4",
+          "android/tests/dev/inkthrum/tests/RestoreTests.java": "89f2f58d04b1ef7ec19539f01bfe241ba629515506dbd199c5bff1b497b32a7f",
+          "android/tests/dev/inkthrum/tests/FixtureActivity.java": "b1d8bc164de92f2283905c098344acf1cf59d7bd890976355dd00701f1562e52",
+          "android/tests/dev/inkthrum/tests/InputDriver.java": "f9ade43d3d686507353c802247e09c1e6ae363d00d1a9cf9474b66a5f4b2b53e",
+          "android/tests/dev/inkthrum/tests/PermissionTests.java": "0078cab04218df96c33ef7f3f1a6571e32854024eadea7297153c1d94d2f1743",
+          "android/tests/dev/inkthrum/tests/ContactTests.java": "85444a4d3a0d38655b2196bdc469e54394ece13d99d77b3c44b9a99ff958b9b1",
+          "android/tests/dev/inkthrum/tests/WeatherTests.java": "7b1733aed0b27a540a2997e6b3c4542487f0cf33fb3c45cf2286a776eea1f44d",
+          "android/tests/dev/inkthrum/tests/FeatureTests.java": "ffa7ffb0b7b61abc827837d3e96d280099f2bf018836c534394ed39324d145bc",
+          "android/tests/dev/inkthrum/tests/WidgetTests.java": "9d1000aead86be907f16c1be95100ce62cb1dd5d8bd44d27248d9643dd35a205",
+          "android/tests/dev/inkthrum/tests/WidgetConfig.java": "2cb59a332fc4f4fe1bd9dca4bf9a5df44ee0ed8ddb86033fe7266d81195abccd",
+          "android/tests/dev/inkthrum/tests/PreferenceTests.java": "089877c910c2db91ace148db57360121df79be2d176a982dc772a45fe533ee1e",
+          "android/tests/dev/inkthrum/tests/StorageTests.java": "21011578aef6556ca6a23973e9ce6955ac05eb4187d6cb6efd0933e714d35d3c",
+          "android/tests/dev/inkthrum/tests/HandwritingTests.java": "05f837e7730860d2f804c302355284d5afb1cb0d097cc51ab00357dce994329a",
+          "android/tests/dev/inkthrum/tests/SpeechRouteProbe.java": "67ca06f1884d87902a5ea13831fbeefc82731fc39f23b6d3d5a4aec17c903902",
+          "android/tests/dev/inkthrum/tests/ProfileTests.java": "d843267d6628c3b95c9f3851ea1dbf95442e9db007a106a9a58f469a660e9c62",
+          "android/tests/dev/inkthrum/tests/SecondActivity.java": "32250650d96e1573bf7e723e3d5a1d714ae57fbeb9d263b485f6c7909e434c26",
+          "android/tests/dev/inkthrum/tests/StorageFiles.java": "e50a9defee33ea2a48eb7cd1d0c21a430341a3050b0cf78d8ee15b697d18ce40",
+          "android/tests/dev/inkthrum/tests/BreadthTests.java": "bdab083e51eb92c9dd5dfaedbfdab036d72ed166843553654746a167380f7810",
+          "android/tests/dev/inkthrum/tests/CalendarTests.java": "28b53c774aa6cdb831052bb74c4e11d9329f6c354a6a4074d7f720203b7d521d",
+          "android/tests/dev/inkthrum/tests/CatalogTests.java": "e21251039ed113d5f79c4d88ce1d3ae8cb60a8fd3173ad7ee996c436c420a601",
+          "android/tests/dev/inkthrum/tests/AppearanceTests.java": "5b2192a75ca780df5cebabb723c5585be26ade993fa5114957f8e872b95bc93b",
+          "android/tests/dev/inkthrum/tests/WidgetFixture.java": "a684d48f5ae821afc122e14cd315075a8912d3bf2d2488741b1f92850aa3bd87",
+          "android/AndroidManifest.xml": "391f830ec953d641b9f589abbbd3213d7b0b3d13abf1e57e736933ed5a0ee397"
+        },
+        "checks": [
+          {
+            "case": "H06 denial has clear guidance and keeps native apps",
+            "passed": true
+          },
+          {
+            "case": "H06 opted-in accent-folded contact search shows real provider row",
+            "passed": true
+          },
+          {
+            "case": "H06 Call opens system dialer for confirmation",
+            "passed": true
+          },
+          {
+            "case": "H06 dialer contains the selected synthetic number",
+            "passed": true
+          },
+          {
+            "case": "H06 Message opens system messaging composer",
+            "passed": true
+          },
+          {
+            "case": "H06 disable clears in-memory search data",
+            "passed": true
+          },
+          {
+            "case": "H06 contact names and phone numbers never enter preferences",
+            "passed": true
+          },
+          {
+            "case": "H06 revocation disables persisted contact opt-in",
+            "passed": true
+          },
+          {
+            "case": "H06 revoked contact data is absent from Rust",
+            "passed": true
+          },
+          {
+            "case": "H06 app search works after revocation",
+            "passed": true
+          }
+        ],
+        "limitations": "Recorded emulator profile only. Synthetic local contact and number; system dialer/composer opened without placing a call or sending a message. No real-phone coverage."
+      }
+    },
+    "calendar": {
+      "checks": 8,
+      "result_sha256": "9d4e0529a1b0c58f8ca4846d38da86ce03ba82896622f2d014881c6a5732bd7e",
+      "tests_sha256": "1d4f4ccc843f6a3cc14811fbb31ddcd81cfa89c5162db15fba7db97985d71a53",
+      "source_revision": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+      "matrix_harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+      "result": {
+        "completed": true,
+        "api": "30",
+        "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+        "size": "Physical size: 720x1280",
+        "density": "Physical density: 320",
+        "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+        "apk_bytes": 49961153,
+        "instrumentation_apk_sha256": "1d4f4ccc843f6a3cc14811fbb31ddcd81cfa89c5162db15fba7db97985d71a53",
+        "harness_sha256": "90cd2f69fc6d58114ce1eb08fd77ecd10d9d87210647613c218fbf50a86e3120",
+        "source_base": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+        "source_sha256": {
+          "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+          "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+          "core/src/ink.rs": "21847a20f02c35273a2c3e1e127f4531b0f6f46b09318066fcbb6aba2413f09e",
+          "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+          "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+          "core/src/weather.rs": "f9c5a5b6638ba7b90a46fc9888896feda781ff565193fb92dc561399c9d76fb9",
+          "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+          "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+          "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+          "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+          "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+          "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+          "core/src/catalog.rs": "dca30d6b425a9125123c4b26694a99bf5e413261d13dad168a84ceb1ea15f16b",
+          "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+          "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+          "core/src/storage.rs": "0e6dd5912f39ba25936345dbc961a0b3a65d98e5b4b5563ef109224923d9a8f3",
+          "bridge/src/lib.rs": "b06e347eb9f00612097ab9a4bfef2335cdfcece7ecfed8886d10fd75023b431f",
+          "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+          "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+          "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+          "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+          "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+          "android/src/dev/inkthrum/WeatherAccess.java": "9055f501f4e0b09bde8d42233c8356b5ac313856b67200ec3e4e9b3c4e52ab16",
+          "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+          "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+          "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+          "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+          "android/src/dev/inkthrum/HomeActivity.java": "5c6c8ae9a27789c59f1b9159abd1f1d031084638cc3d97a1c5c7b335e5bd51c6",
+          "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+          "android/tests/dev/inkthrum/tests/MediaTests.java": "b0d2aaa2ca9eacc3dd2ba05ad418c10252aa376dcae0503c64507b38a046f428",
+          "android/tests/dev/inkthrum/tests/ContextTests.java": "28003bdc2362b49e817660b8a21374b87961212f4587fff98ed6c3a12df4e2e4",
+          "android/tests/dev/inkthrum/tests/RestoreTests.java": "89f2f58d04b1ef7ec19539f01bfe241ba629515506dbd199c5bff1b497b32a7f",
+          "android/tests/dev/inkthrum/tests/FixtureActivity.java": "b1d8bc164de92f2283905c098344acf1cf59d7bd890976355dd00701f1562e52",
+          "android/tests/dev/inkthrum/tests/InputDriver.java": "f9ade43d3d686507353c802247e09c1e6ae363d00d1a9cf9474b66a5f4b2b53e",
+          "android/tests/dev/inkthrum/tests/PermissionTests.java": "0078cab04218df96c33ef7f3f1a6571e32854024eadea7297153c1d94d2f1743",
+          "android/tests/dev/inkthrum/tests/ContactTests.java": "85444a4d3a0d38655b2196bdc469e54394ece13d99d77b3c44b9a99ff958b9b1",
+          "android/tests/dev/inkthrum/tests/WeatherTests.java": "7b1733aed0b27a540a2997e6b3c4542487f0cf33fb3c45cf2286a776eea1f44d",
+          "android/tests/dev/inkthrum/tests/FeatureTests.java": "ffa7ffb0b7b61abc827837d3e96d280099f2bf018836c534394ed39324d145bc",
+          "android/tests/dev/inkthrum/tests/WidgetTests.java": "9d1000aead86be907f16c1be95100ce62cb1dd5d8bd44d27248d9643dd35a205",
+          "android/tests/dev/inkthrum/tests/WidgetConfig.java": "2cb59a332fc4f4fe1bd9dca4bf9a5df44ee0ed8ddb86033fe7266d81195abccd",
+          "android/tests/dev/inkthrum/tests/PreferenceTests.java": "089877c910c2db91ace148db57360121df79be2d176a982dc772a45fe533ee1e",
+          "android/tests/dev/inkthrum/tests/StorageTests.java": "21011578aef6556ca6a23973e9ce6955ac05eb4187d6cb6efd0933e714d35d3c",
+          "android/tests/dev/inkthrum/tests/HandwritingTests.java": "05f837e7730860d2f804c302355284d5afb1cb0d097cc51ab00357dce994329a",
+          "android/tests/dev/inkthrum/tests/SpeechRouteProbe.java": "67ca06f1884d87902a5ea13831fbeefc82731fc39f23b6d3d5a4aec17c903902",
+          "android/tests/dev/inkthrum/tests/ProfileTests.java": "d843267d6628c3b95c9f3851ea1dbf95442e9db007a106a9a58f469a660e9c62",
+          "android/tests/dev/inkthrum/tests/SecondActivity.java": "32250650d96e1573bf7e723e3d5a1d714ae57fbeb9d263b485f6c7909e434c26",
+          "android/tests/dev/inkthrum/tests/StorageFiles.java": "e50a9defee33ea2a48eb7cd1d0c21a430341a3050b0cf78d8ee15b697d18ce40",
+          "android/tests/dev/inkthrum/tests/BreadthTests.java": "bdab083e51eb92c9dd5dfaedbfdab036d72ed166843553654746a167380f7810",
+          "android/tests/dev/inkthrum/tests/CalendarTests.java": "28b53c774aa6cdb831052bb74c4e11d9329f6c354a6a4074d7f720203b7d521d",
+          "android/tests/dev/inkthrum/tests/CatalogTests.java": "e21251039ed113d5f79c4d88ce1d3ae8cb60a8fd3173ad7ee996c436c420a601",
+          "android/tests/dev/inkthrum/tests/AppearanceTests.java": "5b2192a75ca780df5cebabb723c5585be26ade993fa5114957f8e872b95bc93b",
+          "android/tests/dev/inkthrum/tests/WidgetFixture.java": "a684d48f5ae821afc122e14cd315075a8912d3bf2d2488741b1f92850aa3bd87",
+          "android/AndroidManifest.xml": "391f830ec953d641b9f589abbbd3213d7b0b3d13abf1e57e736933ed5a0ee397"
+        },
+        "checks": [
+          {
+            "case": "H14 denial is explained and preserves app suggestions",
+            "passed": true
+          },
+          {
+            "case": "H14 authorized next provider event displays in the header",
+            "passed": true
+          },
+          {
+            "case": "H14 external event handler is available",
+            "passed": true
+          },
+          {
+            "case": "H14 header opens system calendar event",
+            "passed": true
+          },
+          {
+            "case": "H14 header updates after date/time change and event expiry",
+            "passed": true
+          },
+          {
+            "case": "H14 provider deletion removes stale event and shows empty state",
+            "passed": true
+          },
+          {
+            "case": "H14 calendar header can be disabled",
+            "passed": true
+          },
+          {
+            "case": "H14 event titles never enter saved preferences",
+            "passed": true
+          }
+        ],
+        "limitations": "Recorded emulator profile only. Synthetic local calendar with two events; system time changes restored. no real account or phone used."
+      }
+    },
+    "media": {
+      "checks": 10,
+      "result_sha256": "4a7ea3b6c258d7936bc33fd9607c83882992421e7a628fdb320b90a0bb37cc7a",
+      "tests_sha256": "1d4f4ccc843f6a3cc14811fbb31ddcd81cfa89c5162db15fba7db97985d71a53",
+      "source_revision": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+      "matrix_harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+      "result": {
+        "completed": true,
+        "api": "30",
+        "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+        "size": "Physical size: 720x1280",
+        "density": "Physical density: 320",
+        "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+        "apk_bytes": 49961153,
+        "instrumentation_apk_sha256": "1d4f4ccc843f6a3cc14811fbb31ddcd81cfa89c5162db15fba7db97985d71a53",
+        "harness_sha256": "659522517049fd6099b6d61c9d87ee1bd8e3efba3a3294dd781c19e96e35cd14",
+        "source_base": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+        "source_sha256": {
+          "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+          "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+          "core/src/ink.rs": "21847a20f02c35273a2c3e1e127f4531b0f6f46b09318066fcbb6aba2413f09e",
+          "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+          "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+          "core/src/weather.rs": "f9c5a5b6638ba7b90a46fc9888896feda781ff565193fb92dc561399c9d76fb9",
+          "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+          "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+          "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+          "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+          "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+          "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+          "core/src/catalog.rs": "dca30d6b425a9125123c4b26694a99bf5e413261d13dad168a84ceb1ea15f16b",
+          "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+          "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+          "core/src/storage.rs": "0e6dd5912f39ba25936345dbc961a0b3a65d98e5b4b5563ef109224923d9a8f3",
+          "bridge/src/lib.rs": "b06e347eb9f00612097ab9a4bfef2335cdfcece7ecfed8886d10fd75023b431f",
+          "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+          "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+          "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+          "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+          "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+          "android/src/dev/inkthrum/WeatherAccess.java": "9055f501f4e0b09bde8d42233c8356b5ac313856b67200ec3e4e9b3c4e52ab16",
+          "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+          "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+          "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+          "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+          "android/src/dev/inkthrum/HomeActivity.java": "5c6c8ae9a27789c59f1b9159abd1f1d031084638cc3d97a1c5c7b335e5bd51c6",
+          "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+          "android/tests/dev/inkthrum/tests/MediaTests.java": "b0d2aaa2ca9eacc3dd2ba05ad418c10252aa376dcae0503c64507b38a046f428",
+          "android/tests/dev/inkthrum/tests/ContextTests.java": "28003bdc2362b49e817660b8a21374b87961212f4587fff98ed6c3a12df4e2e4",
+          "android/tests/dev/inkthrum/tests/RestoreTests.java": "89f2f58d04b1ef7ec19539f01bfe241ba629515506dbd199c5bff1b497b32a7f",
+          "android/tests/dev/inkthrum/tests/FixtureActivity.java": "b1d8bc164de92f2283905c098344acf1cf59d7bd890976355dd00701f1562e52",
+          "android/tests/dev/inkthrum/tests/InputDriver.java": "f9ade43d3d686507353c802247e09c1e6ae363d00d1a9cf9474b66a5f4b2b53e",
+          "android/tests/dev/inkthrum/tests/PermissionTests.java": "0078cab04218df96c33ef7f3f1a6571e32854024eadea7297153c1d94d2f1743",
+          "android/tests/dev/inkthrum/tests/ContactTests.java": "85444a4d3a0d38655b2196bdc469e54394ece13d99d77b3c44b9a99ff958b9b1",
+          "android/tests/dev/inkthrum/tests/WeatherTests.java": "7b1733aed0b27a540a2997e6b3c4542487f0cf33fb3c45cf2286a776eea1f44d",
+          "android/tests/dev/inkthrum/tests/FeatureTests.java": "ffa7ffb0b7b61abc827837d3e96d280099f2bf018836c534394ed39324d145bc",
+          "android/tests/dev/inkthrum/tests/WidgetTests.java": "9d1000aead86be907f16c1be95100ce62cb1dd5d8bd44d27248d9643dd35a205",
+          "android/tests/dev/inkthrum/tests/WidgetConfig.java": "2cb59a332fc4f4fe1bd9dca4bf9a5df44ee0ed8ddb86033fe7266d81195abccd",
+          "android/tests/dev/inkthrum/tests/PreferenceTests.java": "089877c910c2db91ace148db57360121df79be2d176a982dc772a45fe533ee1e",
+          "android/tests/dev/inkthrum/tests/StorageTests.java": "21011578aef6556ca6a23973e9ce6955ac05eb4187d6cb6efd0933e714d35d3c",
+          "android/tests/dev/inkthrum/tests/HandwritingTests.java": "05f837e7730860d2f804c302355284d5afb1cb0d097cc51ab00357dce994329a",
+          "android/tests/dev/inkthrum/tests/SpeechRouteProbe.java": "67ca06f1884d87902a5ea13831fbeefc82731fc39f23b6d3d5a4aec17c903902",
+          "android/tests/dev/inkthrum/tests/ProfileTests.java": "d843267d6628c3b95c9f3851ea1dbf95442e9db007a106a9a58f469a660e9c62",
+          "android/tests/dev/inkthrum/tests/SecondActivity.java": "32250650d96e1573bf7e723e3d5a1d714ae57fbeb9d263b485f6c7909e434c26",
+          "android/tests/dev/inkthrum/tests/StorageFiles.java": "e50a9defee33ea2a48eb7cd1d0c21a430341a3050b0cf78d8ee15b697d18ce40",
+          "android/tests/dev/inkthrum/tests/BreadthTests.java": "bdab083e51eb92c9dd5dfaedbfdab036d72ed166843553654746a167380f7810",
+          "android/tests/dev/inkthrum/tests/CalendarTests.java": "28b53c774aa6cdb831052bb74c4e11d9329f6c354a6a4074d7f720203b7d521d",
+          "android/tests/dev/inkthrum/tests/CatalogTests.java": "e21251039ed113d5f79c4d88ce1d3ae8cb60a8fd3173ad7ee996c436c420a601",
+          "android/tests/dev/inkthrum/tests/AppearanceTests.java": "5b2192a75ca780df5cebabb723c5585be26ade993fa5114957f8e872b95bc93b",
+          "android/tests/dev/inkthrum/tests/WidgetFixture.java": "a684d48f5ae821afc122e14cd315075a8912d3bf2d2488741b1f92850aa3bd87",
+          "android/AndroidManifest.xml": "391f830ec953d641b9f589abbbd3213d7b0b3d13abf1e57e736933ed5a0ee397",
+          "android/tests/res/xml/widget.xml": "52bca6bd7fa7254847af502cb7a28c1af00c3aab6d08c438dd7393f1918dfb2e"
+        },
+        "checks": [
+          {
+            "case": "H16 explicit media opt-in opens Android notification-access settings",
+            "passed": true
+          },
+          {
+            "case": "H16 no playback leaves header hidden",
+            "passed": true
+          },
+          {
+            "case": "H16 active Android session appears with native controls",
+            "passed": true
+          },
+          {
+            "case": "H16 Pause reaches actual session callback",
+            "passed": true
+          },
+          {
+            "case": "H16 Play reaches actual session callback",
+            "passed": true
+          },
+          {
+            "case": "H16 Next reaches actual session callback",
+            "passed": true
+          },
+          {
+            "case": "H16 Previous reaches actual session callback",
+            "passed": true
+          },
+          {
+            "case": "H16 released session removes controls safely",
+            "passed": true
+          },
+          {
+            "case": "H16 app search remains usable after playback ends",
+            "passed": true
+          },
+          {
+            "case": "H16 media opt-in can be disabled",
+            "passed": true
+          }
+        ],
+        "limitations": "Recorded emulator profile only. MediaSession fixture is silent. Widget fixture is a standard AppWidgetProvider with a configuration activity and real RemoteViews. Appearance tests exercise native controls and contrast; whole-product visual review and TalkBack remain open."
+      }
+    },
+    "appearance": {
+      "checks": 14,
+      "result_sha256": "dad199068dc3e61696080e598917a42fcb8adbcfa82da293d8504f1e43457717",
+      "tests_sha256": "966e5d389a9a6dccb3e6891375e3d6587b56e3512bfcd1f270e0c60ea3bb5c20",
+      "source_revision": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+      "matrix_harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+      "result": {
+        "completed": true,
+        "api": "30",
+        "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+        "size": "Physical size: 720x1280",
+        "density": "Physical density: 320",
+        "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+        "apk_bytes": 49961153,
+        "instrumentation_apk_sha256": "966e5d389a9a6dccb3e6891375e3d6587b56e3512bfcd1f270e0c60ea3bb5c20",
+        "harness_sha256": "659522517049fd6099b6d61c9d87ee1bd8e3efba3a3294dd781c19e96e35cd14",
+        "source_base": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+        "source_sha256": {
+          "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+          "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+          "core/src/ink.rs": "21847a20f02c35273a2c3e1e127f4531b0f6f46b09318066fcbb6aba2413f09e",
+          "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+          "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+          "core/src/weather.rs": "f9c5a5b6638ba7b90a46fc9888896feda781ff565193fb92dc561399c9d76fb9",
+          "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+          "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+          "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+          "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+          "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+          "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+          "core/src/catalog.rs": "dca30d6b425a9125123c4b26694a99bf5e413261d13dad168a84ceb1ea15f16b",
+          "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+          "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+          "core/src/storage.rs": "0e6dd5912f39ba25936345dbc961a0b3a65d98e5b4b5563ef109224923d9a8f3",
+          "bridge/src/lib.rs": "b06e347eb9f00612097ab9a4bfef2335cdfcece7ecfed8886d10fd75023b431f",
+          "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+          "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+          "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+          "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+          "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+          "android/src/dev/inkthrum/WeatherAccess.java": "9055f501f4e0b09bde8d42233c8356b5ac313856b67200ec3e4e9b3c4e52ab16",
+          "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+          "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+          "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+          "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+          "android/src/dev/inkthrum/HomeActivity.java": "5c6c8ae9a27789c59f1b9159abd1f1d031084638cc3d97a1c5c7b335e5bd51c6",
+          "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+          "android/tests/dev/inkthrum/tests/MediaTests.java": "b0d2aaa2ca9eacc3dd2ba05ad418c10252aa376dcae0503c64507b38a046f428",
+          "android/tests/dev/inkthrum/tests/ContextTests.java": "28003bdc2362b49e817660b8a21374b87961212f4587fff98ed6c3a12df4e2e4",
+          "android/tests/dev/inkthrum/tests/RestoreTests.java": "89f2f58d04b1ef7ec19539f01bfe241ba629515506dbd199c5bff1b497b32a7f",
+          "android/tests/dev/inkthrum/tests/FixtureActivity.java": "b1d8bc164de92f2283905c098344acf1cf59d7bd890976355dd00701f1562e52",
+          "android/tests/dev/inkthrum/tests/InputDriver.java": "f9ade43d3d686507353c802247e09c1e6ae363d00d1a9cf9474b66a5f4b2b53e",
+          "android/tests/dev/inkthrum/tests/PermissionTests.java": "0078cab04218df96c33ef7f3f1a6571e32854024eadea7297153c1d94d2f1743",
+          "android/tests/dev/inkthrum/tests/ContactTests.java": "85444a4d3a0d38655b2196bdc469e54394ece13d99d77b3c44b9a99ff958b9b1",
+          "android/tests/dev/inkthrum/tests/WeatherTests.java": "7b1733aed0b27a540a2997e6b3c4542487f0cf33fb3c45cf2286a776eea1f44d",
+          "android/tests/dev/inkthrum/tests/FeatureTests.java": "ffa7ffb0b7b61abc827837d3e96d280099f2bf018836c534394ed39324d145bc",
+          "android/tests/dev/inkthrum/tests/WidgetTests.java": "9d1000aead86be907f16c1be95100ce62cb1dd5d8bd44d27248d9643dd35a205",
+          "android/tests/dev/inkthrum/tests/WidgetConfig.java": "2cb59a332fc4f4fe1bd9dca4bf9a5df44ee0ed8ddb86033fe7266d81195abccd",
+          "android/tests/dev/inkthrum/tests/PreferenceTests.java": "089877c910c2db91ace148db57360121df79be2d176a982dc772a45fe533ee1e",
+          "android/tests/dev/inkthrum/tests/StorageTests.java": "21011578aef6556ca6a23973e9ce6955ac05eb4187d6cb6efd0933e714d35d3c",
+          "android/tests/dev/inkthrum/tests/HandwritingTests.java": "05f837e7730860d2f804c302355284d5afb1cb0d097cc51ab00357dce994329a",
+          "android/tests/dev/inkthrum/tests/SpeechRouteProbe.java": "67ca06f1884d87902a5ea13831fbeefc82731fc39f23b6d3d5a4aec17c903902",
+          "android/tests/dev/inkthrum/tests/ProfileTests.java": "d843267d6628c3b95c9f3851ea1dbf95442e9db007a106a9a58f469a660e9c62",
+          "android/tests/dev/inkthrum/tests/SecondActivity.java": "32250650d96e1573bf7e723e3d5a1d714ae57fbeb9d263b485f6c7909e434c26",
+          "android/tests/dev/inkthrum/tests/StorageFiles.java": "e50a9defee33ea2a48eb7cd1d0c21a430341a3050b0cf78d8ee15b697d18ce40",
+          "android/tests/dev/inkthrum/tests/BreadthTests.java": "bdab083e51eb92c9dd5dfaedbfdab036d72ed166843553654746a167380f7810",
+          "android/tests/dev/inkthrum/tests/CalendarTests.java": "28b53c774aa6cdb831052bb74c4e11d9329f6c354a6a4074d7f720203b7d521d",
+          "android/tests/dev/inkthrum/tests/CatalogTests.java": "e21251039ed113d5f79c4d88ce1d3ae8cb60a8fd3173ad7ee996c436c420a601",
+          "android/tests/dev/inkthrum/tests/AppearanceTests.java": "8aec23a21f8c7dceba4806c38b40b49586bcd20bb3abb116a7e24bdb4eabef8e",
+          "android/tests/dev/inkthrum/tests/WidgetFixture.java": "a684d48f5ae821afc122e14cd315075a8912d3bf2d2488741b1f92850aa3bd87",
+          "android/AndroidManifest.xml": "391f830ec953d641b9f589abbbd3213d7b0b3d13abf1e57e736933ed5a0ee397",
+          "android/tests/res/xml/widget.xml": "52bca6bd7fa7254847af502cb7a28c1af00c3aab6d08c438dd7393f1918dfb2e"
+        },
+        "checks": [
+          {
+            "case": "H18 system wallpaper enabled behind transparent margin",
+            "passed": true
+          },
+          {
+            "case": "H18 content panel keeps opaque contrast",
+            "passed": true
+          },
+          {
+            "case": "H18 Android has a system wallpaper handler",
+            "passed": true
+          },
+          {
+            "case": "H18 wallpaper action opens Android chooser",
+            "passed": true
+          },
+          {
+            "case": "H18 framed style changes actual row icon; preference=true field=true drawable=android.graphics.drawable.LayerDrawable",
+            "passed": true
+          },
+          {
+            "case": "H18 native style restores actual row icon",
+            "passed": true
+          },
+          {
+            "case": "H18 light app text contrast at least 4.5",
+            "passed": true
+          },
+          {
+            "case": "H18 light action text contrast at least 4.5",
+            "passed": true
+          },
+          {
+            "case": "H18 light message text contrast at least 4.5",
+            "passed": true
+          },
+          {
+            "case": "H18 dark app text contrast at least 4.5",
+            "passed": true
+          },
+          {
+            "case": "H18 dark action text contrast at least 4.5",
+            "passed": true
+          },
+          {
+            "case": "H18 dark message text contrast at least 4.5",
+            "passed": true
+          },
+          {
+            "case": "H18 dark mode applied to native palette",
+            "passed": true
+          },
+          {
+            "case": "H18 appearance survives force-stop and restart",
+            "passed": true
+          }
+        ],
+        "limitations": "Recorded emulator profile only. MediaSession fixture is silent. Widget fixture is a standard AppWidgetProvider with a configuration activity and real RemoteViews. Appearance tests exercise native controls and contrast; whole-product visual review and TalkBack remain open."
+      }
+    },
+    "widgets": {
+      "checks": 11,
+      "result_sha256": "3cd14aa6f2f54b61f2de3cd793ca0669097f3f65eaa959277a0baaf729c8d25b",
+      "tests_sha256": "966e5d389a9a6dccb3e6891375e3d6587b56e3512bfcd1f270e0c60ea3bb5c20",
+      "source_revision": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+      "matrix_harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+      "result": {
+        "completed": true,
+        "api": "30",
+        "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+        "size": "Physical size: 720x1280",
+        "density": "Physical density: 320",
+        "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+        "apk_bytes": 49961153,
+        "instrumentation_apk_sha256": "966e5d389a9a6dccb3e6891375e3d6587b56e3512bfcd1f270e0c60ea3bb5c20",
+        "harness_sha256": "659522517049fd6099b6d61c9d87ee1bd8e3efba3a3294dd781c19e96e35cd14",
+        "source_base": "bd7cdab1d9a78c9483f9970eea3cc2a7f08bd6cb",
+        "source_sha256": {
+          "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+          "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+          "core/src/ink.rs": "21847a20f02c35273a2c3e1e127f4531b0f6f46b09318066fcbb6aba2413f09e",
+          "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+          "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+          "core/src/weather.rs": "f9c5a5b6638ba7b90a46fc9888896feda781ff565193fb92dc561399c9d76fb9",
+          "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+          "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+          "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+          "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+          "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+          "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+          "core/src/catalog.rs": "dca30d6b425a9125123c4b26694a99bf5e413261d13dad168a84ceb1ea15f16b",
+          "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+          "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+          "core/src/storage.rs": "0e6dd5912f39ba25936345dbc961a0b3a65d98e5b4b5563ef109224923d9a8f3",
+          "bridge/src/lib.rs": "b06e347eb9f00612097ab9a4bfef2335cdfcece7ecfed8886d10fd75023b431f",
+          "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+          "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+          "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+          "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+          "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+          "android/src/dev/inkthrum/WeatherAccess.java": "9055f501f4e0b09bde8d42233c8356b5ac313856b67200ec3e4e9b3c4e52ab16",
+          "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+          "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+          "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+          "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+          "android/src/dev/inkthrum/HomeActivity.java": "5c6c8ae9a27789c59f1b9159abd1f1d031084638cc3d97a1c5c7b335e5bd51c6",
+          "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+          "android/tests/dev/inkthrum/tests/MediaTests.java": "b0d2aaa2ca9eacc3dd2ba05ad418c10252aa376dcae0503c64507b38a046f428",
+          "android/tests/dev/inkthrum/tests/ContextTests.java": "28003bdc2362b49e817660b8a21374b87961212f4587fff98ed6c3a12df4e2e4",
+          "android/tests/dev/inkthrum/tests/RestoreTests.java": "89f2f58d04b1ef7ec19539f01bfe241ba629515506dbd199c5bff1b497b32a7f",
+          "android/tests/dev/inkthrum/tests/FixtureActivity.java": "b1d8bc164de92f2283905c098344acf1cf59d7bd890976355dd00701f1562e52",
+          "android/tests/dev/inkthrum/tests/InputDriver.java": "f9ade43d3d686507353c802247e09c1e6ae363d00d1a9cf9474b66a5f4b2b53e",
+          "android/tests/dev/inkthrum/tests/PermissionTests.java": "0078cab04218df96c33ef7f3f1a6571e32854024eadea7297153c1d94d2f1743",
+          "android/tests/dev/inkthrum/tests/ContactTests.java": "85444a4d3a0d38655b2196bdc469e54394ece13d99d77b3c44b9a99ff958b9b1",
+          "android/tests/dev/inkthrum/tests/WeatherTests.java": "7b1733aed0b27a540a2997e6b3c4542487f0cf33fb3c45cf2286a776eea1f44d",
+          "android/tests/dev/inkthrum/tests/FeatureTests.java": "ffa7ffb0b7b61abc827837d3e96d280099f2bf018836c534394ed39324d145bc",
+          "android/tests/dev/inkthrum/tests/WidgetTests.java": "9d1000aead86be907f16c1be95100ce62cb1dd5d8bd44d27248d9643dd35a205",
+          "android/tests/dev/inkthrum/tests/WidgetConfig.java": "2cb59a332fc4f4fe1bd9dca4bf9a5df44ee0ed8ddb86033fe7266d81195abccd",
+          "android/tests/dev/inkthrum/tests/PreferenceTests.java": "089877c910c2db91ace148db57360121df79be2d176a982dc772a45fe533ee1e",
+          "android/tests/dev/inkthrum/tests/StorageTests.java": "21011578aef6556ca6a23973e9ce6955ac05eb4187d6cb6efd0933e714d35d3c",
+          "android/tests/dev/inkthrum/tests/HandwritingTests.java": "05f837e7730860d2f804c302355284d5afb1cb0d097cc51ab00357dce994329a",
+          "android/tests/dev/inkthrum/tests/SpeechRouteProbe.java": "67ca06f1884d87902a5ea13831fbeefc82731fc39f23b6d3d5a4aec17c903902",
+          "android/tests/dev/inkthrum/tests/ProfileTests.java": "d843267d6628c3b95c9f3851ea1dbf95442e9db007a106a9a58f469a660e9c62",
+          "android/tests/dev/inkthrum/tests/SecondActivity.java": "32250650d96e1573bf7e723e3d5a1d714ae57fbeb9d263b485f6c7909e434c26",
+          "android/tests/dev/inkthrum/tests/StorageFiles.java": "e50a9defee33ea2a48eb7cd1d0c21a430341a3050b0cf78d8ee15b697d18ce40",
+          "android/tests/dev/inkthrum/tests/BreadthTests.java": "bdab083e51eb92c9dd5dfaedbfdab036d72ed166843553654746a167380f7810",
+          "android/tests/dev/inkthrum/tests/CalendarTests.java": "28b53c774aa6cdb831052bb74c4e11d9329f6c354a6a4074d7f720203b7d521d",
+          "android/tests/dev/inkthrum/tests/CatalogTests.java": "e21251039ed113d5f79c4d88ce1d3ae8cb60a8fd3173ad7ee996c436c420a601",
+          "android/tests/dev/inkthrum/tests/AppearanceTests.java": "8aec23a21f8c7dceba4806c38b40b49586bcd20bb3abb116a7e24bdb4eabef8e",
+          "android/tests/dev/inkthrum/tests/WidgetFixture.java": "a684d48f5ae821afc122e14cd315075a8912d3bf2d2488741b1f92850aa3bd87",
+          "android/AndroidManifest.xml": "391f830ec953d641b9f589abbbd3213d7b0b3d13abf1e57e736933ed5a0ee397",
+          "android/tests/res/xml/widget.xml": "52bca6bd7fa7254847af502cb7a28c1af00c3aab6d08c438dd7393f1918dfb2e"
+        },
+        "checks": [
+          {
+            "case": "H12 widget page is reachable through visible native control",
+            "passed": true
+          },
+          {
+            "case": "H12 canceled configuration stores no widget",
+            "passed": true
+          },
+          {
+            "case": "H12 standard picker and configuration produce a real host view",
+            "passed": true
+          },
+          {
+            "case": "H12 another standard widget can be added",
+            "passed": true
+          },
+          {
+            "case": "H12 resize changes Rust preference and native height",
+            "passed": true
+          },
+          {
+            "case": "H12 move changes widget order",
+            "passed": true
+          },
+          {
+            "case": "H12 left edge opens widget page",
+            "passed": true
+          },
+          {
+            "case": "H12 configured widgets survive process death",
+            "passed": true
+          },
+          {
+            "case": "H12 restored host view uses saved widget identity",
+            "passed": true
+          },
+          {
+            "case": "H12 saved size survives restart",
+            "passed": true
+          },
+          {
+            "case": "H12 removal deletes preference and Android host binding",
+            "passed": true
+          }
+        ],
+        "limitations": "Recorded emulator profile only. MediaSession fixture is silent. Widget fixture is a standard AppWidgetProvider with a configuration activity and real RemoteViews. Appearance tests exercise native controls and contrast; whole-product visual review and TalkBack remain open."
+      }
+    },
+    "weather": {
+      "checks": 26,
+      "result_sha256": "02eebf2542f91fea7eb07258aff5e277b31e5aaf7ef44bb173394d985403e639",
+      "tests_sha256": "d28eb2ea5322dc78a88d536c0030e681926fac56cfba9c2aea1ed58c7a23c0d1",
+      "source_revision": "12159a8913238bbdcf4753e0f5a27734784173a7",
+      "matrix_harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+      "result": {
+        "completed": true,
+        "api": "30",
+        "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+        "size": "Physical size: 720x1280",
+        "density": "Physical density: 320",
+        "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+        "tests_apk_sha256": "d28eb2ea5322dc78a88d536c0030e681926fac56cfba9c2aea1ed58c7a23c0d1",
+        "apk_bytes": 49961153,
+        "source_base": "12159a8913238bbdcf4753e0f5a27734784173a7",
+        "source_sha256": {
+          "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+          "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+          "core/src/ink.rs": "21847a20f02c35273a2c3e1e127f4531b0f6f46b09318066fcbb6aba2413f09e",
+          "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+          "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+          "core/src/weather.rs": "f9c5a5b6638ba7b90a46fc9888896feda781ff565193fb92dc561399c9d76fb9",
+          "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+          "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+          "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+          "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+          "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+          "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+          "core/src/catalog.rs": "dca30d6b425a9125123c4b26694a99bf5e413261d13dad168a84ceb1ea15f16b",
+          "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+          "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+          "core/src/storage.rs": "0e6dd5912f39ba25936345dbc961a0b3a65d98e5b4b5563ef109224923d9a8f3",
+          "bridge/src/lib.rs": "b06e347eb9f00612097ab9a4bfef2335cdfcece7ecfed8886d10fd75023b431f",
+          "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+          "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+          "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+          "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+          "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+          "android/src/dev/inkthrum/WeatherAccess.java": "9055f501f4e0b09bde8d42233c8356b5ac313856b67200ec3e4e9b3c4e52ab16",
+          "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+          "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+          "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+          "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+          "android/src/dev/inkthrum/HomeActivity.java": "5c6c8ae9a27789c59f1b9159abd1f1d031084638cc3d97a1c5c7b335e5bd51c6",
+          "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+          "android/tests/dev/inkthrum/tests/WeatherTests.java": "79b5ec8b1fa2df49a862bf35730628b2a7b34e1d3f3245b94b3f0013e496bdaf",
+          "android/AndroidManifest.xml": "391f830ec953d641b9f589abbbd3213d7b0b3d13abf1e57e736933ed5a0ee397",
+          "scripts/android-weather-ui.py": "353cfe9d70d272841762f11dceb150c8812429f8a99d8fb4d22453fc1e8e2072"
+        },
+        "checks": [
+          {
+            "case": "H15 weather is unavailable without consent",
+            "passed": true
+          },
+          {
+            "case": "H15 consent names service rounded coordinates IP timing and free access",
+            "passed": true
+          },
+          {
+            "case": "H15 permission denial is clear and sends no request",
+            "passed": true
+          },
+          {
+            "case": "H15 denial leaves app search useful",
+            "passed": true
+          },
+          {
+            "case": "H15 granting location alone does not fetch weather",
+            "passed": true
+          },
+          {
+            "case": "H15 explicit refresh obtains live Open-Meteo data over HTTPS",
+            "passed": true
+          },
+          {
+            "case": "H15 weather does not enable location learning",
+            "passed": true
+          },
+          {
+            "case": "H15 Fahrenheit conversion is local and makes no new request",
+            "passed": true
+          },
+          {
+            "case": "H15 offline clears the temperature to unavailable",
+            "passed": true
+          },
+          {
+            "case": "H15 offline refresh sends no request",
+            "passed": true
+          },
+          {
+            "case": "H15 network recovers on emulator",
+            "passed": true
+          },
+          {
+            "case": "H15 network recovery does not automatically fetch",
+            "passed": true
+          },
+          {
+            "case": "H15 malformed transport response becomes visible unavailable state",
+            "passed": true
+          },
+          {
+            "case": "H15 stale service response is not displayed as current weather",
+            "passed": true
+          },
+          {
+            "case": "H15 disable rejects a delayed response",
+            "passed": true
+          },
+          {
+            "case": "H15 a rejected delayed reading stays absent after re-enable",
+            "passed": true
+          },
+          {
+            "case": "H15 disabling queued requests prevents every connection from opening",
+            "passed": true
+          },
+          {
+            "case": "H15 leaving Home disconnects active transport",
+            "passed": true
+          },
+          {
+            "case": "H15 returning Home does not restart canceled transport",
+            "passed": true
+          },
+          {
+            "case": "H15 Disable disconnects active transport",
+            "passed": true
+          },
+          {
+            "case": "H15 overall deadline disconnects a stalled response",
+            "passed": true
+          },
+          {
+            "case": "H15 coordinates and readings are absent from saved state",
+            "passed": true
+          },
+          {
+            "case": "H15 revoked location after process restart is clearly unavailable",
+            "passed": true
+          },
+          {
+            "case": "H15 saved units survive restart",
+            "passed": true
+          },
+          {
+            "case": "H15 restart and revocation start no weather request",
+            "passed": true
+          },
+          {
+            "case": "H15 disable persists after restart",
+            "passed": true
+          }
+        ],
+        "limitations": "Recorded emulator profile, synthetic GPS coordinates. One real HTTPS Open-Meteo fetch. Malformed/stale payloads enter the real Rust bridge directly; queued, active, paused and deadline transport cases use a blocking HTTPS connection fixture after the live fetch. No real-phone or physical-location claim.",
+        "live_celsius": "38\u00b0C \u00b7 Cloudy \u00b7 Open-Meteo",
+        "live_fahrenheit": "100\u00b0F \u00b7 Cloudy \u00b7 Open-Meteo"
+      }
+    },
+    "clock": {
+      "checks": 3,
+      "result_sha256": "a64b4841074a115d487775259da3996af35e66056d10397d54a6ee417bfdea07",
+      "tests_sha256": "d28eb2ea5322dc78a88d536c0030e681926fac56cfba9c2aea1ed58c7a23c0d1",
+      "source_revision": "12159a8913238bbdcf4753e0f5a27734784173a7",
+      "matrix_harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+      "result": {
+        "completed": true,
+        "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+        "api": "30",
+        "checks": [
+          {
+            "case": "H13 system 24-hour format",
+            "shown": {
+              "Open clock": "23:58",
+              "Open calendar": "Sat, Dec 26"
+            },
+            "passed": true
+          },
+          {
+            "case": "H13 live 12-hour setting update",
+            "shown": {
+              "Open clock": "11:58 PM",
+              "Open calendar": "Sat, Dec 26"
+            },
+            "passed": true
+          },
+          {
+            "case": "H13 time and date update across midnight",
+            "shown": {
+              "Open clock": "12:01 AM",
+              "Open calendar": "Sun, Dec 27"
+            },
+            "passed": true
+          }
+        ]
+      }
+    },
+    "home": {
+      "checks": 31,
+      "result_sha256": "9ddb918aa715dcc8b8352c610cd9298601979f3e0eb6ed25e963b6807db90dc8",
+      "tests_sha256": "d28eb2ea5322dc78a88d536c0030e681926fac56cfba9c2aea1ed58c7a23c0d1",
+      "source_revision": "12159a8913238bbdcf4753e0f5a27734784173a7",
+      "matrix_harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+      "result": {
+        "device": {
+          "api": "30",
+          "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+          "size": "Physical size: 720x1280",
+          "density": "Physical density: 320",
+          "build_revision": "12159a8913238bbdcf4753e0f5a27734784173a7",
+          "harness_sha256": "1283da39d213d9caa0ad07dbe3baa1ac6d40d8407e5466ab43ecf3d1998a2d57",
+          "instrumentation_apk_sha256": "d28eb2ea5322dc78a88d536c0030e681926fac56cfba9c2aea1ed58c7a23c0d1",
+          "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+          "installed_apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+          "show_ime_with_hard_keyboard": "1"
+        },
+        "completed": true,
+        "checks": [
+          {
+            "case": "home offers direct handwriting and compact navigation",
+            "passed": true
+          },
+          {
+            "case": "home has no branding, Draw, Clear or Set home button",
+            "passed": true
+          },
+          {
+            "case": "typing is initially secondary",
+            "passed": true
+          },
+          {
+            "case": "clock shortcut opens the system clock",
+            "passed": true
+          },
+          {
+            "case": "query displays recognized L",
+            "passed": true
+          },
+          {
+            "case": "L over home list commits without confirmation",
+            "passed": true
+          },
+          {
+            "case": "sequential ambiguous vertical letter appends and I correction works",
+            "passed": true
+          },
+          {
+            "case": "handwritten query hides the resting writing prompt",
+            "passed": true
+          },
+          {
+            "case": "leftward gesture erases last character and restores a matching app",
+            "passed": true
+          },
+          {
+            "case": "erasing final character restores useful rows",
+            "passed": true
+          },
+          {
+            "case": "drawer is available through one visible control",
+            "passed": true
+          },
+          {
+            "case": "drawer swipe keeps alphabetical mode",
+            "passed": true
+          },
+          {
+            "case": "Back exits alphabetical drawer",
+            "passed": true
+          },
+          {
+            "case": "typed search finds Settings",
+            "passed": true
+          },
+          {
+            "case": "Home control clears an active search",
+            "passed": true
+          },
+          {
+            "case": "row tap launches Settings activity",
+            "passed": true
+          },
+          {
+            "case": "Home returns to suggestions",
+            "passed": true
+          },
+          {
+            "case": "punctuation edit shows no stale Clock results",
+            "passed": true
+          },
+          {
+            "case": "unmatched typing shows guidance while editing",
+            "passed": true
+          },
+          {
+            "case": "reopening an unmatched query preserves guidance",
+            "passed": true
+          },
+          {
+            "case": "dark mode preserves navigation",
+            "passed": true
+          },
+          {
+            "case": "microphone denial retains useful fallback",
+            "passed": true
+          },
+          {
+            "case": "typing works after microphone denial",
+            "passed": true
+          },
+          {
+            "case": "device actually rotates to landscape",
+            "passed": true
+          },
+          {
+            "case": "rotation preserves query and result",
+            "passed": true
+          },
+          {
+            "case": "landscape typing leaves a selectable result with software keyboard visible",
+            "passed": true
+          },
+          {
+            "case": "landscape keyboard does not open fullscreen extract editor",
+            "passed": true
+          },
+          {
+            "case": "landscape result launches while keyboard is open",
+            "passed": true
+          },
+          {
+            "case": "landscape home keeps six suggestions and Apps tappable",
+            "passed": true
+          },
+          {
+            "case": "force-stop relaunch remains usable",
+            "passed": true
+          },
+          {
+            "case": "input guide is reachable in settings",
+            "passed": true
+          }
+        ]
+      }
+    },
+    "handwriting": {
+      "checks": 124,
+      "result_sha256": "7c60b0507d2d18644d6e05c38e40322b5656fedf5173cb3f3d8f5bc46ee5c419",
+      "tests_sha256": "d28eb2ea5322dc78a88d536c0030e681926fac56cfba9c2aea1ed58c7a23c0d1",
+      "source_revision": "12159a8913238bbdcf4753e0f5a27734784173a7",
+      "matrix_harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+      "result": {
+        "instrumentation_apk_sha256": "d28eb2ea5322dc78a88d536c0030e681926fac56cfba9c2aea1ed58c7a23c0d1",
+        "archive_sha256": "0881b522911b99d9922820289441b50fd3d307f71cd7f9cc70e86872424a5f90",
+        "harness_sha256": "aed6cbd12705da149d9daac292b0ec102d08ef8a2a5f7ab20b2591689c256f01",
+        "completed": true,
+        "api": "30",
+        "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+        "size": "Physical size: 720x1280",
+        "density": "Physical density: 320",
+        "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+        "apk_bytes": 49961153,
+        "samples_sha256": "e599a43e22c1077ff0d6b4651f4fa41f52626d34b59292c1f4676006e8bef09b",
+        "checkout_model_sha256": "609944ba11c484d1e09875991263715cf7f98310097db09bcb9606d069e73937",
+        "checks": [
+          {
+            "case": "H03 native replay has 40 preselected held-out uppercase/lowercase samples",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W12-01-C appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W12-01-C keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UJI_W12-01-C",
+            "passed": true
+          },
+          {
+            "case": "H03 correction is visibly offered",
+            "passed": true
+          },
+          {
+            "case": "H03 explicit correction changes the final letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W12-01-c appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W12-01-c keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UJI_W12-01-c",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W13-01-H appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W13-01-H keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UJI_W13-01-H",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W13-01-h appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W13-01-h keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UJI_W13-01-h",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W14-01-M appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W14-01-M keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UJI_W14-01-M",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W14-01-m appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W14-01-m keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UJI_W14-01-m",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W15-01-R appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W15-01-R keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UJI_W15-01-R",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W15-01-r appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W15-01-r keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UJI_W15-01-r",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W16-01-S appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W16-01-S keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UJI_W16-01-S",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W16-01-s appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UJI_W16-01-s keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UJI_W16-01-s",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W18-01-T appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W18-01-T keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W18-01-T",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W18-01-t appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W18-01-t keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W18-01-t",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W21-01-V appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W21-01-V keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W21-01-V",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W21-01-v appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W21-01-v keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W21-01-v",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W24-01-W appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W24-01-W keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W24-01-W",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W24-01-w appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W24-01-w keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W24-01-w",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W27-01-C appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W27-01-C keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W27-01-C",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W27-01-c appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W27-01-c keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W27-01-c",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W30-01-H appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W30-01-H keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W30-01-H",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W30-01-h appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W30-01-h keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W30-01-h",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W33-01-M appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W33-01-M keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W33-01-M",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W33-01-m appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W33-01-m keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W33-01-m",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W36-01-R appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W36-01-R keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W36-01-R",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W36-01-r appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W36-01-r keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W36-01-r",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W39-01-S appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W39-01-S keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W39-01-S",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W39-01-s appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W39-01-s keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W39-01-s",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W42-01-T appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W42-01-T keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W42-01-T",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W42-01-t appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W42-01-t keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W42-01-t",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W45-01-V appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W45-01-V keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W45-01-V",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W45-01-v appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W45-01-v keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W45-01-v",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W48-01-W appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W48-01-W keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W48-01-W",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W48-01-w appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W48-01-w keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W48-01-w",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W51-01-C appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W51-01-C keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W51-01-C",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W51-01-c appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W51-01-c keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W51-01-c",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W54-01-H appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W54-01-H keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W54-01-H",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W54-01-h appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W54-01-h keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W54-01-h",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W57-01-M appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W57-01-M keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W57-01-M",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W57-01-m appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W57-01-m keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W57-01-m",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W60-01-R appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W60-01-R keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W60-01-R",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W60-01-r appends exactly one letter",
+            "passed": true
+          },
+          {
+            "case": "H03 recorded sample tst_UPV_W60-01-r keeps alternatives and rows on refresh",
+            "passed": true
+          },
+          {
+            "case": "H03 query hides the resting writing instruction for tst_UPV_W60-01-r",
+            "passed": true
+          },
+          {
+            "case": "H03 a tap never appends a letter",
+            "passed": true
+          }
+        ],
+        "checkout_source_sha256": {
+          "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+          "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+          "core/src/ink.rs": "21847a20f02c35273a2c3e1e127f4531b0f6f46b09318066fcbb6aba2413f09e",
+          "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+          "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+          "core/src/weather.rs": "f9c5a5b6638ba7b90a46fc9888896feda781ff565193fb92dc561399c9d76fb9",
+          "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+          "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+          "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+          "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+          "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+          "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+          "core/src/catalog.rs": "dca30d6b425a9125123c4b26694a99bf5e413261d13dad168a84ceb1ea15f16b",
+          "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+          "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+          "core/src/storage.rs": "0e6dd5912f39ba25936345dbc961a0b3a65d98e5b4b5563ef109224923d9a8f3",
+          "bridge/src/lib.rs": "b06e347eb9f00612097ab9a4bfef2335cdfcece7ecfed8886d10fd75023b431f",
+          "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+          "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+          "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+          "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+          "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+          "android/src/dev/inkthrum/WeatherAccess.java": "9055f501f4e0b09bde8d42233c8356b5ac313856b67200ec3e4e9b3c4e52ab16",
+          "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+          "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+          "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+          "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+          "android/src/dev/inkthrum/HomeActivity.java": "5c6c8ae9a27789c59f1b9159abd1f1d031084638cc3d97a1c5c7b335e5bd51c6",
+          "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+          "android/tests/dev/inkthrum/tests/MediaTests.java": "b0d2aaa2ca9eacc3dd2ba05ad418c10252aa376dcae0503c64507b38a046f428",
+          "android/tests/dev/inkthrum/tests/ContextTests.java": "28003bdc2362b49e817660b8a21374b87961212f4587fff98ed6c3a12df4e2e4",
+          "android/tests/dev/inkthrum/tests/RestoreTests.java": "89f2f58d04b1ef7ec19539f01bfe241ba629515506dbd199c5bff1b497b32a7f",
+          "android/tests/dev/inkthrum/tests/FixtureActivity.java": "b1d8bc164de92f2283905c098344acf1cf59d7bd890976355dd00701f1562e52",
+          "android/tests/dev/inkthrum/tests/InputDriver.java": "f9ade43d3d686507353c802247e09c1e6ae363d00d1a9cf9474b66a5f4b2b53e",
+          "android/tests/dev/inkthrum/tests/PermissionTests.java": "0078cab04218df96c33ef7f3f1a6571e32854024eadea7297153c1d94d2f1743",
+          "android/tests/dev/inkthrum/tests/ContactTests.java": "85444a4d3a0d38655b2196bdc469e54394ece13d99d77b3c44b9a99ff958b9b1",
+          "android/tests/dev/inkthrum/tests/WeatherTests.java": "79b5ec8b1fa2df49a862bf35730628b2a7b34e1d3f3245b94b3f0013e496bdaf",
+          "android/tests/dev/inkthrum/tests/FeatureTests.java": "ffa7ffb0b7b61abc827837d3e96d280099f2bf018836c534394ed39324d145bc",
+          "android/tests/dev/inkthrum/tests/WidgetTests.java": "9d1000aead86be907f16c1be95100ce62cb1dd5d8bd44d27248d9643dd35a205",
+          "android/tests/dev/inkthrum/tests/WidgetConfig.java": "2cb59a332fc4f4fe1bd9dca4bf9a5df44ee0ed8ddb86033fe7266d81195abccd",
+          "android/tests/dev/inkthrum/tests/PreferenceTests.java": "089877c910c2db91ace148db57360121df79be2d176a982dc772a45fe533ee1e",
+          "android/tests/dev/inkthrum/tests/StorageTests.java": "21011578aef6556ca6a23973e9ce6955ac05eb4187d6cb6efd0933e714d35d3c",
+          "android/tests/dev/inkthrum/tests/HandwritingTests.java": "05f837e7730860d2f804c302355284d5afb1cb0d097cc51ab00357dce994329a",
+          "android/tests/dev/inkthrum/tests/SpeechRouteProbe.java": "67ca06f1884d87902a5ea13831fbeefc82731fc39f23b6d3d5a4aec17c903902",
+          "android/tests/dev/inkthrum/tests/ProfileTests.java": "d843267d6628c3b95c9f3851ea1dbf95442e9db007a106a9a58f469a660e9c62",
+          "android/tests/dev/inkthrum/tests/SecondActivity.java": "32250650d96e1573bf7e723e3d5a1d714ae57fbeb9d263b485f6c7909e434c26",
+          "android/tests/dev/inkthrum/tests/StorageFiles.java": "e50a9defee33ea2a48eb7cd1d0c21a430341a3050b0cf78d8ee15b697d18ce40",
+          "android/tests/dev/inkthrum/tests/BreadthTests.java": "bdab083e51eb92c9dd5dfaedbfdab036d72ed166843553654746a167380f7810",
+          "android/tests/dev/inkthrum/tests/CalendarTests.java": "28b53c774aa6cdb831052bb74c4e11d9329f6c354a6a4074d7f720203b7d521d",
+          "android/tests/dev/inkthrum/tests/CatalogTests.java": "e21251039ed113d5f79c4d88ce1d3ae8cb60a8fd3173ad7ee996c436c420a601",
+          "android/tests/dev/inkthrum/tests/AppearanceTests.java": "8aec23a21f8c7dceba4806c38b40b49586bcd20bb3abb116a7e24bdb4eabef8e",
+          "android/tests/dev/inkthrum/tests/WidgetFixture.java": "a684d48f5ae821afc122e14cd315075a8912d3bf2d2488741b1f92850aa3bd87"
+        },
+        "limitations": "40 preselected recorded samples, one uppercase and lowercase per held-out writer, cycling C/H/M/R/S/T/V/W. No model fitting or selection uses this replay. Native touch dispatch and correction/refresh checks, not a full native accuracy or retrieval certification. Stylus recordings replayed with synthetic timing; no physical finger test. Checkout hashes describe local files; installed binary hashes are verified separately. This record alone does not prove source-to-binary reproducibility.",
+        "observations": [
+          {
+            "id": "tst_UJI_W12-01-C",
+            "label": "C",
+            "query": "c",
+            "correct_top1": true,
+            "rows": 16,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UJI_W12-01-c",
+            "label": "c",
+            "query": "c",
+            "correct_top1": true,
+            "rows": 16,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UJI_W13-01-H",
+            "label": "H",
+            "query": "y",
+            "correct_top1": false,
+            "rows": 4,
+            "fully_visible_rows": 4
+          },
+          {
+            "id": "tst_UJI_W13-01-h",
+            "label": "h",
+            "query": "h",
+            "correct_top1": true,
+            "rows": 7,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UJI_W14-01-M",
+            "label": "M",
+            "query": "m",
+            "correct_top1": true,
+            "rows": 13,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UJI_W14-01-m",
+            "label": "m",
+            "query": "m",
+            "correct_top1": true,
+            "rows": 13,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UJI_W15-01-R",
+            "label": "R",
+            "query": "r",
+            "correct_top1": true,
+            "rows": 7,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UJI_W15-01-r",
+            "label": "r",
+            "query": "r",
+            "correct_top1": true,
+            "rows": 6,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UJI_W16-01-S",
+            "label": "S",
+            "query": "s",
+            "correct_top1": true,
+            "rows": 16,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UJI_W16-01-s",
+            "label": "s",
+            "query": "s",
+            "correct_top1": true,
+            "rows": 14,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W18-01-T",
+            "label": "T",
+            "query": "t",
+            "correct_top1": true,
+            "rows": 14,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W18-01-t",
+            "label": "t",
+            "query": "t",
+            "correct_top1": true,
+            "rows": 12,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W21-01-V",
+            "label": "V",
+            "query": "v",
+            "correct_top1": true,
+            "rows": 5,
+            "fully_visible_rows": 5
+          },
+          {
+            "id": "tst_UPV_W21-01-v",
+            "label": "v",
+            "query": "v",
+            "correct_top1": true,
+            "rows": 7,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W24-01-W",
+            "label": "W",
+            "query": "w",
+            "correct_top1": true,
+            "rows": 5,
+            "fully_visible_rows": 5
+          },
+          {
+            "id": "tst_UPV_W24-01-w",
+            "label": "w",
+            "query": "w",
+            "correct_top1": true,
+            "rows": 5,
+            "fully_visible_rows": 5
+          },
+          {
+            "id": "tst_UPV_W27-01-C",
+            "label": "C",
+            "query": "c",
+            "correct_top1": true,
+            "rows": 16,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W27-01-c",
+            "label": "c",
+            "query": "c",
+            "correct_top1": true,
+            "rows": 8,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W30-01-H",
+            "label": "H",
+            "query": "h",
+            "correct_top1": true,
+            "rows": 12,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W30-01-h",
+            "label": "h",
+            "query": "u",
+            "correct_top1": false,
+            "rows": 12,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W33-01-M",
+            "label": "M",
+            "query": "m",
+            "correct_top1": true,
+            "rows": 9,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W33-01-m",
+            "label": "m",
+            "query": "m",
+            "correct_top1": true,
+            "rows": 8,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W36-01-R",
+            "label": "R",
+            "query": "r",
+            "correct_top1": true,
+            "rows": 15,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W36-01-r",
+            "label": "r",
+            "query": "r",
+            "correct_top1": true,
+            "rows": 6,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W39-01-S",
+            "label": "S",
+            "query": "s",
+            "correct_top1": true,
+            "rows": 16,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W39-01-s",
+            "label": "s",
+            "query": "s",
+            "correct_top1": true,
+            "rows": 16,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W42-01-T",
+            "label": "T",
+            "query": "t",
+            "correct_top1": true,
+            "rows": 14,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W42-01-t",
+            "label": "t",
+            "query": "t",
+            "correct_top1": true,
+            "rows": 13,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W45-01-V",
+            "label": "V",
+            "query": "y",
+            "correct_top1": false,
+            "rows": 6,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W45-01-v",
+            "label": "v",
+            "query": "v",
+            "correct_top1": true,
+            "rows": 7,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W48-01-W",
+            "label": "W",
+            "query": "w",
+            "correct_top1": true,
+            "rows": 8,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W48-01-w",
+            "label": "w",
+            "query": "w",
+            "correct_top1": true,
+            "rows": 8,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W51-01-C",
+            "label": "C",
+            "query": "c",
+            "correct_top1": true,
+            "rows": 16,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W51-01-c",
+            "label": "c",
+            "query": "c",
+            "correct_top1": true,
+            "rows": 16,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W54-01-H",
+            "label": "H",
+            "query": "h",
+            "correct_top1": true,
+            "rows": 7,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W54-01-h",
+            "label": "h",
+            "query": "h",
+            "correct_top1": true,
+            "rows": 10,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W57-01-M",
+            "label": "M",
+            "query": "m",
+            "correct_top1": true,
+            "rows": 13,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W57-01-m",
+            "label": "m",
+            "query": "m",
+            "correct_top1": true,
+            "rows": 8,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W60-01-R",
+            "label": "R",
+            "query": "b",
+            "correct_top1": false,
+            "rows": 10,
+            "fully_visible_rows": 6
+          },
+          {
+            "id": "tst_UPV_W60-01-r",
+            "label": "r",
+            "query": "r",
+            "correct_top1": true,
+            "rows": 14,
+            "fully_visible_rows": 6
+          }
+        ]
+      }
+    },
+    "speech": {
+      "checks": 20,
+      "result_sha256": "693a229568867e469b01542d0d8ccdf47301afb44a296e1bc54c0594faeb7c7e",
+      "tests_sha256": "d28eb2ea5322dc78a88d536c0030e681926fac56cfba9c2aea1ed58c7a23c0d1",
+      "source_revision": "12159a8913238bbdcf4753e0f5a27734784173a7",
+      "matrix_harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+      "result": {
+        "device": {
+          "api": "30",
+          "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+          "size": "Physical size: 720x1280",
+          "density": "Physical density: 320",
+          "source_revision": "12159a8913238bbdcf4753e0f5a27734784173a7",
+          "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+          "apk_bytes": 49961153,
+          "audio_sha256": "e4a0741b7b0d5f83503e801f281e91957853708d80e16abc7bb037e7fc98627a",
+          "audio": "eSpeak NG English: open settings; 16 kHz mono PCM with leading/trailing silence",
+          "harness_sha256": "712179036a1e57bf165ffab5debb83e053e9549c2a8b5c7c15a33106edff22bc",
+          "installed_apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c"
+        },
+        "completed": true,
+        "checks": [
+          {
+            "case": "P01 real synthesized microphone audio produces selectable installed Settings",
+            "passed": true
+          },
+          {
+            "case": "P02 recognition with airplane mode and Wi-Fi/data disabled",
+            "passed": true
+          },
+          {
+            "case": "P01 speech does not automatically launch",
+            "passed": true
+          },
+          {
+            "case": "P01 selecting the speech result launches Settings",
+            "passed": true
+          },
+          {
+            "case": "P03 misheard-only hypothesis renders Settings first",
+            "passed": true
+          },
+          {
+            "case": "P03 multiple hypotheses preserve intended Settings",
+            "passed": true
+          },
+          {
+            "case": "P03 no-match message and empty native adapter",
+            "passed": true
+          },
+          {
+            "case": "P04 delayed result cannot replace newer visible query",
+            "passed": true
+          },
+          {
+            "case": "P04 handwriting in progress invalidates delayed speech",
+            "passed": true
+          },
+          {
+            "case": "P01 press creates recording adapter",
+            "passed": true
+          },
+          {
+            "case": "P04 timeout stops actual AudioRecord",
+            "passed": true
+          },
+          {
+            "case": "P04 timeout closes microphone and shows recovery",
+            "passed": true
+          },
+          {
+            "case": "P04 cancellation stops actual AudioRecord",
+            "passed": true
+          },
+          {
+            "case": "P04 cancellation closes microphone",
+            "passed": true
+          },
+          {
+            "case": "P04 interruption stops actual AudioRecord",
+            "passed": true
+          },
+          {
+            "case": "P04 interruption closes microphone",
+            "passed": true
+          },
+          {
+            "case": "P04 denial leaves clear fallback",
+            "passed": true
+          },
+          {
+            "case": "P04 permanent denial leaves clear fallback",
+            "passed": true
+          },
+          {
+            "case": "P04 permanent denial does not strand recording",
+            "passed": true
+          },
+          {
+            "case": "P04 typing remains useful after permanent denial",
+            "passed": true
+          }
+        ]
+      }
+    },
+    "profiles": {
+      "checks": 14,
+      "result_sha256": "5c6228c7310d5ba843c74877384f03d242e2ce408abafa111062ba7a13c22fce",
+      "tests_sha256": "d28eb2ea5322dc78a88d536c0030e681926fac56cfba9c2aea1ed58c7a23c0d1",
+      "source_revision": "12159a8913238bbdcf4753e0f5a27734784173a7",
+      "matrix_harness_sha256": "2dbcf6e2fb60240ac9a19dba76c21cb54aa55cde76b861fa09bd17a40fa7c77f",
+      "result": {
+        "completed": true,
+        "api": "30",
+        "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+        "size": "Physical size: 720x1280",
+        "density": "Physical density: 320",
+        "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+        "tests_apk_sha256": "d28eb2ea5322dc78a88d536c0030e681926fac56cfba9c2aea1ed58c7a23c0d1",
+        "source_base": "12159a8913238bbdcf4753e0f5a27734784173a7",
+        "source_sha256": {
+          "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+          "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+          "core/src/ink.rs": "21847a20f02c35273a2c3e1e127f4531b0f6f46b09318066fcbb6aba2413f09e",
+          "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+          "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+          "core/src/weather.rs": "f9c5a5b6638ba7b90a46fc9888896feda781ff565193fb92dc561399c9d76fb9",
+          "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+          "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+          "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+          "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+          "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+          "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+          "core/src/catalog.rs": "dca30d6b425a9125123c4b26694a99bf5e413261d13dad168a84ceb1ea15f16b",
+          "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+          "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+          "core/src/storage.rs": "0e6dd5912f39ba25936345dbc961a0b3a65d98e5b4b5563ef109224923d9a8f3",
+          "bridge/src/lib.rs": "b06e347eb9f00612097ab9a4bfef2335cdfcece7ecfed8886d10fd75023b431f",
+          "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+          "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+          "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+          "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+          "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+          "android/src/dev/inkthrum/WeatherAccess.java": "9055f501f4e0b09bde8d42233c8356b5ac313856b67200ec3e4e9b3c4e52ab16",
+          "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+          "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+          "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+          "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+          "android/src/dev/inkthrum/HomeActivity.java": "5c6c8ae9a27789c59f1b9159abd1f1d031084638cc3d97a1c5c7b335e5bd51c6",
+          "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+          "android/tests/dev/inkthrum/tests/MediaTests.java": "b0d2aaa2ca9eacc3dd2ba05ad418c10252aa376dcae0503c64507b38a046f428",
+          "android/tests/dev/inkthrum/tests/ContextTests.java": "28003bdc2362b49e817660b8a21374b87961212f4587fff98ed6c3a12df4e2e4",
+          "android/tests/dev/inkthrum/tests/RestoreTests.java": "89f2f58d04b1ef7ec19539f01bfe241ba629515506dbd199c5bff1b497b32a7f",
+          "android/tests/dev/inkthrum/tests/FixtureActivity.java": "b1d8bc164de92f2283905c098344acf1cf59d7bd890976355dd00701f1562e52",
+          "android/tests/dev/inkthrum/tests/InputDriver.java": "f9ade43d3d686507353c802247e09c1e6ae363d00d1a9cf9474b66a5f4b2b53e",
+          "android/tests/dev/inkthrum/tests/PermissionTests.java": "0078cab04218df96c33ef7f3f1a6571e32854024eadea7297153c1d94d2f1743",
+          "android/tests/dev/inkthrum/tests/ContactTests.java": "85444a4d3a0d38655b2196bdc469e54394ece13d99d77b3c44b9a99ff958b9b1",
+          "android/tests/dev/inkthrum/tests/WeatherTests.java": "79b5ec8b1fa2df49a862bf35730628b2a7b34e1d3f3245b94b3f0013e496bdaf",
+          "android/tests/dev/inkthrum/tests/FeatureTests.java": "ffa7ffb0b7b61abc827837d3e96d280099f2bf018836c534394ed39324d145bc",
+          "android/tests/dev/inkthrum/tests/WidgetTests.java": "9d1000aead86be907f16c1be95100ce62cb1dd5d8bd44d27248d9643dd35a205",
+          "android/tests/dev/inkthrum/tests/WidgetConfig.java": "2cb59a332fc4f4fe1bd9dca4bf9a5df44ee0ed8ddb86033fe7266d81195abccd",
+          "android/tests/dev/inkthrum/tests/PreferenceTests.java": "089877c910c2db91ace148db57360121df79be2d176a982dc772a45fe533ee1e",
+          "android/tests/dev/inkthrum/tests/StorageTests.java": "21011578aef6556ca6a23973e9ce6955ac05eb4187d6cb6efd0933e714d35d3c",
+          "android/tests/dev/inkthrum/tests/HandwritingTests.java": "05f837e7730860d2f804c302355284d5afb1cb0d097cc51ab00357dce994329a",
+          "android/tests/dev/inkthrum/tests/SpeechRouteProbe.java": "67ca06f1884d87902a5ea13831fbeefc82731fc39f23b6d3d5a4aec17c903902",
+          "android/tests/dev/inkthrum/tests/ProfileTests.java": "d843267d6628c3b95c9f3851ea1dbf95442e9db007a106a9a58f469a660e9c62",
+          "android/tests/dev/inkthrum/tests/SecondActivity.java": "32250650d96e1573bf7e723e3d5a1d714ae57fbeb9d263b485f6c7909e434c26",
+          "android/tests/dev/inkthrum/tests/StorageFiles.java": "e50a9defee33ea2a48eb7cd1d0c21a430341a3050b0cf78d8ee15b697d18ce40",
+          "android/tests/dev/inkthrum/tests/BreadthTests.java": "bdab083e51eb92c9dd5dfaedbfdab036d72ed166843553654746a167380f7810",
+          "android/tests/dev/inkthrum/tests/CalendarTests.java": "28b53c774aa6cdb831052bb74c4e11d9329f6c354a6a4074d7f720203b7d521d",
+          "android/tests/dev/inkthrum/tests/CatalogTests.java": "e21251039ed113d5f79c4d88ce1d3ae8cb60a8fd3173ad7ee996c436c420a601",
+          "android/tests/dev/inkthrum/tests/AppearanceTests.java": "8aec23a21f8c7dceba4806c38b40b49586bcd20bb3abb116a7e24bdb4eabef8e",
+          "android/tests/dev/inkthrum/tests/WidgetFixture.java": "a684d48f5ae821afc122e14cd315075a8912d3bf2d2488741b1f92850aa3bd87",
+          "android/tests/AndroidManifest.xml": "0a7eb334a493667bc6516bc97050a64fd2fb1873e2de57a906473c61d5ce31b4",
+          "scripts/android-profile-ui.py": "986e565b43e6ee86d780b2f004c724d6a40650bb991615f35499fd832466cf25"
+        },
+        "checks": [
+          {
+            "case": "Q03 managed profile starts unlocked and active",
+            "passed": true
+          },
+          {
+            "case": "Q03 duplicate personal and work apps have distinct accessible labels",
+            "passed": true
+          },
+          {
+            "case": "Q03 platform badged work icon differs from the same personal app",
+            "passed": true
+          },
+          {
+            "case": "Q03 work result launches in the managed user",
+            "passed": true
+          },
+          {
+            "case": "Q03 personal duplicate launches in the personal user",
+            "passed": true
+          },
+          {
+            "case": "Q03 system accepts pausing the managed profile",
+            "passed": true
+          },
+          {
+            "case": "Q03 paused work apps disappear live while personal apps remain",
+            "passed": true
+          },
+          {
+            "case": "Q03 system accepts resuming the managed profile",
+            "passed": true
+          },
+          {
+            "case": "Q03 resumed work apps return live",
+            "passed": true
+          },
+          {
+            "case": "Q03 stopped managed profile is locked",
+            "passed": true
+          },
+          {
+            "case": "Q03 locked profile removes inaccessible work rows live",
+            "passed": true
+          },
+          {
+            "case": "Q03 unlocked work profile returns live",
+            "passed": true
+          },
+          {
+            "case": "Q03 isolated work profile removal succeeds",
+            "passed": true
+          },
+          {
+            "case": "Q03 removed profile disappears live without removing personal duplicate",
+            "passed": true
+          }
+        ],
+        "limitations": "Recorded emulator profile only. Synthetic managed profile and duplicate fixture app; paused, stopped/locked, restarted and removed with real Android APIs. Stopped/locked means UserManager reports not unlocked, not a credential-entry test. Native icon rendering is compared for profile badging; TalkBack and real enterprise policies remain outside this run.",
+        "fixture_apk_sha256": "d300977f0479aee105f2142a861a5a1e6b2b42eef7c2eabf55c3eeb014317417",
+        "work_profile_id": 10,
+        "checks_passed": true,
+        "profile_cleanup_verified": true
+      }
+    }
+  },
+  "check_count": 348,
+  "scope": "All fourteen feature suites on this emulator profile. Completed suites may come from separate invocations after test-only repairs; each retains its test APK, source revision and original result digest. Failed attempts are excluded and remain in raw run artifacts. This does not establish held-out writer accuracy, whole-product accessibility, visual approval, real-phone behavior or release readiness."
+}
