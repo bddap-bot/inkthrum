@@ -56,9 +56,9 @@ public final class HomeActivity extends Activity {
     private TextClock clock, date;
     private InkSurface ink;
     private TextView inkQuery;
-    private Button scribbleButton, appsButton, typeButton, editButton;
+    private Button editButton;
     private boolean feedbackRequired;
-    private boolean largeScreen, compactLargeScreen, landscape;
+    private boolean largeScreen, landscape;
     private int rowHeight, surface;
     private boolean updatingQuery;
     private final Map<String, LauncherActivityInfo> activities = new HashMap<>();
@@ -100,16 +100,9 @@ public final class HomeActivity extends Activity {
         return view;
     }
     private void navigationStyle(Button view) {
-        android.graphics.drawable.LayerDrawable selected = new android.graphics.drawable.LayerDrawable(new Drawable[]{
-            new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT),
-            new android.graphics.drawable.ColorDrawable(accent)});
-        selected.setLayerWidth(1, dp(48)); selected.setLayerHeight(1, dp(3));
-        selected.setLayerGravity(1, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-        android.graphics.drawable.StateListDrawable states = new android.graphics.drawable.StateListDrawable();
-        states.addState(new int[]{android.R.attr.state_selected}, selected);
-        states.addState(new int[]{}, new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
-        view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x336a9e83), states, null));
-        view.setTextColor(new ColorStateList(new int[][]{new int[]{android.R.attr.state_selected}, new int[]{}}, new int[]{accent, foreground}));
+        view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x336a9e83),
+            new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT), null));
+        view.setTextColor(foreground);
         view.setTextSize(13); view.setSingleLine(true); view.setPadding(dp(4), dp(4), dp(4), dp(4));
     }
     private void actionLabel(View view, String label) {
@@ -131,7 +124,6 @@ public final class HomeActivity extends Activity {
         surface = dark ? 0xff26372f : 0xffe8ede5;
         landscape = getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         largeScreen = getResources().getConfiguration().smallestScreenWidthDp >= 720;
-        compactLargeScreen = largeScreen && getResources().getConfiguration().screenHeightDp < 1000;
         Paint.FontMetricsInt rowMetrics = text("", largeScreen ? 28 : 21).getPaint().getFontMetricsInt();
         rowHeight = Math.max(dp(largeScreen ? (landscape ? 72 : 80) : 56), rowMetrics.bottom - rowMetrics.top + dp(16));
         getWindow().setStatusBarColor(background); getWindow().setNavigationBarColor(background);
@@ -147,11 +139,11 @@ public final class HomeActivity extends Activity {
         root.setFocusableInTouchMode(true);
         root.setDefaultFocusHighlightEnabled(false);
         int side = dp(largeScreen ? 48 : 20);
-        root.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-        root.setPadding(side, dp(landscape ? (largeScreen ? 20 : 4) : (largeScreen ? (compactLargeScreen ? 24 : 144) : 12)), side, dp(landscape ? 4 : 12)); root.setBackgroundColor(background);
+        root.setGravity((largeScreen ? Gravity.CENTER_VERTICAL : Gravity.TOP) | Gravity.CENTER_HORIZONTAL);
+        root.setPadding(side, dp(landscape ? (largeScreen ? 20 : 4) : (largeScreen ? 24 : 12)), side, dp(landscape ? 4 : 12)); root.setBackgroundColor(background);
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars());
-            int top = dp(landscape ? (largeScreen ? 20 : 4) : (largeScreen ? (compactLargeScreen ? 24 : 144) : 12));
+            int top = dp(landscape ? (largeScreen ? 20 : 4) : (largeScreen ? 24 : 12));
             int bottom = Build.VERSION.SDK_INT >= 35 ? Math.max(bars.bottom, insets.getInsets(android.view.WindowInsets.Type.ime()).bottom) : bars.bottom;
             v.setPadding(side + bars.left, top + bars.top, side + bars.right, dp(landscape ? 4 : 12) + bottom);
             body.setGravity(Gravity.TOP);
@@ -194,6 +186,8 @@ public final class HomeActivity extends Activity {
         queryBar = new LinearLayout(this); queryBar.setGravity(Gravity.CENTER_VERTICAL);
         GradientDrawable querySurface = new GradientDrawable(); querySurface.setColor(surface); querySurface.setCornerRadius(dp(16));
         queryBar.setBackground(querySurface); queryBar.setPadding(dp(12), 0, dp(4), 0); queryBar.setVisibility(View.GONE);
+        TextView queryLabel = text("Find", 12); queryLabel.setTextColor(accent); queryLabel.setPadding(0, 0, dp(12), 0);
+        queryBar.addView(queryLabel, new LinearLayout.LayoutParams(-2, -2));
         inkQuery = text("", 22); inkQuery.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         inkQuery.setSingleLine(true); inkQuery.setEllipsize(android.text.TextUtils.TruncateAt.END);
         inkQuery.setMinHeight(dp(48)); inkQuery.setGravity(Gravity.CENTER_VERTICAL); inkQuery.setVisibility(View.GONE);
@@ -228,13 +222,17 @@ public final class HomeActivity extends Activity {
         ink = new InkSurface(); ink.addView(list, new FrameLayout.LayoutParams(-1, -1));
         list.setOnItemClickListener((parent, view, position, id) -> launch(rows.optJSONObject(position)));
         navigation = new LinearLayout(this); navigation.setGravity(Gravity.CENTER_VERTICAL);
-        scribbleButton = button("Home", v -> home());
+        Button scribbleButton = button("Home", v -> home());
         scribbleButton.setContentDescription("Home suggestions"); navigationStyle(scribbleButton);
         navigation.addView(scribbleButton, new LinearLayout.LayoutParams(0, dp(48), 1));
-        appsButton = button("Apps", v -> { ink.reset(); closeTyping(); allApps = true; show(event("all")); });
+        Button appsButton = button("Apps", v -> { ink.reset(); closeTyping(); allApps = true; show(event("all")); });
         appsButton.setContentDescription("All apps"); navigationStyle(appsButton);
         navigation.addView(appsButton, new LinearLayout.LayoutParams(0, dp(48), 1));
-        typeButton = button("Type", v -> typing()); typeButton.setContentDescription("Type an app name"); navigationStyle(typeButton);
+        Button typeButton = button("Type", v -> typing()); typeButton.setContentDescription("Type an app name"); navigationStyle(typeButton);
+        typeButton.setTextColor(accent);
+        View actionDivider = new View(this); actionDivider.setBackgroundColor(surface);
+        LinearLayout.LayoutParams dividerSize = new LinearLayout.LayoutParams(dp(1), dp(24));
+        dividerSize.setMargins(dp(8), 0, dp(8), 0); navigation.addView(actionDivider, dividerSize);
         navigation.addView(typeButton, new LinearLayout.LayoutParams(0, dp(48), 1));
         Button talk = button("Hold to talk", v -> notice("Hold this button while speaking, then release. Offline recognition is required."));
         talk.setContentDescription("Hold to talk. Speak an app name and release.");
@@ -264,7 +262,7 @@ public final class HomeActivity extends Activity {
             composition.removeView(heading);
             LinearLayout toolbar = new LinearLayout(this) {
                 @Override protected void onMeasure(int widthSpec, int heightSpec) {
-                    boolean stacked = MeasureSpec.getSize(widthSpec) < dp(504);
+                    boolean stacked = MeasureSpec.getSize(widthSpec) < dp(528);
                     int orientation = stacked ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL;
                     if (getOrientation() != orientation) {
                         setOrientation(orientation);
@@ -379,7 +377,6 @@ public final class HomeActivity extends Activity {
         querySize.topMargin = editing && compact ? 0 : dp(12); queryBar.setLayoutParams(querySize);
         editButton.setText(editing ? "Done" : "Edit");
         message.setVisibility((editing && !feedbackRequired) || message.length() == 0 ? View.GONE : View.VISIBLE);
-        scribbleButton.setSelected(!editing && !allApps && query.length() == 0); appsButton.setSelected(allApps && !editing); typeButton.setSelected(editing);
         body.setGravity(Gravity.TOP);
         root.requestApplyInsets();
         ink.requestLayout();
@@ -537,6 +534,7 @@ public final class HomeActivity extends Activity {
         private int points;
         private float downX, downY;
         private boolean drawing, waiting, overflow;
+        private final TextView writingHint;
         private final int slop = ViewConfiguration.get(HomeActivity.this).getScaledTouchSlop();
         private final Runnable commit = () -> {
             JSONArray complete = strokes; boolean valid = !overflow;
@@ -545,7 +543,12 @@ public final class HomeActivity extends Activity {
             else if (!valid) notice("Letter too long. Try again with fewer strokes.");
         };
         InkSurface() {
-            super(HomeActivity.this); paint.setColor(accent); paint.setStrokeWidth(dp(3));
+            super(HomeActivity.this);
+            writingHint = text("Writing · lift to search", 12); writingHint.setTextColor(accent);
+            writingHint.setPadding(dp(8), dp(8), dp(8), dp(8)); writingHint.setVisibility(View.GONE);
+            writingHint.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            addView(writingHint, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
+            paint.setColor(accent); paint.setStrokeWidth(dp(3));
             paint.setStyle(Paint.Style.STROKE); paint.setStrokeCap(Paint.Cap.ROUND); paint.setStrokeJoin(Paint.Join.ROUND);
 
         }
@@ -558,7 +561,8 @@ public final class HomeActivity extends Activity {
         }
         void reset() {
             handler.removeCallbacks(commit); path.reset(); strokes = new JSONArray(); current = null;
-            points = 0; drawing = false; waiting = false; overflow = false; list.setAlpha(1f); invalidate();
+            points = 0; drawing = false; waiting = false; overflow = false; list.setAlpha(1f);
+            writingHint.setVisibility(View.GONE); invalidate();
         }
         @Override protected void dispatchDraw(Canvas canvas) { super.dispatchDraw(canvas); canvas.drawPath(path, paint); }
         @Override public boolean onInterceptTouchEvent(MotionEvent e) {
@@ -573,7 +577,8 @@ public final class HomeActivity extends Activity {
         }
         private void begin() {
             if (drawing) return;
-            drawing = true; closeTyping(); list.setAlpha(0.30f);
+            drawing = true; closeTyping(); list.setAlpha(0f);
+            writingHint.setVisibility(View.VISIBLE);
             if (strokes.length() >= 32) { overflow = true; return; }
             current = new JSONArray(); strokes.put(current); path.moveTo(downX, downY); point(downX, downY);
         }
