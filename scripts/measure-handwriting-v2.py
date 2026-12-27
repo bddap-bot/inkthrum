@@ -23,9 +23,25 @@ for name,rs in [('uppercase',[r for r in results if r['label'].isupper()]),('low
 if a.retrieval:
     raw=subprocess.check_output(['cargo','run','--release','-p','inkthrum-core','--example','ink-retrieval','--',str(path),'docs/handwriting-app-catalog.txt'],timeout=1200)
     (a.out/'retrieval.json').write_bytes(raw);trials=json.loads(raw)
+    catalog=pathlib.Path('docs/handwriting-app-catalog.txt').read_text().splitlines()
+    expected={(s['writer'],s['variant'],app) for s in samples for app in catalog}
+    actual=[(t['writer'],t['variant'],t['app']) for t in trials]
+    if len(actual)!=len(expected) or set(actual)!=expected:
+        raise ValueError('Missing or duplicate retrieval trials')
+    true_by_app={}
+    for trial in trials:
+        for key in ('ranks','true_ranks'):
+            if len(trial[key])!=3 or any(r is not None and (type(r) is not int or not 1<=r<=len(catalog)) for r in trial[key]):
+                raise ValueError('Invalid retrieval ranks')
+        if trial['true_ranks']!=true_by_app.setdefault(trial['app'],trial['true_ranks']):
+            raise ValueError('True-letter ranks changed across writers')
     summary['retrieval']={'catalog_size':len(pathlib.Path('docs/handwriting-app-catalog.txt').read_text().splitlines()),'trials':len(trials),'procedure':'Each app equally weighted; each official test writer and all four case/repetition variants. No usage learning; normalized labels and app identities break ties. Visible counts use top six as a host proxy, pending native viewport evidence.'}
-    for n in (1,3):
+    for n in (1,2,3):
         ranks=[t['ranks'][n-1] for t in trials]
         summary['retrieval'][str(n)]={'in_results':sum(r is not None for r in ranks),'top6':sum(r is not None and r<=6 for r in ranks),'top8':sum(r is not None and r<=8 for r in ranks)}
+        true_ranks=[t['true_ranks'][n-1] for t in trials]
+        truth={f'top{k}':sum(r is not None and r<=k for r in true_ranks) for k in (6,8)}
+        summary['retrieval'][str(n)]['true_letters']=truth
+        summary['retrieval'][str(n)]['loss_percentage_points']={key:100*(truth[key]-summary['retrieval'][str(n)][key])/len(trials) for key in truth}
 (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
 print(json.dumps({k:v for k,v in summary.items() if k!='confusion'}))

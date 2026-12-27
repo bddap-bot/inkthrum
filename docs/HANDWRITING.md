@@ -38,8 +38,9 @@ Final fitting uses all 40 official training writers for 107 epochs with seed
 the final weight digest. The 695,144-byte model evaluates directly in Rust;
 training dependencies are not packaged in the APK.
 
-The model is frozen for this evaluation. Test failures do not trigger fitting,
-threshold or search-parameter changes against those test recordings.
+The deployed model remains frozen. The later augmentation experiment below
+used development writers for every numerical choice; neither fit used test
+recordings for fitting, threshold selection or search-parameter tuning.
 
 ## App retrieval
 
@@ -50,19 +51,67 @@ assembled from that writer's isolated recordings. This is not naturally written
 continuous app-name input. There is no usage history. Rust input composition and
 catalog search run unchanged; normalized labels and app identities break ties.
 
-| Input | In the scrollable results | In the first six rows | In the first eight rows |
-| --- | ---: | ---: | ---: |
-| One letter | 18,433/18,720 (98.47%) | 9,506/18,720 (50.78%) | 11,703/18,720 (62.52%) |
-| Three letters | 17,216/18,720 (91.97%) | 16,678/18,720 (89.09%) | 16,979/18,720 (90.70%) |
+The [paired control measurement](validation/handwriting-paired-baseline.json)
+uses the same trials and unchanged search with true letters supplied as one
+zero-cost hypothesis per position. The six-row results are:
 
-The top-six and top-eight columns are host rank cutoffs, not native visibility
-certification. Membership in a scrollable list does not prove visibility.
-Neither cutoff meets the required 80% after one letter and 97% after three.
-Even perfect first-letter recognition has a top-six ceiling of 131/234 (55.98%)
-and a top-eight ceiling of 160/234 (68.38%) for this equally weighted catalog:
-all apps with the same initial receive identical rows. This exposes a conflict
-between one-letter ambiguity, the visible-row budget and the specified floor;
-it does not change the floor or close H03.
+| Letters | Recognized | True letters | Loss (percentage points) |
+| --- | ---: | ---: | ---: |
+| One | 9,506/18,720 (50.78%) | 10,480/18,720 (55.98%) | 5.20 |
+| Two | 16,692/18,720 (89.17%) | 17,840/18,720 (95.30%) | 6.13 |
+| Three | 16,678/18,720 (89.09%) | 18,160/18,720 (97.01%) | 7.92 |
+
+Every loss exceeds the three-percentage-point allowance, and recognized
+three-letter retrieval is below 97%. H03 remains open. The old fixed 80%
+one-letter floor was replaced because it exceeded the catalog's six-row ceiling.
+The true-letter three-letter result is only slightly above the absolute floor.
+
+For eight rows, recognized retrieval is 62.52%, 91.78% and 90.70%, versus
+68.38%, 97.86% and 98.72% with true letters. This alternative does not establish
+six-row acceptance. Top-six and top-eight are host rank cutoffs; native viewport
+coverage remains a separate Android measurement. Scrollable membership is not
+visibility. Exact trial-set, uniqueness, rank-bound and cross-writer control
+invariants guard against incomplete or duplicated output. Independent counts
+from prefix-group sizes agree with all six true-letter control counts.
+
+## Stronger-augmentation experiment
+
+A second, development-selected experiment increased affine deformation, added
+smooth local raster deformation, and used cosine learning-rate decay. It used
+the same licensed data and writer split. Over 200 development epochs, the first
+best checkpoint was epoch 113: 765/832 top one and 819/832 top three. Final fitting
+used all 40 training writers for the selected 114 epochs, preserving the
+200-epoch decay schedule and seed 1731. [Selection](validation/handwriting-augmentation-selection.json)
+and [fit, held-out counts and full confusion matrix](validation/handwriting-augmentation-held-out.json)
+identify the exact experiment. Cached fitting features matched recomputation
+exactly over all 4,160 training/development samples.
+
+The same 20 held-out writers score **1,863/2,080 (89.57%) top one** and
+**2,006/2,080 (96.44%) top three**. Both floors fail. This is a repeated benchmark
+on the same official test cohort, not newly collected writers. The earlier
+aggregate failure motivated the experiment; its hyperparameters and stopping
+point were selected on development writers only. No further tuning followed
+this candidate evaluation.
+
+Its paired six-row retrieval on the unchanged 234-app catalog is:
+
+| Letters | Recognized | True letters | Loss (percentage points) |
+| --- | ---: | ---: | ---: |
+| One | 9,491/18,720 (50.70%) | 10,480/18,720 (55.98%) | 5.28 |
+| Two | 16,620/18,720 (88.78%) | 17,840/18,720 (95.30%) | 6.52 |
+| Three | 16,608/18,720 (88.72%) | 18,160/18,720 (97.01%) | 8.29 |
+
+Every paired loss exceeds three points, and three-letter retrieval is below 97%.
+Before candidate inference, deployment was conditioned on passing every H03 floor.
+The candidate therefore is not bundled; the deployed weights and Android behavior
+remain unchanged. H03 stays unchecked. The baseline/control table above describes
+the deployed model. Host rank cutoffs remain separate from native viewport evidence.
+
+Reproduce the experimental selection with `--epochs 200 --select --elastic --cosine`,
+then fit with `--epochs 114 --elastic --cosine --schedule-epochs 200`. Other
+arguments are the archive/output paths in the reproduction commands below.
+The evaluator must use the experimental weights to reproduce this candidate;
+the default checkout evaluates the unchanged deployed model.
 
 ## Android replay
 

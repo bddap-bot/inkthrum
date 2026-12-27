@@ -1,0 +1,20 @@
+{
+  "procedure": "Frozen before fitting/evaluating official test writers; select highest development top-one, first epoch wins ties.",
+  "seed": 1731,
+  "selection_epochs": 200,
+  "fit_epochs": 114,
+  "schedule_epochs": 200,
+  "elastic": true,
+  "cosine": true,
+  "development": {
+    "epoch": 113,
+    "top1": 765,
+    "top3": 819,
+    "samples": 832
+  },
+  "fit_writers": 32,
+  "development_writers": 8,
+  "final_fit_writers": 40,
+  "test_writers": 20,
+  "script_sha256": "5205373e7fcfba558d24cab5a6536f79bcb9d95c9090f7c77b40367c2935b530"
+}

@@ -67,6 +67,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         for label in &labels {
             let mut prefix = String::new();
             let mut ranks = Vec::new();
+            let mut true_ranks = Vec::new();
             for letter in label.chars().take(3).map(|c| c.to_ascii_lowercase()) {
                 let previous = prefix.clone();
                 prefix.push(letter);
@@ -85,8 +86,16 @@ fn main() -> Result<(), Box<dyn Error>> {
                         .position(|app| app.label == *label)
                         .map(|i| i + 1),
                 );
+                let mut truth = Input::default();
+                truth.set_text(prefix.clone())?;
+                let rows = catalog.search_hypotheses(&truth.search_queries(), &preferences);
+                true_ranks.push(
+                    rows.iter()
+                        .position(|app| app.label == *label)
+                        .map(|i| i + 1),
+                );
             }
-            trials.push(json!({"writer":writer,"variant":variant,"app":label,"ranks":ranks}));
+            trials.push(json!({"writer":writer,"variant":variant,"app":label,"ranks":ranks,"true_ranks":true_ranks}));
         }
     }
     println!("{}", serde_json::to_string(&trials)?);
