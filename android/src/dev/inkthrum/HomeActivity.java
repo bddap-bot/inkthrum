@@ -57,7 +57,7 @@ public final class HomeActivity extends Activity {
     private TextView inkQuery;
     private Button scribbleButton, appsButton, typeButton, editButton;
     private boolean feedbackRequired;
-    private boolean largeScreen, keyboardVisible;
+    private boolean largeScreen;
     private int rowHeight, surface;
     private boolean updatingQuery;
     private final Map<String, LauncherActivityInfo> activities = new HashMap<>();
@@ -134,21 +134,31 @@ public final class HomeActivity extends Activity {
         getWindow().getDecorView().setSystemUiVisibility(dark ? 0 :
             View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         launcher = getSystemService(LauncherApps.class); users = getSystemService(UserManager.class);
-        root = new LinearLayout(this); root.setOrientation(largeScreen ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
         root.setFocusableInTouchMode(true);
         root.setDefaultFocusHighlightEnabled(false);
         int side = dp(largeScreen ? 48 : 20);
-        root.setGravity(Gravity.TOP);
-        root.setPadding(side, dp(largeScreen ? 72 : 12), side, dp(12)); root.setBackgroundColor(background);
+        root.setGravity(largeScreen ? Gravity.CENTER : Gravity.TOP);
+        root.setPadding(side, dp(12), side, dp(12)); root.setBackgroundColor(background);
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars());
-            keyboardVisible = insets.isVisible(android.view.WindowInsets.Type.ime());
-            int top = dp(largeScreen && query.getVisibility() != View.VISIBLE ? 72 : 12);
+            int top = dp(12);
             int bottom = Build.VERSION.SDK_INT >= 35 ? Math.max(bars.bottom, insets.getInsets(android.view.WindowInsets.Type.ime()).bottom) : bars.bottom;
             v.setPadding(side + bars.left, top + bars.top, side + bars.right, dp(12) + bottom);
-            body.setGravity(largeScreen && query.getVisibility() == View.VISIBLE && keyboardVisible ? Gravity.BOTTOM : Gravity.TOP);
+            body.setGravity(largeScreen && query.getVisibility() == View.VISIBLE ? Gravity.BOTTOM : Gravity.TOP);
             return insets;
         });
+        LinearLayout composition = new LinearLayout(this) {
+            @Override protected void onMeasure(int widthSpec, int heightSpec) {
+                if (largeScreen) {
+                    widthSpec = MeasureSpec.makeMeasureSpec(Math.min(dp(752), MeasureSpec.getSize(widthSpec)), MeasureSpec.EXACTLY);
+                    heightSpec = MeasureSpec.makeMeasureSpec(Math.min(dp(440), MeasureSpec.getSize(heightSpec)), MeasureSpec.EXACTLY);
+                }
+                super.onMeasure(widthSpec, heightSpec);
+            }
+        };
+        composition.setOrientation(largeScreen ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        root.addView(composition, new LinearLayout.LayoutParams(-1, largeScreen ? -2 : -1));
         heading = new LinearLayout(this); heading.setGravity(Gravity.TOP);
         LinearLayout dateTime = new LinearLayout(this); dateTime.setOrientation(LinearLayout.VERTICAL);
         TextClock clock = new TextClock(this); clock.setTextSize(40); clock.setTextColor(foreground);
@@ -167,9 +177,9 @@ public final class HomeActivity extends Activity {
         Button settings = button("⋯", v -> settings()); settings.setTextSize(26); settings.setContentDescription("Launcher settings");
         heading.addView(settings, new LinearLayout.LayoutParams(dp(48), dp(48)));
         LinearLayout.LayoutParams headerSize = new LinearLayout.LayoutParams(largeScreen ? dp(240) : -1, -2);
-        if (largeScreen) headerSize.setMarginEnd(dp(32)); root.addView(heading, headerSize);
+        if (largeScreen) headerSize.setMarginEnd(dp(32)); composition.addView(heading, headerSize);
         body = new LinearLayout(this); body.setOrientation(LinearLayout.VERTICAL);
-        root.addView(body, largeScreen ? new LinearLayout.LayoutParams(0, -1, 1) : new LinearLayout.LayoutParams(-1, 0, 1));
+        composition.addView(body, largeScreen ? new LinearLayout.LayoutParams(0, -1, 1) : new LinearLayout.LayoutParams(-1, 0, 1));
         queryBar = new LinearLayout(this); queryBar.setGravity(Gravity.CENTER_VERTICAL);
         GradientDrawable querySurface = new GradientDrawable(); querySurface.setColor(surface); querySurface.setCornerRadius(dp(16));
         queryBar.setBackground(querySurface); queryBar.setPadding(dp(12), 0, dp(4), 0); queryBar.setVisibility(View.GONE);
@@ -320,7 +330,7 @@ public final class HomeActivity extends Activity {
         editButton.setText(editing ? "Done" : "Edit");
         message.setVisibility((editing && !feedbackRequired) || message.length() == 0 ? View.GONE : View.VISIBLE);
         scribbleButton.setSelected(!editing && !allApps); appsButton.setSelected(allApps && !editing); typeButton.setSelected(editing);
-        body.setGravity(largeScreen && editing && keyboardVisible ? Gravity.BOTTOM : Gravity.TOP);
+        body.setGravity(largeScreen && editing ? Gravity.BOTTOM : Gravity.TOP);
         root.requestApplyInsets();
         ink.requestLayout();
     }
