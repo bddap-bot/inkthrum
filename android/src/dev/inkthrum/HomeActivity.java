@@ -137,7 +137,6 @@ public final class HomeActivity extends Activity {
         launcher = getSystemService(LauncherApps.class); users = getSystemService(UserManager.class);
         root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
         root.setFocusableInTouchMode(true);
-        root.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
         root.setDefaultFocusHighlightEnabled(false);
         int side = dp(largeScreen ? 48 : 20);
         root.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
@@ -209,6 +208,7 @@ public final class HomeActivity extends Activity {
         message.setPadding(0, dp(10), 0, dp(8));
         list = new ListView(this); list.setDividerHeight(0); list.setBackgroundColor(background);
         list.setAdapter(adapter);
+        if (largeScreen) list.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         ink = new InkSurface(); ink.addView(list, new FrameLayout.LayoutParams(-1, -1));
         list.setOnItemClickListener((parent, view, position, id) -> launch(rows.optJSONObject(position)));
         navigation = new LinearLayout(this); navigation.setGravity(Gravity.CENTER_VERTICAL);
@@ -316,12 +316,13 @@ public final class HomeActivity extends Activity {
     }
     private void closeTyping() {
         hideKeyboard(); query.setVisibility(View.GONE); query.clearFocus();
-        root.requestFocus();
         inkQuery.setVisibility(query.length() > 0 ? View.VISIBLE : View.GONE);
         updateChrome();
+        root.requestFocus();
     }
     private void updateChrome() {
         boolean editing = query.getVisibility() == View.VISIBLE;
+        root.setDescendantFocusability(editing ? ViewGroup.FOCUS_AFTER_DESCENDANTS : ViewGroup.FOCUS_BEFORE_DESCENDANTS);
         boolean compactHeader = editing || query.length() > 0;
         clock.setTextSize(compactHeader ? 24 : 40); date.setTextSize(compactHeader ? 14 : 16);
         dateTime.setOrientation(compactHeader && !largeScreen ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
@@ -416,6 +417,7 @@ public final class HomeActivity extends Activity {
                     String value = values.optString(i);
                     if (query.getText().toString().toUpperCase(Locale.ROOT).endsWith(value)) continue;
                     Button alternative = button(value, v -> { ink.reset(); show(event("correct", "letter", value)); });
+                    alternative.setTypeface(Typeface.create("serif", Typeface.NORMAL)); alternative.setTextSize(18);
                     GradientDrawable choice = new GradientDrawable(); choice.setCornerRadius(dp(16));
                     choice.setColor(surface);
                     alternative.setBackground(new RippleDrawable(ColorStateList.valueOf(0x226a9e83), choice, null));
@@ -486,6 +488,7 @@ public final class HomeActivity extends Activity {
 
     private final class InkSurface extends FrameLayout {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint hintPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path path = new Path();
         private JSONArray strokes = new JSONArray(), current;
         private int points;
@@ -501,6 +504,12 @@ public final class HomeActivity extends Activity {
         InkSurface() {
             super(HomeActivity.this); paint.setColor(accent); paint.setStrokeWidth(dp(3));
             paint.setStyle(Paint.Style.STROKE); paint.setStrokeCap(Paint.Cap.ROUND); paint.setStrokeJoin(Paint.Join.ROUND);
+            hintPaint.setColor(accent); hintPaint.setAlpha(180); hintPaint.setTextAlign(Paint.Align.CENTER);
+            hintPaint.setTextSize(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 14, getResources().getDisplayMetrics()));
+            if (largeScreen) {
+                GradientDrawable pad = new GradientDrawable(); pad.setColor(surface); pad.setCornerRadius(dp(24));
+                setBackground(pad); setClipToOutline(true); setPadding(dp(12), dp(12), dp(12), dp(12));
+            }
         }
         @Override protected void onMeasure(int width, int height) {
             int desired = largeScreen ? MeasureSpec.getSize(height) : Math.min(800, rows.length()) * rowHeight;
@@ -511,7 +520,14 @@ public final class HomeActivity extends Activity {
             handler.removeCallbacks(commit); path.reset(); strokes = new JSONArray(); current = null;
             points = 0; drawing = false; waiting = false; overflow = false; invalidate();
         }
-        @Override protected void dispatchDraw(Canvas canvas) { super.dispatchDraw(canvas); canvas.drawPath(path, paint); }
+        @Override protected void dispatchDraw(Canvas canvas) {
+            super.dispatchDraw(canvas);
+            int hintY = Math.min(800, rows.length()) * rowHeight + dp(56);
+            if (largeScreen && !allApps && query.getVisibility() != View.VISIBLE && hintY < getHeight() - dp(32)) {
+                canvas.drawText("Draw here or over the list", getWidth() / 2f, hintY, hintPaint);
+            }
+            canvas.drawPath(path, paint);
+        }
         @Override public boolean onInterceptTouchEvent(MotionEvent e) {
             if (allApps || query.getVisibility() == View.VISIBLE) return false;
             if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
