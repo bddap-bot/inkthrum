@@ -92,7 +92,7 @@ def search(text):
     run('shell','input','keyevent','ENTER')
 
 def ink_bounds(tree=None):
-    area=next(n for n in (tree if tree is not None else ui()).iter('node') if n.get('class')=='android.widget.ListView')
+    area=next(n for n in (tree if tree is not None else ui()).iter('node') if n.get('class') in ('android.widget.ListView','android.widget.GridView'))
     x1,y1,x2,y2=bounds(area)
     return x1+(x2-x1)//4, x2-(x2-x1)//4, y1+(y2-y1)//6, y2-(y2-y1)//6
 
@@ -148,7 +148,7 @@ try:
     check('erasing final character restores useful rows',any(n.get('content-desc','').startswith('Open ') for n in ui().iter('node')))
     home(); tap('All apps'); node('All apps · alphabetical')
     check('drawer is available through one visible control')
-    tree=ui(); area=next(n for n in tree.iter('node') if n.get('class')=='android.widget.ListView')
+    tree=ui(); area=next(n for n in tree.iter('node') if n.get('class') in ('android.widget.ListView','android.widget.GridView'))
     x1,y1,x2,y2=bounds(area)
     run('shell','input','swipe',str((x1+x2)//2),str(y2-20),str((x1+x2)//2),str(y1+20),'400')
     check('drawer swipe keeps alphabetical mode',node('All apps · alphabetical') is not None)
@@ -191,11 +191,7 @@ try:
     home(); tree=ui(); app_bounds=bounds(node('All apps',tree))
     scale=int(re.findall(r'\d+',metadata['density'])[-1])/160
     visible_rows=[n for n in tree.iter('node') if n.get('content-desc','').startswith('Open ')]
-    profile_pixels=tuple(map(int,re.findall(r'(\d+)x(\d+)',metadata['size'])[-1]))
-    if min(profile_pixels) / scale >= 720:
-        check('landscape tablet keeps six home suggestions tappable', len(visible_rows)==6 and all(bounds(n)[3]-bounds(n)[1] >= 48*scale for n in visible_rows))
-    else:
-        check('landscape phone keeps Apps navigation tappable', app_bounds[3]-app_bounds[1] >= 48*scale)
+    check('landscape home keeps six suggestions and Apps tappable', len(visible_rows)==6 and all(bounds(n)[3]-bounds(n)[1] >= 48*scale for n in visible_rows) and app_bounds[3]-app_bounds[1] >= 48*scale)
     shot('07-landscape-home.png')
     run('shell','settings','put','system','user_rotation','0')
     run('shell','am','force-stop','dev.inkthrum'); run('shell','am','start','-W','-n','dev.inkthrum/.HomeActivity')
