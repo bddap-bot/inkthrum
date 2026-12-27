@@ -52,7 +52,8 @@ public final class HomeActivity extends Activity {
     private EditText query;
     private TextView message;
     private ListView list;
-    private LinearLayout root, body, queryBar, letters, heading, navigation;
+    private LinearLayout root, body, queryBar, letters, heading, navigation, dateTime;
+    private TextClock clock, date;
     private InkSurface ink;
     private TextView inkQuery;
     private Button scribbleButton, appsButton, typeButton, editButton;
@@ -138,35 +139,34 @@ public final class HomeActivity extends Activity {
         root.setFocusableInTouchMode(true);
         root.setDefaultFocusHighlightEnabled(false);
         int side = dp(largeScreen ? 48 : 20);
-        root.setGravity(largeScreen ? Gravity.CENTER : Gravity.TOP);
-        root.setPadding(side, dp(12), side, dp(12)); root.setBackgroundColor(background);
+        root.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        root.setPadding(side, dp(largeScreen ? 48 : 12), side, dp(12)); root.setBackgroundColor(background);
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars());
-            int top = dp(12);
+            int top = dp(largeScreen ? (query.getVisibility() == View.VISIBLE ? 20 : 48) : 12);
             int bottom = Build.VERSION.SDK_INT >= 35 ? Math.max(bars.bottom, insets.getInsets(android.view.WindowInsets.Type.ime()).bottom) : bars.bottom;
             v.setPadding(side + bars.left, top + bars.top, side + bars.right, dp(12) + bottom);
-            body.setGravity(largeScreen && query.getVisibility() == View.VISIBLE ? Gravity.BOTTOM : Gravity.TOP);
+            body.setGravity(Gravity.TOP);
             return insets;
         });
         LinearLayout composition = new LinearLayout(this) {
             @Override protected void onMeasure(int widthSpec, int heightSpec) {
                 if (largeScreen) {
-                    widthSpec = MeasureSpec.makeMeasureSpec(Math.min(dp(752), MeasureSpec.getSize(widthSpec)), MeasureSpec.EXACTLY);
-                    heightSpec = MeasureSpec.makeMeasureSpec(Math.min(dp(440), MeasureSpec.getSize(heightSpec)), MeasureSpec.EXACTLY);
+                    widthSpec = MeasureSpec.makeMeasureSpec(Math.min(dp(720), MeasureSpec.getSize(widthSpec)), MeasureSpec.EXACTLY);
                 }
                 super.onMeasure(widthSpec, heightSpec);
             }
         };
         composition.setOrientation(largeScreen ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-        root.addView(composition, new LinearLayout.LayoutParams(-1, largeScreen ? -2 : -1));
+        root.addView(composition, new LinearLayout.LayoutParams(-1, -1));
         heading = new LinearLayout(this); heading.setGravity(Gravity.TOP);
-        LinearLayout dateTime = new LinearLayout(this); dateTime.setOrientation(LinearLayout.VERTICAL);
-        TextClock clock = new TextClock(this); clock.setTextSize(40); clock.setTextColor(foreground);
+        dateTime = new LinearLayout(this); dateTime.setOrientation(LinearLayout.VERTICAL);
+        clock = new TextClock(this); clock.setTextSize(40); clock.setTextColor(foreground);
         clock.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
         actionLabel(clock, "Open clock"); clock.setMinHeight(dp(48));
         clock.setOnClickListener(v -> openSystem(new Intent(AlarmClock.ACTION_SHOW_ALARMS)));
         dateTime.addView(clock);
-        TextClock date = new TextClock(this); date.setTextColor(accent); date.setTextSize(16);
+        date = new TextClock(this); date.setTextColor(accent); date.setTextSize(16);
         String datePattern = android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEE MMM d");
         date.setFormat12Hour(datePattern); date.setFormat24Hour(datePattern);
         actionLabel(date, "Open calendar"); date.setMinHeight(dp(48)); date.setGravity(Gravity.CENTER_VERTICAL);
@@ -321,6 +321,11 @@ public final class HomeActivity extends Activity {
     }
     private void updateChrome() {
         boolean editing = query.getVisibility() == View.VISIBLE;
+        boolean compactHeader = editing || query.length() > 0;
+        clock.setTextSize(compactHeader ? 24 : 40); date.setTextSize(compactHeader ? 14 : 16);
+        dateTime.setOrientation(compactHeader && !largeScreen ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        dateTime.setGravity(Gravity.CENTER_VERTICAL);
+        date.setPadding(compactHeader && !largeScreen ? dp(12) : 0, 0, 0, 0);
         heading.setVisibility(largeScreen || !editing ? View.VISIBLE : View.GONE);
         boolean compact = !largeScreen && getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         navigation.setVisibility(editing && compact ? View.GONE : View.VISIBLE);
@@ -330,7 +335,7 @@ public final class HomeActivity extends Activity {
         editButton.setText(editing ? "Done" : "Edit");
         message.setVisibility((editing && !feedbackRequired) || message.length() == 0 ? View.GONE : View.VISIBLE);
         scribbleButton.setSelected(!editing && !allApps); appsButton.setSelected(allApps && !editing); typeButton.setSelected(editing);
-        body.setGravity(largeScreen && editing ? Gravity.BOTTOM : Gravity.TOP);
+        body.setGravity(Gravity.TOP);
         root.requestApplyInsets();
         ink.requestLayout();
     }
@@ -497,7 +502,7 @@ public final class HomeActivity extends Activity {
             paint.setStyle(Paint.Style.STROKE); paint.setStrokeCap(Paint.Cap.ROUND); paint.setStrokeJoin(Paint.Join.ROUND);
         }
         @Override protected void onMeasure(int width, int height) {
-            int desired = Math.min(800, rows.length()) * rowHeight;
+            int desired = largeScreen ? MeasureSpec.getSize(height) : Math.min(800, rows.length()) * rowHeight;
             if (query.getVisibility() != View.VISIBLE) desired = Math.max(dp(168), desired);
             super.onMeasure(width, MeasureSpec.makeMeasureSpec(Math.min(MeasureSpec.getSize(height), desired), MeasureSpec.EXACTLY));
         }
