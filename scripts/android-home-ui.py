@@ -39,16 +39,23 @@ if installed_hash != apk_hash:
 checks = []
 
 def ui():
-    run('shell', 'rm', '-f', '/sdcard/inkthrum-ui.xml')
-    status = run('shell', 'uiautomator', 'dump', '/sdcard/inkthrum-ui.xml')
-    (args.out / 'dump-status.txt').write_text(status)
-    content = run('exec-out', 'cat', '/sdcard/inkthrum-ui.xml')
-    (args.out / 'last-ui.xml').write_text(content)
-    return ET.fromstring(content)
+    # A newly started activity can briefly have no accessibility root. Retry
+    # only malformed/missing dumps, never a failed application assertion.
+    for attempt in range(3):
+        run('shell', 'rm', '-f', '/sdcard/inkthrum-ui.xml')
+        status = run('shell', 'uiautomator', 'dump', '/sdcard/inkthrum-ui.xml')
+        (args.out / 'dump-status.txt').write_text(status)
+        content = run('exec-out', 'cat', '/sdcard/inkthrum-ui.xml')
+        (args.out / 'last-ui.xml').write_text(content)
+        try:
+            return ET.fromstring(content)
+        except ET.ParseError:
+            if attempt == 2:
+                raise
 
 def node(label, tree=None):
     for n in (tree if tree is not None else ui()).iter('node'):
-        if label.casefold() in (n.get('text', '').casefold(), n.get('content-desc', '').casefold()):
+        if label.casefold() in (n.get('text', '').casefold(), n.get('content-desc', '').casefold(), n.get('resource-id', '').casefold()):
             return n
     raise AssertionError('Missing: ' + label)
 
@@ -120,6 +127,8 @@ try:
     run('shell','cmd','package','set-home-activity','dev.inkthrum/.HomeActivity')
     run('shell','settings','put','system','accelerometer_rotation','0')
     run('shell','settings','put','system','user_rotation','0')
+    run('shell','settings','put','secure','show_ime_with_hard_keyboard','1')
+    metadata['show_ime_with_hard_keyboard'] = run('shell','settings','get','secure','show_ime_with_hard_keyboard').strip()
     run('shell','cmd','uimode','night','no')
     run('shell','am','start','-W','-n','dev.inkthrum/.HomeActivity')
     tree=ui()
@@ -128,6 +137,11 @@ try:
     check('home has no branding, Draw, Clear or Set home button', not any(n.get('text') in ('Inkthrum','Draw','Clear','Set home','Use ink') for n in tree.iter('node')))
     check('typing is initially secondary',not any(n.get('class')=='android.widget.EditText' for n in tree.iter('node')))
     shot('01-home.png')
+    tap('Open clock')
+    check('clock shortcut opens the system clock', wait_for_activity('com.android.deskclock/.DeskClock'))
+    home()
+    tree = ui()
+    node('Suggested apps', tree)
     # Exactly one MOVE must retain the L corner when the list yields touch ownership.
     left,right,top,bottom=ink_bounds(tree)
     ink([(left,top),(left,bottom),(right,bottom)])
@@ -175,7 +189,7 @@ try:
     check('dark mode preserves navigation')
     x1,y1,x2,y2=bounds(node('Hold to talk. Speak an app name and release.'))
     run('shell','input','swipe',str((x1+x2)//2),str((y1+y2)//2),str((x1+x2)//2),str((y1+y2)//2),'600')
-    tap('Deny')
+    tap('com.android.permissioncontroller:id/permission_deny_button')
     check('microphone denial retains useful fallback', any('Microphone denied' in n.get('text','') for n in ui().iter('node')))
     search('clock'); node('Open Clock'); check('typing works after microphone denial')
     run('shell','settings','put','system','user_rotation','1')
@@ -185,7 +199,13 @@ try:
     tap('Type an app name'); tree=ui()
     node('Open Clock', tree)
     clock_bounds=bounds(node('Open Clock', tree))
-    check('landscape typing leaves a selectable result', clock_bounds[3]-clock_bounds[1] >= 40)
+    ime = run('shell','dumpsys','input_method')
+    (args.out / 'landscape-input-method.txt').write_text(ime)
+    regions = re.findall(r'touchableInsets=\d+ touchableRegion=SkRegion\(\((-?\d+),(-?\d+),(-?\d+),(-?\d+)\)\)', ime)
+    keyboard_visible = 'mInputShown=true' in ime and any(
+        int(right) > int(left) and int(bottom) > int(top)
+        for left, top, right, bottom in regions)
+    check('landscape typing leaves a selectable result with software keyboard visible', keyboard_visible and clock_bounds[3]-clock_bounds[1] >= 40)
     check('landscape keyboard does not open fullscreen extract editor', not any(n.get('resource-id')=='android:id/inputExtractEditText' for n in tree.iter('node')))
     shot('05-landscape-typing.png')
     tap('Open Clock')
