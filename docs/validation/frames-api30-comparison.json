@@ -1,0 +1,112 @@
+{
+  "completed": true,
+  "q09_passed": false,
+  "policy": {
+    "comparison": "Use the completed reference, scrolling and drawing runs in the same post-host-attempt SwiftShader emulator session, with the same APK, test APK, image, density and animation settings.",
+    "metrics": [
+      "p50_ms",
+      "p95_ms",
+      "p99_ms",
+      "over_60hz_fraction"
+    ],
+    "interpretation": "Report every metric and raw frame count. Claim no worse only if neither app flow exceeds the stock reference on these metrics. A mixed result leaves Q09 open; do not select favorable subsets or rerun solely to improve a score.",
+    "scope": "This operationalizes the permitted emulator comparison without making a real-phone or zero-missed-frame claim. Reference and app have different row content and viewport sizes, recorded in the procedure."
+  },
+  "flows": {
+    "reference-initial": {
+      "summary": {
+        "frames": 316,
+        "p50_ms": 90.713219,
+        "p95_ms": 205.322803,
+        "p99_ms": 298.83841,
+        "over_60hz_budget": 293,
+        "over_60hz_fraction": 0.9272151898734177,
+        "excluded_flagged_rows": 0,
+        "invalid_or_incomplete_rows": 0
+      },
+      "report": "frames-api30-reference-initial.json",
+      "report_sha256": "3cff40fd1d3e015ea4cc7e0b6bdb07d5c31e8b680ea5dd349460173cf3b2d242"
+    },
+    "reference": {
+      "summary": {
+        "frames": 488,
+        "p50_ms": 51.749738,
+        "p95_ms": 90.218959,
+        "p99_ms": 118.883503,
+        "over_60hz_budget": 444,
+        "over_60hz_fraction": 0.9098360655737705,
+        "excluded_flagged_rows": 2,
+        "invalid_or_incomplete_rows": 0
+      },
+      "report": "frames-api30-reference.json",
+      "report_sha256": "2098157a3f43f680e5eb6d434466380b1d2ea0725566f40ab5398ffac6457e53"
+    },
+    "scroll": {
+      "summary": {
+        "frames": 265,
+        "p50_ms": 117.730681,
+        "p95_ms": 204.952686,
+        "p99_ms": 253.340436,
+        "over_60hz_budget": 246,
+        "over_60hz_fraction": 0.9283018867924528,
+        "excluded_flagged_rows": 0,
+        "invalid_or_incomplete_rows": 0
+      },
+      "report": "frames-api30-scroll.json",
+      "report_sha256": "0364763be31fe44998de304fb1228072a9549918ccb6e3fbff7bcd7114b16110"
+    },
+    "draw": {
+      "summary": {
+        "frames": 419,
+        "p50_ms": 21.298403,
+        "p95_ms": 181.865023,
+        "p99_ms": 271.792074,
+        "over_60hz_budget": 244,
+        "over_60hz_fraction": 0.5823389021479713,
+        "excluded_flagged_rows": 1,
+        "invalid_or_incomplete_rows": 0
+      },
+      "report": "frames-api30-draw.json",
+      "report_sha256": "4c7b49ac04a8e2ea681928b5e5543bcfbe6bbb40b7f9415e50f4297feee285f2"
+    }
+  },
+  "app_no_worse_by_metric": {
+    "scroll": {
+      "p50_ms": false,
+      "p95_ms": false,
+      "p99_ms": false,
+      "over_60hz_fraction": false
+    },
+    "draw": {
+      "p50_ms": true,
+      "p95_ms": false,
+      "p99_ms": false,
+      "over_60hz_fraction": true
+    }
+  },
+  "host_rendering_attempt": {
+    "requested_mode": "host",
+    "isolation": "own-display",
+    "api": "30",
+    "display": "720x1280 at 320 dpi",
+    "vulkan_enabled": false,
+    "requested_ram_mib": 1536,
+    "effective_ram_mib": 2048,
+    "virtual_cpus": 2,
+    "booted": false,
+    "outcome": "Host renderer failed before boot; the emulator exited. Software renderer restored for the comparison.",
+    "errors": [
+      "ERROR        | Your GPU cannot be used for hardware rendering. Consider using software rendering.",
+      "ERROR        | Failed to find exactly 1 GLES 2.x config: found 0.",
+      "ERROR        | Failed to validate creating GLES 2.x context.",
+      "ERROR        | Failed to initialize GL emulation.",
+      "ERROR        | Failed to initialize FrameBuffer().",
+      "ERROR        | Could not initialize emulated framebuffer",
+      "ERROR        | Could not start renderer! (Error: -2)",
+      "ERROR        | Could not start renderer"
+    ],
+    "raw_log_sha256": "59bbc273a10ba2cdcfa43103abddac4875d3c439b619e6a167c6e11d83ba63b2",
+    "emulator_version": "37.3.10.0 build 16970787"
+  },
+  "limitations": "The absolute zero-missed-deadline target and the relative emulator criterion both fail. Q09 remains unchecked. No real-phone frame timing was measured. Reference uses stock text-only rows and a full-screen viewport, while Inkthrum retains icons and its header. The initial reference triggered the host attempt; the final comparison uses all three complete runs in the restored software-renderer session. No favorable subset or replacement score was selected."
+}

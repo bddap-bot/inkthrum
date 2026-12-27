@@ -202,23 +202,25 @@ after a further fresh launch. [All ten samples, raw memory output and exact
 APK/image identities](docs/validation/startup-api30-phone.json) are recorded.
 No real-phone, boot-cold, first-install or peak-memory claim is made.
 
-The following historical measurements use the earlier handwriting-only APK
-identified in the linked record. They do not measure the expanded speech and
-preferences build. The profile was API 30 at 720 × 1280, 320 dpi, two virtual CPUs,
-2048 MiB effective RAM and SwiftShader software graphics. Ten cold launches
-measured **1127.5 ms median / 1292 ms p95** to first frame using `am start -W`.
-This is a proxy, not direct input readiness. After ten seconds idle, memory was
-**22,958 KiB PSS**. These are emulator measurements, not phone performance.
+Frame timing on the same API 30 profile does **not** pass the performance gate.
+A stock Android list was measured first; it also missed most deadlines. The
+required host-rendering attempt failed before boot because no valid GLES context
+could be created. After restoring SwiftShader, the reference and app were
+measured in the same emulator session:
 
-Across twelve drawer swipes, **115 of 119 frames** exceeded 16.67 ms
-(p50 **63.80 ms**, p95 **108.04 ms**, p99 **114.44 ms**). One injected 33-point L
-and recognition produced **10 of 35 frames** over budget (p50 **9.79 ms**,
-p95 **86.24 ms**, p99 **108.59 ms**). The **zero-missed-frame target failed**.
-[Exact samples, raw memory output and provenance](docs/validation/home-api30-metrics.json)
-identify the development APK; a rebuilt or CI artifact is not certified
-byte-identical. Earlier preview measurements remain separately qualified in the
-validation record. Differences between emulator runs do not establish a
-performance optimization.
+| Flow | Frames | p50 / p95 / p99 (ms) | Over 16.67 ms |
+| --- | ---: | --- | ---: |
+| Stock list, 12 swipes | 488 | 51.75 / 90.22 / 118.88 | 444 (90.98%) |
+| App drawer, 12 identical swipes | 265 | 117.73 / 204.95 / 253.34 | 246 (92.83%) |
+| Draw and recognize L, 10 trials | 419 | 21.30 / 181.87 / 271.79 | 244 (58.23%) |
+
+The app scroll is slower than the reference, and drawing has worse tail times,
+so neither the zero-missed-frame target nor the allowed relative emulator gate
+is met. **Real-phone frame timing was not measured.** The reference has 40 plain
+text rows; the app retains its icons and header. Frames use `FrameCompleted`
+minus `IntendedVsync`, with per-gesture resets to avoid ring-buffer rollover.
+[Raw traces, flagged-row counts, the host-rendering failure and comparison](docs/validation/frames-api30-comparison.json)
+retain all results. These measurements do not establish a performance improvement.
 
 [CI builds and tests](https://github.com/bddap-bot/inkthrum/actions/workflows/checks.yml)
 produce a development APK for arm64 and x86_64. A tag workflow is configured for

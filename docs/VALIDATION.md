@@ -72,6 +72,47 @@ is inferred.
 python3 scripts/android-startup-ui.py --serial emulator-5554 --adb-port 5037 --apk build/inkthrum.apk --tests build/tests.apk --image-info docs/validation/matrix-image-api30.json --out build/startup-evidence
 ```
 
+## Frame reference and unmet performance gate
+
+The [current frame comparison](validation/frames-api30-comparison.json) retains
+all raw per-gesture traces. A plain framework `ListView` with 40 text-only rows
+first measured 293 misses among 316 frames. A host-rendering attempt under an
+isolated display then exited before boot: the emulator reported no usable
+hardware rendering path, zero GLES 2.x configurations and framebuffer failure.
+Its exact errors and full-log digest are recorded. Software rendering was
+restored, and all three comparison flows ran in that same fresh session.
+
+| Flow | Valid frames | p50 / p95 / p99 ms | Deadline misses | Flagged rows excluded |
+| --- | ---: | --- | ---: | ---: |
+| [Stock list](validation/frames-api30-reference.json) | 488 | 51.75 / 90.22 / 118.88 | 444 / 488 | 2 |
+| [App drawer](validation/frames-api30-scroll.json) | 265 | 117.73 / 204.95 / 253.34 | 246 / 265 | 0 |
+| [Drawing and recognition](validation/frames-api30-draw.json) | 419 | 21.30 / 181.87 / 271.79 | 244 / 419 | 1 |
+
+Both lists receive twelve alternating 400 ms swipes at identical coordinates.
+The reference uses default framework rows and a full-screen viewport; the app
+uses its ordinary icons, row presentation and header. Ten separate 33-point L
+strokes use 40 ms point intervals and include the first classifier invocation.
+Each trace starts after navigation/settling and a `gfxinfo` reset, and is captured
+after visible row movement or the L result is verified. Buffers remain below
+120 rows. Invalid/incomplete rows are counted, and the unfiltered raw output is
+retained. The existing independent summary script reproduces every reported
+frame count, percentile and missed-deadline count from the concatenated traces.
+
+The comparison uses the current APK on API 30, 720×1280/320 dpi, two virtual CPUs,
+2048 MiB guest RAM, SwiftShader and Vulkan disabled. It does not pass Q09: app
+scroll percentiles and missed-frame fraction exceed the reference, and drawing
+has worse p95/p99 despite its lower median. Neither absolute zero misses nor the
+relative emulator allowance is claimed. Real-phone frame timing was not measured.
+The unsuccessful host-rendering attempt and this complete comparison are the
+bounded emulator investigation; performance remains a release blocker.
+
+```sh
+python3 scripts/android-frames-ui.py --serial emulator-5554 --adb-port 5037 --apk build/inkthrum.apk --tests build/tests.apk --image-info docs/validation/matrix-image-api30.json --case reference --out build/frame-reference
+```
+
+Use `--case scroll` and `--case draw` with distinct output directories on the
+same emulator. The fixture Activity is part of the test APK, not the application.
+
 ## Durable preferences
 
 [24 API30 checks](validation/storage-api30-phone.json) cover a partial temporary

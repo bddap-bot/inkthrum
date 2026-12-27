@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.inkthrum.tests">
   <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="36"/>
   <application android:label="Inkthrum test cases">
+    <activity android:name=".StockListActivity" android:exported="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar" android:label="Stock list reference"/>
     <activity android:name=".FixtureActivity" android:exported="true" android:label="Test Orbit">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity>
