@@ -58,6 +58,9 @@ def bounds(n):
 def tap(label):
     x1,y1,x2,y2 = bounds(node(label))
     run('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2))
+    if label in ('Type an app name', 'Edit'):
+        assert any(n.get('class') == 'android.widget.EditText' and n.get('focused') == 'true'
+                   for n in ui().iter('node')), 'Typing field must be focused before input'
 
 def check(name, condition=True):
     assert condition, name
