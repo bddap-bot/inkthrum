@@ -188,7 +188,14 @@ try:
     shot('05-landscape-typing.png')
     tap('Open Clock')
     check('landscape result launches while keyboard is open',wait_for_activity('com.android.deskclock/.DeskClock'))
-    home()
+    home(); tree=ui(); app_bounds=bounds(node('All apps',tree))
+    scale=int(re.findall(r'\d+',metadata['density'])[-1])/160
+    visible_rows=[n for n in tree.iter('node') if n.get('content-desc','').startswith('Open ')]
+    if min(bounds(next(tree.iter('node')))[2:]) / scale >= 720:
+        check('landscape tablet keeps six home suggestions tappable', len(visible_rows)==6 and all(bounds(n)[3]-bounds(n)[1] >= 48*scale for n in visible_rows))
+    else:
+        check('landscape phone keeps Apps navigation tappable', app_bounds[3]-app_bounds[1] >= 48*scale)
+    shot('07-landscape-home.png')
     run('shell','settings','put','system','user_rotation','0')
     run('shell','am','force-stop','dev.inkthrum'); run('shell','am','start','-W','-n','dev.inkthrum/.HomeActivity')
     node('All apps'); check('force-stop relaunch remains usable')

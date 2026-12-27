@@ -58,7 +58,7 @@ public final class HomeActivity extends Activity {
     private TextView inkQuery;
     private Button scribbleButton, appsButton, typeButton, editButton;
     private boolean feedbackRequired;
-    private boolean largeScreen;
+    private boolean largeScreen, compactLargeScreen;
     private int rowHeight, surface;
     private boolean updatingQuery;
     private final Map<String, LauncherActivityInfo> activities = new HashMap<>();
@@ -108,12 +108,12 @@ public final class HomeActivity extends Activity {
                 android.graphics.Rect bounds = getBounds();
                 float w = bounds.width(), h = bounds.height();
                 paint.setColor(background); paint.setAlpha(opacity); canvas.drawRect(bounds, paint);
-                contour.reset(); contour.moveTo(0, h * 0.72f);
-                contour.cubicTo(w * 0.28f, h * 0.48f, w * 0.64f, h * 0.91f, w, h * 0.61f);
+                contour.reset(); contour.moveTo(0, h * 0.82f);
+                contour.cubicTo(w * 0.28f, h * 0.72f, w * 0.64f, h * 0.94f, w, h * 0.84f);
                 contour.lineTo(w, h); contour.lineTo(0, h); contour.close();
                 paint.setColor(dark ? 0xff203a30 : 0xffe1e8d8); paint.setAlpha(opacity); canvas.drawPath(contour, paint);
-                contour.reset(); contour.moveTo(0, h * 0.91f);
-                contour.cubicTo(w * 0.36f, h * 0.63f, w * 0.71f, h * 0.98f, w, h * 0.79f);
+                contour.reset(); contour.moveTo(0, h * 0.94f);
+                contour.cubicTo(w * 0.36f, h * 0.84f, w * 0.71f, h * 0.99f, w, h * 0.93f);
                 contour.lineTo(w, h); contour.lineTo(0, h); contour.close();
                 paint.setColor(dark ? 0xff29483b : 0xffccd9c5); paint.setAlpha(opacity); canvas.drawPath(contour, paint);
             }
@@ -126,13 +126,14 @@ public final class HomeActivity extends Activity {
         android.graphics.drawable.LayerDrawable selected = new android.graphics.drawable.LayerDrawable(new Drawable[]{
             new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT),
             new android.graphics.drawable.ColorDrawable(accent)});
-        selected.setLayerInset(1, dp(10), dp(45), dp(10), 0);
+        selected.setLayerWidth(1, dp(48)); selected.setLayerHeight(1, dp(3));
+        selected.setLayerGravity(1, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
         android.graphics.drawable.StateListDrawable states = new android.graphics.drawable.StateListDrawable();
         states.addState(new int[]{android.R.attr.state_selected}, selected);
         states.addState(new int[]{}, new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
         view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x336a9e83), states, null));
         view.setTextColor(new ColorStateList(new int[][]{new int[]{android.R.attr.state_selected}, new int[]{}}, new int[]{accent, foreground}));
-        view.setTextSize(13); view.setSingleLine(true); view.setPadding(dp(4), dp(4), dp(4), dp(4));
+        view.setTextSize(largeScreen ? 15 : 13); view.setSingleLine(true); view.setPadding(dp(4), dp(4), dp(4), dp(4));
     }
     private void actionLabel(View view, String label) {
         view.setAccessibilityDelegate(new View.AccessibilityDelegate() {
@@ -152,9 +153,10 @@ public final class HomeActivity extends Activity {
         accent = dark ? 0xffa1d6ba : 0xff276447;
         surface = dark ? 0xff26372f : 0xffe8ede5;
         largeScreen = getResources().getConfiguration().smallestScreenWidthDp >= 720;
-        Paint.FontMetricsInt rowMetrics = text("", 21).getPaint().getFontMetricsInt();
-        rowHeight = Math.max(dp(56), rowMetrics.bottom - rowMetrics.top + dp(16));
-        getWindow().setStatusBarColor(background); getWindow().setNavigationBarColor(dark ? 0xff29483b : 0xffccd9c5);
+        compactLargeScreen = largeScreen && getResources().getConfiguration().screenHeightDp < 1000;
+        Paint.FontMetricsInt rowMetrics = text("", largeScreen ? 28 : 21).getPaint().getFontMetricsInt();
+        rowHeight = Math.max(dp(largeScreen ? (compactLargeScreen ? 72 : 96) : 56), rowMetrics.bottom - rowMetrics.top + dp(16));
+        getWindow().setStatusBarColor(background); getWindow().setNavigationBarColor(largeScreen ? (dark ? 0xff29483b : 0xffccd9c5) : background);
         getWindow().getDecorView().setSystemUiVisibility(dark ? 0 :
             View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         launcher = getSystemService(LauncherApps.class); users = getSystemService(UserManager.class);
@@ -163,10 +165,10 @@ public final class HomeActivity extends Activity {
         root.setDefaultFocusHighlightEnabled(false);
         int side = dp(largeScreen ? 48 : 20);
         root.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-        root.setPadding(side, dp(largeScreen ? 48 : 12), side, dp(12)); root.setBackground(backdrop(dark));
+        root.setPadding(side, dp(largeScreen ? (compactLargeScreen ? 20 : 48) : 12), side, dp(12)); root.setBackground(largeScreen ? backdrop(dark) : new android.graphics.drawable.ColorDrawable(background));
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars());
-            int top = dp(largeScreen ? (query.getVisibility() == View.VISIBLE ? 20 : 48) : 12);
+            int top = dp(largeScreen ? (compactLargeScreen || query.getVisibility() == View.VISIBLE ? 20 : 48) : 12);
             int bottom = Build.VERSION.SDK_INT >= 35 ? Math.max(bars.bottom, insets.getInsets(android.view.WindowInsets.Type.ime()).bottom) : bars.bottom;
             v.setPadding(side + bars.left, top + bars.top, side + bars.right, dp(12) + bottom);
             body.setGravity(Gravity.TOP);
@@ -175,12 +177,12 @@ public final class HomeActivity extends Activity {
         LinearLayout composition = new LinearLayout(this) {
             @Override protected void onMeasure(int widthSpec, int heightSpec) {
                 if (largeScreen) {
-                    widthSpec = MeasureSpec.makeMeasureSpec(Math.min(dp(720), MeasureSpec.getSize(widthSpec)), MeasureSpec.EXACTLY);
+                    widthSpec = MeasureSpec.makeMeasureSpec(Math.min(dp(600), MeasureSpec.getSize(widthSpec)), MeasureSpec.EXACTLY);
                 }
                 super.onMeasure(widthSpec, heightSpec);
             }
         };
-        composition.setOrientation(largeScreen ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        composition.setOrientation(LinearLayout.VERTICAL);
         root.addView(composition, new LinearLayout.LayoutParams(-1, -1));
         heading = new LinearLayout(this); heading.setGravity(Gravity.TOP);
         dateTime = new LinearLayout(this); dateTime.setOrientation(LinearLayout.VERTICAL);
@@ -199,10 +201,10 @@ public final class HomeActivity extends Activity {
         heading.addView(dateTime, new LinearLayout.LayoutParams(0, -2, 1));
         Button settings = button("⋯", v -> settings()); settings.setTextSize(26); settings.setContentDescription("Launcher settings");
         heading.addView(settings, new LinearLayout.LayoutParams(dp(48), dp(48)));
-        LinearLayout.LayoutParams headerSize = new LinearLayout.LayoutParams(largeScreen ? dp(240) : -1, -2);
-        if (largeScreen) headerSize.setMarginEnd(dp(32)); composition.addView(heading, headerSize);
+        LinearLayout.LayoutParams headerSize = new LinearLayout.LayoutParams(-1, -2);
+        composition.addView(heading, headerSize);
         body = new LinearLayout(this); body.setOrientation(LinearLayout.VERTICAL);
-        composition.addView(body, largeScreen ? new LinearLayout.LayoutParams(0, -1, 1) : new LinearLayout.LayoutParams(-1, 0, 1));
+        composition.addView(body, new LinearLayout.LayoutParams(-1, 0, 1));
         queryBar = new LinearLayout(this); queryBar.setGravity(Gravity.CENTER_VERTICAL);
         GradientDrawable querySurface = new GradientDrawable(); querySurface.setColor(surface); querySurface.setCornerRadius(dp(16));
         queryBar.setBackground(querySurface); queryBar.setPadding(dp(12), 0, dp(4), 0); queryBar.setVisibility(View.GONE);
@@ -268,8 +270,8 @@ public final class HomeActivity extends Activity {
         GradientDrawable talkSurface = new GradientDrawable(); talkSurface.setColor(surface); talkSurface.setCornerRadius(dp(24));
         talk.setBackground(new RippleDrawable(ColorStateList.valueOf(0x336a9e83), talkSurface, null)); talk.setPadding(dp(8), 0, dp(8), 0);
         LinearLayout.LayoutParams talkSize = new LinearLayout.LayoutParams(dp(112), dp(48)); talkSize.setMarginStart(dp(8));
-        navigation.addView(talk, talkSize); body.addView(navigation);
-        LinearLayout.LayoutParams querySize = new LinearLayout.LayoutParams(-1, -2); querySize.topMargin = dp(12);
+        navigation.addView(talk, talkSize); body.addView(navigation, new LinearLayout.LayoutParams(largeScreen ? dp(480) : -1, -2));
+        LinearLayout.LayoutParams querySize = new LinearLayout.LayoutParams(largeScreen ? dp(480) : -1, -2); querySize.topMargin = dp(12);
         body.addView(queryBar, querySize);
         LinearLayout feedback = new LinearLayout(this); feedback.setGravity(Gravity.CENTER_VERTICAL);
         feedback.addView(letters); feedback.addView(message, new LinearLayout.LayoutParams(0, -2, 1));
@@ -348,11 +350,11 @@ public final class HomeActivity extends Activity {
     private void updateChrome() {
         boolean editing = query.getVisibility() == View.VISIBLE;
         root.setDescendantFocusability(editing ? ViewGroup.FOCUS_AFTER_DESCENDANTS : ViewGroup.FOCUS_BEFORE_DESCENDANTS);
-        boolean compactHeader = editing || query.length() > 0;
-        clock.setTextSize(compactHeader ? 24 : 40); date.setTextSize(compactHeader ? 14 : 16);
-        dateTime.setOrientation(compactHeader && !largeScreen ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        boolean compactHeader = editing || query.length() > 0 || compactLargeScreen;
+        clock.setTextSize(compactHeader ? 24 : (largeScreen ? 56 : 40)); date.setTextSize(compactHeader ? 14 : (largeScreen ? 20 : 16));
+        dateTime.setOrientation(compactHeader ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         dateTime.setGravity(Gravity.CENTER_VERTICAL);
-        date.setPadding(compactHeader && !largeScreen ? dp(12) : 0, 0, 0, 0);
+        date.setPadding(compactHeader ? dp(12) : 0, 0, 0, 0);
         heading.setVisibility(largeScreen || !editing ? View.VISIBLE : View.GONE);
         boolean compact = !largeScreen && getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         navigation.setVisibility(editing && compact ? View.GONE : View.VISIBLE);
@@ -395,7 +397,7 @@ public final class HomeActivity extends Activity {
         public Object getItem(int position) { return rows.optJSONObject(position); }
         public long getItemId(int position) { return position; }
         public View getView(int position, View reusable, ViewGroup parent) {
-            TextView row = reusable instanceof TextView ? (TextView) reusable : text("", 21);
+            TextView row = reusable instanceof TextView ? (TextView) reusable : text("", largeScreen ? 28 : 21);
             row.setSingleLine(true); row.setEllipsize(android.text.TextUtils.TruncateAt.END);
             JSONObject app = rows.optJSONObject(position); String label = app.optString("label");
             JSONObject id = app.optJSONObject("id");
@@ -409,7 +411,7 @@ public final class HomeActivity extends Activity {
                 if (icon == null) icon = getPackageManager().getDefaultActivityIcon();
                 icons.put(key, icon);
             }
-            icon.setBounds(0, 0, dp(36), dp(36));
+            icon.setBounds(0, 0, dp(largeScreen ? 48 : 36), dp(largeScreen ? 48 : 36));
             row.setCompoundDrawablesRelative(icon, null, null, null); row.setCompoundDrawablePadding(dp(18));
             row.setText(label); row.setContentDescription("Open " + label); row.setMinHeight(rowHeight);
             row.setGravity(Gravity.CENTER_VERTICAL); row.setPadding(dp(8), dp(8), dp(8), dp(8)); return row;
@@ -430,25 +432,24 @@ public final class HomeActivity extends Activity {
             updatingQuery = true;
             if (!query.getText().toString().equals(value)) { query.setText(value); query.setSelection(query.length()); }
             updatingQuery = false;
-            inkQuery.setText(value.length() == 1 && value.charAt(0) >= 'a' && value.charAt(0) <= 'z' ? value.toUpperCase(Locale.ROOT) : value);
+            inkQuery.setText(value.length() == 1 && value.charAt(0) >= 'a' && value.charAt(0) <= 'z' && !value.equals("i") ? value.toUpperCase(Locale.ROOT) : value);
             inkQuery.setVisibility(!value.isEmpty() && query.getVisibility() != View.VISIBLE ? View.VISIBLE : View.GONE);
         }
         if (result.has("letters")) {
             letters.removeAllViews(); JSONArray values = result.optJSONArray("letters");
             letters.setVisibility(values.length() > 1 ? View.VISIBLE : View.GONE);
             if (values.length() > 1) {
-                TextView hint = text("Or", 12); hint.setTextColor(accent); hint.setPadding(0, 0, dp(8), 0); letters.addView(hint);
                 for (int i = 0; i < values.length(); ++i) {
                     String value = values.optString(i);
                     if (query.getText().toString().toUpperCase(Locale.ROOT).endsWith(value)) continue;
-                    Button alternative = button(value, v -> { ink.reset(); show(event("correct", "letter", value)); });
-                    alternative.setTypeface(Typeface.create("serif", Typeface.NORMAL)); alternative.setTextSize(18);
+                    Button alternative = button("Use " + (value.equals("I") ? "i" : value), v -> { ink.reset(); show(event("correct", "letter", value)); });
+                    alternative.setTextSize(13);
                     GradientDrawable choice = new GradientDrawable(); choice.setCornerRadius(dp(16));
                     choice.setColor(android.graphics.Color.TRANSPARENT); choice.setStroke(dp(1), accent);
                     Drawable inset = new android.graphics.drawable.InsetDrawable(choice, dp(4), dp(8), dp(4), dp(8));
                     alternative.setBackground(new RippleDrawable(ColorStateList.valueOf(0x226a9e83), inset, null));
                     alternative.setContentDescription("Change last letter to " + value);
-                    LinearLayout.LayoutParams choiceSize = new LinearLayout.LayoutParams(dp(48), dp(48));
+                    LinearLayout.LayoutParams choiceSize = new LinearLayout.LayoutParams(dp(80), dp(48));
                     choiceSize.setMarginEnd(dp(8)); letters.addView(alternative, choiceSize);
                 }
             }
