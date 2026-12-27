@@ -14,23 +14,22 @@ all bundled native libraries and model assets are byte-identical.
 
 - [API 37.2 phone, 200% text](validation/large-text-api37-phone-2.0.json): 115 portrait and 77 landscape assertions.
 - [API 37.2 tablet, 200% text](validation/large-text-api37-tablet-2.0.json): 123 assertions in each orientation.
-- [API 37.2 phone at normal text size](validation/accessibility-regression-api37-phone.json): all 31 Home and 14 appearance checks.
+- At normal text size, [API 30 phone](validation/accessibility-regression-api30-phone.json), [API 30 tablet](validation/accessibility-regression-api30-tablet.json), [API 37.2 phone](validation/accessibility-regression-api37-phone.json) and [API 37.2 tablet](validation/accessibility-regression-api37-tablet.json) each pass all 31 Home and 14 appearance checks.
 
 These include a visible native editor and system keyboard before text entry,
 continued editor/keyboard visibility after input, real handwriting correction
 controls and a first app result at least 48 dp high. The newer image has 4096 MiB
 effective guest RAM.
 
-The following earlier API 30 records use the preceding layout APK
-`4d5663aaa2c0c084f0ab2d945b3098d20f497104d6027b84e3eda43dabaf2269`.
-They predate the shortened enlarged correction labels and collapsed supporting
-headers for enlarged landscape handwriting. Final API 30 regression of those
-last changes is still pending; these records are not relabeled as the latest APK.
+The same final APK also passes:
 
-- [API 30 phone, 130% text](validation/large-text-api30-phone-1.3.json): 82 portrait and 72 landscape assertions.
-- [API 30 tablet, 130% text](validation/large-text-api30-tablet-1.3.json): 90 assertions in each orientation.
-- [API 30 phone, 200% stress configuration](validation/large-text-api30-phone-2.0.json): 82 portrait and 64 landscape assertions. This is an explicit stress setting, not a claim about the API 30 Settings slider.
-- [Actual API 30 phone TalkBack](validation/talkback-api30-phone.json): 23 assertions, including focus observations and visible action outcomes.
+- [API 30 phone, 130% text](validation/large-text-api30-phone-1.3.json): 115 portrait and 105 landscape assertions.
+- [API 30 tablet, 130% text](validation/large-text-api30-tablet-1.3.json): 123 assertions in each orientation.
+- [API 30 phone, 200% stress configuration](validation/large-text-api30-phone-2.0.json): 115 portrait and 77 landscape assertions. This is an explicit stress setting, not a claim about the API 30 Settings slider.
+
+All five configurations total 1,096 assertions. The scope is Home, Apps, typing,
+search and handwriting correction; this is not a claim that every optional
+provider dialog or populated widget has had a maximum-font audit.
 
 Phone geometry is 720×1280/320 dpi; tablet geometry is 1440×2560/240 dpi.
 Both use two virtual CPUs and SwiftShader OpenGL with Vulkan disabled. Exact
@@ -71,6 +70,10 @@ for tablet and the maximum font setting on the newer Android image. Android
 checks use actual native font metrics rather than multiplying a scalar.
 
 ## Actual TalkBack
+
+[The final API 30 phone run](validation/talkback-api30-phone.json) passes 23
+assertions on the same latest APK, including actual focus observations and
+visible outcomes. The emulator remains in airplane mode with Wi-Fi off.
 
 The test uses the [upstream TalkBack source](https://github.com/google/talkback/tree/229212fdf5842191d0a93fc95d9ca1423b346866),
 not a substitute accessibility service. [Fixture provenance](validation/talkback-fixture.json)

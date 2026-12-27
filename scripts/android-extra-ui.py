@@ -17,7 +17,7 @@ def run(*args, binary=False, timeout=30):
     return value if binary else value.decode().strip()
 assert run('shell', 'getprop', 'ro.kernel.qemu') == '1'
 installed = run('shell', 'pm', 'path', 'dev.inkthrum').removeprefix('package:')
-assert hashlib.sha256(run('exec-out', 'cat', installed, binary=True)).hexdigest() == hashlib.sha256(a.apk.read_bytes()).hexdigest()
+assert hashlib.sha256(run('exec-out', 'cat', installed, binary=True, timeout=90)).hexdigest() == hashlib.sha256(a.apk.read_bytes()).hexdigest()
 record = {'completed': False, 'api': run('shell','getprop','ro.build.version.sdk'),
           'fingerprint': run('shell','getprop','ro.build.fingerprint'),
           'size': run('shell','wm','size'), 'density': run('shell','wm','density'),

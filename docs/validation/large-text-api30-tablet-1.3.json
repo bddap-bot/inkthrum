@@ -12,15 +12,16 @@
     "renderer": "SwiftShader OpenGL; Vulkan disabled",
     "source": "https://dl.google.com/android/repository/sys-img/android/sys-img2-1.xml"
   },
-  "apk_sha256": "4d5663aaa2c0c084f0ab2d945b3098d20f497104d6027b84e3eda43dabaf2269",
-  "tests_sha256": "ea231732a3f8c4ef39ecf0e9cbf544295af4f860d3e1d23a8e54547e310a7383",
-  "harness_sha256": "27c98674d4749fcb20ca3b1c05efd70f970e5bc84027181f8a1025a0d68994fc",
-  "test_source_sha256": "e734a52403671622aa7b6a69ccb864d6c086ecf5feae4480568120117e8fb4fa",
-  "revision": "c9dcedc15b5ef7a55d93abd645a05278507aeed0",
+  "apk_sha256": "0106492b472dfe2ab41df0a9f0d801e26a6fd36fbf89ea5927e8d23f9c531e3f",
+  "tests_sha256": "cb37d9a2a8b629d6acc2ec00b47c1f5de648aa6b5d2327f83004c86356eaaa0d",
+  "harness_sha256": "5683dee686eae520b6d4af266795776e555eb3e7c04b6f7427f87521db1b24ed",
+  "test_source_sha256": "a666e3086fc3171fb04b1e888c7ac8bca83b7cceaca830b4c814eb9947085b5c",
+  "revision": "f71ab0abf302f1d9a005c2a343730afa195fc309",
+  "source_dirty": true,
   "app_source_sha256": {
     "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
     "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
-    "android/src/dev/inkthrum/HomeActivity.java": "9f82611cb9fccba514d603469c9a31fe1900876b7ee9f671e3832e8c023d2775",
+    "android/src/dev/inkthrum/HomeActivity.java": "eacb7f9f45b2115b0f5379d8c6de60451ff800c1c18fc6092f4930a1e73386ed",
     "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
     "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
     "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
@@ -36,11 +37,11 @@
     "portrait": {
       "checks": [
         {
-          "case": "P06 home target: 8:38 AM (TextClock)",
+          "case": "P06 home target: 8:57 AM (TextClock)",
           "pass": true
         },
         {
-          "case": "P06 home text: 8:38 AM (TextClock)",
+          "case": "P06 home text: 8:57 AM (TextClock)",
           "pass": true
         },
         {
@@ -112,11 +113,11 @@
           "pass": true
         },
         {
-          "case": "P06 drawer target: 8:38 AM (TextClock)",
+          "case": "P06 drawer target: 8:57 AM (TextClock)",
           "pass": true
         },
         {
-          "case": "P06 drawer text: 8:38 AM (TextClock)",
+          "case": "P06 drawer text: 8:57 AM (TextClock)",
           "pass": true
         },
         {
@@ -196,11 +197,19 @@
           "pass": true
         },
         {
-          "case": "P06 typing target: 8:38 AM (TextClock)",
+          "case": "P06 typing keeps the native editor visible",
           "pass": true
         },
         {
-          "case": "P06 typing text: 8:38 AM (TextClock)",
+          "case": "P06 typing shows the system keyboard",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: 8:57 AM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: 8:57 AM (TextClock)",
           "pass": true
         },
         {
@@ -296,11 +305,11 @@
           "pass": true
         },
         {
-          "case": "P06 search target: 8:38 AM (TextClock)",
+          "case": "P06 search target: 8:57 AM (TextClock)",
           "pass": true
         },
         {
-          "case": "P06 search text: 8:38 AM (TextClock)",
+          "case": "P06 search text: 8:57 AM (TextClock)",
           "pass": true
         },
         {
@@ -394,13 +403,137 @@
         {
           "case": "P06 search exposes a 48dp app result",
           "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes a query",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes correction choices",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: 8:57 AM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: 8:57 AM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: L (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: L (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Change last letter to I (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Change last letter to I (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Change last letter to H (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Change last letter to H (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes a 48dp app result",
+          "pass": true
         }
       ],
       "controls": [
         {
           "screen": "home",
-          "label": "8:38 AM",
-          "text": "8:38 AM",
+          "label": "8:57 AM",
+          "text": "8:57 AM",
           "text_px": 62.39999771118164,
           "bounds_px": "[162,72][385,155]",
           "width_dp": 148.6666717529297,
@@ -498,8 +631,8 @@
         },
         {
           "screen": "drawer",
-          "label": "8:38 AM",
-          "text": "8:38 AM",
+          "label": "8:57 AM",
+          "text": "8:57 AM",
           "text_px": 62.39999771118164,
           "bounds_px": "[162,72][385,155]",
           "width_dp": 148.6666717529297,
@@ -608,8 +741,8 @@
         },
         {
           "screen": "typing",
-          "label": "8:38 AM",
-          "text": "8:38 AM",
+          "label": "8:57 AM",
+          "text": "8:57 AM",
           "text_px": 62.39999771118164,
           "bounds_px": "[162,72][385,155]",
           "width_dp": 148.6666717529297,
@@ -740,8 +873,8 @@
         },
         {
           "screen": "search",
-          "label": "8:38 AM",
-          "text": "8:38 AM",
+          "label": "8:57 AM",
+          "text": "8:57 AM",
           "text_px": 62.39999771118164,
           "bounds_px": "[162,72][385,155]",
           "width_dp": 148.6666717529297,
@@ -869,18 +1002,192 @@
           "height_dp": 48,
           "text_fits": true,
           "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "8:57 AM",
+          "text": "8:57 AM",
+          "text_px": 62.39999771118164,
+          "bounds_px": "[162,72][385,155]",
+          "width_dp": 148.6666717529297,
+          "height_dp": 55.33333206176758,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Sun, Dec 27",
+          "text": "Sun, Dec 27",
+          "text_px": 27.299999237060547,
+          "bounds_px": "[385,77][544,149]",
+          "width_dp": 106,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Widgets",
+          "text": "\u25a6",
+          "text_px": 27,
+          "bounds_px": "[1134,72][1206,144]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Launcher settings",
+          "text": "\u22ef",
+          "text_px": 33,
+          "bounds_px": "[1206,72][1278,144]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Weather unavailable \u00b7 enable in settings. Weather settings",
+          "text": "Weather unavailable \u00b7 enable in settings",
+          "text_px": 25.349998474121094,
+          "bounds_px": "[162,155][1278,227]",
+          "width_dp": 744,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Home suggestions",
+          "text": "Home",
+          "text_px": 25.349998474121094,
+          "bounds_px": "[162,227][382,299]",
+          "width_dp": 146.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "All apps",
+          "text": "Apps",
+          "text_px": 25.349998474121094,
+          "bounds_px": "[382,227][603,299]",
+          "width_dp": 147.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 25.349998474121094,
+          "bounds_px": "[615,227][1110,299]",
+          "width_dp": 330,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 25.349998474121094,
+          "bounds_px": "[1110,227][1278,299]",
+          "width_dp": 112,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Return home",
+          "text": "\u2039",
+          "text_px": 33,
+          "bounds_px": "[180,317][252,389]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "L",
+          "text": "L",
+          "text_px": 42.89999771118164,
+          "bounds_px": "[315,317][1176,389]",
+          "width_dp": 574,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Edit",
+          "text": "Edit",
+          "text_px": 27,
+          "bounds_px": "[1176,317][1272,389]",
+          "width_dp": 64,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Change last letter to I",
+          "text": "i",
+          "text_px": 25.349998474121094,
+          "bounds_px": "[162,389][234,461]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Change last letter to H",
+          "text": "H",
+          "text_px": 25.349998474121094,
+          "bounds_px": "[246,389][318,461]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
         }
       ],
-      "raw_sha256": "3208e667be8902e5c70fd83af1e52a184f98dca3b28b36a95c87b298aaa2109b"
+      "phases": [
+        {
+          "phase": "after Type tap",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": true
+        },
+        {
+          "phase": "after query input",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": true
+        },
+        {
+          "phase": "after settling",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": true
+        }
+      ],
+      "raw_sha256": "9282ae40947d2c8cb56ffeeb622249edb4ce93b6ae91a4c97842dc2b84f857bb"
     },
     "landscape": {
       "checks": [
         {
-          "case": "P06 home target: 8:38 AM (TextClock)",
+          "case": "P06 home target: 8:57 AM (TextClock)",
           "pass": true
         },
         {
-          "case": "P06 home text: 8:38 AM (TextClock)",
+          "case": "P06 home text: 8:57 AM (TextClock)",
           "pass": true
         },
         {
@@ -952,11 +1259,11 @@
           "pass": true
         },
         {
-          "case": "P06 drawer target: 8:38 AM (TextClock)",
+          "case": "P06 drawer target: 8:57 AM (TextClock)",
           "pass": true
         },
         {
-          "case": "P06 drawer text: 8:38 AM (TextClock)",
+          "case": "P06 drawer text: 8:57 AM (TextClock)",
           "pass": true
         },
         {
@@ -1036,11 +1343,19 @@
           "pass": true
         },
         {
-          "case": "P06 typing target: 8:38 AM (TextClock)",
+          "case": "P06 typing keeps the native editor visible",
           "pass": true
         },
         {
-          "case": "P06 typing text: 8:38 AM (TextClock)",
+          "case": "P06 typing shows the system keyboard",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: 8:57 AM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: 8:57 AM (TextClock)",
           "pass": true
         },
         {
@@ -1136,11 +1451,11 @@
           "pass": true
         },
         {
-          "case": "P06 search target: 8:38 AM (TextClock)",
+          "case": "P06 search target: 8:57 AM (TextClock)",
           "pass": true
         },
         {
-          "case": "P06 search text: 8:38 AM (TextClock)",
+          "case": "P06 search text: 8:57 AM (TextClock)",
           "pass": true
         },
         {
@@ -1234,13 +1549,137 @@
         {
           "case": "P06 search exposes a 48dp app result",
           "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes a query",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes correction choices",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: 8:57 AM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: 8:57 AM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Weather unavailable \u00b7 enable in settings. Weather settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: L (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: L (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Change last letter to I (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Change last letter to I (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Change last letter to H (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Change last letter to H (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes a 48dp app result",
+          "pass": true
         }
       ],
       "controls": [
         {
           "screen": "home",
-          "label": "8:38 AM",
-          "text": "8:38 AM",
+          "label": "8:57 AM",
+          "text": "8:57 AM",
           "text_px": 62.39999771118164,
           "bounds_px": "[722,66][945,149]",
           "width_dp": 148.6666717529297,
@@ -1338,8 +1777,8 @@
         },
         {
           "screen": "drawer",
-          "label": "8:38 AM",
-          "text": "8:38 AM",
+          "label": "8:57 AM",
+          "text": "8:57 AM",
           "text_px": 62.39999771118164,
           "bounds_px": "[722,66][945,149]",
           "width_dp": 148.6666717529297,
@@ -1448,8 +1887,8 @@
         },
         {
           "screen": "typing",
-          "label": "8:38 AM",
-          "text": "8:38 AM",
+          "label": "8:57 AM",
+          "text": "8:57 AM",
           "text_px": 62.39999771118164,
           "bounds_px": "[722,66][945,149]",
           "width_dp": 148.6666717529297,
@@ -1580,8 +2019,8 @@
         },
         {
           "screen": "search",
-          "label": "8:38 AM",
-          "text": "8:38 AM",
+          "label": "8:57 AM",
+          "text": "8:57 AM",
           "text_px": 62.39999771118164,
           "bounds_px": "[722,66][945,149]",
           "width_dp": 148.6666717529297,
@@ -1709,13 +2148,187 @@
           "height_dp": 48,
           "text_fits": true,
           "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "8:57 AM",
+          "text": "8:57 AM",
+          "text_px": 62.39999771118164,
+          "bounds_px": "[722,66][945,149]",
+          "width_dp": 148.6666717529297,
+          "height_dp": 55.33333206176758,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Sun, Dec 27",
+          "text": "Sun, Dec 27",
+          "text_px": 27.299999237060547,
+          "bounds_px": "[945,71][1098,143]",
+          "width_dp": 102,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Widgets",
+          "text": "\u25a6",
+          "text_px": 27,
+          "bounds_px": "[1694,66][1766,138]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Launcher settings",
+          "text": "\u22ef",
+          "text_px": 33,
+          "bounds_px": "[1766,66][1838,138]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Weather unavailable \u00b7 enable in settings. Weather settings",
+          "text": "Weather unavailable \u00b7 enable in settings",
+          "text_px": 25.349998474121094,
+          "bounds_px": "[722,149][1838,221]",
+          "width_dp": 744,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Home suggestions",
+          "text": "Home",
+          "text_px": 25.349998474121094,
+          "bounds_px": "[722,221][942,293]",
+          "width_dp": 146.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "All apps",
+          "text": "Apps",
+          "text_px": 25.349998474121094,
+          "bounds_px": "[942,221][1163,293]",
+          "width_dp": 147.3333282470703,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 25.349998474121094,
+          "bounds_px": "[1175,221][1670,293]",
+          "width_dp": 330,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 25.349998474121094,
+          "bounds_px": "[1670,221][1838,293]",
+          "width_dp": 112,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Return home",
+          "text": "\u2039",
+          "text_px": 33,
+          "bounds_px": "[740,311][812,383]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "L",
+          "text": "L",
+          "text_px": 42.89999771118164,
+          "bounds_px": "[875,311][1736,383]",
+          "width_dp": 574,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Edit",
+          "text": "Edit",
+          "text_px": 27,
+          "bounds_px": "[1736,311][1832,383]",
+          "width_dp": 64,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Change last letter to I",
+          "text": "i",
+          "text_px": 25.349998474121094,
+          "bounds_px": "[722,383][794,455]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Change last letter to H",
+          "text": "H",
+          "text_px": 25.349998474121094,
+          "bounds_px": "[806,383][878,455]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
         }
       ],
-      "raw_sha256": "2b04474ad4faee790cb1cbb813320f58d4cf023ee4cae1e1dce465a1a30cce20"
+      "phases": [
+        {
+          "phase": "after Type tap",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": true
+        },
+        {
+          "phase": "after query input",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": true
+        },
+        {
+          "phase": "after settling",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": true
+        }
+      ],
+      "raw_sha256": "dbfaac4a92f85d5ac936e73a655f96c91e34ae961a09028c33a63bf9bea8b1e1"
     }
   },
   "limitations": "Native layout and actual UI navigation only. This is not a TalkBack or visual-design approval. Partially scrolled app rows may be clipped; main controls must expose a 48 dp target. A typed Clock result must expose at least 48 dp above the system keyboard.",
   "size": "Physical size: 720x1280\nOverride size: 1440x2560",
   "density": "Physical density: 320\nOverride density: 240",
-  "original_result_sha256": "9df7fc30f69e18abacad40c9f54991bb14c982db43f99635fe513f0eb0709ed2"
+  "original_result_sha256": "399ddeb629820eefc9d17ceadc40b6253fdf970c48a60e0279cb2b9e83f47f03"
 }

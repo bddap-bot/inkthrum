@@ -11,12 +11,196 @@
     "home": {
       "checks": 31,
       "path": "home/results.json",
-      "sha256": "b76a959c968f2af4fb97eaf029a6d03b03d0a592420d9e471fb9916ea9582b0d"
+      "sha256": "b76a959c968f2af4fb97eaf029a6d03b03d0a592420d9e471fb9916ea9582b0d",
+      "checks_detail": [
+        {
+          "case": "home offers direct handwriting and compact navigation",
+          "passed": true
+        },
+        {
+          "case": "home has no branding, Draw, Clear or Set home button",
+          "passed": true
+        },
+        {
+          "case": "typing is initially secondary",
+          "passed": true
+        },
+        {
+          "case": "clock shortcut opens the system clock",
+          "passed": true
+        },
+        {
+          "case": "query displays recognized L",
+          "passed": true
+        },
+        {
+          "case": "L over home list commits without confirmation",
+          "passed": true
+        },
+        {
+          "case": "sequential ambiguous vertical letter appends and I correction works",
+          "passed": true
+        },
+        {
+          "case": "handwritten query hides the resting writing prompt",
+          "passed": true
+        },
+        {
+          "case": "leftward gesture erases last character and restores a matching app",
+          "passed": true
+        },
+        {
+          "case": "erasing final character restores useful rows",
+          "passed": true
+        },
+        {
+          "case": "drawer is available through one visible control",
+          "passed": true
+        },
+        {
+          "case": "drawer swipe keeps alphabetical mode",
+          "passed": true
+        },
+        {
+          "case": "Back exits alphabetical drawer",
+          "passed": true
+        },
+        {
+          "case": "typed search finds Settings",
+          "passed": true
+        },
+        {
+          "case": "Home control clears an active search",
+          "passed": true
+        },
+        {
+          "case": "row tap launches Settings activity",
+          "passed": true
+        },
+        {
+          "case": "Home returns to suggestions",
+          "passed": true
+        },
+        {
+          "case": "punctuation edit shows no stale Clock results",
+          "passed": true
+        },
+        {
+          "case": "unmatched typing shows guidance while editing",
+          "passed": true
+        },
+        {
+          "case": "reopening an unmatched query preserves guidance",
+          "passed": true
+        },
+        {
+          "case": "dark mode preserves navigation",
+          "passed": true
+        },
+        {
+          "case": "microphone denial retains useful fallback",
+          "passed": true
+        },
+        {
+          "case": "typing works after microphone denial",
+          "passed": true
+        },
+        {
+          "case": "device actually rotates to landscape",
+          "passed": true
+        },
+        {
+          "case": "rotation preserves query and result",
+          "passed": true
+        },
+        {
+          "case": "landscape typing leaves a selectable result with software keyboard visible",
+          "passed": true
+        },
+        {
+          "case": "landscape keyboard does not open fullscreen extract editor",
+          "passed": true
+        },
+        {
+          "case": "landscape result launches while keyboard is open",
+          "passed": true
+        },
+        {
+          "case": "landscape home keeps six suggestions and Apps tappable",
+          "passed": true
+        },
+        {
+          "case": "force-stop relaunch remains usable",
+          "passed": true
+        },
+        {
+          "case": "input guide is reachable in settings",
+          "passed": true
+        }
+      ]
     },
     "appearance": {
       "checks": 14,
       "path": "appearance/results.json",
-      "sha256": "243999c50e010b0064e178d470175a13bf4467db26bd6cd12a7b806522fda53e"
+      "sha256": "243999c50e010b0064e178d470175a13bf4467db26bd6cd12a7b806522fda53e",
+      "checks_detail": [
+        {
+          "case": "H18 system wallpaper enabled behind transparent margin",
+          "passed": true
+        },
+        {
+          "case": "H18 content panel keeps opaque contrast",
+          "passed": true
+        },
+        {
+          "case": "H18 Android has a system wallpaper handler",
+          "passed": true
+        },
+        {
+          "case": "H18 wallpaper action opens Android chooser",
+          "passed": true
+        },
+        {
+          "case": "H18 framed style changes actual row icon; preference=true field=true drawable=android.graphics.drawable.LayerDrawable",
+          "passed": true
+        },
+        {
+          "case": "H18 native style restores actual row icon",
+          "passed": true
+        },
+        {
+          "case": "H18 light app text contrast at least 4.5",
+          "passed": true
+        },
+        {
+          "case": "H18 light action text contrast at least 4.5",
+          "passed": true
+        },
+        {
+          "case": "H18 light message text contrast at least 4.5",
+          "passed": true
+        },
+        {
+          "case": "H18 dark app text contrast at least 4.5",
+          "passed": true
+        },
+        {
+          "case": "H18 dark action text contrast at least 4.5",
+          "passed": true
+        },
+        {
+          "case": "H18 dark message text contrast at least 4.5",
+          "passed": true
+        },
+        {
+          "case": "H18 dark mode applied to native palette",
+          "passed": true
+        },
+        {
+          "case": "H18 appearance survives force-stop and restart",
+          "passed": true
+        }
+      ]
     }
   },
   "requested_suites": [
@@ -78,5 +262,5 @@
     "renderer": "SwiftShader OpenGL; Vulkan disabled",
     "source": "https://dl.google.com/android/repository/sys-img/google_apis/sys-img2-3.xml"
   },
-  "scope": "Requested suites on the recorded emulator profile only. Full Q07 requires all feature suites at both sizes/APIs. Writer accuracy, whole-product accessibility, visual approval and release checks are separate gates."
+  "scope": "Targeted layout follow-up only: 31 Home and 14 appearance assertions. Full compatibility evidence remains the separately identified baseline."
 }

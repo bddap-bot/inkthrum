@@ -34,14 +34,15 @@
       "sha256": "741b46abf84d843f9b0cce80136f60ffee9b9fe591601b9701aa2a9ff99c9ddf"
     }
   },
-  "apk_sha256": "4d5663aaa2c0c084f0ab2d945b3098d20f497104d6027b84e3eda43dabaf2269",
-  "tests_sha256": "ea231732a3f8c4ef39ecf0e9cbf544295af4f860d3e1d23a8e54547e310a7383",
-  "harness_sha256": "35a872c2d9c4b5d9853a49f9f1af2d6e886174a7de39450210f274bf326ea9bc",
+  "apk_sha256": "0106492b472dfe2ab41df0a9f0d801e26a6fd36fbf89ea5927e8d23f9c531e3f",
+  "tests_sha256": "cb37d9a2a8b629d6acc2ec00b47c1f5de648aa6b5d2327f83004c86356eaaa0d",
+  "harness_sha256": "bbb8d2431c021df893fa7c2e3c051d87f679aad1a79b910dbd6d2f8fb0e26335",
   "test_source_sha256": "d769c496337b01efc8b412cbb7c9da4b4f0b4fc60e246ec9d10a4c681b91d352",
   "kernel_source_sha256": "7d218d3e5eba394fb9088f827b5c2f64fc8dee03a11f1d23152969eff09c21a4",
   "input_device": "virtio_input_multi_touch_1",
-  "input_mapping_sha256": "e925f9541803d669acefd74db58b794e5d9e17d4a0c94f155cfa2f174a822e6f",
-  "revision": "c9dcedc15b5ef7a55d93abd645a05278507aeed0",
+  "input_mapping_sha256": "24ff052013661740f31d16cccaa3e15465489ddad7a878e34c48fcb6527e62d0",
+  "revision": "f71ab0abf302f1d9a005c2a343730afa195fc309",
+  "source_dirty": true,
   "checks": [
     {
       "case": "P06 actual TalkBack spoken service enabled",
@@ -202,10 +203,10 @@
         }
       ],
       "frame_times_ns": [
-        77979639755,
-        78059799892
+        87812301402,
+        87892432014
       ],
-      "host_dispatch_ms": 1059.9779470067006
+      "host_dispatch_ms": 689.2866870039143
     },
     {
       "points": [
@@ -333,12 +334,12 @@
         }
       ],
       "frame_times_ns": [
-        79341110602,
-        79401277700,
-        79481422068,
-        79541595888
+        88969414957,
+        89029551027,
+        89109715933,
+        89169907327
       ],
-      "host_dispatch_ms": 940.6925619987305
+      "host_dispatch_ms": 762.4206370091997
     },
     {
       "points": [
@@ -405,10 +406,10 @@
         }
       ],
       "frame_times_ns": [
-        80681430728,
-        80761579003
+        90249738144,
+        90329897420
       ],
-      "host_dispatch_ms": 761.3164520007558
+      "host_dispatch_ms": 656.7281729949173
     },
     {
       "points": [
@@ -536,12 +537,12 @@
         }
       ],
       "frame_times_ns": [
-        82007164793,
-        82067322964,
-        82147461280,
-        82207648626
+        91450437531,
+        91510612925,
+        91590772962,
+        91650933508
       ],
-      "host_dispatch_ms": 751.115975988796
+      "host_dispatch_ms": 754.7641730052419
     },
     {
       "points": [
@@ -608,10 +609,10 @@
         }
       ],
       "frame_times_ns": [
-        83262057027,
-        83342208287
+        92714123528,
+        92794285548
       ],
-      "host_dispatch_ms": 644.0601749927737
+      "host_dispatch_ms": 653.072057000827
     },
     {
       "points": [
@@ -810,14 +811,14 @@
         }
       ],
       "frame_times_ns": [
-        84514923730,
-        84525088134,
-        84535395006,
-        84545601389,
-        84555744814,
-        84565913827
+        93961772700,
+        93971928247,
+        93982094425,
+        93992272535,
+        94002391594,
+        94012488241
       ],
-      "host_dispatch_ms": 629.4446309912018
+      "host_dispatch_ms": 629.0721190162003
     },
     {
       "points": [
@@ -1016,14 +1017,14 @@
         }
       ],
       "frame_times_ns": [
-        85665203470,
-        85675342928,
-        85685499037,
-        85695673850,
-        85705833867,
-        85715981429
+        95123357575,
+        95133927781,
+        95144119657,
+        95154409507,
+        95164550347,
+        95175507308
       ],
-      "host_dispatch_ms": 611.9389950181358
+      "host_dispatch_ms": 661.0337270249147
     },
     {
       "points": [
@@ -1222,14 +1223,14 @@
         }
       ],
       "frame_times_ns": [
-        86829113229,
-        86839261543,
-        86849448540,
-        86859662146,
-        86869949050,
-        86881633918
+        96259531104,
+        96269672996,
+        96279811572,
+        96290002136,
+        96300130813,
+        96310268788
       ],
-      "host_dispatch_ms": 659.75028599496
+      "host_dispatch_ms": 616.3703459897079
     },
     {
       "points": [
@@ -1296,10 +1297,10 @@
         }
       ],
       "frame_times_ns": [
-        87463373989,
-        87543531561
+        96893093544,
+        96973241879
       ],
-      "host_dispatch_ms": 644.6048519865144
+      "host_dispatch_ms": 637.9086599918082
     },
     {
       "points": [
@@ -1427,12 +1428,12 @@
         }
       ],
       "frame_times_ns": [
-        88630055278,
-        88690677300,
-        88770905896,
-        88831079747
+        98077977442,
+        98138111789,
+        98218274020,
+        98278429887
       ],
-      "host_dispatch_ms": 784.5502140116878
+      "host_dispatch_ms": 781.3164640101604
     },
     {
       "points": [
@@ -1499,10 +1500,10 @@
         }
       ],
       "frame_times_ns": [
-        89922359649,
-        90002563518
+        99353039216,
+        99433450304
       ],
-      "host_dispatch_ms": 697.262325003976
+      "host_dispatch_ms": 643.0006060109008
     },
     {
       "points": [
@@ -1630,12 +1631,12 @@
         }
       ],
       "frame_times_ns": [
-        91182695479,
-        91242867797,
-        91323049945,
-        91383228976
+        100546301426,
+        100606479796,
+        100686632429,
+        100746801571
       ],
-      "host_dispatch_ms": 868.8067810144275
+      "host_dispatch_ms": 819.1160849819425
     },
     {
       "points": [
@@ -1702,10 +1703,10 @@
         }
       ],
       "frame_times_ns": [
-        92618367019,
-        92699941791
+        101926493716,
+        102006624658
       ],
-      "host_dispatch_ms": 677.9578950081486
+      "host_dispatch_ms": 657.867282978259
     },
     {
       "points": [
@@ -1833,12 +1834,12 @@
         }
       ],
       "frame_times_ns": [
-        93779366547,
-        93839552500,
-        93919693481,
-        93981367497
+        103090842669,
+        103151005829,
+        103231167038,
+        103300186699
       ],
-      "host_dispatch_ms": 767.7027680038009
+      "host_dispatch_ms": 808.5318980156444
     },
     {
       "points": [
@@ -1905,10 +1906,10 @@
         }
       ],
       "frame_times_ns": [
-        95101521484,
-        95181814030
+        104413301106,
+        104493466973
       ],
-      "host_dispatch_ms": 676.5840640000533
+      "host_dispatch_ms": 659.0557240124326
     },
     {
       "points": [
@@ -2036,12 +2037,12 @@
         }
       ],
       "frame_times_ns": [
-        96308653883,
-        96369060712,
-        96449185432,
-        96509369171
+        105634937864,
+        105695379617,
+        105775544042,
+        105835715088
       ],
-      "host_dispatch_ms": 849.0720789995976
+      "host_dispatch_ms": 835.9786969958805
     },
     {
       "points": [
@@ -2108,10 +2109,10 @@
         }
       ],
       "frame_times_ns": [
-        97973126818,
-        98054099870
+        107202805461,
+        107282960297
       ],
-      "host_dispatch_ms": 776.257848017849
+      "host_dispatch_ms": 758.6468569934368
     },
     {
       "points": [
@@ -2239,12 +2240,12 @@
         }
       ],
       "frame_times_ns": [
-        99118359377,
-        99178496499,
-        99258644854,
-        100458810690
+        108374653456,
+        108434817999,
+        108514995118,
+        109715840118
       ],
-      "host_dispatch_ms": 1902.1908619906753
+      "host_dispatch_ms": 1933.0039080232382
     },
     {
       "points": [
@@ -2311,10 +2312,10 @@
         }
       ],
       "frame_times_ns": [
-        101255784363,
-        101335940062
+        110650867601,
+        110732064423
       ],
-      "host_dispatch_ms": 829.407709010411
+      "host_dispatch_ms": 870.0616959831677
     },
     {
       "points": [
@@ -2442,17 +2443,17 @@
         }
       ],
       "frame_times_ns": [
-        102445216026,
-        102505438658,
-        102585588085,
-        102645762818
+        111836860400,
+        111897011578,
+        111978879400,
+        112039143390
       ],
-      "host_dispatch_ms": 839.7574260015972
+      "host_dispatch_ms": 846.8204899982084
     }
   ],
   "procedure": "Actual upstream TalkBack stays bound with DONT_SUPPRESS_ACCESSIBILITY_SERVICES. The observer requests touchscreen points, the host writes Linux multitouch events to the verified primary emulator device, and the observer verifies accessibility focus and visible results. UiAutomation input injection is not used for gestures. Query text uses the native editable node ACTION_SET_TEXT.",
   "limitations": "Synthetic gestures on a rooted emulator, not a blind-user usability review or physical-phone test.",
-  "accessibility_after_sha256": "cf3864e89dce71142df03a2ddb92fc5120977589f738bc9d321e980135a9e480",
-  "original_result_sha256": "3b7dd6edd7a6fd175c554bc061f56d1f44dcc4664042022de7c9e651aa5aed38",
+  "accessibility_after_sha256": "629bfe11b1f741015efcdd08acb9ff95686f19e3181161f4afca713bf84c7c95",
+  "original_result_sha256": "ede2085a783863dddd1cdc6ddc7fd7a79fb5169416804999883dcb36e5112a3e",
   "instrumentation": "INSTRUMENTATION_STATUS: gesture=[[0,448,928,80],[1,448,928,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-1\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,448,928,60],[1,448,928,80],[0,448,928,60],[1,448,928,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-2\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,226,312,80],[1,226,312,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-3\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,226,312,60],[1,226,312,80],[0,226,312,60],[1,226,312,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-4\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,102,312,80],[1,102,312,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-5\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,240,640,10],[2,300,640,10],[2,360,640,10],[2,420,640,10],[2,480,640,10],[1,480,640,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-6\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,240,640,10],[2,300,640,10],[2,360,640,10],[2,420,640,10],[2,480,640,10],[1,480,640,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-7\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,240,640,10],[2,300,640,10],[2,360,640,10],[2,420,640,10],[2,480,640,10],[1,480,640,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-8\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,102,312,80],[1,102,312,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-9\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,102,312,60],[1,102,312,80],[0,102,312,60],[1,102,312,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-10\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,380,312,80],[1,380,312,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-11\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,380,312,60],[1,380,312,80],[0,380,312,60],[1,380,312,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-12\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,608,336,80],[1,608,336,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-13\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,608,336,60],[1,608,336,80],[0,608,336,60],[1,608,336,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-14\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,360,536,80],[1,360,536,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-15\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,360,536,60],[1,360,536,80],[0,360,536,60],[1,360,536,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-16\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,568,312,80],[1,568,312,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-17\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,568,312,60],[1,568,312,80],[0,568,312,1200],[1,568,312,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-18\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,360,907,80],[1,360,907,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-19\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_STATUS: gesture=[[0,360,907,60],[1,360,907,80],[0,360,907,60],[1,360,907,0]]\nINSTRUMENTATION_STATUS: gesture_ack=/data/user/0/dev.inkthrum.tests/files/gesture-20\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: checks=[{\"case\":\"P06 actual TalkBack spoken service enabled\",\"pass\":true},{\"case\":\"P06 actual touch exploration enabled\",\"pass\":true},{\"case\":\"P06 TalkBack focus: Skip (observed SKIP)\",\"pass\":true},{\"case\":\"P06 TalkBack can skip the first-run guide\",\"pass\":true},{\"case\":\"P06 TalkBack focus: All apps (observed All apps)\",\"pass\":true},{\"case\":\"P06 TalkBack double tap opens drawer\",\"pass\":true},{\"case\":\"P06 TalkBack focus: Home suggestions (observed Home suggestions)\",\"pass\":true},{\"case\":\"P06 TalkBack focus: All apps (observed All apps)\",\"pass\":true},{\"case\":\"P06 TalkBack focus: Type an app name (observed Type an app name)\",\"pass\":true},{\"case\":\"P06 TalkBack focus: Hold to talk. Speak an app name and release. (observed Hold to talk. Speak an app name and release.)\",\"pass\":true},{\"case\":\"P06 TalkBack focus: Home suggestions (observed Home suggestions)\",\"pass\":true},{\"case\":\"P06 TalkBack focus: Type an app name (observed Type an app name)\",\"pass\":true},{\"case\":\"P06 TalkBack opens native query editor\",\"pass\":true},{\"case\":\"P06 native editor accepts accessible text input\",\"pass\":true},{\"case\":\"P06 TalkBack focus: Done (observed Done)\",\"pass\":true},{\"case\":\"P06 TalkBack closes query editor\",\"pass\":true},{\"case\":\"P06 TalkBack focus: Open Test Orbit (observed Open Test Orbit)\",\"pass\":true},{\"case\":\"P06 TalkBack double tap launches the selected app\",\"pass\":true},{\"case\":\"P06 TalkBack focus: Hold to talk. Speak an app name and release. (observed Hold to talk. Speak an app name and release.)\",\"pass\":true},{\"case\":\"P06 TalkBack double tap and hold reaches microphone permission\",\"pass\":true},{\"case\":\"P06 TalkBack focus: Deny (observed DENY)\",\"pass\":true},{\"case\":\"P06 TalkBack microphone denial leaves an explained fallback\",\"pass\":true},{\"case\":\"P06 TalkBack remains active after interactions\",\"pass\":true}]\nINSTRUMENTATION_CODE: -1\n"
 }

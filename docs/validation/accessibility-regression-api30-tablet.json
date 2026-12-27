@@ -1,0 +1,264 @@
+{
+  "completed": true,
+  "api": "30",
+  "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+  "size": "Physical size: 720x1280\nOverride size: 1440x2560",
+  "density": "Physical density: 320\nOverride density: 240",
+  "apk_sha256": "0106492b472dfe2ab41df0a9f0d801e26a6fd36fbf89ea5927e8d23f9c531e3f",
+  "tests_sha256": "cb37d9a2a8b629d6acc2ec00b47c1f5de648aa6b5d2327f83004c86356eaaa0d",
+  "harness_sha256": "71e47f88a88c44c9d0caa7305b977c3286c6da208f8e237d6b37076d02ef0e96",
+  "suites": {
+    "home": {
+      "checks": 31,
+      "path": "home/results.json",
+      "sha256": "17f309870253e1bbaa774ea9118f501cac7e038694e10ff4d3bd01a661a74feb",
+      "checks_detail": [
+        {
+          "case": "home offers direct handwriting and compact navigation",
+          "passed": true
+        },
+        {
+          "case": "home has no branding, Draw, Clear or Set home button",
+          "passed": true
+        },
+        {
+          "case": "typing is initially secondary",
+          "passed": true
+        },
+        {
+          "case": "clock shortcut opens the system clock",
+          "passed": true
+        },
+        {
+          "case": "query displays recognized L",
+          "passed": true
+        },
+        {
+          "case": "L over home list commits without confirmation",
+          "passed": true
+        },
+        {
+          "case": "sequential ambiguous vertical letter appends and I correction works",
+          "passed": true
+        },
+        {
+          "case": "handwritten query hides the resting writing prompt",
+          "passed": true
+        },
+        {
+          "case": "leftward gesture erases last character and restores a matching app",
+          "passed": true
+        },
+        {
+          "case": "erasing final character restores useful rows",
+          "passed": true
+        },
+        {
+          "case": "drawer is available through one visible control",
+          "passed": true
+        },
+        {
+          "case": "drawer swipe keeps alphabetical mode",
+          "passed": true
+        },
+        {
+          "case": "Back exits alphabetical drawer",
+          "passed": true
+        },
+        {
+          "case": "typed search finds Settings",
+          "passed": true
+        },
+        {
+          "case": "Home control clears an active search",
+          "passed": true
+        },
+        {
+          "case": "row tap launches Settings activity",
+          "passed": true
+        },
+        {
+          "case": "Home returns to suggestions",
+          "passed": true
+        },
+        {
+          "case": "punctuation edit shows no stale Clock results",
+          "passed": true
+        },
+        {
+          "case": "unmatched typing shows guidance while editing",
+          "passed": true
+        },
+        {
+          "case": "reopening an unmatched query preserves guidance",
+          "passed": true
+        },
+        {
+          "case": "dark mode preserves navigation",
+          "passed": true
+        },
+        {
+          "case": "microphone denial retains useful fallback",
+          "passed": true
+        },
+        {
+          "case": "typing works after microphone denial",
+          "passed": true
+        },
+        {
+          "case": "device actually rotates to landscape",
+          "passed": true
+        },
+        {
+          "case": "rotation preserves query and result",
+          "passed": true
+        },
+        {
+          "case": "landscape typing leaves a selectable result with software keyboard visible",
+          "passed": true
+        },
+        {
+          "case": "landscape keyboard does not open fullscreen extract editor",
+          "passed": true
+        },
+        {
+          "case": "landscape result launches while keyboard is open",
+          "passed": true
+        },
+        {
+          "case": "landscape home keeps six suggestions and Apps tappable",
+          "passed": true
+        },
+        {
+          "case": "force-stop relaunch remains usable",
+          "passed": true
+        },
+        {
+          "case": "input guide is reachable in settings",
+          "passed": true
+        }
+      ]
+    },
+    "appearance": {
+      "checks": 14,
+      "path": "appearance/results.json",
+      "sha256": "8fbcb7cc42ad9d0b2e09a339d442df641193b2041d4710ccd20868fe83fa17b3",
+      "checks_detail": [
+        {
+          "case": "H18 system wallpaper enabled behind transparent margin",
+          "passed": true
+        },
+        {
+          "case": "H18 content panel keeps opaque contrast",
+          "passed": true
+        },
+        {
+          "case": "H18 Android has a system wallpaper handler",
+          "passed": true
+        },
+        {
+          "case": "H18 wallpaper action opens Android chooser",
+          "passed": true
+        },
+        {
+          "case": "H18 framed style changes actual row icon; preference=true field=true drawable=android.graphics.drawable.LayerDrawable",
+          "passed": true
+        },
+        {
+          "case": "H18 native style restores actual row icon",
+          "passed": true
+        },
+        {
+          "case": "H18 light app text contrast at least 4.5",
+          "passed": true
+        },
+        {
+          "case": "H18 light action text contrast at least 4.5",
+          "passed": true
+        },
+        {
+          "case": "H18 light message text contrast at least 4.5",
+          "passed": true
+        },
+        {
+          "case": "H18 dark app text contrast at least 4.5",
+          "passed": true
+        },
+        {
+          "case": "H18 dark action text contrast at least 4.5",
+          "passed": true
+        },
+        {
+          "case": "H18 dark message text contrast at least 4.5",
+          "passed": true
+        },
+        {
+          "case": "H18 dark mode applied to native palette",
+          "passed": true
+        },
+        {
+          "case": "H18 appearance survives force-stop and restart",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "requested_suites": [
+    "home",
+    "appearance"
+  ],
+  "profile": "tablet",
+  "source_revision": "f71ab0abf302f1d9a005c2a343730afa195fc309",
+  "source_dirty": true,
+  "app_source_sha256": {
+    "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+    "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+    "core/src/ink.rs": "21847a20f02c35273a2c3e1e127f4531b0f6f46b09318066fcbb6aba2413f09e",
+    "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+    "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+    "core/src/weather.rs": "43458861a2285d95193d7553d48f6c57273de4e55fe2c46099b0f7c87c150406",
+    "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+    "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+    "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+    "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+    "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+    "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+    "core/src/catalog.rs": "dca30d6b425a9125123c4b26694a99bf5e413261d13dad168a84ceb1ea15f16b",
+    "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+    "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+    "core/src/storage.rs": "0e6dd5912f39ba25936345dbc961a0b3a65d98e5b4b5563ef109224923d9a8f3",
+    "bridge/src/lib.rs": "d0b5a5e3ea7aed6c42604b12320dc83435bd8981a33c84e30c0546bbc125ef1b",
+    "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+    "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+    "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+    "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+    "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+    "android/src/dev/inkthrum/WeatherAccess.java": "06a72f6bac0cae00cc81c35d7ff81c3ac1a602889a91f81ae485de1e19014e98",
+    "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+    "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+    "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+    "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+    "android/src/dev/inkthrum/HomeActivity.java": "eacb7f9f45b2115b0f5379d8c6de60451ff800c1c18fc6092f4930a1e73386ed",
+    "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+    "core/data/README.md": "0d3f487d352d614b8781363897fe2db2167703acd4542faac5f0f2f4743b155b",
+    "core/data/handwriting.bin": "609944ba11c484d1e09875991263715cf7f98310097db09bcb9606d069e73937",
+    "core/data/handwriting-parity.bin": "0fd0d8389f6ddaeb3e4184943117603f7d15f3403e53a11050ce059453e6f93d",
+    "android/AndroidManifest.xml": "391f830ec953d641b9f589abbbd3213d7b0b3d13abf1e57e736933ed5a0ee397",
+    "Cargo.toml": "46485ae30a1dd4b4dae3055bf0ff33d188aa5ef78fc2b8542d2f108a228b4739",
+    "Cargo.lock": "d348b0d369857993d4a2396e894fb498883defaf06907ac5c401e5b66124c417",
+    "core/Cargo.toml": "35f9ecd68a011296feb061f813f1efc3303ddc7650ae32865350e345af874d7e",
+    "bridge/Cargo.toml": "40389457a76ff46ffb806b84a9ded7440a0ca7bfcd443dc05cf59740c2c71694",
+    "bridge/build.rs": "ed312003237736f1029d5390f5c606eb8b2de59d87fe63896001365146526d82"
+  },
+  "image": {
+    "api": "30",
+    "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+    "package": "system-images;android-30;default;x86_64",
+    "image_revision": 10,
+    "cpus": 2,
+    "ram_mib": 2048,
+    "renderer": "SwiftShader OpenGL; Vulkan disabled",
+    "source": "https://dl.google.com/android/repository/sys-img/android/sys-img2-1.xml"
+  },
+  "scope": "Targeted layout follow-up only: 31 Home and 14 appearance assertions. Full compatibility evidence remains the separately identified baseline."
+}
