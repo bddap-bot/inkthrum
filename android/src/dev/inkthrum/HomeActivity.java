@@ -137,6 +137,7 @@ public final class HomeActivity extends Activity {
         launcher = getSystemService(LauncherApps.class); users = getSystemService(UserManager.class);
         root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
         root.setFocusableInTouchMode(true);
+        root.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
         root.setDefaultFocusHighlightEnabled(false);
         int side = dp(largeScreen ? 48 : 20);
         root.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
@@ -314,7 +315,7 @@ public final class HomeActivity extends Activity {
         getSystemService(android.view.inputmethod.InputMethodManager.class).showSoftInput(query, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
     }
     private void closeTyping() {
-        hideKeyboard(); query.clearFocus(); query.setVisibility(View.GONE);
+        hideKeyboard(); query.setVisibility(View.GONE); query.clearFocus();
         root.requestFocus();
         inkQuery.setVisibility(query.length() > 0 ? View.VISIBLE : View.GONE);
         updateChrome();
