@@ -19,9 +19,9 @@ p.add_argument('--samples', type=pathlib.Path)
 p.add_argument('--archive', type=pathlib.Path)
 p.add_argument('--audio', type=pathlib.Path)
 p.add_argument('--pulse-server')
-p.add_argument('--suites', nargs='+', default=['breadth', 'preferences', 'context', 'contacts', 'calendar', 'media', 'appearance', 'widgets', 'weather', 'clock', 'home', 'handwriting', 'speech'])
+p.add_argument('--suites', nargs='+', default=['breadth', 'preferences', 'context', 'contacts', 'calendar', 'media', 'appearance', 'widgets', 'weather', 'clock', 'home', 'handwriting', 'speech', 'profiles'])
 a = p.parse_args()
-counts = dict(breadth=20, preferences=43, context=14, contacts=10, calendar=8, media=10, appearance=14, widgets=11, weather=26, clock=3, home=31, handwriting=124, speech=20)
+counts = dict(breadth=20, preferences=43, context=14, contacts=10, calendar=8, media=10, appearance=14, widgets=11, weather=26, clock=3, home=31, handwriting=124, speech=20, profiles=14)
 if len(set(a.suites)) != len(a.suites) or any(s not in counts for s in a.suites):
     raise SystemExit('Select distinct known suites')
 if a.tests.resolve() != pathlib.Path('build/tests.apk').resolve():
@@ -57,6 +57,7 @@ for package, apk in [('dev.inkthrum', a.apk), ('dev.inkthrum.tests', a.tests)]:
     installed = run('shell', 'pm', 'path', package).removeprefix('package:')
     actual = subprocess.check_output(adb + ['exec-out', 'cat', installed], timeout=60)
     require(hashlib.sha256(actual).hexdigest() == digest(apk), 'Installed APK differs')
+run('shell', 'cmd', 'package', 'set-home-activity', 'dev.inkthrum/.HomeActivity')
 record = dict(completed=False, api=run('shell','getprop','ro.build.version.sdk'),
               fingerprint=run('shell','getprop','ro.build.fingerprint'),
               size=run('shell','wm','size'), density=run('shell','wm','density'),
@@ -73,7 +74,12 @@ def validate_checks(checks, expected):
     require(len(checks) == expected and all(c.get('passed') is True for c in checks), 'Missing/failed checks')
     require(len({c['case'] for c in checks}) == expected, 'Duplicate checks')
 def instrument(component, destination, expected, restore=False):
-    raw = run('shell', 'am', 'instrument', '-w', component, timeout=300)
+    try:
+        raw = run('shell', 'am', 'instrument', '-w', component, timeout=300)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+        partial = error.output or b''
+        (destination / 'interrupted-instrumentation.txt').write_bytes(partial if isinstance(partial, bytes) else partial.encode())
+        raise
     (destination / ('restore.txt' if restore else 'instrumentation.txt')).write_text(raw)
     require('INSTRUMENTATION_CODE: -1' in raw and 'failure=' not in raw, raw)
     match = re.search(r'INSTRUMENTATION_RESULT: checks=(.*)', raw)
@@ -98,10 +104,12 @@ try:
             result.pop('suites')
             (destination / 'results.json').write_text(json.dumps(result, indent=2)+'\n')
         else:
-            script = {'contacts':'contact', 'media':'extra', 'appearance':'extra', 'widgets':'extra'}.get(suite, suite)
+            script = {'profiles':'profile', 'contacts':'contact', 'media':'extra', 'appearance':'extra', 'widgets':'extra'}.get(suite, suite)
             cmd = ['python3', f'scripts/android-{script}-ui.py', '--serial', a.serial, '--adb-port', a.adb_port, '--apk', str(a.apk), '--out', str(destination)]
             if suite in ('media', 'appearance', 'widgets'):
                 cmd += ['--case', suite]
+            if suite == 'profiles':
+                cmd += ['--tests', str(a.tests), '--expected-api', record['api'], '--profile', a.size]
             if suite == 'handwriting':
                 cmd += ['--samples', str(a.samples), '--archive', str(a.archive), '--tests', str(a.tests)]
             if suite == 'speech':

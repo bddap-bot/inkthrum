@@ -37,7 +37,7 @@ record = {'completed': False, 'api': run('shell','getprop','ro.build.version.sdk
           'apk_sha256': digest(a.apk), 'tests_apk_sha256': digest(a.tests), 'apk_bytes': a.apk.stat().st_size,
           'source_base': subprocess.check_output(['git','rev-parse','HEAD']).decode().strip(),
           'source_sha256': {str(f):digest(f) for pattern in ('core/src/*.rs','bridge/src/*.rs','android/src/dev/inkthrum/*.java','android/tests/dev/inkthrum/tests/WeatherTests.java','android/AndroidManifest.xml','scripts/android-weather-ui.py') for f in pathlib.Path('.').glob(pattern)},
-          'checks': [], 'limitations': 'API 30 phone emulator, synthetic GPS coordinates. One real HTTPS Open-Meteo fetch. Malformed/stale payloads enter the real Rust bridge directly; queued, active, paused and deadline transport cases use a blocking HTTPS connection fixture after the live fetch. No real-phone or physical-location claim.'}
+          'checks': [], 'limitations': 'Recorded emulator profile, synthetic GPS coordinates. One real HTTPS Open-Meteo fetch. Malformed/stale payloads enter the real Rust bridge directly; queued, active, paused and deadline transport cases use a blocking HTTPS connection fixture after the live fetch. No real-phone or physical-location claim.'}
 def suite(restore=False):
     raw = run('shell','am','instrument','-w', *(['-e','restore','true'] if restore else []), 'dev.inkthrum.tests/.WeatherTests',timeout=300)
     (a.out/('restore.txt' if restore else 'instrumentation.txt')).write_text(raw)

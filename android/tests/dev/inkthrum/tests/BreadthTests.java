@@ -14,7 +14,11 @@ public class BreadthTests extends PreferenceTests {
     }
     private void invoke(String name,Class<?> type,Object arg)throws Exception {main(()->{Method m=home.getClass().getDeclaredMethod(name,type);m.setAccessible(true);m.invoke(home,arg);});}
     @Override protected void home(){
-        try {main(()->getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));SystemClock.sleep(300);}
+        try {main(()->getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));long deadline=SystemClock.uptimeMillis()+5000;
+            boolean[] focused={false};
+            do { main(()->focused[0]=home.hasWindowFocus()); if(focused[0])break; SystemClock.sleep(50); } while(SystemClock.uptimeMillis()<deadline);
+            if(!focused[0])throw new AssertionError("Home did not regain focus");
+            getUiAutomation().waitForIdle(200,5000);}
         catch(Exception e){throw new RuntimeException(e);}
     }
     private void tapHeader(String name)throws Exception{android.graphics.Rect r=new android.graphics.Rect();((View)field(name)).getGlobalVisibleRect(r);touch(MotionEvent.ACTION_DOWN,r.centerX(),r.centerY());touch(MotionEvent.ACTION_UP,r.centerX(),r.centerY());waitForIdleSync();SystemClock.sleep(700);}
@@ -72,7 +76,10 @@ public class BreadthTests extends PreferenceTests {
         for(String[] pair:new String[][]{{"CAFE","Café"},{"STRASSE","Straße"},{"時計","時計"},{"地图","地图"},{"ditu","Ditu"}}){search(pair[0]);node("Open "+pair[1]);check("H20 native search renders "+pair[1]);}
         search("ditu");node("Open 地图");check("H20 pinyin also finds installed Han label",field("rows").toString().contains("地图"));
         home();tapHeader("clock");check("H13 clock opens system clock",shell("dumpsys activity activities").matches("(?s).*mResumedActivity:[^\\n]*com.android.deskclock/.*"));home();
-        tapHeader("date");check("H13 date opens system calendar",shell("dumpsys activity activities").matches("(?s).*mResumedActivity:[^\\n]*com.android.calendar/.*"));home();
+        Intent dateIntent=new Intent(Intent.ACTION_VIEW).setDataAndType(android.net.Uri.withAppendedPath(android.provider.CalendarContract.CONTENT_URI,"time/"+System.currentTimeMillis()),"time/epoch");
+        android.content.pm.ResolveInfo dateHandler=getTargetContext().getPackageManager().resolveActivity(dateIntent,android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
+        if(dateHandler==null)throw new AssertionError("No system calendar handler");
+        tapHeader("date");check("H13 date opens system calendar",java.util.regex.Pattern.compile("mResumedActivity:[^\\n]*"+java.util.regex.Pattern.quote(dateHandler.activityInfo.packageName)+"/").matcher(shell("dumpsys activity activities")).find());home();
         result.putString("checks",checks.toString());finish(Activity.RESULT_OK,result);
     }catch(Throwable e){result.putString("failure",e.toString());result.putString("ui",dump(getUiAutomation().getRootInActiveWindow()));result.putString("checks",checks.toString());finish(Activity.RESULT_CANCELED,result);}}
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Managed-profile behavior on an explicitly selected owned API30 emulator."""
+"""Managed-profile behavior on an explicitly selected owned emulator."""
 import argparse
 import hashlib
 import json
@@ -14,6 +14,8 @@ p.add_argument('--adb-port',required=True)
 p.add_argument('--out',type=pathlib.Path,required=True)
 p.add_argument('--apk',type=pathlib.Path,required=True)
 p.add_argument('--tests',type=pathlib.Path,required=True)
+p.add_argument('--expected-api', choices=['30', '37'], default='30')
+p.add_argument('--profile', choices=['phone', 'tablet'], default='phone')
 a=p.parse_args()
 def require(value,message):
     if not value: raise RuntimeError(message)
@@ -29,12 +31,12 @@ def verify(package,apk):
     require(re.fullmatch(r'package:/data/app/[A-Za-z0-9_./=+~\-]+/base.apk',path),'Expected one APK')
     require(hashlib.sha256(run('exec-out','cat',path.removeprefix('package:'),binary=True)).hexdigest()==digest(apk),'Installed APK differs')
 require(run('shell','getprop','ro.kernel.qemu')=='1','Target must be emulator')
-require(run('shell','getprop','ro.build.version.sdk')=='30','API30 required')
-require(run('shell','wm','size').endswith('720x1280') and run('shell','wm','density').endswith('320'),'Phone profile required')
-record={'completed':False,'api':'30','fingerprint':run('shell','getprop','ro.build.fingerprint'),'size':run('shell','wm','size'),'density':run('shell','wm','density'),
+require(run('shell','getprop','ro.build.version.sdk')==a.expected_api,'Expected API required')
+require(run('shell','wm','size').endswith('720x1280' if a.profile=='phone' else '1600x2560') and run('shell','wm','density').endswith('320'),'Expected screen profile required')
+record={'completed':False,'api':a.expected_api,'fingerprint':run('shell','getprop','ro.build.fingerprint'),'size':run('shell','wm','size'),'density':run('shell','wm','density'),
         'apk_sha256':digest(a.apk),'tests_apk_sha256':digest(a.tests),'source_base':subprocess.check_output(['git','rev-parse','HEAD']).decode().strip(),
         'source_sha256':{str(f):digest(f) for pattern in ('core/src/*.rs','bridge/src/*.rs','android/src/dev/inkthrum/*.java','android/tests/dev/inkthrum/tests/*.java','android/tests/AndroidManifest.xml','scripts/android-profile-ui.py') for f in pathlib.Path('.').glob(pattern)},
-        'checks':[],'limitations':'API30 phone emulator only. Synthetic managed profile and duplicate fixture app; paused, stopped/locked, restarted and removed with real Android APIs. Stopped/locked means UserManager reports not unlocked, not a credential-entry test. Native icon rendering is compared for profile badging; TalkBack and real enterprise policies remain outside this run.'}
+        'checks':[],'limitations':'Recorded emulator profile only. Synthetic managed profile and duplicate fixture app; paused, stopped/locked, restarted and removed with real Android APIs. Stopped/locked means UserManager reports not unlocked, not a credential-entry test. Native icon rendering is compared for profile badging; TalkBack and real enterprise policies remain outside this run.'}
 profile=None
 creation_attempted=False
 try:

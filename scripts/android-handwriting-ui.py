@@ -35,7 +35,7 @@ try:
  require(all(len(s.get('query',''))==1 for s in record['observations']),'Native observations must report one-letter queries')
  expected_checks=['H03 native replay has 40 preselected held-out uppercase/lowercase samples']
  for n,sample in enumerate(expected):
-  expected_checks += ['H03 recorded sample '+sample['id']+' appends exactly one letter','H03 recorded sample '+sample['id']+' keeps alternatives and rows on refresh','H03 query hides the resting writing instruction']
+  expected_checks += ['H03 recorded sample '+sample['id']+' appends exactly one letter','H03 recorded sample '+sample['id']+' keeps alternatives and rows on refresh','H03 query hides the resting writing instruction for '+sample['id']]
   if n==0:expected_checks += ['H03 correction is visibly offered','H03 explicit correction changes the final letter']
  expected_checks += ['H03 a tap never appends a letter']
  require(record['checks']==[dict(case=name,passed=True) for name in expected_checks],'Native checks are incomplete or failed')

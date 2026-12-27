@@ -5,6 +5,6 @@
   "image_revision": 8,
   "cpus": 2,
   "ram_mib": 2048,
-  "renderer": "SwiftShader",
+  "renderer": "SwiftShader OpenGL; Vulkan disabled",
   "source": "https://dl.google.com/android/repository/sys-img/google_apis/sys-img2-3.xml"
 }

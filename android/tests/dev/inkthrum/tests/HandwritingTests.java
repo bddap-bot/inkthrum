@@ -73,7 +73,7 @@ public class HandwritingTests extends PreferenceTests {
                 AbsListView list=(AbsListView)field("list");Rect listRect=new Rect();list.getGlobalVisibleRect(listRect);int fullyVisible=0;
                 for(int i=0;i<list.getChildCount();i++){View row=list.getChildAt(i);int[] at=new int[2];row.getLocationOnScreen(at);if(at[1]>=listRect.top&&at[1]+row.getHeight()<=listRect.bottom)fullyVisible++;}
                 observations.put(new JSONObject().put("id",sample.getString("id")).put("label",sample.getString("label")).put("query",query).put("correct_top1",query.equalsIgnoreCase(sample.getString("label"))).put("rows",rows.length()).put("fully_visible_rows",fullyVisible));
-                check("H03 query hides the resting writing instruction",((View)field("writingPrompt")).getVisibility()==View.GONE);
+                check("H03 query hides the resting writing instruction for "+sample.getString("id"),((View)field("writingPrompt")).getVisibility()==View.GONE);
                 if(n==0){
                     check("H03 correction is visibly offered",count>0);
                     String description=alternatives.getChildAt(0).getContentDescription().toString();tap(description);

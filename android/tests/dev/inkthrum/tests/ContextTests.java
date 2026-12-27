@@ -29,7 +29,7 @@ public class ContextTests extends PreferenceTests {
             node("Suggested apps");
             JSONObject preferences=new JSONObject(saved()).getJSONObject("preferences");
             check("H02 revocation restart disables location learning",!preferences.getBoolean("location_enabled"));
-            JSONObject usage=preferences.getJSONObject("usage");java.util.Iterator<String> keys=usage.keys();while(keys.hasNext())check("H02 revocation clears saved areas",usage.getJSONObject(keys.next()).getJSONObject("areas").length()==0);
+            JSONObject usage=preferences.getJSONObject("usage");java.util.Iterator<String> keys=usage.keys();while(keys.hasNext()){String key=keys.next();check("H02 revocation clears saved areas for "+key,usage.getJSONObject(key).getJSONObject("areas").length()==0);}
             check("H02 revocation retains useful native suggestions",((AbsListView)field("list")).getChildCount()==6);
             result.putString("checks",checks.toString());finish(Activity.RESULT_OK,result);return;
         }

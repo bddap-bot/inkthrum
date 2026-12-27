@@ -16,6 +16,11 @@ public class AppearanceTests extends PreferenceTests {
         while((firstIcon() instanceof LayerDrawable)!=framed && SystemClock.uptimeMillis()<until)SystemClock.sleep(100);
     }
     private Drawable firstIcon()throws Exception {return ((TextView)((AbsListView)field("list")).getChildAt(0)).getCompoundDrawablesRelative()[0];}
+    private boolean wallpaperShown()throws Exception {
+        boolean[] shown={false};
+        main(()->shown[0]=(home.getWindow().getAttributes().flags&WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)!=0 && ((ColorDrawable)((View)field("root")).getBackground()).getAlpha()==0);
+        return shown[0];
+    }
     private double channel(int value){double n=value/255.0;return n<=0.04045?n/12.92:Math.pow((n+0.055)/1.055,2.4);}
     private double luminance(int color){return .2126*channel((color>>16)&255)+.7152*channel((color>>8)&255)+.0722*channel(color&255);}
     private double contrast(int a,int b){double x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
@@ -32,7 +37,9 @@ public class AppearanceTests extends PreferenceTests {
             check("H18 appearance survives force-stop and restart",state().getBoolean("wallpaper")&&state().getBoolean("framed_icons")&&firstIcon() instanceof LayerDrawable);
         }else{
             tap("Skip");settings("Appearance");tap("Show wallpaper");
-            check("H18 system wallpaper enabled behind transparent margin",(home.getWindow().getAttributes().flags&WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)!=0 && ((ColorDrawable)((View)field("root")).getBackground()).getAlpha()==0);
+            long wallpaperDeadline=SystemClock.uptimeMillis()+5000;
+            while(!wallpaperShown() && SystemClock.uptimeMillis()<wallpaperDeadline)SystemClock.sleep(50);
+            check("H18 system wallpaper enabled behind transparent margin",wallpaperShown());
             check("H18 content panel keeps opaque contrast",((GradientDrawable)((View)field("composition")).getBackground()).getColor().getDefaultColor()==(Integer)field("background"));
             android.content.pm.ResolveInfo wallpaper=getTargetContext().getPackageManager().resolveActivity(new Intent(Intent.ACTION_SET_WALLPAPER),android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
             check("H18 Android has a system wallpaper handler",wallpaper!=null);
