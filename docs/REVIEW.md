@@ -9,12 +9,16 @@ new Android UI evidence. The table separates reproduced fixes from open work.
 | --- | --- |
 | Cold startup rejects an oversized installed label before loading preferences, then deletes native widget bindings from an empty default list | Reproduced on API 30 with a configured real widget and a 257-character label. Rust now loads preferences independently, requires authoritative state before reconciliation, and shortens oversized labels without discarding app identities. [Device regression](validation/widget-init-api30-phone.json). |
 | Rotation reconstructs handwriting as typed text and loses speech-result presentation | Open: lifecycle reproduction and Rust-owned transient restoration required. |
-| Failed writes during location/contact/calendar/media opt-out are not visibly reported | Open: storage-fault UI reproduction and consent/error handling required. |
+| Failed writes during location/contact/calendar/media opt-out are not visibly reported | Reproduced on all four native controls. Each now shows the Rust failure before refresh can erase it. [32 Android checks](validation/opt-out-api30-phone.json) cover unchanged effective/committed consent on failure, visible explanation, retry and cold restart. |
 | The first release workflow requires publication evidence before it can publish | Open: distinguish pre-publication quality checks from actual delivery outcomes without prematurely accepting either. |
 | All-day calendar events are treated as timed UTC instants | Open: provider tests in positive/negative offsets and date-boundary correction required. |
 | Work-profile widget configuration uses the current profile's direct activity launch | Open: allowed managed-provider configuration test and framework host API correction required. |
 | Favorites and app-choice dialogs omit profile identity for duplicate names | Open: native and TalkBack tests with personal/work counterparts required. |
 | Loaded preference JSON validates widgets but not all favorite/identity bounds | Open: semantic-corruption tests and bounded-state validation required. |
+
+Six independent-review findings remain open. Failed opt-out writes deliberately
+retain the prior choice and say so; this fix does not claim best-effort privacy
+revocation when persistence fails. The person can retry after storage recovers.
 
 The two native startup regressions cover rejected snapshots, unreadable saved
 state, Unicode-safe label shortening and subsequent preference writes. They

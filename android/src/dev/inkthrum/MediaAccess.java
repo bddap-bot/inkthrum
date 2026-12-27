@@ -38,7 +38,9 @@ final class MediaAccess {
                 if(result.has("message")){home.notice(result.optString("message"));return;}
                 if(!sync())home.openSystem(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
             }).setNegativeButton("Disable",(d,w)->{
-                home.event("preference","change",home.object("op","media","enabled",false));sync();
+                JSONObject result=home.event("preference","change",home.object("op","media","enabled",false));
+                if(result.has("message")){home.notice(result.optString("message"));return;}
+                sync();
             }).show();
     }
     void start(){active=true;sync();}

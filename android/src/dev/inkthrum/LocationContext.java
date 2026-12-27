@@ -20,7 +20,9 @@ final class LocationContext implements LocationListener {
                 if (!permitted()) home.requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION},3);
                 else enable();
             }).setNegativeButton("Disable",(d,w)->{
-                home.event("preference","change",home.object("op","location","enabled",false));stop();latest=null;sync();home.refresh();
+                JSONObject result=home.event("preference","change",home.object("op","location","enabled",false));
+                if(result.has("message")){home.notice(result.optString("message"));return;}
+                stop();latest=null;sync();home.refresh();
             }).show();
     }
     void permissionResult() {

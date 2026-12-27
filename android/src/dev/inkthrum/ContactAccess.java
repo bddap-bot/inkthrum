@@ -30,7 +30,9 @@ final class ContactAccess {
                 else enable();
             }).setNeutralButton("Search contacts",(d,w)->open(""))
             .setNegativeButton("Disable",(d,w)->{
-                home.event("preference","change",home.object("op","contacts","enabled",false));sync(false);close();home.refresh();
+                JSONObject result=home.event("preference","change",home.object("op","contacts","enabled",false));
+                if(result.has("message")){home.notice(result.optString("message"));return;}
+                sync(false);close();home.refresh();
             }).show();
     }
     private void enable() {

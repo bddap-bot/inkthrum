@@ -32,7 +32,9 @@ final class CalendarAccess {
         new AlertDialog.Builder(home).setTitle("Calendar events")
             .setMessage("Optional: show the next event from visible calendars during the next 31 days. Event titles stay in memory and are not saved by Inkthrum. Tap the header to open Calendar.")
             .setPositiveButton("Enable",(d,w)->{if(permitted())enable();else home.requestPermissions(new String[]{Manifest.permission.READ_CALENDAR},5);})
-            .setNegativeButton("Disable",(d,w)->{home.event("preference","change",home.object("op","calendar","enabled",false));sync(false);home.refresh();}).show();
+            .setNegativeButton("Disable",(d,w)->{JSONObject result=home.event("preference","change",home.object("op","calendar","enabled",false));
+                if(result.has("message")){home.notice(result.optString("message"));return;}
+                sync(false);home.refresh();}).show();
     }
     private void enable(){
         JSONObject result=home.event("preference","change",home.object("op","calendar","enabled",true));
