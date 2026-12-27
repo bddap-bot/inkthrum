@@ -272,3 +272,6 @@ MIT OR Apache-2.0, at your option. See [MIT](LICENSE-MIT) and
 [Apache-2.0](LICENSE-APACHE). No code, art or trademarks from another launcher are
 included. The name was checked for repository availability and exact-name web
 matches; this is not legal trademark clearance.
+
+The [name and exact-name search record](docs/NAMING.md) document Inkthrum’s origin
+and the checked repository/product search scope.

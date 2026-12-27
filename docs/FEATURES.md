@@ -80,7 +80,7 @@ Each feature requires Rust logic tests and automated UI coverage on the API 30 p
 - [x] P05 Rust ownership. Done when ranking, prediction, handwriting, search, storage and voice matching execute in Rust; every Android bridge responsibility is justified in AGENTS.md. Evidence: [runtime ownership audit](RUST-OWNERSHIP.md), [API30 feature evidence](validation/breadth-api30-phone.json) and [current held-speech checks](validation/speech-breadth-api30-phone.json).
 - [ ] P06 Original accessible design. Done when fresh visual review accepts coherent phone/tablet layouts, native TalkBack actions, focus order, contrast, large text and minimum touch targets. Evidence in progress: [native accessibility checks](ACCESSIBILITY.md) pass; [first visual review](REVIEW.md#first-visual-review) remains No, 6/10.
 - [ ] P07 No-cost distribution. Done when the public repository carries both licenses, human install instructions, screenshots and a downloadable APK without an account, paid API or store registration.
-- [ ] P08 Naming. Done when repository availability and exact-name product searches find no conflict and the original name is documented; this is not a legal trademark clearance.
+- [x] P08 Naming. Done when repository availability and exact-name product searches find no conflict and the original name is documented; this is not a legal trademark clearance. Evidence: [name and dated search record](NAMING.md).
 
 ## Resilience, performance and delivery
 
