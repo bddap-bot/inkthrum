@@ -160,7 +160,12 @@ public final class HomeActivity extends Activity {
         getWindow().getDecorView().setSystemUiVisibility(dark ? 0 :
             View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         launcher = getSystemService(LauncherApps.class); users = getSystemService(UserManager.class);
-        root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
+        root = new LinearLayout(this) {
+            @Override public boolean requestFocus(int direction, android.graphics.Rect previous) {
+                if (query != null && query.getVisibility() == View.VISIBLE) return query.requestFocus(direction, previous);
+                return super.requestFocus(direction, previous);
+            }
+        }; root.setOrientation(LinearLayout.VERTICAL);
         root.setFocusableInTouchMode(true);
         root.setDefaultFocusHighlightEnabled(false);
         int side = dp(largeScreen ? 48 : 20);
@@ -349,7 +354,6 @@ public final class HomeActivity extends Activity {
     }
     private void updateChrome() {
         boolean editing = query.getVisibility() == View.VISIBLE;
-        root.setDescendantFocusability(editing ? ViewGroup.FOCUS_AFTER_DESCENDANTS : ViewGroup.FOCUS_BEFORE_DESCENDANTS);
         boolean compactHeader = editing || query.length() > 0 || compactLargeScreen;
         clock.setTextSize(compactHeader ? 24 : (largeScreen ? 56 : 40)); date.setTextSize(compactHeader ? 14 : (largeScreen ? 20 : 16));
         dateTime.setOrientation(compactHeader ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
