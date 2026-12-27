@@ -3,6 +3,34 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Durable preferences
+
+[24 API30 checks](validation/storage-api30-phone.json) cover a partial temporary
+write, a forced replacement failure, corrupt JSON, a future schema, older
+version-one fields and process restarts. The seeded Clock favorite and its complete
+learning record survive. A confirmed provider change persists after migration and
+restart; the stored file remains mode 600. Corrupt and future-schema bytes are
+preserved while real app launches remain available. Dismissing onboarding in
+those recovery cases shows the save-failure notice because the original file is
+intentionally protected.
+
+The tested development APK is non-debuggable. Same-signature test instrumentation
+injects files with Home stopped; separate UI instrumentation exercises native
+choices and actual launches. The runner verifies installed APK hashes, exact
+case names, committed bytes and cleanup. Two Rust tests independently check
+committed-state recovery, failed replacement and legacy defaults. Test timing
+repairs wait for onboarding, keyboard dismissal and settled dialog/row bounds;
+no production storage change was required.
+
+This simulates interruption with a partial temporary file and forces save failure
+with a directory at the temporary path. It does not simulate hardware power loss
+or certify fsync behavior. The older field shape uses the existing version-one
+schema; future versions are preserved, not migrated. Other profiles remain Q07.
+
+```sh
+python3 scripts/android-storage-ui.py --serial emulator-5554 --adb-port 5037 --apk build/inkthrum.apk --tests build/tests.apk --out build/storage-evidence
+```
+
 ## Permission denial and revocation
 
 [Eighteen API30 checks](validation/permissions-api30-phone.json) cover microphone,
@@ -566,9 +594,9 @@ No release tag exists. The tag workflow deliberately refuses any unchecked
 acceptance item or missing evidence reference. Signing secrets are configured,
 but signed release publication has not been exercised.
 
-The complete historical behavior audit, widgets, contacts, web actions,
-favorites and hiding interfaces, contextual header, localization, offline voice
-fallback, synthesized-speech tests, all-feature UI matrix, work-profile tests,
-large-catalog UI stress, large-font and TalkBack testing, measured interactive
-startup, 60 Hz performance target and a fault-free independent APK review remain
-open. Nothing in this document marks them complete or removes them from scope.
+Independent-writer handwriting accuracy, the current all-feature API/size matrix,
+TalkBack and large-font testing, measured interactive startup, the zero-miss 60 Hz
+target, whole-product design/usability reviews, two final code reviews, signed
+publication and the complete release evidence package remain open. The epic and
+FEATURES.md are the current completion record; earlier sections above describe
+historical increments and retain their original scope and limitations.

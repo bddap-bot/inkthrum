@@ -379,3 +379,59 @@ fn pinyin_finds_han_labels_without_replacing_native_names() {
     assert_eq!(c.search("時計", &prefs)[0].label, "時計");
     assert!(inkthrum_core::search::pinyin_aliases("cafe").is_empty());
 }
+
+#[test]
+fn interrupted_and_failed_replacement_preserve_committed_choices() {
+    let path = temporary("replacement_failure");
+    let mut prefs = Preferences::default();
+    let clock = app("Clock", 0).id;
+    prefs.record_launch(&clock, 1234, 8);
+    prefs.favorites.push(clock.key());
+    storage::save(&path, &prefs).unwrap();
+    let committed = std::fs::read(&path).unwrap();
+    let temporary = path.with_file_name("state.json.tmp");
+    std::fs::write(&temporary, b"{partial").unwrap();
+    assert_eq!(storage::load(&path).unwrap(), prefs);
+    assert_eq!(std::fs::read(&path).unwrap(), committed);
+    std::fs::remove_file(&temporary).unwrap();
+    std::fs::create_dir(&temporary).unwrap();
+    let mut changed = prefs.clone();
+    changed.provider = inkthrum_core::preferences::Provider::Bing;
+    assert!(storage::save(&path, &changed).is_err());
+    assert_eq!(std::fs::read(&path).unwrap(), committed);
+    assert_eq!(storage::load(&path).unwrap(), prefs);
+    std::fs::remove_dir(&temporary).unwrap();
+    storage::save(&path, &changed).unwrap();
+    assert_eq!(storage::load(&path).unwrap(), changed);
+    std::fs::remove_dir_all(path.parent().unwrap()).unwrap();
+}
+
+#[test]
+fn legacy_field_shape_upgrades_without_losing_favorites_or_learning() {
+    let path = temporary("legacy_fields");
+    let mut prefs = Preferences::default();
+    let clock = app("Clock", 0).id;
+    prefs.record_launch(&clock, 1234, 8);
+    prefs.favorites.push(clock.key());
+    let mut legacy = serde_json::to_value(&prefs).unwrap();
+    legacy
+        .as_object_mut()
+        .unwrap()
+        .retain(|key, _| matches!(key.as_str(), "usage" | "hidden" | "favorites"));
+    for usage in legacy["usage"].as_object_mut().unwrap().values_mut() {
+        usage.as_object_mut().unwrap().remove("areas");
+    }
+    std::fs::write(
+        &path,
+        serde_json::to_vec(&serde_json::json!({"version":1,"preferences":legacy})).unwrap(),
+    )
+    .unwrap();
+    let restored = storage::load(&path).unwrap();
+    assert_eq!(restored, prefs);
+    storage::save(&path, &restored).unwrap();
+    assert_eq!(storage::load(&path).unwrap(), prefs);
+    let saved: serde_json::Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    assert_eq!(saved["preferences"]["weather_enabled"], false);
+    assert_eq!(saved["preferences"]["widgets"], serde_json::json!([]));
+    std::fs::remove_dir_all(path.parent().unwrap()).unwrap();
+}

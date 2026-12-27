@@ -50,4 +50,6 @@
   <instrumentation android:name=".CatalogTests" android:targetPackage="dev.inkthrum" android:label="Large catalog and live changes"/>
   <instrumentation android:name=".ProfileTests" android:targetPackage="dev.inkthrum" android:label="Managed profile lifecycle"/>
   <instrumentation android:name=".PermissionTests" android:targetPackage="dev.inkthrum" android:label="Permission denial and revocation"/>
+  <instrumentation android:name=".StorageTests" android:targetPackage="dev.inkthrum" android:label="Storage interruption and recovery"/>
+  <instrumentation android:name=".StorageFiles" android:targetPackage="dev.inkthrum" android:label="Storage fault injection"/>
 </manifest>
