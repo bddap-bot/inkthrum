@@ -110,7 +110,7 @@ public final class HomeActivity extends Activity {
         states.addState(new int[]{}, new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
         view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x336a9e83), states, null));
         view.setTextColor(new ColorStateList(new int[][]{new int[]{android.R.attr.state_selected}, new int[]{}}, new int[]{accent, foreground}));
-        view.setTextSize(largeScreen ? 15 : 13); view.setSingleLine(true); view.setPadding(dp(4), dp(4), dp(4), dp(4));
+        view.setTextSize(13); view.setSingleLine(true); view.setPadding(dp(4), dp(4), dp(4), dp(4));
     }
     private void actionLabel(View view, String label) {
         view.setAccessibilityDelegate(new View.AccessibilityDelegate() {
@@ -133,7 +133,7 @@ public final class HomeActivity extends Activity {
         largeScreen = getResources().getConfiguration().smallestScreenWidthDp >= 720;
         compactLargeScreen = largeScreen && getResources().getConfiguration().screenHeightDp < 1000;
         Paint.FontMetricsInt rowMetrics = text("", largeScreen ? 28 : 21).getPaint().getFontMetricsInt();
-        rowHeight = Math.max(dp(largeScreen ? (landscape ? 72 : 112) : 56), rowMetrics.bottom - rowMetrics.top + dp(16));
+        rowHeight = Math.max(dp(largeScreen ? (landscape ? 72 : 80) : 56), rowMetrics.bottom - rowMetrics.top + dp(16));
         getWindow().setStatusBarColor(background); getWindow().setNavigationBarColor(background);
         getWindow().getDecorView().setSystemUiVisibility(dark ? 0 :
             View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
@@ -148,10 +148,10 @@ public final class HomeActivity extends Activity {
         root.setDefaultFocusHighlightEnabled(false);
         int side = dp(largeScreen ? 48 : 20);
         root.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-        root.setPadding(side, dp(landscape ? (largeScreen ? 20 : 4) : (largeScreen ? (compactLargeScreen ? 24 : 96) : 12)), side, dp(landscape ? 4 : 12)); root.setBackgroundColor(background);
+        root.setPadding(side, dp(landscape ? (largeScreen ? 20 : 4) : (largeScreen ? (compactLargeScreen ? 24 : 144) : 12)), side, dp(landscape ? 4 : 12)); root.setBackgroundColor(background);
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars());
-            int top = dp(landscape ? (largeScreen ? 20 : 4) : (largeScreen ? (compactLargeScreen ? 24 : 96) : 12));
+            int top = dp(landscape ? (largeScreen ? 20 : 4) : (largeScreen ? (compactLargeScreen ? 24 : 144) : 12));
             int bottom = Build.VERSION.SDK_INT >= 35 ? Math.max(bars.bottom, insets.getInsets(android.view.WindowInsets.Type.ime()).bottom) : bars.bottom;
             v.setPadding(side + bars.left, top + bars.top, side + bars.right, dp(landscape ? 4 : 12) + bottom);
             body.setGravity(Gravity.TOP);
@@ -228,11 +228,8 @@ public final class HomeActivity extends Activity {
         ink = new InkSurface(); ink.addView(list, new FrameLayout.LayoutParams(-1, -1));
         list.setOnItemClickListener((parent, view, position, id) -> launch(rows.optJSONObject(position)));
         navigation = new LinearLayout(this); navigation.setGravity(Gravity.CENTER_VERTICAL);
-        scribbleButton = button("Scribble", v -> {
-            ink.reset(); boolean wasAll = allApps; allApps = false; closeTyping();
-            if (wasAll) show(event("home", "now", now(), "hour", hour()));
-        });
-        scribbleButton.setContentDescription("Scribble over the home list"); navigationStyle(scribbleButton);
+        scribbleButton = button("Home", v -> home());
+        scribbleButton.setContentDescription("Home suggestions"); navigationStyle(scribbleButton);
         navigation.addView(scribbleButton, new LinearLayout.LayoutParams(0, dp(48), 1));
         appsButton = button("Apps", v -> { ink.reset(); closeTyping(); allApps = true; show(event("all")); });
         appsButton.setContentDescription("All apps"); navigationStyle(appsButton);
@@ -259,7 +256,7 @@ public final class HomeActivity extends Activity {
             if (touch.getActionMasked() == MotionEvent.ACTION_CANCEL) { permissionRequestPending = false; show(event("cancel")); v.setPressed(false); return true; }
             return true;
         });
-        GradientDrawable talkSurface = new GradientDrawable(); talkSurface.setColor(surface); talkSurface.setCornerRadius(dp(24));
+        GradientDrawable talkSurface = new GradientDrawable(); talkSurface.setColor(android.graphics.Color.TRANSPARENT); talkSurface.setCornerRadius(dp(24));
         talk.setBackground(new RippleDrawable(ColorStateList.valueOf(0x336a9e83), talkSurface, null)); talk.setPadding(dp(8), 0, dp(8), 0); talk.setTextSize(13);
         LinearLayout.LayoutParams talkSize = new LinearLayout.LayoutParams(dp(112), dp(48)); talkSize.setMarginStart(dp(8));
         navigation.addView(talk, talkSize);
@@ -382,7 +379,7 @@ public final class HomeActivity extends Activity {
         querySize.topMargin = editing && compact ? 0 : dp(12); queryBar.setLayoutParams(querySize);
         editButton.setText(editing ? "Done" : "Edit");
         message.setVisibility((editing && !feedbackRequired) || message.length() == 0 ? View.GONE : View.VISIBLE);
-        scribbleButton.setSelected(!editing && !allApps); appsButton.setSelected(allApps && !editing); typeButton.setSelected(editing);
+        scribbleButton.setSelected(!editing && !allApps && query.length() == 0); appsButton.setSelected(allApps && !editing); typeButton.setSelected(editing);
         body.setGravity(Gravity.TOP);
         root.requestApplyInsets();
         ink.requestLayout();
@@ -461,7 +458,8 @@ public final class HomeActivity extends Activity {
                 for (int i = 0; i < values.length(); ++i) {
                     String value = values.optString(i);
                     if (query.getText().toString().toUpperCase(Locale.ROOT).endsWith(value)) continue;
-                    Button alternative = button("Use “" + (value.equals("I") ? "i" : value) + "”", v -> { ink.reset(); show(event("correct", "letter", value)); });
+                    String previous = query.length() == 0 ? "?" : query.getText().toString().substring(query.length() - 1).toUpperCase(Locale.ROOT);
+                    Button alternative = button(previous + " → " + (value.equals("I") ? "i" : value), v -> { ink.reset(); show(event("correct", "letter", value)); });
                     alternative.setTextSize(13);
                     GradientDrawable choice = new GradientDrawable(); choice.setCornerRadius(dp(16));
                     choice.setColor(android.graphics.Color.TRANSPARENT); choice.setStroke(dp(1), accent);
@@ -575,7 +573,7 @@ public final class HomeActivity extends Activity {
         }
         private void begin() {
             if (drawing) return;
-            drawing = true; closeTyping(); list.setAlpha(0.18f);
+            drawing = true; closeTyping(); list.setAlpha(0.30f);
             if (strokes.length() >= 32) { overflow = true; return; }
             current = new JSONArray(); strokes.put(current); path.moveTo(downX, downY); point(downX, downY);
         }
