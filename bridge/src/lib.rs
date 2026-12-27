@@ -221,7 +221,7 @@ impl Engine {
     }
 
     fn home(&self, now: u64, hour: u8) -> Value {
-        json!({ "query": "", "letters": [], "apps": self.catalog.recommendations(&self.preferences, now, hour), "message": "Suggested apps · Draw a letter to find more" })
+        json!({ "query": "", "letters": [], "apps": self.catalog.recommendations(&self.preferences, now, hour), "message": "Suggested apps" })
     }
 }
 
