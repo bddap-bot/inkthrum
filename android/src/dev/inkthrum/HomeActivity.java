@@ -170,11 +170,11 @@ public final class HomeActivity extends Activity {
         root.setFocusableInTouchMode(true);
         root.setDefaultFocusHighlightEnabled(false);
         int side = dp(largeScreen ? 48 : 20);
-        root.setGravity((largeScreen ? Gravity.CENTER_VERTICAL : Gravity.TOP) | Gravity.CENTER_HORIZONTAL);
-        root.setPadding(side, dp(landscape ? (largeScreen ? 20 : 4) : (largeScreen ? 24 : 12)), side, dp(landscape ? 4 : 12)); root.setBackground(largeScreen ? backdrop(dark) : new android.graphics.drawable.ColorDrawable(background));
+        root.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        root.setPadding(side, dp(landscape ? (largeScreen ? 20 : 4) : (largeScreen ? (compactLargeScreen ? 24 : 128) : 12)), side, dp(landscape ? 4 : 12)); root.setBackground(largeScreen ? backdrop(dark) : new android.graphics.drawable.ColorDrawable(background));
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars());
-            int top = dp(landscape ? (largeScreen ? 20 : 4) : (largeScreen ? 24 : 12));
+            int top = dp(landscape ? (largeScreen ? 20 : 4) : (largeScreen ? (compactLargeScreen ? 24 : 128) : 12));
             int bottom = Build.VERSION.SDK_INT >= 35 ? Math.max(bars.bottom, insets.getInsets(android.view.WindowInsets.Type.ime()).bottom) : bars.bottom;
             v.setPadding(side + bars.left, top + bars.top, side + bars.right, dp(landscape ? 4 : 12) + bottom);
             body.setGravity(Gravity.TOP);
