@@ -1,0 +1,13 @@
+{
+  "scope": "Bounded final-version audit; checked, not necessarily confirmed",
+  "sources": [
+    {"url":"https://www.apkmirror.com/apk/nokia-apps-distribution-llc/z-launcher/z-launcher-1-3-8-beta-release/z-launcher-1-3-8-beta-android-apk-download/","kind":"archived publisher description and release notes, third-party mirror","retrieved":true,"confirms":["1.3.8-Beta","adaptive suggestions","scribble","app/contact/site launching","standard widgets"],"limits":"Not a complete interaction manual; permissions/language resources do not prove UI behavior."},
+    {"url":"https://moreair.co/case-study/z-launcher-app","kind":"primary design participant account","retrieved":true,"confirms":["contextual phone list and header","tablet grid and dedicated scribble area"],"limits":"No final-version identifier or detailed settings instructions."},
+    {"url":"https://www.apk4fun.com/apk/27300/","kind":"independent listing mirror","retrieved":true,"confirms":["1.3.8-Beta listing and 10978732-byte size claim"],"limits":"Original binary endpoint HTTP 403; no binary obtained or observed."},
+    {"url":"https://f0.apk4fun.com/get.php?p=27300&i=com.nokia.z&v=1.3.8-Beta","kind":"binary retrieval attempt","retrieved":false,"http_status":403},
+    {"url":"https://www.apkmirror.com/apk/nokia-apps-distribution-llc/z-launcher/z-launcher-1-3-7-beta-release/z-launcher-1-3-7-beta-android-apk-download/","kind":"earlier archived release notes","retrieved":true,"confirms":["optional app-drawer icon noted for 1.3.7"],"limits":"Not independently observed in final binary."}
+  ],
+  "unresolved_details_checked": ["widget editing lifecycle","contact confirmation","hide/reset/dock editing","weather source/consent/failure/units","media controls","wallpaper/icons","alphabet/pinyin coverage","onboarding","dock badges","app-drawer icon toggle"],
+  "no_scope_cuts":true,
+  "binary_observed":false
+}

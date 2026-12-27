@@ -452,7 +452,7 @@ public final class HomeActivity extends Activity {
         homeButton.setSelected(!allApps); appsButton.setSelected(allApps);
         alphabetButton.setVisibility(allApps ? View.VISIBLE : View.GONE);
         webButton.setVisibility(!webUrl.isEmpty() && query.length()>0 ? View.VISIBLE : View.GONE);
-        writingPrompt.setVisibility(editing || allApps || query.length() > 0 ? View.GONE : View.VISIBLE);
+        writingPrompt.setVisibility(compact || editing || allApps || query.length() > 0 ? View.GONE : View.VISIBLE);
         body.setGravity(Gravity.TOP);
         root.requestApplyInsets();
         ink.requestLayout();

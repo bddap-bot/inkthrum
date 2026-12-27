@@ -19,7 +19,19 @@ all socket timing races. An admitted request can still transmit while cancellati
 takes effect; consent and README disclose that limit. Weather saves no coordinates or readings. Its requests contain only the disclosed
 rounded location and normal HTTPS metadata; audio, contacts and app queries are
 not sent. The test checks persisted state.
+The new header initially clipped landscape suggestions after microphone denial.
+Hiding the introductory hint in compact phone landscape restores the space;
+[all 31 Home regressions](validation/home-weather-api30-phone.json) pass, including
+six landscape suggestions with 48dp targets and a keyboard-visible result.
 Other API/screen profiles remain Q07.
+
+## Historical audit
+
+[The final-version audit](HISTORICAL-AUDIT.md) checks each unresolved group against
+the archived publisher text and the design studio's primary account. It records
+conflicts and remaining uncertainty explicitly. An alternate binary endpoint
+returned HTTP 403; no original binary was observed. H21 is an audit completion,
+not a claim that undocumented historical behavior has been reproduced.
 
 ## Writer-isolated handwriting
 
