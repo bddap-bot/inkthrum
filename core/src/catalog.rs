@@ -75,6 +75,24 @@ impl Catalog {
             .collect()
     }
 
+    pub fn sections(&self) -> Vec<(String, usize)> {
+        let mut sections = Vec::new();
+        for (position, app) in self.all().iter().enumerate() {
+            let letter = search::normalize(&app.label)
+                .chars()
+                .next()
+                .filter(|c| c.is_alphabetic())
+                .map_or_else(|| "#".into(), |c| c.to_uppercase().to_string());
+            if sections
+                .last()
+                .is_none_or(|(previous, _)| previous != &letter)
+            {
+                sections.push((letter, position));
+            }
+        }
+        sections
+    }
+
     pub fn recommendations(&self, prefs: &Preferences, now: u64, hour: u8) -> Vec<&App> {
         let mut entries: Vec<_> = self
             .entries

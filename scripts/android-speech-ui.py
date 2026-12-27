@@ -22,7 +22,7 @@ def ui():
    if attempt==2: raise
    time.sleep(.5)
 def node(text,tree=None):
- return next(n for n in (tree if tree is not None else ui()).iter('node') if text in (n.get('text'),n.get('content-desc'),n.get('resource-id')))
+ return next(n for n in (tree if tree is not None else ui()).iter('node') if text.casefold() in tuple((n.get(k) or '').casefold() for k in ('text','content-desc','resource-id')))
 def center(n):
  x,y,x2,y2=map(int,re.findall(r'\d+',n.get('bounds')));return str((x+x2)//2),str((y+y2)//2)
 def tap(text):run('shell','input','tap',*center(node(text)))
@@ -49,8 +49,17 @@ try:
  run('shell','cmd','connectivity','airplane-mode','enable');run('shell','svc','wifi','disable');run('shell','svc','data','disable')
  run('shell','pm','grant','dev.inkthrum','android.permission.RECORD_AUDIO')
  run('emu','avd','hostmicon');home();time.sleep(2)
+ if any(n.get('text','').casefold()=='skip' for n in ui().iter('node')):tap('Skip')
  xy=hold();time.sleep(.4)
  active=run('shell','dumpsys','audio');(a.out/'recording-active.txt').write_text(active)
+ assert 'active? true' in active and 'silenced:false' in active
+ deadline=time.monotonic()+3
+ while True:
+  outputs=subprocess.check_output(['pactl','list','source-outputs'],env=env).decode()
+  if 'Corked: no' in outputs: break
+  if time.monotonic()>deadline: raise AssertionError('Virtual microphone did not become ready')
+  time.sleep(.1)
+ (a.out/'virtual-input-ready.txt').write_text('Virtual monitor input uncorked before playback.\n')
  subprocess.run(['paplay',str(a.audio)],env=env,check=True,timeout=10)
  time.sleep(.4);release(xy);time.sleep(7)
  tree=ui();node('Closest app names · tap to open',tree);node('Open Settings',tree)
@@ -68,6 +77,7 @@ try:
  checks.extend(json.loads(re.search(r'INSTRUMENTATION_RESULT: checks=(.*)',output).group(1)))
  run('shell','pm','revoke','dev.inkthrum','android.permission.RECORD_AUDIO')
  run('shell','pm','clear','dev.inkthrum');run('shell','am','start','-W','-n','dev.inkthrum/.HomeActivity');time.sleep(1)
+ if any(n.get('text','').casefold()=='skip' for n in ui().iter('node')):tap('Skip')
  for label in ['denial','permanent denial']:
   xy=hold();release(xy)
   tree=ui()

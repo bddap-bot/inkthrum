@@ -1,0 +1,30 @@
+{
+  "apk_sha256": "7b184c660700164ad7c501ef493f5eed0d5236b4164a65590f029d3a6afe0f21",
+  "profile": "API 30, 720x1280, 320 dpi",
+  "screenshots": {
+    "home.png": "254f5df4c544c4c269b973a06400e822ed8673770435941c332d223756c78370",
+    "search.png": "d923746b0c49c2176d5f013fe3b701fdfea038464509c573eb0511879ce6ee88",
+    "ink.png": "9b7ac3d1c1697830a6cc97e00b7fbf60aad1dceeb85c7bebdc8c2554df5940bf",
+    "dark.png": "35a44cd0d4309fc65befc8cbaa4ea3b53468939fab8c89f581fc7e4cae8c2fd6"
+  },
+  "demo": {
+    "bytes": 2035883,
+    "sha256": "9b2751e54a353e0e06f0d22d35c27143fe2783ec68aed4cc3cd5e7e891d7bccc",
+    "duration_seconds": 64.85675555555555,
+    "audio": false,
+    "flows": [
+      "home",
+      "drawer",
+      "typed search and Settings launch",
+      "speech no-match and typing recovery",
+      "favorites dialog",
+      "dark mode",
+      "L handwriting results"
+    ]
+  },
+  "review": "One independent image-only sanity account, followed by maintainer viewing of four screenshots and sampled recording frames. Readable consistent controls; initial drawer boundary partially clips Phone. This is a scroll viewport observation, not final design approval. Only five extracted recording frames existed; the mistakenly requested sixth was unavailable.",
+  "limitations": [
+    "Recording demonstrates speech no-match recovery, not successful recognition. Successful synthesized-audio recognition is in the separate completed 20-case suite.",
+    "No tablet, TalkBack, large-font, independent usability or final whole-product design approval."
+  ]
+}

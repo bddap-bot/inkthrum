@@ -3,6 +3,7 @@ use inkthrum_core::{
     catalog::{App, AppId, Catalog},
     ink::{Recognizer, Stroke},
     input::{InkResult, Input},
+    preferences::Change,
     storage::{self, Preferences},
     voice::{Effect, Voice},
 };
@@ -38,6 +39,13 @@ enum Request {
         query: String,
     },
     All,
+    Settings,
+    FavoriteSlots {
+        id: AppId,
+    },
+    Preference {
+        change: Change,
+    },
     Launched {
         id: AppId,
         now: u64,
@@ -94,6 +102,14 @@ impl Engine {
         if let Effect::Cancel(session) = cancellation {
             result["effect"] = json!("cancel");
             result["session"] = json!(session);
+        }
+        if result.get("apps").is_some() {
+            result["favorites"] = self.favorite_view();
+            result["web_url"] = if self.preferences.web_enabled {
+                json!(self.preferences.provider.search_url(self.input.query()))
+            } else {
+                Value::Null
+            };
         }
         if let Some(warning) = &self.storage_warning {
             if let Some(message) = result.get("message").and_then(Value::as_str) {
@@ -157,8 +173,37 @@ impl Engine {
             Request::All => {
                 self.input.set_text(String::new())?;
                 Ok(
-                    json!({ "query": "", "letters": [], "apps": self.catalog.all(), "message": "All apps · alphabetical" }),
+                    json!({ "query": "", "letters": [], "apps": self.catalog.all(), "message": "All apps · alphabetical", "sections": self.catalog.sections().into_iter().map(|(letter,position)| json!({"letter":letter,"position":position})).collect::<Vec<_>>() }),
                 )
+            }
+            Request::Settings => Ok(self.settings_view()),
+            Request::FavoriteSlots { id } => {
+                let mut slots = self.favorite_view();
+                if self.preferences.favorites.len() < 4
+                    && !self.preferences.favorites.contains(&id.key())
+                {
+                    let slot = self.preferences.favorites.len();
+                    slots
+                        .as_array_mut()
+                        .ok_or("Favorite slots unavailable")?
+                        .push(json!({"label":"Empty", "slot":slot}));
+                }
+                Ok(json!({"slots":slots}))
+            }
+            Request::Preference { change } => {
+                if let Some(id) = change.app_id() {
+                    if !self.catalog.all().iter().any(|app| &app.id == id) {
+                        return Err("This app is unavailable".into());
+                    }
+                }
+                let mut next = self.preferences.clone();
+                next.apply(change)?;
+                let path = self.path.as_ref().ok_or("Storage is not initialized")?;
+                storage::save(path, &next)
+                    .map_err(|_| "Could not save preferences. Existing choices are unchanged.")?;
+                self.preferences = next;
+                self.storage_warning = None;
+                Ok(self.settings_view())
             }
             Request::Launched { id, now, hour } => {
                 if !self.catalog.all().iter().any(|app| app.id == id) {
@@ -212,6 +257,41 @@ impl Engine {
                 )
             }
         }
+    }
+
+    fn favorite_view(&self) -> Value {
+        let apps = self.catalog.all();
+        json!(self
+            .preferences
+            .favorites
+            .iter()
+            .enumerate()
+            .map(|(slot, key)| {
+                let mut value = apps
+                    .iter()
+                    .find(|app| app.id.key() == *key)
+                    .map_or(json!({"label":"Unavailable app"}), |app| json!(app));
+                value["slot"] = json!(slot);
+                value
+            })
+            .collect::<Vec<_>>())
+    }
+    fn settings_view(&self) -> Value {
+        let all = self.catalog.all();
+        let hidden: Vec<_> = all
+            .iter()
+            .filter(|app| self.preferences.hidden.contains(&app.id.key()))
+            .collect();
+        let launches: u64 = self
+            .preferences
+            .usage
+            .values()
+            .map(|u| u64::from(u.count))
+            .sum();
+        json!({"favorites":self.favorite_view(), "hidden":hidden, "all_apps":all,
+            "web_enabled":self.preferences.web_enabled, "provider":self.preferences.provider,
+            "tutorial_seen":self.preferences.tutorial_seen, "launches":launches,
+            "learned_apps":self.preferences.usage.len()})
     }
 
     fn search_view(&self, notice: &str) -> Value {
@@ -360,6 +440,24 @@ mod tests {
         assert_eq!(response["letters"], json!([]));
         assert!(engine.input.query().is_empty());
         assert!(engine.respond(Request::Correct { letter: 'L' }).is_err());
+    }
+
+    #[test]
+    fn already_pinned_app_has_no_impossible_empty_slot() {
+        let mut engine = Engine::default();
+        let pinned = app("Clock");
+        engine.preferences.favorites.push(pinned.id.key());
+        let existing = engine
+            .respond(Request::FavoriteSlots { id: pinned.id })
+            .unwrap();
+        assert_eq!(existing["slots"].as_array().unwrap().len(), 1);
+        let new = engine
+            .respond(Request::FavoriteSlots {
+                id: app("Settings").id,
+            })
+            .unwrap();
+        assert_eq!(new["slots"].as_array().unwrap().len(), 2);
+        assert_eq!(new["slots"][1]["label"], "Empty");
     }
 
     #[test]

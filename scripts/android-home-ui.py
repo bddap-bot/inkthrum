@@ -15,6 +15,7 @@ parser.add_argument('--serial', required=True)
 parser.add_argument('--adb-port', required=True, type=int)
 parser.add_argument('--out', required=True, type=pathlib.Path)
 parser.add_argument('--apk', required=True, type=pathlib.Path)
+parser.add_argument('--tests', type=pathlib.Path, default=pathlib.Path('build/tests.apk'))
 parser.add_argument('--build-revision', required=True)
 args = parser.parse_args()
 if not re.fullmatch(r'emulator-\d+', args.serial):
@@ -30,6 +31,7 @@ if run('shell', 'getprop', 'ro.kernel.qemu').strip() != '1':
     raise SystemExit('Target must be an emulator')
 apk_hash = hashlib.sha256(args.apk.read_bytes()).hexdigest()
 run('install', '--no-incremental', '-r', str(args.apk))
+run('install', '--no-incremental', '-r', str(args.tests))
 installed_path = run('shell', 'pm', 'path', 'dev.inkthrum').strip()
 if not re.fullmatch(r'package:/data/app/[A-Za-z0-9_./=+~\-]+/base.apk', installed_path):
     raise SystemExit('Expected one installed base APK for dev.inkthrum')
@@ -104,11 +106,9 @@ def ink_bounds(tree=None):
     return x1+(x2-x1)//4, x2-(x2-x1)//4, y1+(y2-y1)//6, y2-(y2-y1)//6
 
 def ink(points):
-    commands=[]
-    for i,(x,y) in enumerate(points):
-        action='DOWN' if i==0 else 'UP' if i==len(points)-1 else 'MOVE'
-        commands.append(f'input touchscreen motionevent {action} {x} {y}')
-    run('shell','; '.join(commands))
+    vertices=':'.join(f'{x},{y}' for x,y in points)
+    output=run('shell','am','instrument','-w','-e','points',vertices,'dev.inkthrum.tests/.InputDriver')
+    assert 'INSTRUMENTATION_CODE: -1' in output and 'failure=' not in output, output
     time.sleep(0.7)
 
 metadata = {
@@ -118,6 +118,7 @@ metadata = {
     'density':run('shell','wm','density').strip(),
     'build_revision':args.build_revision,
     'harness_sha256':hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(),
+    'instrumentation_apk_sha256':hashlib.sha256(args.tests.read_bytes()).hexdigest(),
     'apk_sha256':apk_hash,
     'installed_apk_sha256':installed_hash,
 }
@@ -132,6 +133,8 @@ try:
     run('shell','cmd','uimode','night','no')
     run('shell','am','start','-W','-n','dev.inkthrum/.HomeActivity')
     tree=ui()
+    if any(n.get('text','').casefold()=='skip' for n in tree.iter('node')):
+        tap('Skip'); tree=ui()
     node('Suggested apps',tree)
     check('home offers direct handwriting and compact navigation')
     check('home has no branding, Draw, Clear or Set home button', not any(n.get('text') in ('Inkthrum','Draw','Clear','Set home','Use ink') for n in tree.iter('node')))

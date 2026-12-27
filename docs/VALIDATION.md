@@ -3,6 +3,44 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Preferences and navigation increment
+
+The [43-case API 30 phone record](validation/features-api30-phone.json) covers
+H07–H11, H17 and H19: explicit browser submission and provider controls;
+alphabet navigation, real touch scrolling and edge navigation; four editable
+favorites; persistent hiding and recovery; system app information and canceled
+uninstall; learning insight/reset; and skippable onboarding and Home-role changes.
+The [test guide](FEATURE-TESTS.md) describes the fixture and execution sequence.
+Preferences, valid choices, URLs and persistence execute in Rust. Native Android
+controls supply presentation and system intents. All 37 Rust tests, formatting
+and warnings-denied clippy pass. Source review findings about stale alphabet
+choices, swallowed edge gestures and invalid favorite slots were fixed and
+covered by Android checks. A mutation resetting all preferences fails the
+learning-reset preservation test.
+
+The tested universal development APK is 48,236,737 bytes, identified by SHA-256
+in the records. [Speech regression](validation/speech-features-api30-phone.json)
+passes all 20 cases on that APK, and the [home regression](validation/home-features-api30-phone.json) passes all 31 cases, including sequential handwriting, erase, typing, landscape input and navigation. Some virtual-input runs, including a screen-recorded run, returned no
+match; the cause is unproven. The passing harness waits for the isolated virtual
+microphone stream to become active before playback. This is not a real-world
+speech accuracy or reliability measurement. A [fresh-process idle measurement](validation/features-api30-memory.json) records
+28,313 KiB PSS after ten seconds on the same profile, before speech decoding.
+Startup, frames and peak speech memory have not been remeasured.
+
+The [capture record](validation/features-api30-media.json) identifies four refreshed
+screenshots and a 64.86-second, 2,035,883-byte silent demo. A fresh image-only
+viewer inspected the screenshots and five sampled recording frames before
+maintainer viewing. Controls were readable and consistent; a partly visible
+drawer row was the only clipping concern. An [actual scroll check](validation/features-drawer-boundary.json)
+fully exposed that Phone row above the favorites strip. This was the increment’s one sanity
+review, not final design acceptance. The demo preserves a speech no-match and
+typing recovery; it does not depict the separate successful speech suite.
+
+These feature tests cover the personal profile on API 30 only. Work-profile
+uninstall and duplicate labels in preference pickers remain Q03; larger-screen
+composition remains for whole-product review. No real phone or physical
+microphone was used. The full matrix and unfinished checklist remain open.
+
 ## Offline speech increment
 
 The bundled Vosk decoder runs through the Rust JNI boundary, using the English

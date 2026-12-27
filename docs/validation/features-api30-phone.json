@@ -1,0 +1,210 @@
+{
+  "completed": true,
+  "device": {
+    "api": "30",
+    "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+    "size": "Physical size: 720x1280",
+    "density": "Physical density: 320",
+    "apk_sha256": "7b184c660700164ad7c501ef493f5eed0d5236b4164a65590f029d3a6afe0f21",
+    "apk_bytes": 48236737,
+    "instrumentation_apk_sha256": "c17e81ac4445cfd6d8144a6060679f4cee3509042aecadac2703a4f751a24b7a"
+  },
+  "source_files_sha256": {
+    "android/AndroidManifest.xml": "4e9ec445ae78fb50e05b52a5ffb22f31d2404d6d0dada03a1d754e2564b2b03d",
+    "android/src/dev/inkthrum/HomeActivity.java": "a252124cb51acd18d019bcbc7ddb1eaa94eb470ba89f8b592a9dbec55ae3a3d1",
+    "android/src/dev/inkthrum/LauncherSettings.java": "418f4c7e390809f3a80df24f7650c47802165efc6db434fb316e698dc189e578",
+    "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+    "bridge/build.rs": "ed312003237736f1029d5390f5c606eb8b2de59d87fe63896001365146526d82",
+    "bridge/src/decoder.rs": "1ed135e084582507c08bb395cd7b68f1a46a167372bbe8c32496ff2049e25ffb",
+    "bridge/src/lib.rs": "a3be70f4ea4af0bfb14afbac74804a92818828cd3ff3b2430b5057511a669899",
+    "core/src/catalog.rs": "0e86bdfe74a646483fd659b2f4d9101851ec4a92562ec67a5a2b392d5f576bbf",
+    "core/src/ink.rs": "3f89f95c31d08730c788f6c89ee6755642d98f8d6b8490deba903e012a6044a5",
+    "core/src/input.rs": "20f6bac2d6571c72e9be526d9e118b3be5b51ff48126df9d76180bec384a3334",
+    "core/src/lib.rs": "92f976336679a9fd4ad1599c5705e3a65cd14dba130d0c663354b48e2d97c080",
+    "core/src/preferences.rs": "16045d23bf8a92910d885945be214dca4facbdc56239f485bdbcfa11945b5c35",
+    "core/src/search.rs": "21ba8b9137c996142d0c01f91617573de5b822eeebd9333811c80c58c49c8170",
+    "core/src/storage.rs": "33bc6d118e9dc34976c297af6de39f8802f9853dc02e729fadee9c9b5cbecb11",
+    "core/src/voice.rs": "84cefa9008b702c489b9f7f8d844c5a62581301ecd8071c0bb06eb79090c1286",
+    "scripts/build-android.sh": "4de88e7d0fc8b69d49f1a96fd8ed1f85b99fb77cda8d71447a5e687c0c8addda",
+    "scripts/prepare-speech.py": "3648a7ef6bdf97009098b52662e1826f85e1a1426b1199c0bdda6152333fa257"
+  },
+  "checks": [
+    {
+      "case": "H19 first-run input tutorial is skippable",
+      "passed": true
+    },
+    {
+      "case": "H09 add favorite Calendar",
+      "passed": true
+    },
+    {
+      "case": "H09 already-pinned app is offered no impossible empty slot",
+      "passed": true
+    },
+    {
+      "case": "H09 add favorite Clock",
+      "passed": true
+    },
+    {
+      "case": "H09 add favorite Contacts",
+      "passed": true
+    },
+    {
+      "case": "H09 add favorite Files",
+      "passed": true
+    },
+    {
+      "case": "H09 four favorites are visible in native dock",
+      "passed": true
+    },
+    {
+      "case": "H09 editing favorites never trains suggestions",
+      "passed": true
+    },
+    {
+      "case": "H09 reorder favorite",
+      "passed": true
+    },
+    {
+      "case": "H09 replace favorite",
+      "passed": true
+    },
+    {
+      "case": "H09 remove favorite",
+      "passed": true
+    },
+    {
+      "case": "H09 learned ordering remains unchanged after edits",
+      "passed": true
+    },
+    {
+      "case": "H10 fixture is a learned home suggestion before hiding",
+      "passed": true
+    },
+    {
+      "case": "H10 hidden result disappears from search",
+      "passed": true
+    },
+    {
+      "case": "H10 hidden favorite disappears from dock",
+      "passed": true
+    },
+    {
+      "case": "H10 hidden app disappears from home suggestions",
+      "passed": true
+    },
+    {
+      "case": "H08 drawer includes every available activity",
+      "passed": true
+    },
+    {
+      "case": "H08 hidden activities remain reachable by alphabetical jump",
+      "passed": true
+    },
+    {
+      "case": "H08 changed alphabet section fails gracefully",
+      "passed": true
+    },
+    {
+      "case": "H08 left drawer edge returns home",
+      "passed": true
+    },
+    {
+      "case": "H08 right home edge opens drawer",
+      "passed": true
+    },
+    {
+      "case": "H08 actual vertical scrolling from edge strip moves rows",
+      "passed": true
+    },
+    {
+      "case": "H08 edge-strip tap still launches the selected row",
+      "passed": true
+    },
+    {
+      "case": "H10 settings restores hidden app",
+      "passed": true
+    },
+    {
+      "case": "H07 Rust builds explicit provider URL",
+      "passed": true
+    },
+    {
+      "case": "H07 system resolves the selected browser",
+      "passed": true
+    },
+    {
+      "case": "H07 explicit web action opens browser",
+      "passed": true
+    },
+    {
+      "case": "H07 web actions can be disabled",
+      "passed": true
+    },
+    {
+      "case": "H11 long press opens system app information",
+      "passed": true
+    },
+    {
+      "case": "H11 uninstall is a system package-installer prompt for the fixture",
+      "passed": true
+    },
+    {
+      "case": "H11 canceled uninstall leaves exact app usable",
+      "passed": true
+    },
+    {
+      "case": "H17 usage insight is reachable",
+      "passed": true
+    },
+    {
+      "case": "H17 reset clears only learning",
+      "passed": true
+    },
+    {
+      "case": "H19 input guide remains reachable",
+      "passed": true
+    },
+    {
+      "case": "H09 favorites retain order after process restart",
+      "passed": true
+    },
+    {
+      "case": "H10 hidden choice survives process restart",
+      "passed": true
+    },
+    {
+      "case": "H17 provider, web choice and reset survive process restart",
+      "passed": true
+    },
+    {
+      "case": "H19 skipped tutorial stays dismissed after process restart",
+      "passed": true
+    },
+    {
+      "case": "H10 hidden app remains absent from search after restart",
+      "passed": true
+    },
+    {
+      "case": "H10 persisted hiding is recoverable through UI",
+      "passed": true
+    },
+    {
+      "case": "H17 persisted provider is selected in native settings",
+      "passed": true
+    },
+    {
+      "case": "H19 system home-role chooser and Home return to Inkthrum",
+      "passed": true
+    },
+    {
+      "case": "H19 another launcher can be selected and Home returns there",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Personal profile only; work-profile app management and labels remain Q03.",
+    "One API30 phone; full size/API matrix remains Q07.",
+    "Alphabet race test changes the native presentation snapshot; real package changes remain Q02."
+  ]
+}

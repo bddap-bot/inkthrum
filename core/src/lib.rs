@@ -8,3 +8,5 @@ pub mod storage;
 pub mod voice;
 
 pub mod input;
+
+pub mod preferences;

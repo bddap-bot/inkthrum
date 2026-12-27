@@ -53,7 +53,10 @@ public final class HomeActivity extends Activity {
     private TextClock clock, date;
     private InkSurface ink;
     private TextView inkQuery;
-    private Button homeButton, appsButton, editButton;
+    private Button homeButton, appsButton, editButton, alphabetButton, webButton;
+    private LinearLayout favoriteDock;
+    private JSONArray sections = new JSONArray();
+    private String webUrl = "";
     private boolean feedbackRequired;
     private boolean largeScreen, landscape;
     private int rowHeight, surface;
@@ -69,13 +72,13 @@ public final class HomeActivity extends Activity {
     private boolean permissionRequestPending;
     private String permissionNotice = "";
 
-    private JSONObject object(Object... values) {
+    JSONObject object(Object... values) {
         JSONObject result = new JSONObject();
         try { for (int i = 0; i < values.length; i += 2) result.put((String) values[i], values[i + 1]); }
         catch (JSONException error) { throw new IllegalArgumentException(error); }
         return result;
     }
-    private JSONObject event(String action, Object... values) {
+    JSONObject event(String action, Object... values) {
         JSONObject request = object(values);
         try { request.put("action", action); return new JSONObject(call(request.toString())); }
         catch (Exception error) { return object("message", "Launcher could not complete this action. Please try again."); }
@@ -233,18 +236,19 @@ public final class HomeActivity extends Activity {
         list.setAdapter(adapter);
         ink = new InkSurface(); ink.addView(list, new FrameLayout.LayoutParams(-1, -1));
         list.setOnItemClickListener((parent, view, position, id) -> launch(rows.optJSONObject(position)));
+        list.setOnItemLongClickListener((parent, view, position, id) -> {
+            show(event("cancel")); new LauncherSettings(this).appMenu(rows.optJSONObject(position)); return true;
+        });
         navigation = new LinearLayout(this); navigation.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout destinations = new LinearLayout(this);
         LinearLayout inputActions = new LinearLayout(this); inputActions.setGravity(Gravity.CENTER_VERTICAL);
-        GradientDrawable actionSurface = new GradientDrawable(); actionSurface.setColor(surface); actionSurface.setCornerRadius(dp(24));
-        inputActions.setBackground(actionSurface);
         navigation.addView(destinations, new LinearLayout.LayoutParams(0, -2, 1));
         LinearLayout.LayoutParams actionSize = new LinearLayout.LayoutParams(0, -2, 1.5f); actionSize.setMarginStart(dp(8));
         navigation.addView(inputActions, actionSize);
         homeButton = button("Home", v -> home());
         homeButton.setContentDescription("Home suggestions"); navigationStyle(homeButton); destinationStyle(homeButton);
         destinations.addView(homeButton, new LinearLayout.LayoutParams(0, dp(48), 1));
-        appsButton = button("Apps", v -> { ink.reset(); closeTyping(); allApps = true; show(event("all")); });
+        appsButton = button("Apps", v -> drawer());
         appsButton.setContentDescription("All apps"); navigationStyle(appsButton); destinationStyle(appsButton);
         destinations.addView(appsButton, new LinearLayout.LayoutParams(0, dp(48), 1));
         Button typeButton = button("Type", v -> typing()); typeButton.setContentDescription("Type an app name"); navigationStyle(typeButton);
@@ -270,7 +274,7 @@ public final class HomeActivity extends Activity {
             if (touch.getActionMasked() == MotionEvent.ACTION_CANCEL) { permissionRequestPending = false; show(event("cancel")); v.setPressed(false); return true; }
             return true;
         });
-        GradientDrawable talkSurface = new GradientDrawable(); talkSurface.setColor(android.graphics.Color.TRANSPARENT); talkSurface.setCornerRadius(dp(24));
+        GradientDrawable talkSurface = new GradientDrawable(); talkSurface.setColor(surface); talkSurface.setCornerRadius(dp(24));
         talk.setBackground(new RippleDrawable(ColorStateList.valueOf(0x336a9e83), talkSurface, null)); talk.setPadding(dp(8), 0, dp(8), 0); talk.setTextSize(13);
         LinearLayout.LayoutParams talkSize = new LinearLayout.LayoutParams(dp(112), dp(48)); talkSize.setMarginStart(0);
         inputActions.addView(talk, talkSize);
@@ -300,7 +304,14 @@ public final class HomeActivity extends Activity {
         body.addView(writingPrompt, new LinearLayout.LayoutParams(-1, Math.max(dp(40), writingPrompt.getLineHeight() * 2)));
         LinearLayout feedback = new LinearLayout(this); feedback.setGravity(Gravity.CENTER_VERTICAL);
         feedback.addView(letters); feedback.addView(message, new LinearLayout.LayoutParams(0, -2, 1));
-        body.addView(feedback); body.addView(ink, new LinearLayout.LayoutParams(-1, 0, 1));
+        body.addView(feedback);
+        alphabetButton = button("A–Z", v -> alphabet()); alphabetButton.setContentDescription("Jump to a letter");
+        body.addView(alphabetButton, new LinearLayout.LayoutParams(-1, dp(48)));
+        webButton = button("Search web", v -> { if (!webUrl.isEmpty()) openSystem(new Intent(Intent.ACTION_VIEW, Uri.parse(webUrl))); });
+        body.addView(webButton, new LinearLayout.LayoutParams(-1, dp(48)));
+        body.addView(ink, new LinearLayout.LayoutParams(-1, 0, 1));
+        favoriteDock = new LinearLayout(this);
+        composition.addView(favoriteDock, new LinearLayout.LayoutParams(-1, -2));
         setContentView(root);
         root.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
             View current = root.findFocus();
@@ -333,6 +344,7 @@ public final class HomeActivity extends Activity {
             show(allApps ? event("all") : event("search", "query", state.getString("query", "")));
         }
         launcher.registerCallback(changes, handler);
+        if (!event("settings").optBoolean("tutorial_seen")) new LauncherSettings(this).tutorial(true);
     }
     private JSONArray installed() {
         JSONArray apps = new JSONArray(); activities.clear(); icons.clear();
@@ -352,23 +364,35 @@ public final class HomeActivity extends Activity {
     private void hideKeyboard() {
         getSystemService(android.view.inputmethod.InputMethodManager.class).hideSoftInputFromWindow(query.getWindowToken(), 0);
     }
-    private void openSystem(Intent intent) {
+    void openSystem(Intent intent) {
         try { startActivity(intent); }
         catch (RuntimeException error) { notice("No app is available for this action."); }
     }
     private void settings() {
-        ink.reset(); closeTyping();
-        new AlertDialog.Builder(this).setTitle("Home settings")
-            .setItems(new String[]{"Set as default home", "Input guide", "Erase last letter"}, (dialog, which) -> {
-                if (which == 0) {
-                    RoleManager roles = getSystemService(RoleManager.class);
-                    if (roles.isRoleAvailable(RoleManager.ROLE_HOME)) startActivityForResult(roles.createRequestRoleIntent(RoleManager.ROLE_HOME), 2);
-                } else if (which == 1) {
-                    new AlertDialog.Builder(this).setTitle("Find your next app")
-                        .setMessage("Draw a large letter over the home list. Pause briefly between letters; results narrow automatically. Swipe left across the list to erase the last letter. Tap a result to open it. Apps opens a scrollable alphabetical list. Type is always available. Hold the talk button to speak when offline recognition is available.")
-                        .setPositiveButton("Got it", null).show();
-                } else { allApps = false; show(event("erase")); }
-            }).setNegativeButton("Close", null).show();
+        ink.reset(); closeTyping(); show(event("cancel")); new LauncherSettings(this).open();
+    }
+    private void drawer() { ink.reset(); closeTyping(); allApps = true; show(event("all")); }
+    private void alphabet() {
+        String[] labels = new String[sections.length()];
+        for (int i=0;i<labels.length;i++) labels[i]=sections.optJSONObject(i).optString("letter");
+        new AlertDialog.Builder(this).setTitle("Jump to a letter").setItems(labels,(d,n)->{
+            for(int i=0;i<sections.length();i++) {
+                JSONObject section=sections.optJSONObject(i);
+                if(labels[n].equals(section.optString("letter"))) { list.setSelection(section.optInt("position")); return; }
+            }
+            notice("No apps remain under that letter.");
+        }).setNegativeButton("Cancel",null).show();
+    }
+    void manageApp(JSONObject app, boolean uninstall) {
+        try {
+            JSONObject id=app.getJSONObject("id"); UserHandle profile=users.getUserForSerialNumber(id.getLong("profile"));
+            ComponentName component=ComponentName.unflattenFromString(id.getString("component"));
+            if(profile==null || component==null) throw new IllegalStateException();
+            if(uninstall) {
+                if(!profile.equals(android.os.Process.myUserHandle())) { notice("Manage removal in work profile settings."); return; }
+                openSystem(new Intent(Intent.ACTION_UNINSTALL_PACKAGE,Uri.parse("package:"+component.getPackageName())));
+            } else launcher.startAppDetailsActivity(component,profile,null,null);
+        } catch(Exception e) { notice("This app is unavailable."); }
     }
     private void typing() {
         show(event("cancel"));
@@ -399,14 +423,16 @@ public final class HomeActivity extends Activity {
         editButton.setText(editing ? "Done" : "Edit");
         message.setVisibility((editing && !feedbackRequired) || message.length() == 0 ? View.GONE : View.VISIBLE);
         homeButton.setSelected(!allApps); appsButton.setSelected(allApps);
+        alphabetButton.setVisibility(allApps ? View.VISIBLE : View.GONE);
+        webButton.setVisibility(!webUrl.isEmpty() && query.length()>0 ? View.VISIBLE : View.GONE);
         writingPrompt.setVisibility(editing || allApps || query.length() > 0 ? View.GONE : View.VISIBLE);
         body.setGravity(Gravity.TOP);
         root.requestApplyInsets();
         ink.requestLayout();
     }
-    private void notice(String text) { message.setText(text); feedbackRequired = true; updateChrome(); }
+    void notice(String text) { message.setText(text); feedbackRequired = true; updateChrome(); }
     private void home() { ink.reset(); closeTyping(); allApps = false; show(event("home", "now", now(), "hour", hour())); }
-    private void refresh() {
+    void refresh() {
         show(event("refresh", "apps", installed()));
         if (allApps) show(event("all"));
         else if (query.length() > 0) show(event("search", "query", query.getText().toString()));
@@ -454,6 +480,20 @@ public final class HomeActivity extends Activity {
         }
     };
     private void show(JSONObject result) {
+        if (result.has("sections")) sections=result.optJSONArray("sections");
+        if (result.has("web_url")) webUrl=result.isNull("web_url") ? "" : result.optString("web_url");
+        if (result.has("favorites")) {
+            favoriteDock.removeAllViews(); JSONArray favorites=result.optJSONArray("favorites");
+            for(int i=0;i<favorites.length();i++) {
+                JSONObject app=favorites.optJSONObject(i);
+                Button favorite=button(app.optString("label"),v->launch(app));
+                favorite.setTextSize(11);favorite.setSingleLine(true);favorite.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                favorite.setContentDescription("Favorite "+app.optString("label"));favorite.setEnabled(app.has("id"));
+                favorite.setOnLongClickListener(v->{show(event("cancel"));new LauncherSettings(this).appMenu(app);return true;});
+                favoriteDock.addView(favorite,new LinearLayout.LayoutParams(0,dp(48),1));
+            }
+            favoriteDock.setVisibility(favorites.length()==0 ? View.GONE : View.VISIBLE);
+        }
         if (result.has("apps")) {
             rows = result.optJSONArray("apps"); adapter.notifyDataSetChanged();
             if (query.getVisibility() == View.VISIBLE) message.setVisibility(rows.length() == 0 ? View.VISIBLE : View.GONE);
@@ -541,7 +581,8 @@ public final class HomeActivity extends Activity {
         private JSONArray strokes = new JSONArray(), current;
         private int points;
         private float downX, downY;
-        private boolean drawing, waiting, overflow;
+        private boolean drawing, waiting, overflow, edgeGesture, edgeCandidate;
+        private float edgeX, edgeY;
         private final int slop = ViewConfiguration.get(HomeActivity.this).getScaledTouchSlop();
         private final Runnable commit = () -> {
             JSONArray complete = strokes; boolean valid = !overflow;
@@ -561,6 +602,30 @@ public final class HomeActivity extends Activity {
             writingPrompt.setText("Write anywhere to find an app"); message.setAlpha(1f); invalidate();
         }
         @Override protected void dispatchDraw(Canvas canvas) { super.dispatchDraw(canvas); canvas.drawPath(path, paint); }
+        @Override public boolean dispatchTouchEvent(MotionEvent e) {
+            int action=e.getActionMasked();
+            if(action==MotionEvent.ACTION_DOWN) {
+                edgeX=e.getX();edgeY=e.getY();edgeGesture=false;
+                edgeCandidate=query.getVisibility()!=View.VISIBLE && (allApps ? edgeX<dp(24) : edgeX>getWidth()-dp(24));
+            }
+            if(edgeCandidate && action==MotionEvent.ACTION_MOVE) {
+                float dx=e.getX()-edgeX,dy=e.getY()-edgeY;
+                if(Math.abs(dy)>slop && Math.abs(dy)>=Math.abs(dx)) edgeCandidate=false;
+                else if(Math.abs(dx)>slop && Math.abs(dx)>Math.abs(dy)*1.5f) {
+                    edgeCandidate=false;edgeGesture=true;
+                    MotionEvent cancel=MotionEvent.obtain(e);cancel.setAction(MotionEvent.ACTION_CANCEL);
+                    super.dispatchTouchEvent(cancel);cancel.recycle();
+                }
+            }
+            if(edgeGesture) {
+                if(action==MotionEvent.ACTION_UP) {
+                    float dx=e.getX()-edgeX;edgeGesture=false;
+                    if(allApps && dx>dp(48)) home();else if(!allApps && dx < -dp(48)) drawer();
+                } else if(action==MotionEvent.ACTION_CANCEL) edgeGesture=false;
+                return true;
+            }
+            return super.dispatchTouchEvent(e);
+        }
         @Override public boolean onInterceptTouchEvent(MotionEvent e) {
             if (allApps || query.getVisibility() == View.VISIBLE) return false;
             if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {

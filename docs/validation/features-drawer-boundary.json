@@ -1,0 +1,18 @@
+{
+  "completed": true,
+  "case": "Phone row partially visible at initial drawer edge becomes fully exposed after actual vertical scroll above favorites",
+  "phone_bounds": [
+    40,
+    600,
+    680,
+    712
+  ],
+  "list_bounds": [
+    40,
+    429,
+    680,
+    1160
+  ],
+  "api": "30",
+  "apk_sha256": "7b184c660700164ad7c501ef493f5eed0d5236b4164a65590f029d3a6afe0f21"
+}

@@ -1,8 +1,7 @@
 # Inkthrum
 
 An original Android home screen for finding apps by name, handwriting and habit.
-A quiet list keeps the next action close; a hold-to-talk control is being built
-for spoken app names.
+A quiet list keeps the next action close; hold-to-talk finds spoken app names offline.
 
 **Development preview: not ready to replace your daily launcher.** There is no
 published release yet. The [feature checklist](docs/FEATURES.md) records the full
@@ -21,8 +20,11 @@ accuracy has not been established.
 The home screen shows time, date, app icons and compact navigation. Clock/date
 open system actions; home-role setup and the input guide are in Launcher settings.
 The Android bridge displays native controls, enumerates apps through
-LauncherApps, forwards input to Rust, and requests the system home role. Widget,
-contact, web, weather, calendar, media and favorites interfaces are unfinished.
+LauncherApps, forwards input to Rust, and requests the system home role. Four favorites can be pinned and managed; hidden suggestions can be restored in settings.
+The drawer supports scrolling, an alphabet index and edge navigation. Long press
+opens app information and, for personal-profile apps, the system uninstall confirmation. Optional web actions
+open a chosen search provider in your browser (or Android’s configured link handler). Widget, contact, weather, calendar
+and media interfaces remain unfinished.
 Do not interpret a working core or a development APK as full feature parity.
 
 ## Install
@@ -51,11 +53,19 @@ for the exact binary and the limits of device coverage.
 ## Privacy and voice
 
 There is no account, telemetry or internet permission. Learning stays in the
-app's private storage, and clearing app data resets it. No speech audio is saved.
+app's private storage, and Reset learning removes launch history while preserving favorites, hidden apps and settings; clearing app data resets all of them. No speech audio is saved.
 Microphone access is the only runtime permission request, made on interaction.
 The [normal alarm permission](https://developer.android.com/reference/android/Manifest.permission#SET_ALARM)
 lets the clock shortcut open the system alarm list;
-Inkthrum does not create or change alarms.
+Inkthrum does not create or change alarms. REQUEST_DELETE_PACKAGES lets a long press
+open Android's uninstall confirmation; it grants no silent deletion ability.
+
+Web actions are disabled by default. Enable them under Launcher settings, then
+choose DuckDuckGo, Google or Bing. Tapping **Search web** opens the system-selected
+browser with the query. The browser can send that query and its normal network
+metadata to the chosen provider; its privacy settings apply. Typing, drawing,
+ranking and changing providers send no query. Disable Web actions to remove the
+web option. There is no remote suggestion service.
 
 Hold to talk uses the bundled Vosk English model on API 30 and later. Press to
 record, release to decode, and tap a candidate to launch it. No audio leaves the
@@ -102,16 +112,25 @@ and recovery, and voice lifecycle. Independent review found fuzzy-score overflow
 unbounded pre-normalization queries and incomplete Unicode case handling; each
 has a regression test and fix.
 
-The current home-flow suite passes 31 automated checks on each of four profiles:
-API30 and API37, each at 720 × 1280 and 1200 × 1920. The
-[validation record](docs/VALIDATION.md) identifies the APK, completed emulator
-runs, source reviews and coverage limits. The complete feature matrix, real
-speech, independent-writer recognition, TalkBack and large-font testing remain
-open. A fresh image-only review scored the current design **7/10** and withheld
-finished-product approval. Input-action grouping, search hierarchy, tablet
-composition and instructional density still need refinement.
+The current API 30 phone APK passes **43 preference/navigation checks**, **20
+speech checks** (including synthesized audio in airplane mode), and **31 home
+regression checks**. The [validation record](docs/VALIDATION.md) identifies the
+exact tested APKs and coverage. The earlier handwriting-only increment passed
+its home suite on API30/API37 phone and tablet profiles; the expanded product
+has not yet passed that full matrix. Independent-writer recognition, real-phone
+speech accuracy, TalkBack and large-font testing remain open. Intermittent
+no-match results also occurred with synthesized virtual input; the passing suite
+does not establish recognition reliability. Earlier visual
+review withheld finished-product approval; tablet composition and the final
+whole-product design gate remain outstanding.
 
-Current measurements use API 30 at 720 × 1280, 320 dpi, two virtual CPUs,
+On that API 30 phone profile, the current build uses **28,313 KiB idle PSS**
+ten seconds after a fresh launch, before speech decoding. This is one emulator
+sample, not peak memory or phone performance; [raw output and APK identity](docs/validation/features-api30-memory.json) are recorded.
+
+The following historical measurements use the earlier handwriting-only APK
+identified in the linked record. They do not measure the expanded speech and
+preferences build. The profile was API 30 at 720 × 1280, 320 dpi, two virtual CPUs,
 2048 MiB effective RAM and SwiftShader software graphics. Ten cold launches
 measured **1127.5 ms median / 1292 ms p95** to first frame using `am start -W`.
 This is a proxy, not direct input readiness. After ten seconds idle, memory was

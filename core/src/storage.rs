@@ -18,10 +18,14 @@ pub struct Usage {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(default)]
 pub struct Preferences {
     pub usage: BTreeMap<String, Usage>,
     pub hidden: BTreeSet<String>,
     pub favorites: Vec<String>,
+    pub web_enabled: bool,
+    pub provider: crate::preferences::Provider,
+    pub tutorial_seen: bool,
 }
 
 impl Preferences {

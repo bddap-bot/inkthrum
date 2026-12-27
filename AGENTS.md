@@ -13,7 +13,7 @@ and navigation. Framework Back callbacks, keyboard layout, focus restoration, to
 stroke batching and native View accessibility
 are Android presentation responsibilities; query composition, erase recognition
 and correction validation remain in Rust. The bridge must contain no scoring or prediction
-rules. No embedded browser, remote recognition, account or telemetry service.
+rules. LauncherSettings presents Rust-supplied choices and delegates roles, app details and confirmed uninstall to Android. Explicit web actions use external browser intents; URLs and provider choices are constructed and persisted in Rust. No embedded browser, remote recognition, account or telemetry service.
 
 Use small modules, explicit errors and bounded inputs. Persist only confirmed
 launches and preferences. Do not save speech or use a network permission. Treat

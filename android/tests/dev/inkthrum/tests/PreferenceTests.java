@@ -1,0 +1,105 @@
+package dev.inkthrum.tests;
+import android.app.*;
+import android.content.*;
+import android.os.*;
+import android.graphics.Rect;
+import android.view.*;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.*;
+import org.json.*;
+import java.lang.reflect.*;
+import java.io.*;
+
+public class PreferenceTests extends Instrumentation {
+    protected volatile Activity home;
+    private boolean managementOnly;
+    private long gestureDownTime;
+    protected final JSONArray checks=new JSONArray();
+    interface Task { void run() throws Exception; }
+    protected void main(Task task) throws Exception { final Throwable[] error={null};runOnMainSync(()->{try{task.run();}catch(Throwable e){error[0]=e;}});if(error[0]!=null)throw new Exception(error[0]);waitForIdleSync(); }
+    @Override public void callActivityOnResume(Activity activity) {
+        super.callActivityOnResume(activity);
+        if(activity.getClass().getName().equals("dev.inkthrum.HomeActivity")) home=activity;
+    }
+    public void onCreate(Bundle args) { super.onCreate(args);managementOnly=args.getString("management","false").equals("true");start(); }
+    public void onStart() {
+        Bundle result=new Bundle();
+        try {
+            home=startActivitySync(new Intent().setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            if(!managementOnly) {
+            tap("Skip");check("H19 first-run input tutorial is skippable",state().getBoolean("tutorial_seen"));
+            pin("Calendar",1);search("Calendar");longPress("Open Calendar");tap("Pin favorite");node("Slot 1 · Calendar");
+            check("H09 already-pinned app is offered no impossible empty slot",find(getUiAutomation().getRootInActiveWindow(),"Slot 2 · Empty")==null);tap("Cancel");pin("Clock",2);pin("Contacts",3);pin("Files",4);
+            check("H09 four favorites are visible in native dock", ((LinearLayout)field("favoriteDock")).getChildCount()==4);
+            check("H09 editing favorites never trains suggestions",state().getLong("launches")==0);
+            settings("Favorites");tap("4 · Files");tap("Move left");check("H09 reorder favorite",fav(2).equals("Files"));
+            settings("Favorites");tap("1 · Calendar");tap("Replace");tap("Test Orbit");check("H09 replace favorite",fav(0).equals("Test Orbit"));
+            settings("Favorites");tap("2 · Clock");tap("Remove");check("H09 remove favorite",state().getJSONArray("favorites").length()==3);
+            check("H09 learned ordering remains unchanged after edits",state().getLong("launches")==0);
+            search("Test Orbit");tap("Open Test Orbit");node("Test Orbit launched");home();node("Open Test Orbit");check("H10 fixture is a learned home suggestion before hiding");
+            search("Test Orbit");longPress("Open Test Orbit");tap("Hide from suggestions");
+            check("H10 hidden result disappears from search",((JSONArray)field("rows")).length()==0);
+            check("H10 hidden favorite disappears from dock",state().getJSONArray("favorites").length()==2);
+            home();check("H10 hidden app disappears from home suggestions",!field("rows").toString().contains("Test Orbit"));
+            tap("All apps");check("H08 drawer includes every available activity",((JSONArray)field("rows")).length()==((java.util.Map<?,?>)field("activities")).size());tap("Jump to a letter");tap("T");
+            node("Open Test Orbit");check("H08 hidden activities remain reachable by alphabetical jump");
+            tap("Jump to a letter");main(()->{Field f=home.getClass().getDeclaredField("sections");f.setAccessible(true);f.set(home,new JSONArray());});tap("T");
+            check("H08 changed alphabet section fails gracefully",((TextView)field("message")).getText().toString().contains("No apps remain"));
+            home();tap("All apps");tap("Jump to a letter");tap("T");
+            Rect area=new Rect();((View)field("ink")).getGlobalVisibleRect(area);
+            swipe(area.left+4,area.centerY(),area.left+160,area.centerY());
+            check("H08 left drawer edge returns home",!(Boolean)field("allApps"));
+            swipe(area.right-4,area.centerY(),area.right-180,area.centerY());
+            check("H08 right home edge opens drawer",(Boolean)field("allApps"));
+            main(()->((AbsListView)field("list")).setSelection(0));SystemClock.sleep(300);
+            int before=((AbsListView)field("list")).getFirstVisiblePosition();
+            ((View)field("ink")).getGlobalVisibleRect(area);
+            swipe(area.left+8,area.bottom-20,area.left+8,area.top+20);SystemClock.sleep(700);
+            check("H08 actual vertical scrolling from edge strip moves rows",((AbsListView)field("list")).getFirstVisiblePosition()>before);
+            Rect row=new Rect();node("Open Test Orbit").getBoundsInScreen(row);
+            touch(MotionEvent.ACTION_DOWN,area.left+8,row.centerY());touch(MotionEvent.ACTION_UP,area.left+8,row.centerY());
+            node("Test Orbit launched");check("H08 edge-strip tap still launches the selected row");home();
+            settings("Hidden apps");tap("Test Orbit");search("Test Orbit");node("Open Test Orbit");check("H10 settings restores hidden app");
+            settings("Web actions");tap("Enable");settings("Search provider");tap("Bing");
+            search("test orbit");node("Search web");
+            check("H07 Rust builds explicit provider URL",((String)field("webUrl")).equals("https://www.bing.com/search?q=test%20orbit"));
+            android.content.pm.ResolveInfo browser=getTargetContext().getPackageManager().resolveActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse((String)field("webUrl"))),android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
+            check("H07 system resolves the selected browser",browser!=null);
+            tap("Search web");SystemClock.sleep(700);
+            check("H07 explicit web action opens browser",java.util.regex.Pattern.compile("mResumedActivity:[^\\n]*"+java.util.regex.Pattern.quote(browser.activityInfo.packageName+"/")).matcher(shell("dumpsys activity activities")).find() && shell("dumpsys activity activities").contains("https://www.bing.com"));
+            home();settings("Web actions");tap("Disable");search("test orbit");
+            check("H07 web actions can be disabled",((View)field("webButton")).getVisibility()==View.GONE);
+            }
+            search("Test Orbit");longPress("Open Test Orbit");tap("App information");
+            node("App info");check("H11 long press opens system app information");home();
+            search("Test Orbit");longPress("Open Test Orbit");tap("Uninstall");
+            node("Cancel");AccessibilityNodeInfo confirmation=getUiAutomation().getRootInActiveWindow();
+            check("H11 uninstall is a system package-installer prompt for the fixture",confirmation.getPackageName().toString().endsWith(".packageinstaller") && dump(confirmation).toLowerCase(java.util.Locale.ROOT).contains("inkthrum test cases"));
+            tap("Cancel");
+            home();search("Test Orbit");tap("Open Test Orbit");node("Test Orbit launched");check("H11 canceled uninstall leaves exact app usable");home();
+            settings("Usage insight");node("Usage insight");tap("Close");check("H17 usage insight is reachable",state().getLong("launches")>0);
+            settings("Reset learning");tap("Reset");check("H17 reset clears only learning",state().getLong("launches")==0 && state().getJSONArray("favorites").length()==2 && state().getString("provider").equals("bing"));
+            settings("Input guide");node("Find your next app");tap("Got it");check("H19 input guide remains reachable");
+            // Leave explicit choices for the separate force-stop/restart case.
+            search("Test Orbit");longPress("Open Test Orbit");tap("Hide from suggestions");
+            result.putString("checks",checks.toString());result.putString("state",state().toString());finish(Activity.RESULT_OK,result);
+        }catch(Throwable e){result.putString("failure",e.toString());try{result.putString("query",((EditText)field("query")).getText().toString());result.putString("rows",field("rows").toString());result.putString("ui",dump(getUiAutomation().getRootInActiveWindow()));}catch(Exception ignored){}result.putString("checks",checks.toString());finish(Activity.RESULT_CANCELED,result);}
+    }
+    protected String dump(AccessibilityNodeInfo n){if(n==null)return "null";StringBuilder s=new StringBuilder();s.append(n.getText()).append("|").append(n.getContentDescription()).append(";");for(int i=0;i<n.getChildCount();i++)s.append(dump(n.getChild(i)));return s.toString();}
+    protected Object field(String name)throws Exception{Field f=home.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(home);}
+    protected JSONObject state()throws Exception{final String[] out={null};main(()->{Method m=home.getClass().getDeclaredMethod("call",String.class);m.setAccessible(true);out[0]=(String)m.invoke(null,"{\"action\":\"settings\"}");});return new JSONObject(out[0]);}
+    protected String fav(int slot)throws Exception{return state().getJSONArray("favorites").getJSONObject(slot).getString("label");}
+    protected void check(String name,boolean passed)throws Exception{if(!passed)throw new AssertionError(name);checks.put(new JSONObject().put("case",name).put("passed",true));}
+    protected void check(String name)throws Exception{check(name,true);}
+    protected AccessibilityNodeInfo find(AccessibilityNodeInfo root,String label){if(root==null)return null;CharSequence t=root.getText(),d=root.getContentDescription();if(label.equalsIgnoreCase(t==null?"":t.toString())||label.equalsIgnoreCase(d==null?"":d.toString()))return root;for(int i=0;i<root.getChildCount();i++){AccessibilityNodeInfo found=find(root.getChild(i),label);if(found!=null)return found;}return null;}
+    protected AccessibilityNodeInfo node(String label)throws Exception{long end=SystemClock.uptimeMillis()+5000;do{AccessibilityNodeInfo n=find(getUiAutomation().getRootInActiveWindow(),label);if(n!=null)return n;SystemClock.sleep(100);}while(SystemClock.uptimeMillis()<end);throw new AssertionError("Missing UI: "+label);}
+    protected void tap(String label)throws Exception{AccessibilityNodeInfo n=node(label);Rect r=new Rect();n.getBoundsInScreen(r);touch(MotionEvent.ACTION_DOWN,r.centerX(),r.centerY());touch(MotionEvent.ACTION_UP,r.centerX(),r.centerY());waitForIdleSync();getUiAutomation().waitForIdle(150,5000);}
+    protected void touch(int action,float x,float y){long t=SystemClock.uptimeMillis();if(action==MotionEvent.ACTION_DOWN)gestureDownTime=t;MotionEvent e=MotionEvent.obtain(gestureDownTime,t,action,x,y,0);e.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);getUiAutomation().injectInputEvent(e,true);e.recycle();}
+    protected void longPress(String label)throws Exception{Rect r=new Rect();node(label).getBoundsInScreen(r);touch(MotionEvent.ACTION_DOWN,r.centerX(),r.centerY());SystemClock.sleep(700);touch(MotionEvent.ACTION_UP,r.centerX(),r.centerY());waitForIdleSync();getUiAutomation().waitForIdle(150,5000);}
+    protected void swipe(int x,int y,int end,int ey){touch(MotionEvent.ACTION_DOWN,x,y);for(int i=1;i<8;i++){touch(MotionEvent.ACTION_MOVE,x+(end-x)*i/8,y+(ey-y)*i/8);SystemClock.sleep(25);}touch(MotionEvent.ACTION_UP,end,ey);waitForIdleSync();}
+    protected void home(){getUiAutomation().injectInputEvent(new KeyEvent(KeyEvent.ACTION_DOWN,KeyEvent.KEYCODE_HOME),true);getUiAutomation().injectInputEvent(new KeyEvent(KeyEvent.ACTION_UP,KeyEvent.KEYCODE_HOME),true);waitForIdleSync();SystemClock.sleep(200);}
+    protected void search(String label)throws Exception{home();tap("Type an app name");main(()->((EditText)field("query")).setText(label));tap("Done");}
+    protected void settings(String choice)throws Exception{home();tap("Launcher settings");tap(choice);}
+    protected void pin(String label,int slot)throws Exception{search(label);longPress("Open "+label);tap("Pin favorite");tap("Slot "+slot+" · Empty");check("H09 add favorite "+label,fav(slot-1).equals(label));}
+    protected String shell(String command)throws Exception{try(ParcelFileDescriptor p=getUiAutomation().executeShellCommand(command);InputStream in=new FileInputStream(p.getFileDescriptor());ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1)out.write(b,0,n);return out.toString("UTF-8");}}
+}
