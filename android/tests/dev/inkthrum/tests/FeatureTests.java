@@ -7,11 +7,8 @@ import android.widget.*;
 import org.json.*;
 import java.lang.reflect.*;
 
-public class FeatureTests extends Instrumentation {
-    private Activity home;
-    private final JSONArray checks = new JSONArray();
+public class FeatureTests extends PreferenceTests {
     private Throwable failure;
-    public void onCreate(Bundle args) { super.onCreate(args); start(); }
     public void onStart() {
         Bundle result = new Bundle();
         try {
@@ -22,11 +19,9 @@ public class FeatureTests extends Instrumentation {
             result.putString("checks", checks.toString()); finish(Activity.RESULT_OK, result);
         } catch (Throwable e) { result.putString("failure", e.toString()); result.putString("checks", checks.toString()); finish(Activity.RESULT_CANCELED, result); }
     }
-    private Object field(String name) throws Exception { Field f=home.getClass().getDeclaredField(name); f.setAccessible(true); return f.get(home); }
     private Object invoke(String name) throws Exception { Method m=home.getClass().getDeclaredMethod(name);m.setAccessible(true);return m.invoke(home); }
     private JSONObject core(String json) throws Exception { Method m=home.getClass().getDeclaredMethod("call",String.class);m.setAccessible(true);return new JSONObject((String)m.invoke(null,json)); }
     private void show(JSONObject response) throws Exception { Method m=home.getClass().getDeclaredMethod("show",JSONObject.class);m.setAccessible(true);m.invoke(home,response); }
-    private void check(String name, boolean passed) throws Exception { if(!passed) throw new AssertionError(name); checks.put(new JSONObject().put("case",name).put("passed",true)); }
     private boolean stopped(Object recording) throws Exception {
         synchronized (recording) {
             Field f=recording.getClass().getDeclaredField("recorder");f.setAccessible(true);

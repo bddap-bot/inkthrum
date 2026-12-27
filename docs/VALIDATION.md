@@ -174,7 +174,7 @@ rendering performance or the final design/usability gates.
 
 [31 current Home checks](validation/home-current-api37-phone.json) pass on
 Android 17 QPR2, API 37.2, Google APIs x86_64 image revision 8, 720×1280 at 320dpi,
-with two virtual CPUs, 2GiB RAM and software graphics. The exact fingerprint and
+with two virtual CPUs, a requested 2GiB RAM and software graphics. The exact fingerprint and
 installed APK hashes are recorded. Image selection uses the official stable
 [catalog](https://dl.google.com/android/repository/sys-img/google_apis/sys-img2-3.xml)
 and [QPR2 release documentation](https://developer.android.com/about/versions/17/qpr2).
@@ -693,6 +693,27 @@ The revised APK is 49,965,249 bytes, SHA-256
 Formatting, warnings-denied Clippy and all 70 Rust tests pass. The complete
 matrix is being rerun with 352 checks per profile. Earlier matrix attempts
 retain their own APK identities and do not certify this revision.
+
+### Complete newest-API phone run
+
+[All 352 checks across fourteen suites](validation/matrix-api37-phone.json)
+pass on the revised APK, at 720×1280 and 320 dpi. The image is Android 17 QPR2,
+API 37.2, Google APIs x86_64 revision 8. It uses two virtual CPUs and an effective
+4GiB guest RAM, increased by the emulator from the requested 2GiB, with
+SwiftShader OpenGL and Vulkan disabled. The record identifies the exact image,
+application source hashes, installed APK and each suite's test APK.
+
+Context checks wait for the actual Settings-to-Home transition before reading
+location-based suggestions. Clock checks verify the system setting and await
+the displayed 12/24-hour format and midnight date change, preserving each XML
+sample. Speech checks accept both Android activity-dump field names, still
+require the exact foreground package in the personal user, and use the shared
+single-task Home startup helper. All twenty speech cases and fourteen
+managed-profile cases pass. H03's writer-accuracy floors remain unmet; the
+124 handwriting cases here establish replay and correction interactions.
+
+This completes one current-APK profile. The newest-API tablet and both API 30
+profiles remain required before Q07 can be checked.
 
 ## Release blockers
 

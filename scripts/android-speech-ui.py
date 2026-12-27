@@ -66,10 +66,15 @@ try:
  check('P01 real synthesized microphone audio produces selectable installed Settings')
  check('P02 recognition with airplane mode and Wi-Fi/data disabled',run('shell','settings','get','global','airplane_mode_on').strip()=='1')
  activity=run('shell','dumpsys','activity','activities');(a.out/'before-selection.txt').write_text(activity)
- check('P01 speech does not automatically launch',bool(re.search(r'mResumedActivity:.*dev\.inkthrum/\.HomeActivity',activity)))
- tap('Open Settings');time.sleep(1)
- activity=run('shell','dumpsys','activity','activities');(a.out/'selected-activity.txt').write_text(activity)
- check('P01 selecting the speech result launches Settings',bool(re.search(r'mResumedActivity:.*com\.android\.settings/',activity)))
+ check('P01 speech does not automatically launch',bool(re.search(r'(?:mResumedActivity:|topResumedActivity=)[^\n]*u0 dev\.inkthrum/\.HomeActivity',activity)))
+ tap('Open Settings');deadline=time.monotonic()+10
+ while True:
+  activity=run('shell','dumpsys','activity','activities')
+  selected=bool(re.search(r'(?:mResumedActivity:|topResumedActivity=)[^\n]*u0 com\.android\.settings/',activity))
+  if selected or time.monotonic()>=deadline:break
+  time.sleep(.1)
+ (a.out/'selected-activity.txt').write_text(activity)
+ check('P01 selecting the speech result launches Settings',selected)
  home()
  output=run('shell','am','instrument','-w','dev.inkthrum.tests/.FeatureTests',timeout=90)
  (a.out/'instrumentation.txt').write_text(output)
@@ -81,7 +86,7 @@ try:
  for label in ['denial','permanent denial']:
   xy=hold();release(xy)
   tree=ui()
-  deny=next(n for n in tree.iter('node') if n.get('resource-id') in ('com.android.permissioncontroller:id/permission_deny_button','com.android.permissioncontroller:id/permission_deny_and_dont_ask_again_button'))
+  deny=next(n for n in tree.iter('node') if n.get('resource-id') in tuple(package+':id/'+button for package in ('com.android.permissioncontroller','com.google.android.permissioncontroller') for button in ('permission_deny_button','permission_deny_and_dont_ask_again_button')))
   run('shell','input','tap',*center(deny))
   tree=ui()
   check('P04 '+label+' leaves clear fallback',any('Microphone denied' in n.get('text','') for n in tree.iter('node')))

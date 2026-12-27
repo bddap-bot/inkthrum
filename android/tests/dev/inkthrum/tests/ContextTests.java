@@ -13,7 +13,20 @@ public class ContextTests extends PreferenceTests {
     @Override public void onCreate(Bundle args) { restore="true".equals(args.getString("restore")); super.onCreate(args); }
     private String saved() throws Exception {return new String(java.nio.file.Files.readAllBytes(new java.io.File(getTargetContext().getFilesDir(),"state.json").toPath()), java.nio.charset.StandardCharsets.UTF_8);}
 
-    @Override protected void home(){try{main(()->getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));SystemClock.sleep(300);}catch(Exception e){throw new RuntimeException(e);}}
+    private void awaitForeground(String packageName)throws Exception {
+        long deadline=SystemClock.uptimeMillis()+10000;
+        do {
+            android.view.accessibility.AccessibilityNodeInfo root=getUiAutomation().getRootInActiveWindow();
+            boolean[] ready={false};
+            main(()->ready[0]=!packageName.equals("dev.inkthrum") || home.hasWindowFocus());
+            if(ready[0] && root!=null && packageName.contentEquals(root.getPackageName())) {
+                getUiAutomation().waitForIdle(200,5000);return;
+            }
+            SystemClock.sleep(50);
+        } while(SystemClock.uptimeMillis()<deadline);
+        throw new AssertionError("Foreground transition did not complete: "+packageName);
+    }
+    @Override protected void home(){try{main(()->getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));awaitForeground("dev.inkthrum");}catch(Exception e){throw new RuntimeException(e);}}
     private String first()throws Exception {return ((TextView)((AbsListView)field("list")).getChildAt(0)).getText().toString();}
     private void location(double latitude)throws Exception {
         LocationManager manager=getTargetContext().getSystemService(LocationManager.class);
@@ -21,7 +34,7 @@ public class ContextTests extends PreferenceTests {
         manager.setTestProviderLocation(LocationManager.GPS_PROVIDER,fix);
         // Re-enter Home to read the newest system fix without waiting for the 60-second listener interval.
         main(()->getTargetContext().startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
-        SystemClock.sleep(300);home();waitForIdleSync();
+        awaitForeground("com.android.settings");home();waitForIdleSync();
     }
     public void onStart(){Bundle result=new Bundle();LocationManager manager=null;long originalTime=System.currentTimeMillis(), started=SystemClock.elapsedRealtime();try{
         home=startActivitySync(new Intent().setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));waitForIdleSync();
