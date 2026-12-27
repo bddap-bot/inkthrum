@@ -1,0 +1,34 @@
+# Candidate and final releases
+
+A signed candidate makes the APK available for the published-artifact usability
+and distribution checks. It does not waive implementation, performance, design
+or code-review requirements.
+
+| Tag | Required before publication | GitHub release status |
+| --- | --- | --- |
+| `vX.Y.Z-rc.N`, with N starting at 1 | All acceptance items except Q11, P07 and Q14 must be checked and link published evidence. Checked publication items also need evidence. | Prerelease, explicitly excluded from latest |
+| `vX.Y.Z` | All 45 acceptance items checked, each with published evidence | Final release |
+
+Version components are ASCII decimal integers without leading zeroes. Other tag
+forms are refused. The inventory in [FEATURES.md](FEATURES.md) must contain exactly H01–H21, P01–P08 and
+Q01–Q16, with no duplicate IDs. Evidence is recorded in
+`docs/release-evidence.json`, mapping each checked ID to an `artifact_url` using
+HTTPS. The checker validates inventory and references; reviewers must establish
+that the linked artifacts actually meet each requirement.
+
+The tag workflow checks readiness before building. After the signed build,
+`scripts/publish-release.sh` repeats the check and calls `gh release create` with
+`--verify-tag`. Candidate publication includes `--prerelease --latest=false`,
+using the [GitHub CLI release options](https://cli.github.com/manual/gh_release_create).
+The candidate can then be installed and reviewed for Q11, downloaded for P07,
+and inspected for the signature/publication proof in Q14. Final publication
+waits for these checks and their recorded evidence.
+
+Run `python3 -m unittest discover -s scripts/tests -v` to exercise the policy.
+The tests cover all individual unfinished items for final tags, every allowed
+candidate subset, each prohibited candidate gap, missing evidence for every
+checked item, malformed inventories/evidence/tags, and the publication command.
+A local `gh` stub records arguments: candidate flags, final flags and rejection
+before publication are checked without creating a tag or contacting GitHub.
+Push CI runs these controls. These tests establish the policy fix, not an actual
+signed release; Q11, P07 and Q14 remain open until the published APK is checked.

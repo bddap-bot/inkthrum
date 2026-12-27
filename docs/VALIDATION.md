@@ -863,9 +863,10 @@ checks at 1440×2560 and 240 dpi, completing the current compatibility matrix.
 
 ## Release blockers
 
-No release tag exists. The tag workflow deliberately refuses any unchecked
-acceptance item or missing evidence reference. Signing secrets are configured,
-but signed release publication has not been exercised.
+No release tag exists. The [release policy](RELEASE.md) permits a prerelease
+candidate after the quality gates pass, with only Q11, P07 and Q14 allowed to
+remain pending. Final tags require every acceptance item and its evidence.
+Signing secrets are configured, but signed release publication has not been exercised.
 
 Independent-writer handwriting accuracy, TalkBack and large-font testing,
 the zero-miss 60 Hz

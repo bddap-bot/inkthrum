@@ -19,6 +19,8 @@ jobs:
           rustup toolchain install 1.91.1 --profile minimal --component rustfmt --component clippy
           rustup default 1.91.1
           rustup target add aarch64-linux-android x86_64-linux-android
+      - name: Release policy tests
+        run: python3 -m unittest discover -s scripts/tests -v
       - name: Rust checks
         run: |
           cargo fmt --check
