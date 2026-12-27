@@ -191,7 +191,8 @@ try:
     home(); tree=ui(); app_bounds=bounds(node('All apps',tree))
     scale=int(re.findall(r'\d+',metadata['density'])[-1])/160
     visible_rows=[n for n in tree.iter('node') if n.get('content-desc','').startswith('Open ')]
-    if min(bounds(next(tree.iter('node')))[2:]) / scale >= 720:
+    profile_pixels=tuple(map(int,re.findall(r'(\d+)x(\d+)',metadata['size'])[-1]))
+    if min(profile_pixels) / scale >= 720:
         check('landscape tablet keeps six home suggestions tappable', len(visible_rows)==6 and all(bounds(n)[3]-bounds(n)[1] >= 48*scale for n in visible_rows))
     else:
         check('landscape phone keeps Apps navigation tappable', app_bounds[3]-app_bounds[1] >= 48*scale)
