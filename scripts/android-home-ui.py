@@ -110,6 +110,7 @@ metadata = {
     'size':run('shell','wm','size').strip(),
     'density':run('shell','wm','density').strip(),
     'build_revision':args.build_revision,
+    'harness_sha256':hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(),
     'apk_sha256':apk_hash,
     'installed_apk_sha256':installed_hash,
 }
@@ -136,11 +137,12 @@ try:
     left,right,top,bottom=ink_bounds()
     ink([(left,top),(left,(top+bottom)//2),(left+1,bottom)])
     node('li'); check('sequential I appends to L')
-    node('No matching apps. Try another name or Apps.')
-    check('unmatched ink reports no matches')
+    tree=ui(); node('No matching apps. Try another name or Apps.',tree)
+    check('unmatched ink reports no matches', not any(n.get('content-desc','').startswith('Open ') for n in tree.iter('node')))
     left,right,top,bottom=ink_bounds()
     ink([(right,(top+bottom)//2),((left+right)//2,(top+bottom)//2),(left,(top+bottom)//2)])
-    node('l'); check('leftward gesture erases last character')
+    tree=ui(); node('l',tree); node('Open Clock',tree)
+    check('leftward gesture erases last character and restores a matching app')
     left,right,top,bottom=ink_bounds()
     ink([(right,(top+bottom)//2),((left+right)//2,(top+bottom)//2),(left,(top+bottom)//2)])
     check('erasing final character restores useful rows',any(n.get('content-desc','').startswith('Open ') for n in ui().iter('node')))
