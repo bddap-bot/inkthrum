@@ -185,9 +185,22 @@ does not establish broad recognition accuracy. Earlier visual
 review withheld finished-product approval; tablet composition and the final
 whole-product design gate remain outstanding.
 
-On that API 30 phone profile, the earlier breadth build used **27,898 KiB idle PSS**
-ten seconds after a fresh launch, before speech decoding. This is one emulator
-sample, not peak memory or phone performance; [raw output and APK identity](docs/validation/breadth-memory.json) are recorded.
+Ten force-stop launches on the API 30 phone profile measured **2,176.3 ms median /
+2,569.0 ms p95** to verified interaction. An observer in a separate process
+checks that Inkthrum is stopped, starts it, injects a tap on Apps in the focused
+window and waits for the alphabetical drawer to respond. This is an upper bound
+including shell dispatch, accessibility reads and touch/response observation;
+it is not a first-frame proxy or Android TTFD telemetry. The control itself was
+observed at **1,506.6 ms median / 1,830.4 ms p95**. Percentiles use nearest rank;
+with ten trials, p95 is the largest sample.
+
+These are process-cold, filesystem-cache-warm launches after onboarding, with
+optional providers and notification-listener access off, 40 launchable fixture
+and system activities, two virtual CPUs, 2048 MiB guest RAM and SwiftShader
+graphics at 720×1280/320 dpi. Idle memory was **29,645 KiB PSS**, ten seconds
+after a further fresh launch. [All ten samples, raw memory output and exact
+APK/image identities](docs/validation/startup-api30-phone.json) are recorded.
+No real-phone, boot-cold, first-install or peak-memory claim is made.
 
 The following historical measurements use the earlier handwriting-only APK
 identified in the linked record. They do not measure the expanded speech and

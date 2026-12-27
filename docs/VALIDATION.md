@@ -39,6 +39,39 @@ device validation, and remain open for the whole-product review. Q07 establishes
 the feature compatibility matrix, not visual/accessibility approval or release
 readiness. No real phone was tested.
 
+## Interactive cold startup
+
+[Ten API 30 phone launches](validation/startup-api30-phone.json) have distinct
+process IDs and verified native drawer responses. The observer runs in the test
+package, so stopping Inkthrum does not stop the measurement. Before each trial
+it force-stops the app, checks that no PID exists, waits 500 ms and checks again.
+The timer uses device `elapsedRealtimeNanos` from immediately before `am start`
+until a DOWN/UP tap on the first available focused Apps control produces the
+alphabetical drawer label. The test rejects missing responses and warm processes.
+
+The median is 2,176.3 ms and nearest-rank p95 is 2,569.0 ms. Control availability
+alone is 1,506.6 ms median / 1,830.4 ms p95. The verified endpoint includes shell,
+accessibility and input-observation overhead; it is an upper bound on readiness,
+not platform TTFD telemetry. Android distinguishes [initial display from usable
+startup](https://developer.android.com/topic/performance/issues/launch-time).
+This measurement exercises a response rather than treating `am start -W` as
+proof of readiness.
+
+The record identifies the APK, test binary, observer source, image, 40 launchable
+components, display and animation settings. First-run setup is outside the ten
+trials, and filesystem caches remain warm. Optional providers are off. The media
+suite's system notification-listener grant was revoked for this new-install
+consent baseline: a strict PID check caught Android restarting that service in
+an earlier incomplete attempt. No partial attempt contributes to the ten samples.
+The stock launcher is default during measurement and the original Home role is
+restored afterward. One further launch, followed by ten seconds idle, measured
+29,645 KiB PSS; the raw memory dump is included. No phone or peak-memory behavior
+is inferred.
+
+```sh
+python3 scripts/android-startup-ui.py --serial emulator-5554 --adb-port 5037 --apk build/inkthrum.apk --tests build/tests.apk --image-info docs/validation/matrix-image-api30.json --out build/startup-evidence
+```
+
 ## Durable preferences
 
 [24 API30 checks](validation/storage-api30-phone.json) cover a partial temporary
@@ -779,7 +812,7 @@ acceptance item or missing evidence reference. Signing secrets are configured,
 but signed release publication has not been exercised.
 
 Independent-writer handwriting accuracy, TalkBack and large-font testing,
-measured interactive startup, the zero-miss 60 Hz
+the zero-miss 60 Hz
 target, whole-product design/usability reviews, two final code reviews, signed
 publication and the complete release evidence package remain open. The epic and
 FEATURES.md are the current completion record; earlier sections above describe

@@ -98,6 +98,7 @@
   <instrumentation android:name=".PreferenceTests" android:targetPackage="dev.inkthrum" android:label="Preference UI tests"/>
   <instrumentation android:name=".RestoreTests" android:targetPackage="dev.inkthrum" android:label="Restart and role tests"/>
   <instrumentation android:name=".InputDriver" android:targetPackage="dev.inkthrum.tests" android:label="Timed stroke driver"/>
+  <instrumentation android:name=".StartupTests" android:targetPackage="dev.inkthrum.tests" android:label="Cold-start interaction observer"/>
   <instrumentation android:name=".SpeechRouteProbe" android:targetPackage="dev.inkthrum" android:label="Synthetic route probe"/>
   <instrumentation android:name=".BreadthTests" android:targetPackage="dev.inkthrum" android:label="Prediction and search tests"/>
   <instrumentation android:name=".ContextTests" android:targetPackage="dev.inkthrum" android:label="Context learning tests"/>
