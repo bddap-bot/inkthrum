@@ -16,6 +16,7 @@ implemented product, not completion of unfinished features.
 | Offline acoustic decoding | `bridge/src/decoder.rs` invokes bundled native Vosk, builds supported vocabulary and selects conditional fallback | `OfflineSpeech` adapts assets, the recorder and callback delivery; it does not rank or persist audio |
 | Weather consent, URL, response freshness and units | `core/src/weather.rs`, preferences and Rust engine request tokens | `WeatherAccess` adapts Android location/connectivity and bounded HTTPS; foreground lifecycle cancels transport |
 | Clock/date | No custom calendar calculation | Android TextClock respects the system locale, format and time updates; standard alarm/calendar intents open native handlers |
+| Work-profile availability | Rust catalog excludes unavailable entries and preserves component/profile identity; Rust refresh gate defers changes during input | `ProfileAccess` adapts broadcasts and foreground UserManager status; Android provides badged icons and exact-profile launch APIs |
 | Presentation and system integration | Semantic results/choices are supplied by Rust | Native Views, icons/profile badges, insets, keyboard, accessibility, orientation, package callbacks, role chooser, details/uninstall and browser intents require Android APIs |
 
 Production Java classes adapt Android framework APIs; optional providers and

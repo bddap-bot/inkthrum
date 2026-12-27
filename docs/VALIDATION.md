@@ -3,6 +3,39 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Managed profiles and lifecycle
+
+[Fourteen managed-profile checks](validation/profiles-api30-phone.json) pass on
+API30 with the same fixture installed in personal and work users. Native rows
+have distinct accessible labels and different displayed badge drawables; launches
+are checked against the actual resumed user. Pause/resume, stop/restart and
+removal update the visible list without navigation. The isolated profile is
+removed and cleanup verified. Stopped/locked means UserManager reports not
+unlocked; credential entry and enterprise-policy breadth were not tested.
+
+Testing reproduced stale paused and stopped profile rows. ProfileAccess now
+adapts managed-profile broadcasts and, while Home is foreground and a secondary
+profile exists, samples availability every two seconds. Only state changes or
+broadcasts refresh the catalog through the Rust refresh gate. A removed profile
+is treated as unavailable if its status read fails. This handles the API30 stop
+transition observed without a public parent-profile notification.
+
+[All 31 Home lifecycle checks](validation/home-profiles-api30-phone.json) pass on
+the same final APK. They cover rotation with query/results preserved, dark mode,
+keyboard-visible results, full landscape touch targets, force-stop/relaunch,
+default Home set through the system package command and actual Home-button return
+from external apps. The existing H19 system chooser evidence remains unchanged.
+Other API/screen profiles remain Q07.
+
+To reproduce after the application, test APK and catalog fixtures are built:
+
+```sh
+python3 scripts/android-profile-ui.py --serial emulator-5554 --adb-port 5037 --apk build/inkthrum.apk --tests build/tests.apk --out build/profile-evidence
+```
+
+The runner requires an owned API30 phone emulator initially containing only the
+personal user. It creates and removes its own managed profile.
+
 ## Installed catalog robustness
 
 [Q01's 12 API30 checks](validation/catalog-large-api30-phone.json) use 800 distinct

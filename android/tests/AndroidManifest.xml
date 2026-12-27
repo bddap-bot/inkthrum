@@ -48,4 +48,5 @@
   <instrumentation android:name=".HandwritingTests" android:targetPackage="dev.inkthrum" android:label="Recorded handwriting tests"/>
   <instrumentation android:name=".WeatherTests" android:targetPackage="dev.inkthrum" android:label="Weather consent and network tests"/>
   <instrumentation android:name=".CatalogTests" android:targetPackage="dev.inkthrum" android:label="Large catalog and live changes"/>
+  <instrumentation android:name=".ProfileTests" android:targetPackage="dev.inkthrum" android:label="Managed profile lifecycle"/>
 </manifest>

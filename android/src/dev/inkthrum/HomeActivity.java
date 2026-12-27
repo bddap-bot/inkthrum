@@ -71,6 +71,7 @@ public final class HomeActivity extends Activity {
     MediaAccess mediaAccess;
     WidgetAccess widgetAccess;
     WeatherAccess weatherAccess;
+    private ProfileAccess profileAccess;
     private LinearLayout mediaHeader, composition;
     private boolean framedIcons;
     private Button eventHeader,weatherHeader;
@@ -351,6 +352,7 @@ public final class HomeActivity extends Activity {
         show(event("init", "path", new java.io.File(getFilesDir(), "state.json").getAbsolutePath(), "apps", installed(), "now", now(), "hour", hour()));
         locationContext = new LocationContext(this);
         weatherAccess = new WeatherAccess(this,weatherHeader);
+        profileAccess = new ProfileAccess(this,users);
         contactAccess = new ContactAccess(this);
         calendarAccess = new CalendarAccess(this,eventHeader);
         mediaAccess = new MediaAccess(this,mediaHeader);
@@ -379,10 +381,11 @@ public final class HomeActivity extends Activity {
             try {
                 long serial = users.getSerialNumberForUser(profile);
                 if (serial < 0) continue;
+                boolean available = ProfileAccess.available(users,profile);
                 for (LauncherActivityInfo app : launcher.getActivityList(null, profile)) {
                     if (app.getComponentName().getPackageName().equals(getPackageName())) continue;
                     activities.put(serial + ":" + app.getComponentName().flattenToString(), app);
-                    apps.put(object("id", object("profile", serial, "component", app.getComponentName().flattenToString()), "label", app.getLabel().toString(), "available", !users.isQuietModeEnabled(profile)));
+                    apps.put(object("id", object("profile", serial, "component", app.getComponentName().flattenToString()), "label", app.getLabel().toString(), "available", available));
                 }
             } catch (SecurityException ignored) { /* Profile is locked or no longer accessible. */ }
         }
@@ -631,8 +634,8 @@ public final class HomeActivity extends Activity {
     }
     private final Runnable settleRefresh = () -> { if (ready && event("settled").optBoolean("refresh")) refresh(); };
     private void flushRefresh() { if (event("pointer", "held", false).optBoolean("refresh")) refresh(); }
-    @Override protected void onResume() { super.onResume(); if (ready) { weatherAccess.start(); widgetAccess.start(); mediaAccess.start(); calendarAccess.start(); contactAccess.sync(false); locationContext.start(); if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
-    @Override protected void onPause() { if (weatherAccess != null) weatherAccess.stop(); if (widgetAccess != null) widgetAccess.stop(); if (mediaAccess != null) mediaAccess.stop(); if (calendarAccess != null) calendarAccess.stop(); if (contactAccess != null) contactAccess.close(); if (locationContext != null) locationContext.stop(); ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (ready) { profileAccess.start(); weatherAccess.start(); widgetAccess.start(); mediaAccess.start(); calendarAccess.start(); contactAccess.sync(false); locationContext.start(); if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
+    @Override protected void onPause() { if (profileAccess != null) profileAccess.stop(); if (weatherAccess != null) weatherAccess.stop(); if (widgetAccess != null) widgetAccess.stop(); if (mediaAccess != null) mediaAccess.stop(); if (calendarAccess != null) calendarAccess.stop(); if (contactAccess != null) contactAccess.close(); if (locationContext != null) locationContext.stop(); ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
     @Override protected void onDestroy() { if (weatherAccess != null) weatherAccess.close(); launcher.unregisterCallback(changes); destroySpeech(); super.onDestroy(); }
     @Override protected void onSaveInstanceState(Bundle out) { out.putString("query", query.getText().toString()); out.putBoolean("all_apps", allApps); out.putString("permission_notice", permissionNotice); super.onSaveInstanceState(out); }
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); home(); }
