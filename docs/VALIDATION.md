@@ -3,6 +3,25 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Permission denial and revocation
+
+[Eighteen API30 checks](validation/permissions-api30-phone.json) cover microphone,
+contacts, calendar and location. Native dialogs deny access; all five runtime
+permissions are then granted, the three optional providers explicitly enabled,
+and access externally revoked before a fresh process starts. Notices must be
+visible in both native Views and the accessibility tree. Every denial and
+revocation is followed by an actual Clock launch. No recorder is opened.
+
+The test waits for permission results, keyboard dismissal, settled row bounds
+and actual resumed activities. Early assertions and taps during transitions
+caused test failures; the final run required no production change. Cleanup
+force-stops the app, verifies all five grants are gone, and restores presentation
+settings. This is API30 phone evidence; other profiles remain Q07.
+
+```sh
+python3 scripts/android-permission-ui.py --serial emulator-5554 --adb-port 5037 --apk build/inkthrum.apk --tests build/tests.apk --out build/permission-evidence
+```
+
 ## Managed profiles and lifecycle
 
 [Fourteen managed-profile checks](validation/profiles-api30-phone.json) pass on
