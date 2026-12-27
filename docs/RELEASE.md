@@ -6,7 +6,7 @@ or code-review requirements.
 
 | Tag | Required before publication | GitHub release status |
 | --- | --- | --- |
-| `vX.Y.Z-rc.N`, with N starting at 1 | All acceptance items except Q11, P07 and Q14 must be checked and link published evidence. Checked publication items also need evidence. | Prerelease, explicitly excluded from latest |
+| `vX.Y.Z-rc.N`, with N starting at 1 | All acceptance items except Q11, P07, Q14 and Q15 must be checked and link published evidence. Checked publication items also need evidence. | Prerelease, explicitly excluded from latest |
 | `vX.Y.Z` | All 45 acceptance items checked, each with published evidence | Final release |
 
 Version components are ASCII decimal integers without leading zeroes. Other tag
@@ -20,6 +20,8 @@ The tag workflow checks readiness before building. After the signed build,
 `scripts/publish-release.sh` repeats the check and calls `gh release create` with
 `--verify-tag`. Candidate publication includes `--prerelease --latest=false`,
 using the [GitHub CLI release options](https://cli.github.com/manual/gh_release_create).
+Q15 may remain pending because its complete proof index includes those
+published-artifact checks; it is still required before the final tag.
 The candidate can then be installed and reviewed for Q11, downloaded for P07,
 and inspected for the signature/publication proof in Q14. Final publication
 waits for these checks and their recorded evidence.
@@ -31,4 +33,4 @@ checked item, malformed inventories/evidence/tags, and the publication command.
 A local `gh` stub records arguments: candidate flags, final flags and rejection
 before publication are checked without creating a tag or contacting GitHub.
 Push CI runs these controls. These tests establish the policy fix, not an actual
-signed release; Q11, P07 and Q14 remain open until the published APK is checked.
+signed release; Q11, P07, Q14 and Q15 remain open until the published APK is checked.

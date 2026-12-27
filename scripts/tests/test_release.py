@@ -60,8 +60,8 @@ class ReleasePolicy(unittest.TestCase):
                     readiness.check(self.root, "v1.0.0")
 
     def test_candidate_allows_only_publication_checks(self):
-        allowed = {"Q11", "P07", "Q14"}
-        for count in range(4):
+        allowed = {"Q11", "P07", "Q14", "Q15"}
+        for count in range(5):
             for pending in itertools.combinations(sorted(allowed), count):
                 self.pending = set(pending)
                 self.evidence = {key: {"artifact_url": "https://example.org/proof"}
@@ -133,7 +133,7 @@ class ReleasePolicy(unittest.TestCase):
         return result, json.loads(arguments.read_text()) if arguments.exists() else None
 
     def test_candidate_publish_is_prerelease_and_never_latest(self):
-        self.pending = {"Q11", "P07", "Q14"}
+        self.pending = {"Q11", "P07", "Q14", "Q15"}
         for key in self.pending:
             del self.evidence[key]
         self.write()
