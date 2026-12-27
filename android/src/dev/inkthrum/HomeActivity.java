@@ -30,9 +30,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.UserHandle;
 import android.os.UserManager;
-import android.speech.RecognitionListener;
-import android.speech.RecognizerIntent;
-import android.speech.SpeechRecognizer;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.MotionEvent;
@@ -64,7 +61,7 @@ public final class HomeActivity extends Activity {
     private final Map<String, LauncherActivityInfo> activities = new HashMap<>();
     private final Map<String, Drawable> icons = new HashMap<>();
     private JSONArray rows = new JSONArray();
-    private SpeechRecognizer speech;
+    private OfflineSpeech speech;
     private long activeSpeechSession;
     private int foreground, background, accent;
     private boolean ready;
@@ -258,7 +255,7 @@ public final class HomeActivity extends Activity {
         talk.setOnTouchListener((v, touch) -> {
             if (touch.getActionMasked() == MotionEvent.ACTION_DOWN) {
                 ink.reset(); closeTyping();
-                boolean available = Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
+                boolean available = true;
                 show(event("press", "permission", checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED, "on_device", available));
                 v.setPressed(true); return true;
             }
@@ -374,6 +371,7 @@ public final class HomeActivity extends Activity {
             }).setNegativeButton("Close", null).show();
     }
     private void typing() {
+        show(event("cancel"));
         ink.reset(); inkQuery.setVisibility(View.GONE); query.setVisibility(View.VISIBLE);
         letters.setVisibility(View.GONE); feedbackRequired = rows.length() == 0; updateChrome();
         query.requestFocus();
@@ -401,7 +399,7 @@ public final class HomeActivity extends Activity {
         editButton.setText(editing ? "Done" : "Edit");
         message.setVisibility((editing && !feedbackRequired) || message.length() == 0 ? View.GONE : View.VISIBLE);
         homeButton.setSelected(!allApps); appsButton.setSelected(allApps);
-        writingPrompt.setVisibility(editing || allApps ? View.GONE : View.VISIBLE);
+        writingPrompt.setVisibility(editing || allApps || query.length() > 0 ? View.GONE : View.VISIBLE);
         body.setGravity(Gravity.TOP);
         root.requestApplyInsets();
         ink.requestLayout();
@@ -498,44 +496,30 @@ public final class HomeActivity extends Activity {
         // queued motion events on the old input window. Wait for gesture end.
         if (effect.equals("permission")) permissionRequestPending = true;
         else if (effect.equals("start")) startSpeech(result.optLong("session"));
-        else if (effect.equals("stop") && speech != null) speech.stopListening();
+        else if (effect.equals("stop") && speech != null) speech.stop();
         else if (effect.equals("cancel")) destroySpeech();
     }
     private void destroySpeech() {
-        SpeechRecognizer old = speech; speech = null; activeSpeechSession = 0;
+        OfflineSpeech old = speech; speech = null; activeSpeechSession = 0;
         handler.removeCallbacks(speechTimeout);
-        if (old != null) { old.cancel(); old.destroy(); }
+        if (old != null) { old.cancel(); }
     }
     private final Runnable speechTimeout = () -> { show(event("cancel")); notice("Speech timed out. Try again or type an app name."); };
     private void startSpeech(long session) {
         destroySpeech();
-        if (Build.VERSION.SDK_INT < 31) { show(event("cancel")); return; }
         try {
-            speech = SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
             activeSpeechSession = session;
-            speech.setRecognitionListener(new RecognitionListener() {
-                public void onReadyForSpeech(Bundle b) {}
-                public void onBeginningOfSpeech() {}
-                public void onRmsChanged(float rms) {}
-                public void onBufferReceived(byte[] bytes) {}
-                public void onEndOfSpeech() {}
-                public void onPartialResults(Bundle b) {}
-                public void onEvent(int type, Bundle b) {}
-                public void onError(int code) { if (activeSpeechSession != session) return; ink.reset(); closeTyping(); show(event("speech", "session", session, "alternatives", new JSONArray())); destroySpeech(); }
-                public void onResults(Bundle bundle) {
-                    if (activeSpeechSession != session) return;
-                    ink.reset(); closeTyping();
-                    ArrayList<String> values = bundle.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-                    show(event("speech", "session", session, "alternatives", values == null ? new JSONArray() : new JSONArray(values)));
-                    destroySpeech();
-                }
+            speech = new OfflineSpeech(this, (id, alternatives, error) -> {
+                if (activeSpeechSession != id) return;
+                ink.reset(); closeTyping(); allApps = false;
+                show(event("speech", "session", id, "alternatives", alternatives));
+                destroySpeech();
+                if (!error.isEmpty()) notice(error);
             });
-            Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-            intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
-            speech.startListening(intent); handler.postDelayed(speechTimeout, 15000);
-        } catch (RuntimeException error) { show(event("cancel")); notice("Offline speech could not start. Type or draw an app name."); }
+            speech.start(session); handler.postDelayed(speechTimeout, 15000);
+        } catch (RuntimeException error) { show(event("cancel")); destroySpeech(); notice("Microphone could not start. Type or draw an app name."); }
     }
+
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
         if (request == 1) {
@@ -589,6 +573,7 @@ public final class HomeActivity extends Activity {
         }
         private void begin() {
             if (drawing) return;
+            show(event("cancel"));
             drawing = true; closeTyping(); list.setAlpha(0f);
             writingPrompt.setText("Writing · lift to search"); message.setAlpha(0f);
             if (strokes.length() >= 32) { overflow = true; return; }

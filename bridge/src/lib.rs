@@ -77,7 +77,24 @@ struct Engine {
 
 impl Engine {
     fn respond(&mut self, request: Request) -> Result<Value, String> {
+        let cancellation = if matches!(
+            &request,
+            Request::Home { .. }
+                | Request::Search { .. }
+                | Request::All
+                | Request::Ink { .. }
+                | Request::Correct { .. }
+                | Request::Erase
+        ) {
+            self.voice.cancel()
+        } else {
+            Effect::None
+        };
         let mut result = self.dispatch(request)?;
+        if let Effect::Cancel(session) = cancellation {
+            result["effect"] = json!("cancel");
+            result["session"] = json!(session);
+        }
         if let Some(warning) = &self.storage_warning {
             if let Some(message) = result.get("message").and_then(Value::as_str) {
                 if !message.contains(warning) {
@@ -346,6 +363,45 @@ mod tests {
     }
 
     #[test]
+    fn newer_input_cancels_pending_speech_and_rejects_its_callback() {
+        for request in [
+            Request::Search {
+                query: "Clock".into(),
+            },
+            Request::All,
+            Request::Home { now: 0, hour: 0 },
+            Request::Erase,
+            Request::Ink { strokes: vec![] },
+        ] {
+            let mut engine = Engine::default();
+            engine
+                .catalog
+                .replace(vec![app("Clock"), app("Settings")])
+                .unwrap();
+            let started = engine
+                .respond(Request::Press {
+                    permission: true,
+                    on_device: true,
+                })
+                .unwrap();
+            engine.respond(Request::Release).unwrap();
+            let view = engine.respond(request).unwrap();
+            assert_eq!(view["effect"], "cancel");
+            let query = engine.input.query().to_string();
+            assert_eq!(
+                engine
+                    .respond(Request::Speech {
+                        session: started["session"].as_u64().unwrap(),
+                        alternatives: vec!["Settings".into()]
+                    })
+                    .unwrap(),
+                json!({})
+            );
+            assert_eq!(engine.input.query(), query);
+        }
+    }
+
+    #[test]
     fn typed_replacement_and_rejection_always_return_authoritative_rows_and_query() {
         let mut engine = Engine::default();
         engine.catalog.replace(vec![app("Clock")]).unwrap();
@@ -483,4 +539,36 @@ mod tests {
         assert!(engine.storage_warning.is_none());
         std::fs::remove_dir_all(dir).unwrap();
     }
+}
+
+#[cfg(target_os = "android")]
+mod decoder;
+
+#[cfg(target_os = "android")]
+#[no_mangle]
+pub extern "system" fn Java_dev_inkthrum_OfflineSpeech_decode(
+    mut env: JNIEnv,
+    _class: JClass,
+    path: JString,
+    samples: jni::objects::JShortArray,
+) -> jstring {
+    let result = (|| {
+        let length = env
+            .get_array_length(&samples)
+            .map_err(|_| "Missing audio")?;
+        if !(1..=240000).contains(&length) {
+            return Err("Invalid audio length");
+        }
+        let mut pcm = vec![0_i16; length as usize];
+        env.get_short_array_region(&samples, 0, &mut pcm)
+            .map_err(|_| "Cannot read audio")?;
+        let path: String = env
+            .get_string(&path)
+            .map_err(|_| "Invalid model path")?
+            .into();
+        decoder::decode(&path, &pcm)
+    })();
+    let json = result.unwrap_or_else(|error| json!({"error": error}).to_string());
+    env.new_string(json)
+        .map_or(std::ptr::null_mut(), |s| s.into_raw())
 }

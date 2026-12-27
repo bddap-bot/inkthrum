@@ -1,0 +1,115 @@
+{
+  "device": {
+    "api": "30",
+    "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+    "size": "Physical size: 720x1280",
+    "density": "Physical density: 320",
+    "source_revision": "718e1c1585ec4d1558afca4fc24e52b3067186d7-speech-working",
+    "apk_sha256": "4306ead283037b2e2488c6df3a4888eab59c316c7736f9b54321b7c2a4e32568",
+    "apk_bytes": 48158913,
+    "audio_sha256": "e4a0741b7b0d5f83503e801f281e91957853708d80e16abc7bb037e7fc98627a",
+    "audio": "eSpeak NG English: open settings; 16 kHz mono PCM with leading/trailing silence",
+    "harness_sha256": "a30a9203015818702796992be4cc50b153d5eb5816324ff54d892ea32f65ad52",
+    "installed_apk_sha256": "4306ead283037b2e2488c6df3a4888eab59c316c7736f9b54321b7c2a4e32568"
+  },
+  "completed": true,
+  "checks": [
+    {
+      "case": "P01 real synthesized microphone audio produces selectable installed Settings",
+      "passed": true
+    },
+    {
+      "case": "P02 recognition with airplane mode and Wi-Fi/data disabled",
+      "passed": true
+    },
+    {
+      "case": "P01 speech does not automatically launch",
+      "passed": true
+    },
+    {
+      "case": "P01 selecting the speech result launches Settings",
+      "passed": true
+    },
+    {
+      "case": "P03 misheard-only hypothesis renders Settings first",
+      "passed": true
+    },
+    {
+      "case": "P03 multiple hypotheses preserve intended Settings",
+      "passed": true
+    },
+    {
+      "case": "P03 no-match message and empty native adapter",
+      "passed": true
+    },
+    {
+      "case": "P04 delayed result cannot replace newer visible query",
+      "passed": true
+    },
+    {
+      "case": "P04 handwriting in progress invalidates delayed speech",
+      "passed": true
+    },
+    {
+      "case": "P01 press creates recording adapter",
+      "passed": true
+    },
+    {
+      "case": "P04 timeout stops actual AudioRecord",
+      "passed": true
+    },
+    {
+      "case": "P04 timeout closes microphone and shows recovery",
+      "passed": true
+    },
+    {
+      "case": "P04 cancellation stops actual AudioRecord",
+      "passed": true
+    },
+    {
+      "case": "P04 cancellation closes microphone",
+      "passed": true
+    },
+    {
+      "case": "P04 interruption stops actual AudioRecord",
+      "passed": true
+    },
+    {
+      "case": "P04 interruption closes microphone",
+      "passed": true
+    },
+    {
+      "case": "P04 denial leaves clear fallback",
+      "passed": true
+    },
+    {
+      "case": "P04 permanent denial leaves clear fallback",
+      "passed": true
+    },
+    {
+      "case": "P04 permanent denial does not strand recording",
+      "passed": true
+    },
+    {
+      "case": "P04 typing remains useful after permanent denial",
+      "passed": true
+    }
+  ],
+  "source_files_sha256": {
+    "android/AndroidManifest.xml": "41b7ce976ec842e9ddb444c8c295352553da88c8eb8d8c8bd975aeaa34594921",
+    "android/src/dev/inkthrum/HomeActivity.java": "b63e7bab2f5ed287edccb08004f3dd712cb8d299ff2f6ec3ecf101d059b897ea",
+    "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+    "bridge/build.rs": "ed312003237736f1029d5390f5c606eb8b2de59d87fe63896001365146526d82",
+    "bridge/src/decoder.rs": "1ed135e084582507c08bb395cd7b68f1a46a167372bbe8c32496ff2049e25ffb",
+    "bridge/src/lib.rs": "f5df582982f70daba6b08bdfd3f0009a7e041bcac3430a8cf042c1178bd0a2a9",
+    "core/src/catalog.rs": "29f8b2109d8a3e8630df85152f08cb73fef1c03da1382c47c04844aecbc45feb",
+    "core/src/ink.rs": "3f89f95c31d08730c788f6c89ee6755642d98f8d6b8490deba903e012a6044a5",
+    "core/src/input.rs": "20f6bac2d6571c72e9be526d9e118b3be5b51ff48126df9d76180bec384a3334",
+    "core/src/lib.rs": "17f0882843098e3faeed50e948b7b1c2e407939d7b27c3834c64d20f82c10f72",
+    "core/src/search.rs": "21ba8b9137c996142d0c01f91617573de5b822eeebd9333811c80c58c49c8170",
+    "core/src/storage.rs": "7cceee2bbee38184ff402fb91001a34c7946157d27224bfa41e2c93d69bac14c",
+    "core/src/voice.rs": "84cefa9008b702c489b9f7f8d844c5a62581301ecd8071c0bb06eb79090c1286",
+    "scripts/build-android.sh": "4de88e7d0fc8b69d49f1a96fd8ed1f85b99fb77cda8d71447a5e687c0c8addda",
+    "scripts/prepare-speech.py": "3648a7ef6bdf97009098b52662e1826f85e1a1426b1199c0bdda6152333fa257"
+  }
+}

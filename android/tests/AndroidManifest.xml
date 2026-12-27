@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.inkthrum.tests">
+  <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="36"/>
+  <application android:label="Inkthrum test cases"/>
+  <instrumentation android:name=".FeatureTests" android:targetPackage="dev.inkthrum" android:label="Feature tests"/>
+</manifest>

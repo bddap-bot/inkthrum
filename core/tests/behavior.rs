@@ -272,3 +272,27 @@ fn nearly_vertical_i_does_not_turn_into_a_diagonal() {
     let shape = vec![Point { x: 30.0, y: 20.0 }, Point { x: 31.0, y: 120.0 }];
     assert_eq!(r.recognize(&[shape])[0].letter, 'I');
 }
+
+#[test]
+fn speech_interruptions_finish_once_and_allow_a_fresh_hold() {
+    for finishing in [false, true] {
+        let mut voice = Voice::default();
+        let Effect::Start(old) = voice.press(true, true) else {
+            panic!()
+        };
+        if finishing {
+            assert_eq!(voice.release(), Effect::Stop(old));
+        }
+        assert_eq!(voice.cancel(), Effect::Cancel(old));
+        assert_eq!(voice.state(), State::Idle);
+        assert!(!voice.finish(old));
+        let Effect::Start(new) = voice.press(true, true) else {
+            panic!()
+        };
+        assert_ne!(old, new);
+        assert!(!voice.finish(old));
+        assert_eq!(voice.release(), Effect::Stop(new));
+        assert!(voice.finish(new));
+        assert!(!voice.finish(new));
+    }
+}

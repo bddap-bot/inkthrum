@@ -2,12 +2,14 @@
 
 Status: implementation in progress. Every unchecked box is an unmet release
 requirement. Rust unit tests alone do not close a feature. The UI evidence column
-must link an automated emulator case at each API and screen-size combination.
+must link an automated API 30 phone case for feature completion; Q07 retains the full API and screen-size matrix before release.
 No first release is approved yet.
 
 ## Delivery decision
 
-Decision: Before declaring any increment complete, submit light and dark screenshots at both screen sizes to a fresh viewer who has not seen the checklist. Ask whether this is a finished launcher they would put on their own phone and what looks unfinished. Fix every named visual fault or negative verdict, obtain another fresh review, and include each viewer’s answers in the result — interface checks do not establish visual finish.
+Decision: Implement feature breadth first, including push-to-talk early, with Rust tests and automated API 30 phone evidence for H01–H03, H05–H21 and P01–P05; then complete robustness and the full matrix, performance and accessibility, whole-product reviews, and release. During feature, robustness and performance work use at most one screenshot sanity review per increment, defer nontrivial visual findings to the whole-product review, and cap that final visual loop at five fresh reviews — complete functionality before repeated presentation polish.
+
+Decision: Prefer bundled on-device speech decoding with an APK under about 60 MB; if that cannot be met on API 30, permit the system recognizer in offline-preferred mode there only with an exact README disclosure of when audio may leave the phone — preserve usable speech on the minimum API.
 
 Decision: Show app icons beside names; accept handwriting directly over the home list with automatic incremental results and a leftward erase gesture; replace the button block with compact navigation and one hold-to-talk control; show time and date instead of branding, keep home-role setup in onboarding/settings, and make typing secondary. Judge captures at phone size and obtain a fresh visual comparison with established launcher designs before release — the preview lacks the required handwriting-first interaction and visual polish.
 
@@ -39,8 +41,7 @@ code, assets, icons or branding. Sources are behavioral references only.
 
 ## Historical behavior
 
-Each item requires automated UI coverage on both screen sizes at the oldest and
-newest supported stable API before its box can be checked.
+Each feature requires Rust logic tests and automated UI coverage on the API 30 phone before its box can be checked. Q07 requires every feature on both sizes and both supported API extremes before release.
 
 - [ ] H01 Adaptive home list. Done when six relevant apps/actions appear, successful launches change predictions, and ordering remains stable while touched. Sources S1, S5.
 - [ ] H02 Time and contextual learning. Done when time-of-day and opt-in location context alter predictions predictably, with useful results when location is denied. Sources S1, S9.
@@ -66,10 +67,10 @@ newest supported stable API before its box can be checked.
 
 ## Additional product requirements
 
-- [ ] P01 Hold-to-talk. Done when press begins recording, release stops it, and real synthesized/recorded speech in an emulator yields selectable installed-app candidates.
-- [ ] P02 Offline speech. Done when airplane-mode recognition succeeds on the minimum and maximum API, or a tested bundled on-device decoder provides the fallback; no audio leaves the app.
-- [ ] P03 Fuzzy speech matching. Done when misheard names and multiple hypotheses rank the intended app, with no automatic launch and a clear no-match result.
-- [ ] P04 Speech lifecycle. Done when denial, permanent denial, cancellation, interruptions, timeout and stale callbacks cannot leave recording active or publish stale results.
+- [x] P01 Hold-to-talk. Done when press begins recording, release stops it, and real synthesized/recorded speech in an emulator yields selectable installed-app candidates. Evidence: [20-case API30 phone speech suite](validation/speech-api30-phone.json).
+- [x] P02 Offline speech. Done when airplane-mode recognition succeeds on API 30 using a tested bundled on-device decoder within about 60 MB APK size; alternatively, if that limit cannot be met, API 30 system recognition prefers offline and the README states exactly when audio may leave the phone. Q07 covers the maximum API before release. Evidence: [20-case API30 phone speech suite](validation/speech-api30-phone.json).
+- [x] P03 Fuzzy speech matching. Done when misheard names and multiple hypotheses rank the intended app, with no automatic launch and a clear no-match result. Evidence: [20-case API30 phone speech suite](validation/speech-api30-phone.json).
+- [x] P04 Speech lifecycle. Done when denial, permanent denial, cancellation, interruptions, timeout and stale callbacks cannot leave recording active or publish stale results. Evidence: [20-case API30 phone speech suite](validation/speech-api30-phone.json).
 - [ ] P05 Rust ownership. Done when ranking, prediction, handwriting, search, storage and voice matching execute in Rust; every Android bridge responsibility is justified in AGENTS.md.
 - [ ] P06 Original accessible design. Done when fresh visual review accepts coherent phone/tablet layouts, native TalkBack actions, focus order, contrast, large text and minimum touch targets.
 - [ ] P07 No-cost distribution. Done when the public repository carries both licenses, human install instructions, screenshots and a downloadable APK without an account, paid API or store registration.
@@ -86,10 +87,10 @@ newest supported stable API before its box can be checked.
 - [ ] Q07 Compatibility matrix. Done when every H/P feature has automated UI evidence at two screen sizes on API 30 and the newest supported stable API, with exact SDK/image revisions recorded.
 - [ ] Q08 Startup. Done when at least ten force-stop cold starts report time to interactive, median and p95, with device profile and measurement procedure in README.
 - [ ] Q09 Frame timing. Done when scroll and letter-drawing traces report frame count, p50/p95/p99 and frames missing the 16.67 ms deadline; the 60 Hz main-flow target is zero misses on the documented mid-range profile.
-- [x] Q10 Memory. Done when idle PSS is measured after a defined settling interval on the same emulator profile, with raw output and README numbers. Evidence: [current API30 phone measurement and raw memory output](validation/home-api30-metrics.json), after ten seconds idle; [README numbers](../README.md#validation-status). No phone-memory or frame-time target claim.
+- [x] Q10 Memory. Done when idle PSS is measured after a defined settling interval on the same emulator profile, with raw output and README numbers. Evidence: [current API30 phone measurement and raw memory output](validation/home-api30-metrics.json), after ten seconds idle; [README numbers](https://github.com/bddap-bot/inkthrum#validation-status). No phone-memory or frame-time target claim.
 - [ ] Q11 Independent usability review. Done when a fresh reviewer given only APK, README and emulator completes main tasks with no unresolved fault; each fix is checked by a new reviewer.
 - [ ] Q12 Code quality and reviews. Done when formatting, warnings-denied clippy and meaningful Rust tests pass, unused code is removed, modules remain small, and two independent reviews have no unresolved findings.
-- [x] Q13 Push CI. Done when every push builds the Rust library and Android APK and runs formatting, lint and tests successfully. Evidence: [successful CI run](https://github.com/bddap-bot/inkthrum/actions/runs/52018095949).
+- [x] Q13 Push CI. Done when every push builds the Rust library and Android APK and runs formatting, lint and tests successfully. Evidence: [successful CI run](https://github.com/bddap-bot/inkthrum/actions/runs/52052046203).
 - [ ] Q14 Signed tag release. Done when a tag builds a signed APK in CI, verifies its signature, publishes it automatically, and the release URL/size are documented. The key is stored only in CI secrets with a private offline backup; it is never committed or logged.
 - [ ] Q15 Evidence package. Done when four reviewed screenshots and a main-flow demo under 50 MB exist, every checklist item links its proof, and real-phone limitations are explicit.
 - [ ] Q16 Scope accounting. Done when all cuts have names and reasons, all remaining work is listed, and no incomplete feature is represented as released.

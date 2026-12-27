@@ -9,6 +9,7 @@ ABIS=${ABIS:-'x86_64 arm64-v8a'}
 TOOLS="$ANDROID_SDK_ROOT/build-tools/$BUILD_TOOLS_VERSION"
 PLATFORM="$ANDROID_SDK_ROOT/platforms/android-$ANDROID_PLATFORM/android.jar"
 NDK_BIN="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+python3 scripts/prepare-speech.py
 rm -rf build/classes build/dex build/apk
 mkdir -p build/classes build/dex build/apk/lib
 for abi in $ABIS; do
@@ -18,16 +19,18 @@ for abi in $ABIS; do
     *) echo "Unsupported ABI: $abi" >&2; exit 1 ;;
   esac
   variable="CARGO_TARGET_$(printf '%s' "$triple" | tr '[:lower:]-' '[:upper:]_')_LINKER"
-  env "$variable=$NDK_BIN/${triple}30-clang" cargo build --locked --release -p inkthrum-android --target "$triple"
+  env VOSK_LIB_DIR="$PWD/build/speech/jni/$abi" "$variable=$NDK_BIN/${triple}30-clang" cargo build --locked --release -p inkthrum-android --target "$triple"
   mkdir -p "build/apk/lib/$abi"
-  cp "$TARGET_DIR/$triple/release/libinkthrum_android.so" "build/apk/lib/$abi/"
+  cp "$TARGET_DIR/$triple/release/libinkthrum_android.so" "build/speech/jni/$abi/libvosk.so" "build/apk/lib/$abi/"
 done
-javac -source 8 -target 8 -Xlint:-options -bootclasspath "$TOOLS/core-lambda-stubs.jar:$PLATFORM" -d build/classes android/src/dev/inkthrum/HomeActivity.java
+javac -source 8 -target 8 -Xlint:-options -bootclasspath "$TOOLS/core-lambda-stubs.jar:$PLATFORM" -d build/classes android/src/dev/inkthrum/*.java
 mapfile -t classes < <(find build/classes -name '*.class' -print)
 "$TOOLS/d8" --min-api 30 --lib "$PLATFORM" --output build/dex "${classes[@]}"
 "$TOOLS/aapt2" link -I "$PLATFORM" --manifest android/AndroidManifest.xml -o build/unsigned.apk
+mkdir -p build/apk/assets
+cp -a build/speech/vosk-model-small-en-us-0.15 build/apk/assets/speech
 cp build/dex/classes.dex build/apk/
-(cd build/apk && zip -q -r ../unsigned.apk classes.dex lib)
+(cd build/apk && zip -q -r ../unsigned.apk classes.dex lib assets)
 "$TOOLS/zipalign" -f -P 16 4 build/unsigned.apk build/aligned.apk
 if [[ ${RELEASE_SIGNING:-0} == 1 ]]; then
   : "${SIGNING_KEYSTORE:?Missing signing key file}"

@@ -3,6 +3,31 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Offline speech increment
+
+The bundled Vosk decoder runs through the Rust JNI boundary, using the English
+US small 0.15 model on both packaged architectures. Android supplies microphone
+PCM and asset access; Rust owns session cancellation and fuzzy app matching.
+The APK has no network permission and uses no external recognition service.
+
+The API 30 phone [speech test record](validation/speech-api30-phone.json)
+identifies the exact APK, synthesized waveform and harness. The test feeds
+English synthesized “settings” through the emulator's isolated virtual audio
+input in airplane mode with Wi-Fi and mobile data disabled, asserts selectable
+Settings without automatic launch, and taps it to verify the destination.
+Separate instrumentation tests inject decoder hypotheses for fuzzy/no-match
+cases and inspect AudioRecord state after timeout, cancellation and interruption.
+Permission-dialog tests cover denial, permanent denial and useful typing.
+These are scoped feature tests; the other API/size combinations remain Q07.
+
+Source reviews found and resolved startup recorder cleanup, capture queueing
+behind canceled decoding, and late callbacks overwriting newer typing or ink.
+A mutation check confirms removing Rust input cancellation fails its regression.
+An inspected arm64 decoder has 4 KiB ELF alignment; 16 KiB-page compatibility
+remains an explicit Q07 concern. English-only decoding and real-phone accuracy
+remain limitations. Current source changes have not been benchmarked; earlier
+performance measurements below apply only to their named APKs.
+
 ## Handwriting-first home
 
 The current Rust input controller appends recognized letters automatically,

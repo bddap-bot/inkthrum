@@ -57,18 +57,24 @@ The [normal alarm permission](https://developer.android.com/reference/android/Ma
 lets the clock shortcut open the system alarm list;
 Inkthrum does not create or change alarms.
 
-Voice currently requires Android's explicitly on-device speech service, available
-on some API 31+ devices. It never falls back to the generic recognizer, which
-might send audio to a server. On unsupported devices, typing and drawing remain
-available. A bundled offline decoder and synthesized-speech emulator tests are
-still required before voice support can be considered complete. On API30, the
-current denial prompt misleadingly suggests enabling microphone permission to
-speak; enabling permission alone does not add speech support. Optional future
-web/weather actions will need their own clear network disclosures.
+Hold to talk uses the bundled Vosk English model on API 30 and later. Press to
+record, release to decode, and tap a candidate to launch it. No audio leaves the
+phone, including when online: Inkthrum has no network permission and calls no
+system or remote speech recognizer. At most 15 seconds of audio is recorded and held only in memory during processing; recording is canceled on interruption or newer input. Microphone denial
+leaves typing and handwriting available. The model is English-only and unfamiliar
+app names may need typing; matching considers several hypotheses and tolerates
+misspellings. The model is extracted from the APK into private storage on first
+use, so the first result takes longer.
+
+Speech dependencies: [Vosk Android 0.3.47](https://github.com/alphacep/vosk-api)
+and [small English US 0.15 model](https://alphacephei.com/vosk/models), both
+Apache-2.0. Their pinned downloads are checked by SHA-256 during builds. APKs
+include both supported architectures and the model; no runtime model download
+or account is required. See [third-party notices](docs/THIRD-PARTY.md).
 
 ## Build and check
 
-Tools: Rust 1.91.1 or newer with cargo, rustfmt and clippy; JDK 17; zip; Android SDK
+Tools: Rust 1.91.1 or newer with cargo, rustfmt and clippy; JDK 17; Python 3; zip; Android SDK
 platform 36 and build-tools 35.0.1; Android NDK 28.1.13356709. Set
 `ANDROID_SDK_ROOT` and `ANDROID_NDK_HOME` to their installation directories.
 
@@ -80,6 +86,7 @@ cargo test --workspace
 bash scripts/build-android.sh
 ```
 
+Builds download the pinned speech dependencies once into the ignored build directory.
 The script uses the SDK's aapt2, D8, zipalign and apksigner directly. It builds the
 Rust shared library for both ABIs and a small Java framework bridge. No Gradle
 plugin is required. Set `ABIS=x86_64` for an emulator-only development build.
