@@ -18,8 +18,9 @@ final class LauncherSettings {
     }
     void open() {
         new AlertDialog.Builder(home).setTitle("Home settings")
-            .setItems(new String[]{"Set as default home","Change default home","Input guide","Favorites","Hidden apps","Web actions","Search provider","Usage insight","Reset learning"},(d,which)->{
+            .setItems(new String[]{"Set as default home","Change default home","Input guide","Favorites","Hidden apps","Web actions","Search provider","Usage insight","Reset learning","Location learning"},(d,which)->{
                 switch(which) {
+                    case 9:home.locationContext.settings();break;
                     case 0:
                         RoleManager roles=home.getSystemService(RoleManager.class);
                         if(roles.isRoleAvailable(RoleManager.ROLE_HOME)) home.startActivityForResult(roles.createRequestRoleIntent(RoleManager.ROLE_HOME),2);

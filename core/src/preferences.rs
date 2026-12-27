@@ -44,6 +44,7 @@ pub enum Change {
     Web { enabled: bool },
     Provider { provider: Provider },
     ResetLearning,
+    Location { enabled: bool },
     TutorialSeen,
 }
 impl Change {
@@ -98,6 +99,14 @@ impl Preferences {
             Change::Web { enabled } => self.web_enabled = enabled,
             Change::Provider { provider } => self.provider = provider,
             Change::ResetLearning => self.usage.clear(),
+            Change::Location { enabled } => {
+                self.location_enabled = enabled;
+                if !enabled {
+                    for usage in self.usage.values_mut() {
+                        usage.areas.clear();
+                    }
+                }
+            }
             Change::TutorialSeen => self.tutorial_seen = true,
         }
         Ok(())

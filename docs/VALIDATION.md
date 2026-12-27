@@ -3,6 +3,24 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Optional location and time learning
+
+[API30 phone context cases](validation/context-api30-phone.json) exercise denial,
+explicit opt-in, two mocked LocationManager areas with actual app launches,
+disable and saved-area removal, system-time changes with actual morning/evening
+launches, and platform revocation followed by process restart. Instrumentation
+reads private state under the app UID; the production APK is not debuggable.
+The denial explanation is Rust-owned so Android resume cannot erase it.
+
+Fix freshness, coordinate/accuracy bounds, area quantization, history limits,
+time/location ranking and consent removal have Rust tests. A 0.05° grid and at
+most 64 areas per learned app bound stored context. No raw coordinates are saved.
+The framework supplies foreground fixes at a one-minute update interval; the UI
+test re-enters Home to read each new mock fix immediately. Test clock changes are
+restored. This is one emulator profile, not physical-location accuracy or the
+full API/size matrix. H21 remains open after bounded alternate archive attempts;
+the [audit](HISTORICAL-AUDIT.md) records the sources and unresolved details.
+
 ## Prediction, launch, international input and clock increment
 
 The [20-case API30 feature record](validation/breadth-api30-phone.json) verifies

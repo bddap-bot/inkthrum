@@ -28,6 +28,13 @@ enum Request {
         now: u64,
         hour: u8,
     },
+    Location {
+        permission: bool,
+        #[serde(default)]
+        requested: bool,
+        fix: Option<inkthrum_core::context::Fix>,
+        now: u64,
+    },
     Settled,
     Pointer {
         held: bool,
@@ -88,6 +95,8 @@ struct Engine {
     input: Input,
     refresh_gate: RefreshGate,
     context: (u64, u8),
+    location: Option<inkthrum_core::context::Fix>,
+    location_notice: Option<String>,
     voice: Voice,
     storage_warning: Option<String>,
     catalog_warning: Option<String>,
@@ -142,6 +151,11 @@ impl Engine {
                 Value::Null
             };
         }
+        if let Some(warning) = &self.location_notice {
+            if let Some(message) = result.get("message").and_then(Value::as_str) {
+                result["message"] = json!(format!("{message} · {warning}"));
+            }
+        }
         if let Some(warning) = &self.storage_warning {
             if let Some(message) = result.get("message").and_then(Value::as_str) {
                 if !message.contains(warning) {
@@ -188,6 +202,34 @@ impl Engine {
                 }
                 Ok(view)
             }
+            Request::Location {
+                permission,
+                requested,
+                fix,
+                now,
+            } => {
+                if permission {
+                    self.location_notice = None;
+                } else if requested || self.preferences.location_enabled {
+                    self.location_notice = Some("Location denied. Time-based suggestions, typing and handwriting still work. Enable location in Android app settings to try again.".into());
+                }
+                self.location = if permission && self.preferences.location_enabled {
+                    fix.filter(|fix| fix.area(now).is_some())
+                } else {
+                    None
+                };
+                if !permission && self.preferences.location_enabled {
+                    // Revocation forgets learned places even if storage is temporarily unwritable.
+                    self.preferences
+                        .apply(Change::Location { enabled: false })?;
+                    if let Some(path) = &self.path {
+                        if storage::save(path, &self.preferences).is_err() {
+                            self.storage_warning = Some("Could not save location revocation. Retry Disable in Location learning.".into());
+                        }
+                    }
+                }
+                Ok(json!({}))
+            }
             Request::Settled => Ok(json!({"refresh":self.refresh_gate.settled()})),
             Request::Pointer { held } => Ok(json!({"refresh":self.refresh_gate.pointer(held)})),
             Request::RefreshAllowed { writing } => {
@@ -232,12 +274,17 @@ impl Engine {
                         return Err("This app is unavailable".into());
                     }
                 }
+                let location_change = matches!(change, Change::Location { .. });
                 let mut next = self.preferences.clone();
                 next.apply(change)?;
                 let path = self.path.as_ref().ok_or("Storage is not initialized")?;
                 storage::save(path, &next)
                     .map_err(|_| "Could not save preferences. Existing choices are unchanged.")?;
                 self.preferences = next;
+                if location_change {
+                    self.location_notice = None;
+                    self.location = None;
+                }
                 self.storage_warning = None;
                 Ok(self.settings_view())
             }
@@ -245,6 +292,8 @@ impl Engine {
                 if !self.catalog.all().iter().any(|app| app.id == id) {
                     return Err("The app is no longer available".into());
                 }
+                let area = self.location.and_then(|fix| fix.area(now));
+                self.preferences.record_context_launch(&id, area.as_ref());
                 self.preferences.record_launch(&id, now, hour);
                 let path = self.path.as_ref().ok_or("Storage is not initialized")?;
                 if storage::save(path, &self.preferences).is_err() {
@@ -327,13 +376,19 @@ impl Engine {
         json!({"favorites":self.favorite_view(), "hidden":hidden, "all_apps":all,
             "web_enabled":self.preferences.web_enabled, "provider":self.preferences.provider,
             "tutorial_seen":self.preferences.tutorial_seen, "launches":launches,
-            "learned_apps":self.preferences.usage.len()})
+            "learned_apps":self.preferences.usage.len(), "location_enabled":self.preferences.location_enabled})
     }
 
     fn search_view(&self, notice: &str) -> Value {
         let apps = if self.input.query().is_empty() {
-            self.catalog
-                .recommendations(&self.preferences, self.context.0, self.context.1)
+            self.catalog.contextual_recommendations(
+                &self.preferences,
+                self.context.0,
+                self.context.1,
+                self.location
+                    .and_then(|fix| fix.area(self.context.0))
+                    .as_ref(),
+            )
         } else {
             self.catalog.search(self.input.query(), &self.preferences)
         };
@@ -354,7 +409,7 @@ impl Engine {
     }
 
     fn home(&self, now: u64, hour: u8) -> Value {
-        json!({ "query": "", "letters": [], "apps": self.catalog.recommendations(&self.preferences, now, hour), "message": "Suggested apps" })
+        json!({ "query": "", "letters": [], "apps": self.catalog.contextual_recommendations(&self.preferences, now, hour, self.location.and_then(|fix| fix.area(now)).as_ref()), "message": "Suggested apps" })
     }
 }
 
@@ -428,6 +483,52 @@ mod tests {
             label: label.into(),
             available: true,
         }
+    }
+
+    #[test]
+    fn location_revocation_forgets_context_even_without_writable_storage() {
+        let mut engine = Engine::default();
+        engine.preferences.location_enabled = true;
+        let fix = inkthrum_core::context::Fix {
+            latitude: 10.0,
+            longitude: 20.0,
+            accuracy: 10.0,
+            time: 1000,
+        };
+        engine
+            .preferences
+            .record_context_launch(&app("Clock").id, fix.area(1000).as_ref());
+        engine
+            .respond(Request::Location {
+                permission: true,
+                requested: false,
+                fix: Some(fix),
+                now: 1000,
+            })
+            .unwrap();
+        assert!(engine.location.is_some());
+        engine
+            .respond(Request::Location {
+                permission: false,
+                requested: true,
+                fix: Some(fix),
+                now: 1000,
+            })
+            .unwrap();
+        assert!(engine.location.is_none());
+        let denied = engine
+            .respond(Request::Home { now: 1000, hour: 8 })
+            .unwrap();
+        assert!(denied["message"]
+            .as_str()
+            .unwrap()
+            .contains("Location denied"));
+        assert!(!engine.preferences.location_enabled);
+        assert!(engine
+            .preferences
+            .usage
+            .values()
+            .all(|u| u.areas.is_empty()));
     }
 
     #[test]

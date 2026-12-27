@@ -65,6 +65,7 @@ public final class HomeActivity extends Activity {
     private final Map<String, Drawable> icons = new HashMap<>();
     private JSONArray rows = new JSONArray();
     private OfflineSpeech speech;
+    LocationContext locationContext;
     private long activeSpeechSession;
     private int foreground, background, accent;
     private boolean ready;
@@ -329,6 +330,7 @@ public final class HomeActivity extends Activity {
                 android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);
         }
         show(event("init", "path", new java.io.File(getFilesDir(), "state.json").getAbsolutePath(), "apps", installed(), "now", now(), "hour", hour()));
+        locationContext = new LocationContext(this);
         ready = true;
         query.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -433,6 +435,7 @@ public final class HomeActivity extends Activity {
     void notice(String text) { message.setText(text); feedbackRequired = true; updateChrome(); }
     private void home() { ink.reset(); closeTyping(); allApps = false; show(event("home", "now", now(), "hour", hour())); }
     void refresh() {
+        if (locationContext != null) locationContext.sync();
         if (!event("refresh_allowed", "writing", ink.waiting || ink.drawing).optBoolean("allowed")) return;
         show(event("refresh", "apps", installed()));
         if (allApps) show(event("all"));
@@ -452,6 +455,7 @@ public final class HomeActivity extends Activity {
             JSONObject id = row.getJSONObject("id"); UserHandle profile = users.getUserForSerialNumber(id.getLong("profile"));
             if (profile == null) throw new IllegalStateException();
             launcher.startMainActivity(ComponentName.unflattenFromString(id.getString("component")), profile, null, null);
+            locationContext.sync();
             show(event("launched", "id", id, "now", now(), "hour", hour()));
         } catch (Exception error) { refresh(); notice("This app is unavailable. " + message.getText()); }
     }
@@ -563,6 +567,7 @@ public final class HomeActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
+        if (request == 3) { locationContext.permissionResult(); return; }
         if (request == 1) {
             permissionNotice = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED ? "" : "Microphone denied. Typing and drawing still work. Enable access in Android app settings to speak.";
             notice(permissionNotice.isEmpty() ? "Microphone allowed. Hold to talk when ready." : permissionNotice);
@@ -576,8 +581,8 @@ public final class HomeActivity extends Activity {
     }
     private final Runnable settleRefresh = () -> { if (ready && event("settled").optBoolean("refresh")) refresh(); };
     private void flushRefresh() { if (event("pointer", "held", false).optBoolean("refresh")) refresh(); }
-    @Override protected void onResume() { super.onResume(); if (ready) { if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
-    @Override protected void onPause() { ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (ready) { locationContext.start(); if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
+    @Override protected void onPause() { if (locationContext != null) locationContext.stop(); ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
     @Override protected void onDestroy() { launcher.unregisterCallback(changes); destroySpeech(); super.onDestroy(); }
     @Override protected void onSaveInstanceState(Bundle out) { out.putString("query", query.getText().toString()); out.putBoolean("all_apps", allApps); out.putString("permission_notice", permissionNotice); super.onSaveInstanceState(out); }
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); home(); }

@@ -15,6 +15,8 @@ pub struct Usage {
     pub count: u32,
     pub last_launch: u64,
     pub hours: [u32; 24],
+    #[serde(default)]
+    pub areas: BTreeMap<String, u32>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
@@ -26,9 +28,22 @@ pub struct Preferences {
     pub web_enabled: bool,
     pub provider: crate::preferences::Provider,
     pub tutorial_seen: bool,
+    pub location_enabled: bool,
 }
 
 impl Preferences {
+    pub fn record_context_launch(&mut self, app: &AppId, area: Option<&crate::context::Area>) {
+        if !self.location_enabled {
+            return;
+        }
+        if let Some(area) = area {
+            let areas = &mut self.usage.entry(app.key()).or_default().areas;
+            if areas.contains_key(area.key()) || areas.len() < 64 {
+                let count = areas.entry(area.key().to_owned()).or_default();
+                *count = count.saturating_add(1);
+            }
+        }
+    }
     pub fn record_launch(&mut self, app: &AppId, now: u64, local_hour: u8) {
         let usage = self.usage.entry(app.key()).or_default();
         usage.count = usage.count.saturating_add(1);

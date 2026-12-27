@@ -113,6 +113,16 @@ impl Catalog {
     }
 
     pub fn recommendations(&self, prefs: &Preferences, now: u64, hour: u8) -> Vec<&App> {
+        self.contextual_recommendations(prefs, now, hour, None)
+    }
+
+    pub fn contextual_recommendations(
+        &self,
+        prefs: &Preferences,
+        now: u64,
+        hour: u8,
+        area: Option<&crate::context::Area>,
+    ) -> Vec<&App> {
         let mut entries: Vec<_> = self
             .entries
             .iter()
@@ -123,7 +133,16 @@ impl Catalog {
                 let frequency = u.count.min(1000) as u64;
                 let context = u.hours[usize::from(hour % 24)].min(100) as u64 * 10;
                 let recency = 240_u64.saturating_sub(now.saturating_sub(u.last_launch) / 60);
-                frequency + context + recency
+                let location = if prefs.location_enabled {
+                    area.and_then(|a| u.areas.get(a.key()))
+                        .copied()
+                        .unwrap_or(0)
+                        .min(100) as u64
+                        * 20
+                } else {
+                    0
+                };
+                frequency + context + recency + location
             });
             std::cmp::Reverse(score)
         });

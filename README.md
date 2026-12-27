@@ -62,7 +62,13 @@ for the exact binary and the limits of device coverage.
 
 There is no account, telemetry or internet permission. Learning stays in the
 app's private storage, and Reset learning removes launch history while preserving favorites, hidden apps and settings; clearing app data resets all of them. No speech audio is saved.
-Microphone access is the only runtime permission request, made on interaction.
+Microphone and optional foreground location access are requested only on interaction.
+Location learning is disabled by default. Enable it in Launcher settings to learn
+which apps you launch in nearby areas. Rust rounds fixes to a 0.05° latitude/longitude
+grid (about 5.6 km north/south); only area counts attached to confirmed launches
+are saved, never raw coordinates. Stale or unavailable fixes fall back to time
+and frequency. Disable location learning or revoke permission to forget area
+counts; no location is sent or collected in the background.
 The [normal alarm permission](https://developer.android.com/reference/android/Manifest.permission#SET_ALARM)
 lets the clock shortcut open the system alarm list;
 Inkthrum does not create or change alarms. REQUEST_DELETE_PACKAGES lets a long press
