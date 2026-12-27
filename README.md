@@ -11,20 +11,24 @@ scope, historical research, unfinished behavior and release gates.
 
 The Rust core provides accent-insensitive Unicode search, typo-tolerant voice
 candidate matching, time-of-day recommendations, profile-aware app identity,
-versioned local learning, and cancellation-safe voice sessions. The geometric
-handwriting prototype appends a letter directly after drawing over the home list.
-Draw another letter to narrow the query, swipe left to erase, or use an optional
-letter alternative to correct it. Type opens the keyboard when preferred. An [independent recorded-letter host baseline](docs/validation/handwriting-independent-baseline.json)
-finds only 428 of 1,144 letters correct as the first choice (132 of 572 lowercase).
-This prototype needs substantial recognition work; it is not ready for reliable
-daily handwriting and has not passed independent-stroke Android UI acceptance.
+versioned local learning, and cancellation-safe voice sessions. Handwriting
+appends a letter after drawing over the home list. A small bundled classifier
+runs in Rust and carries several letter hypotheses into app search. Draw another
+letter to narrow results, swipe left to erase, or tap a letter alternative.
+Type opens the keyboard when preferred.
+
+**Handwriting remains below the release bar:** 1,861/2,080 held-out letters
+(89.47%) are right first time; 2,008/2,080 (96.54%) have the correct letter in the
+top three. The required floors are 92% and 98%. App retrieval also misses its
+visibility floors. See the [writer split, confusion table and retrieval measurements](docs/HANDWRITING.md).
+These are isolated stylus recordings, not a natural finger-writing study.
 
 Typed search handles Unicode labels, case folding and accents. Han labels also
 match joined or spaced pinyin (for example, `ditu` or `di tu` for 地图), using
 one default reading per character. Polyphonic phrases may need their native
 spelling. Exact original labels rank above transliteration. Handwriting currently
 offers Latin A–Z candidates only; it does not recognize Han, kana or other scripts,
-and independent uppercase/lowercase writer accuracy remains unverified. Use the
+and its measured independent-writer accuracy is below the required floors. Use the
 system keyboard for those names. UI text and the speech model remain English.
 
 The home screen shows time, date, app icons and compact navigation. Clock/date

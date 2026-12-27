@@ -1,0 +1,13 @@
+{
+  "epoch": 106,
+  "top1": 0.9158653616905212,
+  "top3": 0.9807692170143127,
+  "procedure": "32 official training writers fit; eight official training writers validate at each of 150 epochs; select earliest maximum top-one accuracy; seed 1731. Final model uses all 40 official training writers for selected zero-based epoch plus one.",
+  "epoch_count": 107,
+  "samples": 832,
+  "top1_count": 762,
+  "top3_count": 816,
+  "fit_samples": 3328,
+  "held_out_used": false,
+  "model_sha256": "609944ba11c484d1e09875991263715cf7f98310097db09bcb9606d069e73937"
+}

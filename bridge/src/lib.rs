@@ -92,6 +92,7 @@ enum Request {
         now: u64,
         hour: u8,
     },
+    CurrentSearch,
     Search {
         query: String,
     },
@@ -513,6 +514,7 @@ impl Engine {
                 self.storage_warning = None;
                 Ok(json!({}))
             }
+            Request::CurrentSearch => Ok(self.search_view("")),
             Request::Ink { strokes } => {
                 let result = self.input.ink(&self.recognizer, &strokes);
                 let message = match result {
@@ -599,7 +601,8 @@ impl Engine {
                     .as_ref(),
             )
         } else {
-            self.catalog.search(self.input.query(), &self.preferences)
+            self.catalog
+                .search_hypotheses(&self.input.search_queries(), &self.preferences)
         };
         let message = if apps.is_empty() {
             "No matching apps. Try another name or Apps."
@@ -908,7 +911,8 @@ mod tests {
                 ]],
             })
             .unwrap();
-        assert_eq!(response["query"], "zzzzi");
+        assert!(response["query"].as_str().unwrap().starts_with("zzzz"));
+        assert_eq!(response["query"].as_str().unwrap().len(), 5);
         assert_eq!(response["apps"].as_array().unwrap().len(), 0);
         assert!(response["message"]
             .as_str()
@@ -1047,4 +1051,42 @@ pub extern "system" fn Java_dev_inkthrum_OfflineSpeech_decode(
     let json = result.unwrap_or_else(|error| json!({"error": error}).to_string());
     env.new_string(json)
         .map_or(std::ptr::null_mut(), |s| s.into_raw())
+}
+
+#[cfg(test)]
+mod handwriting_refresh_tests {
+    use super::*;
+    use inkthrum_core::ink::Point;
+    #[test]
+    fn ambiguous_ink_survives_catalog_and_non_edit_search_refresh() {
+        let mut engine = Engine::default();
+        engine
+            .catalog
+            .replace(vec![App {
+                id: AppId {
+                    profile: 0,
+                    component: "fixture/.Ibis".into(),
+                },
+                label: "Ibis".into(),
+                available: true,
+            }])
+            .unwrap();
+        let view = engine
+            .respond(Request::Ink {
+                strokes: vec![vec![Point { x: 20., y: 20. }, Point { x: 21., y: 180. }]],
+            })
+            .unwrap();
+        assert_eq!(view["query"], "l");
+        assert_eq!(view["apps"][0]["label"], "Ibis");
+        assert!(view["letters"].as_array().unwrap().iter().any(|v| v == "I"));
+        let next = engine.respond(Request::CurrentSearch).unwrap();
+        assert_eq!(next["apps"], view["apps"]);
+        assert_eq!(next["letters"], view["letters"]);
+        engine
+            .respond(Request::Search { query: "l".into() })
+            .unwrap();
+        let typed = engine.respond(Request::CurrentSearch).unwrap();
+        assert!(typed["apps"].as_array().unwrap().is_empty());
+        assert!(typed["letters"].as_array().unwrap().is_empty());
+    }
 }

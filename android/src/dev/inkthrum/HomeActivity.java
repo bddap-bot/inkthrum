@@ -460,7 +460,7 @@ public final class HomeActivity extends Activity {
         if (!event("refresh_allowed", "writing", ink.waiting || ink.drawing).optBoolean("allowed")) return;
         show(event("refresh", "apps", installed()));
         if (allApps) show(event("all"));
-        else if (query.length() > 0) show(event("search", "query", query.getText().toString()));
+        else if (query.length() > 0) show(event("current_search"));
         else home();
     }
     private final LauncherApps.Callback changes = new LauncherApps.Callback() {

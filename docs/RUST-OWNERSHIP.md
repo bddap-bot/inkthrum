@@ -8,7 +8,7 @@ implemented product, not completion of unfinished features.
 | --- | --- | --- |
 | App identity, six predictions, successful-launch learning | `core/src/catalog.rs`, `core/src/storage.rs`, Rust `Launched` request | `LauncherApps` supplies component/profile identity and reports a successful platform launch before training |
 | Typing, Unicode folding, pinyin, fuzzy search | `core/src/search.rs`, cached aliases in `core/src/catalog.rs` | Native EditText supplies characters; native rows display returned labels |
-| Handwriting, incremental query, erase and correction | `core/src/ink.rs`, `core/src/input.rs` | MotionEvent samples and batched strokes cross JNI; Canvas draws the temporary stroke |
+| Handwriting, incremental query, erase and correction | `core/src/ink.rs`, `core/src/ink_raster.rs`, `core/src/ink_network.rs`, `core/src/input.rs` | MotionEvent samples and batched strokes cross JNI; Canvas draws the temporary stroke |
 | Refresh ordering during touch/ink | `RefreshGate` in `core/src/input.rs` | Activity forwards pointer lifecycle and completed/canceled ink; framework catalog callbacks request a refresh |
 | Favorites, hiding, provider settings, learning reset | `core/src/preferences.rs`, `core/src/storage.rs` | `LauncherSettings` renders choices and forwards selections |
 | Persisted state | Versioned JSON, bounded reads, atomic synchronized replacement in `core/src/storage.rs` | Android supplies its private storage directory; saved-instance UI fields restore native editing/focus |

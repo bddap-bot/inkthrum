@@ -1,0 +1,880 @@
+{
+  "instrumentation_apk_sha256": "3f65e1f913c29960c6b426cc974c502c8f0279aa7ab0c73b376b2fafa9dc5f48",
+  "archive_sha256": "0881b522911b99d9922820289441b50fd3d307f71cd7f9cc70e86872424a5f90",
+  "harness_sha256": "8997cb6835d6eecee0db2cc0c06cffb839c068985040a8fb264509d8c0be04c5",
+  "completed": true,
+  "api": "30",
+  "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+  "size": "Physical size: 720x1280",
+  "density": "Physical density: 320",
+  "apk_sha256": "04cf0a8770001622b513837b710a9fd340ab280ddc98d0155cda9946bd81b6ad",
+  "apk_bytes": 49883329,
+  "samples_sha256": "e599a43e22c1077ff0d6b4651f4fa41f52626d34b59292c1f4676006e8bef09b",
+  "checkout_model_sha256": "609944ba11c484d1e09875991263715cf7f98310097db09bcb9606d069e73937",
+  "checks": [
+    {
+      "case": "H03 native replay has 40 preselected held-out uppercase/lowercase samples",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W12-01-C appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W12-01-C keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 correction is visibly offered",
+      "passed": true
+    },
+    {
+      "case": "H03 explicit correction changes the final letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W12-01-c appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W12-01-c keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W13-01-H appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W13-01-H keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W13-01-h appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W13-01-h keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W14-01-M appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W14-01-M keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W14-01-m appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W14-01-m keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W15-01-R appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W15-01-R keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W15-01-r appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W15-01-r keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W16-01-S appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W16-01-S keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W16-01-s appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UJI_W16-01-s keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W18-01-T appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W18-01-T keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W18-01-t appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W18-01-t keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W21-01-V appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W21-01-V keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W21-01-v appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W21-01-v keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W24-01-W appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W24-01-W keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W24-01-w appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W24-01-w keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W27-01-C appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W27-01-C keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W27-01-c appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W27-01-c keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W30-01-H appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W30-01-H keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W30-01-h appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W30-01-h keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W33-01-M appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W33-01-M keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W33-01-m appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W33-01-m keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W36-01-R appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W36-01-R keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W36-01-r appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W36-01-r keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W39-01-S appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W39-01-S keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W39-01-s appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W39-01-s keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W42-01-T appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W42-01-T keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W42-01-t appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W42-01-t keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W45-01-V appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W45-01-V keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W45-01-v appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W45-01-v keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W48-01-W appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W48-01-W keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W48-01-w appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W48-01-w keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W51-01-C appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W51-01-C keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W51-01-c appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W51-01-c keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W54-01-H appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W54-01-H keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W54-01-h appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W54-01-h keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W57-01-M appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W57-01-M keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W57-01-m appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W57-01-m keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W60-01-R appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W60-01-R keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W60-01-r appends exactly one letter",
+      "passed": true
+    },
+    {
+      "case": "H03 recorded sample tst_UPV_W60-01-r keeps alternatives and rows on refresh",
+      "passed": true
+    },
+    {
+      "case": "H03 query hides the resting writing instruction",
+      "passed": true
+    },
+    {
+      "case": "H03 a tap never appends a letter",
+      "passed": true
+    }
+  ],
+  "checkout_source_sha256": {
+    "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+    "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+    "core/src/ink.rs": "954f42e7b4c52d7d9e893afcae9a93e4c4c1e3f558f289773c1edd0f1b7211af",
+    "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+    "core/src/lib.rs": "17bdab05dd958c767248c5a83324ec33ccdd830a25141f8ac1b8434e61f98413",
+    "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+    "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+    "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+    "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+    "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+    "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+    "core/src/catalog.rs": "dca30d6b425a9125123c4b26694a99bf5e413261d13dad168a84ceb1ea15f16b",
+    "core/src/preferences.rs": "e486ba4502a98a2d007f94936d7f3c6027c1f62c9bb0defb2efb03829bf2defc",
+    "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+    "core/src/storage.rs": "0cbf0b8a57a1207f1b3869cc11893ba804ecc158b6597cdacdc85f49f4931ee7",
+    "bridge/src/lib.rs": "935c248ce76e7ae11ad297912e64f075380a3c3358acf6acc43f82213b8fbcc7",
+    "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+    "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+    "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+    "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+    "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+    "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+    "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+    "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+    "android/src/dev/inkthrum/HomeActivity.java": "6e643602c6ffb68f57eed69b519bb6e664983d5db34cf40e2aa547e699148687",
+    "android/src/dev/inkthrum/LauncherSettings.java": "3b0764c3998b22b06610f6d43ae0a774e81408737c3da695a8136fbdeaa18e58",
+    "android/tests/dev/inkthrum/tests/MediaTests.java": "b0d2aaa2ca9eacc3dd2ba05ad418c10252aa376dcae0503c64507b38a046f428",
+    "android/tests/dev/inkthrum/tests/ContextTests.java": "1ea59a560e930b3d94832d4ec585b8bca9db1496b1d29d40e9730e76137754db",
+    "android/tests/dev/inkthrum/tests/RestoreTests.java": "89f2f58d04b1ef7ec19539f01bfe241ba629515506dbd199c5bff1b497b32a7f",
+    "android/tests/dev/inkthrum/tests/FixtureActivity.java": "b1d8bc164de92f2283905c098344acf1cf59d7bd890976355dd00701f1562e52",
+    "android/tests/dev/inkthrum/tests/InputDriver.java": "f9ade43d3d686507353c802247e09c1e6ae363d00d1a9cf9474b66a5f4b2b53e",
+    "android/tests/dev/inkthrum/tests/ContactTests.java": "f250f61e20d84926479886e780b621f6ee10d240524cebdac03f8037fcb9c5ac",
+    "android/tests/dev/inkthrum/tests/FeatureTests.java": "ffa7ffb0b7b61abc827837d3e96d280099f2bf018836c534394ed39324d145bc",
+    "android/tests/dev/inkthrum/tests/WidgetTests.java": "9d1000aead86be907f16c1be95100ce62cb1dd5d8bd44d27248d9643dd35a205",
+    "android/tests/dev/inkthrum/tests/WidgetConfig.java": "2cb59a332fc4f4fe1bd9dca4bf9a5df44ee0ed8ddb86033fe7266d81195abccd",
+    "android/tests/dev/inkthrum/tests/PreferenceTests.java": "b040cdf871642e7d621baa32bfac0b04fb5b26fee5dd841f5721bea658b51014",
+    "android/tests/dev/inkthrum/tests/HandwritingTests.java": "fed46335fc72dc939524e6b42d38dd12d0bc4baea9437c19c529b93a34265bec",
+    "android/tests/dev/inkthrum/tests/SpeechRouteProbe.java": "67ca06f1884d87902a5ea13831fbeefc82731fc39f23b6d3d5a4aec17c903902",
+    "android/tests/dev/inkthrum/tests/SecondActivity.java": "32250650d96e1573bf7e723e3d5a1d714ae57fbeb9d263b485f6c7909e434c26",
+    "android/tests/dev/inkthrum/tests/BreadthTests.java": "336abd05e1426e46cbe4f6d63295e7770b14d497876800d94cfdcf29f8eec5ea",
+    "android/tests/dev/inkthrum/tests/CalendarTests.java": "28b53c774aa6cdb831052bb74c4e11d9329f6c354a6a4074d7f720203b7d521d",
+    "android/tests/dev/inkthrum/tests/AppearanceTests.java": "5b2192a75ca780df5cebabb723c5585be26ade993fa5114957f8e872b95bc93b",
+    "android/tests/dev/inkthrum/tests/WidgetFixture.java": "a684d48f5ae821afc122e14cd315075a8912d3bf2d2488741b1f92850aa3bd87"
+  },
+  "limitations": "40 preselected recorded samples, one uppercase and lowercase per held-out writer, cycling C/H/M/R/S/T/V/W. No model fitting or selection uses this replay. Native touch dispatch and correction/refresh checks, not a full native accuracy or retrieval certification. Stylus recordings replayed with synthetic timing; no physical finger test. Checkout hashes describe local files; installed binary hashes are verified separately. This record alone does not prove source-to-binary reproducibility.",
+  "observations": [
+    {
+      "id": "tst_UJI_W12-01-C",
+      "label": "C",
+      "query": "c",
+      "correct_top1": true,
+      "rows": 15,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UJI_W12-01-c",
+      "label": "c",
+      "query": "c",
+      "correct_top1": true,
+      "rows": 15,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UJI_W13-01-H",
+      "label": "H",
+      "query": "y",
+      "correct_top1": false,
+      "rows": 4,
+      "fully_visible_rows": 4
+    },
+    {
+      "id": "tst_UJI_W13-01-h",
+      "label": "h",
+      "query": "h",
+      "correct_top1": true,
+      "rows": 6,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UJI_W14-01-M",
+      "label": "M",
+      "query": "m",
+      "correct_top1": true,
+      "rows": 12,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UJI_W14-01-m",
+      "label": "m",
+      "query": "m",
+      "correct_top1": true,
+      "rows": 12,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UJI_W15-01-R",
+      "label": "R",
+      "query": "r",
+      "correct_top1": true,
+      "rows": 7,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UJI_W15-01-r",
+      "label": "r",
+      "query": "r",
+      "correct_top1": true,
+      "rows": 6,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UJI_W16-01-S",
+      "label": "S",
+      "query": "s",
+      "correct_top1": true,
+      "rows": 15,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UJI_W16-01-s",
+      "label": "s",
+      "query": "s",
+      "correct_top1": true,
+      "rows": 13,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W18-01-T",
+      "label": "T",
+      "query": "t",
+      "correct_top1": true,
+      "rows": 13,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W18-01-t",
+      "label": "t",
+      "query": "t",
+      "correct_top1": true,
+      "rows": 11,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W21-01-V",
+      "label": "V",
+      "query": "v",
+      "correct_top1": true,
+      "rows": 4,
+      "fully_visible_rows": 4
+    },
+    {
+      "id": "tst_UPV_W21-01-v",
+      "label": "v",
+      "query": "v",
+      "correct_top1": true,
+      "rows": 6,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W24-01-W",
+      "label": "W",
+      "query": "w",
+      "correct_top1": true,
+      "rows": 4,
+      "fully_visible_rows": 4
+    },
+    {
+      "id": "tst_UPV_W24-01-w",
+      "label": "w",
+      "query": "w",
+      "correct_top1": true,
+      "rows": 4,
+      "fully_visible_rows": 4
+    },
+    {
+      "id": "tst_UPV_W27-01-C",
+      "label": "C",
+      "query": "c",
+      "correct_top1": true,
+      "rows": 15,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W27-01-c",
+      "label": "c",
+      "query": "c",
+      "correct_top1": true,
+      "rows": 7,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W30-01-H",
+      "label": "H",
+      "query": "h",
+      "correct_top1": true,
+      "rows": 11,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W30-01-h",
+      "label": "h",
+      "query": "u",
+      "correct_top1": false,
+      "rows": 11,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W33-01-M",
+      "label": "M",
+      "query": "m",
+      "correct_top1": true,
+      "rows": 8,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W33-01-m",
+      "label": "m",
+      "query": "m",
+      "correct_top1": true,
+      "rows": 7,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W36-01-R",
+      "label": "R",
+      "query": "r",
+      "correct_top1": true,
+      "rows": 14,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W36-01-r",
+      "label": "r",
+      "query": "r",
+      "correct_top1": true,
+      "rows": 6,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W39-01-S",
+      "label": "S",
+      "query": "s",
+      "correct_top1": true,
+      "rows": 15,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W39-01-s",
+      "label": "s",
+      "query": "s",
+      "correct_top1": true,
+      "rows": 15,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W42-01-T",
+      "label": "T",
+      "query": "t",
+      "correct_top1": true,
+      "rows": 13,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W42-01-t",
+      "label": "t",
+      "query": "t",
+      "correct_top1": true,
+      "rows": 12,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W45-01-V",
+      "label": "V",
+      "query": "y",
+      "correct_top1": false,
+      "rows": 6,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W45-01-v",
+      "label": "v",
+      "query": "v",
+      "correct_top1": true,
+      "rows": 6,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W48-01-W",
+      "label": "W",
+      "query": "w",
+      "correct_top1": true,
+      "rows": 7,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W48-01-w",
+      "label": "w",
+      "query": "w",
+      "correct_top1": true,
+      "rows": 7,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W51-01-C",
+      "label": "C",
+      "query": "c",
+      "correct_top1": true,
+      "rows": 15,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W51-01-c",
+      "label": "c",
+      "query": "c",
+      "correct_top1": true,
+      "rows": 15,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W54-01-H",
+      "label": "H",
+      "query": "h",
+      "correct_top1": true,
+      "rows": 6,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W54-01-h",
+      "label": "h",
+      "query": "h",
+      "correct_top1": true,
+      "rows": 9,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W57-01-M",
+      "label": "M",
+      "query": "m",
+      "correct_top1": true,
+      "rows": 12,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W57-01-m",
+      "label": "m",
+      "query": "m",
+      "correct_top1": true,
+      "rows": 7,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W60-01-R",
+      "label": "R",
+      "query": "b",
+      "correct_top1": false,
+      "rows": 9,
+      "fully_visible_rows": 6
+    },
+    {
+      "id": "tst_UPV_W60-01-r",
+      "label": "r",
+      "query": "r",
+      "correct_top1": true,
+      "rows": 14,
+      "fully_visible_rows": 6
+    }
+  ]
+}

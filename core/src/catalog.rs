@@ -153,11 +153,37 @@ impl Catalog {
         let Some(query) = search::Query::new(query) else {
             return Vec::new();
         };
+        self.scored_search(&[(query, 0)], prefs)
+    }
+
+    pub fn search_hypotheses(
+        &self,
+        hypotheses: &[(String, u32)],
+        prefs: &Preferences,
+    ) -> Vec<&App> {
+        let queries: Vec<_> = hypotheses
+            .iter()
+            .take(32)
+            .filter_map(|(text, cost)| search::Query::new(text).map(|q| (q, *cost)))
+            .collect();
+        self.scored_search(&queries, prefs)
+    }
+
+    fn scored_search(&self, queries: &[(search::Query, u32)], prefs: &Preferences) -> Vec<&App> {
         let mut matches: Vec<_> = self
             .entries
             .iter()
             .filter(|e| e.app.available && !prefs.hidden.contains(&e.app.id.key()))
-            .filter_map(|e| e.score(&query).map(|score| (score, &e.app)))
+            .filter_map(|e| {
+                queries
+                    .iter()
+                    .filter_map(|(q, cost)| {
+                        e.score(q)
+                            .map(|score| i64::from(score) * 1000 - i64::from(*cost))
+                    })
+                    .max()
+                    .map(|score| (score, &e.app))
+            })
             .collect();
         matches.sort_by_key(|(score, _)| std::cmp::Reverse(*score));
         matches.into_iter().map(|(_, app)| app).collect()

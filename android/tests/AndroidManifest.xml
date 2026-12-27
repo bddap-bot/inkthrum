@@ -45,4 +45,5 @@
   <instrumentation android:name=".MediaTests" android:targetPackage="dev.inkthrum" android:label="Media controls tests"/>
   <instrumentation android:name=".AppearanceTests" android:targetPackage="dev.inkthrum" android:label="Appearance tests"/>
   <instrumentation android:name=".WidgetTests" android:targetPackage="dev.inkthrum" android:label="Widget host tests"/>
+  <instrumentation android:name=".HandwritingTests" android:targetPackage="dev.inkthrum" android:label="Recorded handwriting tests"/>
 </manifest>

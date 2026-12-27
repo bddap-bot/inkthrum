@@ -1,0 +1,234 @@
+AccuWeather
+Adobe Acrobat
+Adobe Express
+Adobe Lightroom
+Adobe Scan
+Aegis
+Airbnb
+AliExpress
+AllTrails
+Amazon Music
+Amazon Shopping
+AntennaPod
+AnyDesk
+Apple Music
+Apple TV
+Asana
+Audible
+Authenticator
+Backdrops
+Bandcamp
+BBC News
+Bikemap
+Bitwarden
+Bluesky
+Booking
+Brave
+Bumble
+Business Calendar
+Calculator
+Calendar
+Calm
+Camera
+CamScanner
+Candy Crush
+Canva
+CapCut
+Car Scanner
+Castbox
+ChatGPT
+Chess
+Chrome
+Citymapper
+Clash of Clans
+Clock
+Coinbase
+ColorNote
+Contacts
+Coursera
+Crunchyroll
+Dailymotion
+Deezer
+Deliveroo
+DHL Parcel
+Discord
+Disney Plus
+DoorDash
+Dropbox
+DuckDuckGo
+Duo Mobile
+Duolingo
+Easy Voice Recorder
+eBay
+Edge
+Element
+Etsy
+Evernote
+Expedia
+Facebook
+FairEmail
+Feedly
+Fennec
+Files
+Firefox
+Fitbit
+FitNotes
+Flickr
+Flightradar
+Flipboard
+Focus To Do
+Forest
+Garmin Connect
+Geocaching
+GitHub
+Gmail
+Google Drive
+Google Earth
+Google Home
+Google Keep
+Google Maps
+Google Meet
+Google Photos
+Google Play Books
+Google Tasks
+Google Translate
+Google Wallet
+Habitica
+Headspace
+HERE WeGo
+Hiking Project
+Hinge
+Home Assistant
+Hopper
+Hotels
+IMDb
+Imgur
+iNaturalist
+Indeed
+Instagram
+Instapaper
+Joplin
+KDE Connect
+Khan Academy
+Kindle
+Kiwix
+Komoot
+LastPass
+Letterboxd
+Libby
+LinkedIn
+LocalSend
+Loop Habit Tracker
+Lufthansa
+Lyft
+Maps Me
+Mastodon
+Meetup
+Messenger
+Microsoft Excel
+Microsoft OneDrive
+Microsoft OneNote
+Microsoft Outlook
+Microsoft PowerPoint
+Microsoft Teams
+Microsoft To Do
+Microsoft Word
+Monzo
+Moodle
+Mozilla VPN
+MUBI
+Musicolet
+MyFitnessPal
+Netflix
+NetGuard
+Nextcloud
+Nike Run Club
+Notion
+Obsidian
+Organic Maps
+OsmAnd
+Paramount Plus
+PayPal
+Peacock
+Photo Editor
+Pinterest
+PlantNet
+Pocket Casts
+Pokemon Go
+Proton Calendar
+Proton Drive
+Proton Mail
+Proton Pass
+Proton VPN
+Quora
+Radio Garden
+ReadEra
+Reddit
+Relay
+Reminders
+Revolut
+Ring
+Roblox
+Settings
+Shazam
+Signal
+Simple Gallery
+Sketchbook
+Skype
+Slack
+Snapchat
+Snapseed
+Songkick
+SoundCloud
+Speedtest
+Splitwise
+Spotify
+Standard Notes
+Steam
+Strava
+Substack
+SyncThing
+Telegram
+Termux
+Threads
+Thunderbird
+Tidal
+TikTok
+Todoist
+Track and Graph
+Transit
+Trello
+Tripadvisor
+Tumblr
+TuneIn Radio
+Tuta Mail
+Twitch
+Uber
+Uber Eats
+Udemy
+Unit Converter
+Viber
+Vimeo
+Vivaldi
+VLC
+Voice Recorder
+Waze
+Weather
+WhatsApp
+Wikipedia
+Windy
+Wire
+Wise
+Wolfram Alpha
+WordPress
+Xbox
+Xodo
+Yahoo Mail
+Yandex Maps
+Yelp
+YouTube
+YouTube Music
+Zedge
+Zoho Mail
+Zoom
+Zotero

@@ -3,6 +3,15 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Writer-isolated handwriting
+
+The [handwriting report](HANDWRITING.md) records 20 held-out writers and 2,080
+letters: 1,861 top-one, 2,008 top-three. Both letter floors fail. The 234-app,
+18,720-trial retrieval measurement also fails the visible-list floors; scrollable
+membership is reported separately. The split, selection, fit digest and full
+confusion matrix are committed. [124 API30 replay checks](validation/handwriting-api30-phone.json) cover 40 fixed held-out recordings, exact correction preservation and tap rejection. [All 31 Home regressions](validation/home-trained-ink-api30-phone.json) pass on the same APK. H03 stays open. The classifier and hypothesis
+search replace the geometric prototype; the older baseline below is historical.
+
 ## Current phone captures
 
 [Capture provenance](validation/provider-widget-captures.json) identifies the

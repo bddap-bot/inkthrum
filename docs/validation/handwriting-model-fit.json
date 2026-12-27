@@ -1,0 +1,11 @@
+{
+  "epochs": 107,
+  "seed": 1731,
+  "writers": 40,
+  "samples": 4160,
+  "weights_bytes": 695144,
+  "sha256": "609944ba11c484d1e09875991263715cf7f98310097db09bcb9606d069e73937",
+  "torch": "2.9.1",
+  "numpy": "2.3.4",
+  "archive_sha256": "0881b522911b99d9922820289441b50fd3d307f71cd7f9cc70e86872424a5f90"
+}

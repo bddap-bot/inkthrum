@@ -267,10 +267,11 @@ fn wide_handwritten_l_keeps_its_identity() {
 }
 
 #[test]
-fn nearly_vertical_i_does_not_turn_into_a_diagonal() {
+fn nearly_vertical_ink_keeps_i_and_l_as_alternatives() {
     let r = Recognizer::default();
     let shape = vec![Point { x: 30.0, y: 20.0 }, Point { x: 31.0, y: 120.0 }];
-    assert_eq!(r.recognize(&[shape])[0].letter, 'I');
+    let letters: Vec<_> = r.recognize(&[shape]).iter().map(|c| c.letter).collect();
+    assert!(letters.contains(&'I') && letters.contains(&'L'));
 }
 
 #[test]

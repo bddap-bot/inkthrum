@@ -1,10 +1,11 @@
 //! Handwriting query composition, independent of Android touch dispatch.
-use crate::ink::{Recognizer, Stroke};
+use crate::ink::{Candidate, Recognizer, Stroke};
 
-#[derive(Default)]
+#[derive(Default, Clone)]
 pub struct Input {
     query: String,
     alternatives: Vec<char>,
+    choices: Vec<Vec<(char, u32)>>,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -27,6 +28,7 @@ impl Input {
         if !valid_text(&text) {
             return Err("Enter an app name of at most 64 characters");
         }
+        self.choices = text.chars().map(|c| vec![(c, 0)]).collect();
         self.query = text;
         self.alternatives.clear();
         Ok(())
@@ -34,6 +36,7 @@ impl Input {
 
     pub fn erase(&mut self) {
         self.query.pop();
+        self.choices.pop();
         self.alternatives.clear();
     }
 
@@ -43,6 +46,9 @@ impl Input {
         }
         self.query.pop();
         self.query.push(letter.to_ascii_lowercase());
+        if let Some(last) = self.choices.last_mut() {
+            *last = vec![(letter.to_ascii_lowercase(), 0)];
+        }
         self.alternatives.clear();
         Ok(())
     }
@@ -53,7 +59,10 @@ impl Input {
             self.erase();
             return InkResult::Erased;
         }
-        let candidates = recognizer.recognize(strokes);
+        self.append_candidates(&recognizer.recognize(strokes))
+    }
+
+    fn append_candidates(&mut self, candidates: &[Candidate]) -> InkResult {
         let Some(first) = candidates.first() else {
             return InkResult::Unrecognized;
         };
@@ -62,8 +71,37 @@ impl Input {
             return InkResult::Limit;
         }
         self.query = next;
+        self.choices.push(
+            candidates
+                .iter()
+                .map(|c| {
+                    (
+                        c.letter.to_ascii_lowercase(),
+                        (c.error.max(0.) * 1000.).round() as u32,
+                    )
+                })
+                .collect(),
+        );
         self.alternatives = candidates.iter().map(|c| c.letter).collect();
         InkResult::Letter
+    }
+
+    pub fn search_queries(&self) -> Vec<(String, u32)> {
+        let mut beam = vec![(String::new(), 0_u32)];
+        for choices in &self.choices {
+            let mut next = Vec::new();
+            for (prefix, cost) in &beam {
+                for &(letter, letter_cost) in choices {
+                    let mut query = prefix.clone();
+                    query.push(letter);
+                    next.push((query, cost.saturating_add(letter_cost)));
+                }
+            }
+            next.sort_by(|a, b| a.1.cmp(&b.1).then(a.0.cmp(&b.0)));
+            next.truncate(32);
+            beam = next;
+        }
+        beam
     }
 }
 
@@ -112,6 +150,8 @@ mod tests {
             input.ink(&recognizer, &stroke(&[(50., 0.), (51., 100.)])),
             InkResult::Letter
         );
+        assert!(input.alternatives().contains(&'I'));
+        input.correct('I').unwrap();
         assert_eq!(input.query(), "li");
         assert_eq!(
             input.ink(&recognizer, &stroke(&[(150., 50.), (90., 52.), (20., 50.)])),
@@ -245,5 +285,105 @@ mod refresh_tests {
         assert!(!gate.request(true));
         assert!(gate.settled());
         assert!(gate.request(false));
+    }
+}
+
+#[cfg(test)]
+mod hypothesis_tests {
+    use super::*;
+    fn candidate(letter: char, probability: f32) -> Candidate {
+        Candidate {
+            letter,
+            error: -probability.ln(),
+        }
+    }
+    #[test]
+    fn ambiguity_survives_until_corrected_erased_or_replaced() {
+        let mut input = Input::default();
+        input.append_candidates(&[candidate('I', 0.6), candidate('L', 0.4)]);
+        input.append_candidates(&[candidate('O', 0.7), candidate('C', 0.3)]);
+        assert_eq!(input.query(), "io");
+        assert!(input.search_queries().iter().any(|(q, _)| q == "lc"));
+        input.correct('C').unwrap();
+        assert!(input.search_queries().iter().all(|(q, _)| q.ends_with('c')));
+        input.erase();
+        assert_eq!(input.search_queries().len(), 2);
+        input.set_text("写真".into()).unwrap();
+        assert_eq!(input.search_queries(), vec![("写真".into(), 0)]);
+    }
+    #[test]
+    fn ambiguity_is_bounded_and_cannot_leak_hidden_apps() {
+        use crate::{
+            catalog::{App, AppId, Catalog},
+            storage::Preferences,
+        };
+        let mut input = Input::default();
+        input.append_candidates(&[candidate('I', 0.6), candidate('L', 0.4)]);
+        let mut catalog = Catalog::default();
+        catalog
+            .replace(vec![App {
+                id: AppId {
+                    profile: 0,
+                    component: "letters/.Mail".into(),
+                },
+                label: "Lunar".into(),
+                available: true,
+            }])
+            .unwrap();
+        let mut preferences = Preferences::default();
+        assert_eq!(
+            catalog
+                .search_hypotheses(&input.search_queries(), &preferences)
+                .len(),
+            1
+        );
+        preferences.hidden.insert("0:letters/.Mail".into());
+        assert!(catalog
+            .search_hypotheses(&input.search_queries(), &preferences)
+            .is_empty());
+        for _ in 0..10 {
+            input.append_candidates(&[
+                candidate('A', 0.5),
+                candidate('B', 0.3),
+                candidate('C', 0.2),
+            ]);
+        }
+        assert_eq!(input.search_queries().len(), 32);
+    }
+}
+
+#[cfg(test)]
+mod catalog_hypothesis_tests {
+    use crate::{
+        catalog::{App, AppId, Catalog},
+        storage::Preferences,
+    };
+    #[test]
+    fn hypothesis_costs_order_candidates_and_excess_queries_are_ignored() {
+        let mut catalog = Catalog::default();
+        catalog
+            .replace(
+                ["Amber", "Zebra"]
+                    .into_iter()
+                    .map(|label| App {
+                        id: AppId {
+                            profile: 0,
+                            component: label.into(),
+                        },
+                        label: label.into(),
+                        available: true,
+                    })
+                    .collect(),
+            )
+            .unwrap();
+        let prefs = Preferences::default();
+        let found = catalog.search_hypotheses(&[("a".into(), 2000), ("z".into(), 100)], &prefs);
+        assert_eq!(
+            found.iter().map(|a| a.label.as_str()).collect::<Vec<_>>(),
+            vec!["Zebra", "Amber"]
+        );
+        let mut queries = vec![("no match".into(), 0); 32];
+        queries.push(("z".into(), 0));
+        assert!(catalog.search_hypotheses(&queries, &prefs).is_empty());
     }
 }
