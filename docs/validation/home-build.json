@@ -1,0 +1,40 @@
+{
+  "source_revision": "003f02d3e7de27418a537e2b1c921c3219d98579",
+  "apk_sha256": "9f38791065c9befa32d4006a80d2a1e1915cd28248c1941dacc827c560b1d5ab",
+  "apk_bytes": 807548,
+  "abis": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "target_api": 36,
+  "minimum_api": 30,
+  "rust": "1.100.1",
+  "jdk": 17,
+  "sdk_platform": 36,
+  "build_tools": "35.0.1",
+  "ndk": "28.1.13356709",
+  "signing": "development only",
+  "emulator": {
+    "version": "37.3.10.0",
+    "build": 16970787,
+    "virtual_cpus": 2,
+    "requested_ram_mib": 1536,
+    "effective_ram_mib_by_api": {
+      "30": 2048,
+      "37": 4096
+    },
+    "graphics": "SwiftShader software",
+    "audio": "disabled",
+    "images": {
+      "30": {
+        "revision": 10,
+        "variant": "default x86_64"
+      },
+      "37": {
+        "revision": 6,
+        "variant": "default x86_64"
+      }
+    }
+  },
+  "scope": "Thirty-one home-flow checks per profile; not full-feature certification, independent-writer recognition, real speech, TalkBack or release approval."
+}

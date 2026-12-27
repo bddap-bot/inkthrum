@@ -1,0 +1,81 @@
+{
+  "profile": {
+    "api": "30",
+    "size": "Physical size: 720x1280",
+    "density": "Physical density: 320",
+    "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys"
+  },
+  "cold_first_frame_ms": [
+    1171,
+    1105,
+    1026,
+    1249,
+    1033,
+    1051,
+    1015,
+    1292,
+    1169,
+    1150
+  ],
+  "cold_first_frame_median_ms": 1127.5,
+  "cold_first_frame_p95_ms": 1292,
+  "cold_start_to_interactive_ms": null,
+  "timing_note": "am start -W TotalTime: cold first-frame proxy; not a direct interactive latency measurement. p95 uses nearest rank over ten samples.",
+  "idle_pss_kib": 22958,
+  "source_revision": "003f02d3e7de27418a537e2b1c921c3219d98579",
+  "apk_sha256": "9f38791065c9befa32d4006a80d2a1e1915cd28248c1941dacc827c560b1d5ab",
+  "apk_bytes": 807548,
+  "abis": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "target_api": 36,
+  "minimum_api": 30,
+  "rust": "1.100.1",
+  "jdk": 17,
+  "sdk_platform": 36,
+  "build_tools": "35.0.1",
+  "ndk": "28.1.13356709",
+  "signing": "development only",
+  "scroll": {
+    "frames": 119,
+    "p50_ms": 63.798176,
+    "p95_ms": 108.042206,
+    "p99_ms": 114.436853,
+    "over_60hz_budget": 115,
+    "metric": "FrameCompleted minus IntendedVsync; emulator wall-clock frame duration, not GPU execution time"
+  },
+  "draw": {
+    "frames": 35,
+    "p50_ms": 9.793105,
+    "p95_ms": 86.238039,
+    "p99_ms": 108.586638,
+    "over_60hz_budget": 10,
+    "metric": "FrameCompleted minus IntendedVsync; emulator wall-clock frame duration, not GPU execution time"
+  },
+  "runtime": {
+    "emulator": "37.3.10.0 build 16970787",
+    "image_revision": 10,
+    "virtual_cpus": 2,
+    "requested_ram_mib": 1536,
+    "effective_ram_mib": 2048,
+    "guest_memtotal_kib": 2028600,
+    "graphics": "SwiftShader software",
+    "audio": "disabled"
+  },
+  "idle_settling_seconds": 10,
+  "raw_idle_memory_output": "Applications Memory Usage (in Kilobytes):\nUptime: 431082 Realtime: 431082\n\n** MEMINFO in pid 6743 [dev.inkthrum] **\n                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap\n                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free\n                ------   ------   ------   ------   ------   ------   ------   ------\n  Native Heap    14156    14072        0        0    16848    22560    16795     1440\n  Dalvik Heap      851      720        0        0     5168     4006     2003     2003\n Dalvik Other      354      332        0        0     1304                           \n        Stack      304      304        0        0      316                           \n       Ashmem        2        0        0        0       12                           \n    Other dev       28        0       28        0      236                           \n     .so mmap     2802      212      596        0    38296                           \n    .jar mmap      836        0        4        0    18364                           \n    .apk mmap      765        0       44        0    23800                           \n    .ttf mmap      231        0       48        0      772                           \n    .dex mmap       68        4       64        0       92                           \n    .oat mmap      760        0        0        0    14952                           \n    .art mmap     1273      680        0        0    19968                           \n   Other mmap      170       36        0        0     1772                           \n      Unknown      358      340        0        0      800                           \n        TOTAL    22958    16700      784        0    22958    26566    18798     3443\n \n App Summary\n                       Pss(KB)                        Rss(KB)\n                        ------                         ------\n           Java Heap:     1400                          25136\n         Native Heap:    14072                          16848\n                Code:      988                          96372\n               Stack:      304                            316\n            Graphics:        0                              0\n       Private Other:      720\n              System:     5474\n             Unknown:                                    4028\n \n           TOTAL PSS:    22958            TOTAL RSS:   142700      TOTAL SWAP (KB):        0\n \n Objects\n               Views:       38         ViewRootImpl:        1\n         AppContexts:        5           Activities:        1\n              Assets:        4        AssetManagers:        0\n       Local Binders:       13        Proxy Binders:       31\n       Parcel memory:        3         Parcel count:       15\n    Death Recipients:        0      OpenSSL Sockets:        0\n            WebViews:        0\n \n SQL\n         MEMORY_USED:        0\n  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0\n \n",
+  "raw_cold_start_output": [
+    "Starting: Intent { cmp=dev.inkthrum/.HomeActivity }\nStatus: ok\nLaunchState: COLD\nActivity: dev.inkthrum/.HomeActivity\nTotalTime: 1171\nWaitTime: 1312\nComplete\n",
+    "Starting: Intent { cmp=dev.inkthrum/.HomeActivity }\nStatus: ok\nLaunchState: COLD\nActivity: dev.inkthrum/.HomeActivity\nTotalTime: 1105\nWaitTime: 1125\nComplete\n",
+    "Starting: Intent { cmp=dev.inkthrum/.HomeActivity }\nStatus: ok\nLaunchState: COLD\nActivity: dev.inkthrum/.HomeActivity\nTotalTime: 1026\nWaitTime: 1027\nComplete\n",
+    "Starting: Intent { cmp=dev.inkthrum/.HomeActivity }\nStatus: ok\nLaunchState: COLD\nActivity: dev.inkthrum/.HomeActivity\nTotalTime: 1249\nWaitTime: 1251\nComplete\n",
+    "Starting: Intent { cmp=dev.inkthrum/.HomeActivity }\nStatus: ok\nLaunchState: COLD\nActivity: dev.inkthrum/.HomeActivity\nTotalTime: 1033\nWaitTime: 1036\nComplete\n",
+    "Starting: Intent { cmp=dev.inkthrum/.HomeActivity }\nStatus: ok\nLaunchState: COLD\nActivity: dev.inkthrum/.HomeActivity\nTotalTime: 1051\nWaitTime: 1065\nComplete\n",
+    "Starting: Intent { cmp=dev.inkthrum/.HomeActivity }\nStatus: ok\nLaunchState: COLD\nActivity: dev.inkthrum/.HomeActivity\nTotalTime: 1015\nWaitTime: 1020\nComplete\n",
+    "Starting: Intent { cmp=dev.inkthrum/.HomeActivity }\nStatus: ok\nLaunchState: COLD\nActivity: dev.inkthrum/.HomeActivity\nTotalTime: 1292\nWaitTime: 1295\nComplete\n",
+    "Starting: Intent { cmp=dev.inkthrum/.HomeActivity }\nStatus: ok\nLaunchState: COLD\nActivity: dev.inkthrum/.HomeActivity\nTotalTime: 1169\nWaitTime: 1200\nComplete\n",
+    "Starting: Intent { cmp=dev.inkthrum/.HomeActivity }\nStatus: ok\nLaunchState: COLD\nActivity: dev.inkthrum/.HomeActivity\nTotalTime: 1150\nWaitTime: 1160\nComplete\n"
+  ],
+  "idle_pss_note": "TOTAL PSS from the application-specific raw dumpsys meminfo output after ten seconds idle."
+}

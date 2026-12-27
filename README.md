@@ -33,7 +33,8 @@ instructions below and install it into a disposable emulator with
 settings lets you change it back.
 
 Minimum Android version: Android 11, API 30 (2020). The current manifest targets
-API 36. Newest stable API certification is still pending. The planned production
+API 36. The bounded home-flow matrix covers API 30 and API 37; full newest-stable
+certification is still pending. The planned production
 APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 
 ## Screenshots
@@ -42,20 +43,27 @@ APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 | --- | --- | --- | --- |
 | ![Home](docs/screenshots/home.png) | ![Search](docs/screenshots/search.png) | ![Handwriting](docs/screenshots/ink.png) | ![Dark theme](docs/screenshots/dark.png) |
 
-These captures document the earlier preview. Updated interaction evidence is
-being collected; the images are not a release claim.
+These captures show the handwriting-first development UI. They were independently
+reviewed for visible layout and compared with established launcher designs;
+they are not a release claim. See the [validation record](docs/VALIDATION.md)
+for the exact binary and the limits of device coverage.
 
 ## Privacy and voice
 
 There is no account, telemetry or internet permission. Learning stays in the
 app's private storage, and clearing app data resets it. No speech audio is saved.
-The bridge requests only the microphone permission and only on interaction.
+Microphone access is the only runtime permission request, made on interaction.
+The [normal alarm permission](https://developer.android.com/reference/android/Manifest.permission#SET_ALARM)
+lets the clock shortcut open the system alarm list;
+Inkthrum does not create or change alarms.
 
 Voice currently requires Android's explicitly on-device speech service, available
 on some API 31+ devices. It never falls back to the generic recognizer, which
 might send audio to a server. On unsupported devices, typing and drawing remain
 available. A bundled offline decoder and synthesized-speech emulator tests are
-still required before voice support can be considered complete. Optional future
+still required before voice support can be considered complete. On API30, the
+current denial prompt misleadingly suggests enabling microphone permission to
+speak; enabling permission alone does not add speech support. Optional future
 web/weather actions will need their own clear network disclosures.
 
 ## Build and check
@@ -87,30 +95,32 @@ and recovery, and voice lifecycle. Independent review found fuzzy-score overflow
 unbounded pre-normalization queries and incomplete Unicode case handling; each
 has a regression test and fix.
 
-The recorded API 30 phone smoke suite passed 15 checks; a later rerun passed
-18 checks, including two keyboard/search-state regressions found by an APK reviewer. Two independent code reviews
-verified the demonstrated fixes, and independent capture review found readable
-screens without visible overlap. The [validation record](docs/VALIDATION.md)
-describes exactly what was exercised and what remains.
+The current home-flow suite passes 31 automated checks on each of four profiles:
+API30 and API37, each at 720 × 1280 and 1200 × 1920. The
+[validation record](docs/VALIDATION.md) identifies the APK, completed emulator
+runs, source reviews and coverage limits. The complete feature matrix, real
+speech, independent-writer recognition, TalkBack and large-font testing remain
+open. A fresh image-only review scored the current design **7/10** and withheld
+finished-product approval. Input-action grouping, search hierarchy, tablet
+composition and instructional density still need refinement.
 
-The following measurements are historical, from the earlier preview binary
-identified in the validation record. They do not benchmark the changed home UI.
+Current measurements use API 30 at 720 × 1280, 320 dpi, two virtual CPUs,
+2048 MiB effective RAM and SwiftShader software graphics. Ten cold launches
+measured **1127.5 ms median / 1292 ms p95** to first frame using `am start -W`.
+This is a proxy, not direct input readiness. After ten seconds idle, memory was
+**22,958 KiB PSS**. These are emulator measurements, not phone performance.
 
-On a 720 × 1280, 320 dpi emulator with two virtual CPUs, 1536 MiB RAM and software
-graphics, ten cold launches measured **2135.5 ms median / 3301 ms p95** to the first
-frame using `am start -W`. This is a startup proxy, not a direct measurement of
-input readiness. Idle memory after ten seconds was **21,600 KiB PSS**. These are
-emulator measurements, not phone performance. The complete UI matrix, direct
-interactive timing and 60 Hz target remain unfulfilled.
+Across twelve drawer swipes, **115 of 119 frames** exceeded 16.67 ms
+(p50 **63.80 ms**, p95 **108.04 ms**, p99 **114.44 ms**). One injected 33-point L
+and recognition produced **10 of 35 frames** over budget (p50 **9.79 ms**,
+p95 **86.24 ms**, p99 **108.59 ms**). The **zero-missed-frame target failed**.
+[Exact samples, raw memory output and provenance](docs/validation/home-api30-metrics.json)
+identify the development APK; a rebuilt or CI artifact is not certified
+byte-identical. Earlier preview measurements remain separately qualified in the
+validation record. Differences between emulator runs do not establish a
+performance optimization.
 
-Frame traces measured 120 scrolling frames (p50 **49.97 ms**, p95 **86.98 ms**,
-p99 **103.13 ms**; **115** over 16.67 ms) and 38 drawing/recognition frames
-(p50 **12.65 ms**, p95 **99.53 ms**, p99 **130.04 ms**; **14** over 16.67 ms).
-The **zero-missed-frame target was not met** on this software-rendered profile.
-These traces cover twelve drawer swipes and one injected 33-point L plus
-recognition; they are not a general performance certification.
-
-[CI builds and tests](https://github.com/bddap-bot/inkthrum/actions/runs/52018095949)
+[CI builds and tests](https://github.com/bddap-bot/inkthrum/actions/workflows/checks.yml)
 produce a development APK for arm64 and x86_64. A tag workflow is configured for
 signed releases, but deliberately refuses publication while acceptance items
 remain unchecked. There is no signed release URL yet.

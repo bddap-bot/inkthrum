@@ -5,11 +5,13 @@ requirement. Rust unit tests alone do not close a feature. The UI evidence colum
 must link an automated emulator case at each API and screen-size combination.
 No first release is approved yet.
 
-## Design requirement
+## Delivery decision
 
 Decision: Before declaring any increment complete, submit light and dark screenshots at both screen sizes to a fresh viewer who has not seen the checklist. Ask whether this is a finished launcher they would put on their own phone and what looks unfinished. Fix every named visual fault or negative verdict, obtain another fresh review, and include each viewer’s answers in the result — interface checks do not establish visual finish.
 
 Decision: Show app icons beside names; accept handwriting directly over the home list with automatic incremental results and a leftward erase gesture; replace the button block with compact navigation and one hold-to-talk control; show time and date instead of branding, keep home-role setup in onboarding/settings, and make typing secondary. Judge captures at phone size and obtain a fresh visual comparison with established launcher designs before release — the preview lacks the required handwriting-first interaction and visual polish.
+
+Decision: Inspect each pushed commit's CI run with `gh run view`, fix failures, and confirm a successful run before reporting delivery — keeps the default branch buildable and verifies each delivered change in CI.
 
 ## Research scope and sources
 
@@ -43,7 +45,7 @@ newest supported stable API before its box can be checked.
 - [ ] H01 Adaptive home list. Done when six relevant apps/actions appear, successful launches change predictions, and ordering remains stable while touched. Sources S1, S5.
 - [ ] H02 Time and contextual learning. Done when time-of-day and opt-in location context alter predictions predictably, with useful results when location is denied. Sources S1, S9.
 - [ ] H03 Handwritten letters. Done when independent recorded uppercase/lowercase strokes find matching apps, taps do not become letters, and uncertain input is correctable. Sources S1, S7.
-- [ ] H04 Incremental handwriting query. Done when sequential letters narrow results and a leftward erase gesture removes the last character without opening another page. Sources S5, S6.
+- [x] H04 Incremental handwriting query. Done when sequential letters narrow results and a leftward erase gesture removes the last character without opening another page. Sources S5, S6. Evidence: synthetic L → LI → L → empty on [API30 phone](validation/home-api30-phone.json), [API30 tablet](validation/home-api30-tablet.json), [API37 phone](validation/home-api37-phone.json) and [API37 tablet](validation/home-api37-tablet.json). Independent-writer accuracy remains H03.
 - [ ] H05 App launch. Done when tapping a result launches its exact activity/profile and only a successful launch trains ranking. Source S1.
 - [ ] H06 Contact actions. Done when opted-in contacts can be searched and selected for call/message through system confirmation; revoked permission removes contact data. Sources S1, S4.
 - [ ] H07 Web results and website actions. Done when an explicit web action opens the chosen browser, web suggestions can be disabled, and network behavior is explained. Sources S1, S5.
@@ -84,7 +86,7 @@ newest supported stable API before its box can be checked.
 - [ ] Q07 Compatibility matrix. Done when every H/P feature has automated UI evidence at two screen sizes on API 30 and the newest supported stable API, with exact SDK/image revisions recorded.
 - [ ] Q08 Startup. Done when at least ten force-stop cold starts report time to interactive, median and p95, with device profile and measurement procedure in README.
 - [ ] Q09 Frame timing. Done when scroll and letter-drawing traces report frame count, p50/p95/p99 and frames missing the 16.67 ms deadline; the 60 Hz main-flow target is zero misses on the documented mid-range profile.
-- [ ] Q10 Memory. Done when idle PSS is measured after a defined settling interval on the same emulator profile, with raw output and README numbers.
+- [x] Q10 Memory. Done when idle PSS is measured after a defined settling interval on the same emulator profile, with raw output and README numbers. Evidence: [current API30 phone measurement and raw memory output](validation/home-api30-metrics.json), after ten seconds idle; [README numbers](../README.md#validation-status). No phone-memory or frame-time target claim.
 - [ ] Q11 Independent usability review. Done when a fresh reviewer given only APK, README and emulator completes main tasks with no unresolved fault; each fix is checked by a new reviewer.
 - [ ] Q12 Code quality and reviews. Done when formatting, warnings-denied clippy and meaningful Rust tests pass, unused code is removed, modules remain small, and two independent reviews have no unresolved findings.
 - [x] Q13 Push CI. Done when every push builds the Rust library and Android APK and runs formatting, lint and tests successfully. Evidence: [successful CI run](https://github.com/bddap-bot/inkthrum/actions/runs/52018095949).

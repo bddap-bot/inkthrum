@@ -1,9 +1,146 @@
 # Development validation
 
-This document describes partial implementation evidence, not release approval.
-The first release remains blocked by the unchecked items in FEATURES.md.
+This is scoped implementation evidence, not release approval. Unchecked items in
+FEATURES.md remain release requirements; no signed release is published.
 
-## Build and code checks
+## Handwriting-first home
+
+The current Rust input controller appends recognized letters automatically,
+recognizes a leftward erase gesture, validates optional corrections and bounds
+queries and stroke input. Accepted speech expires obsolete handwriting state;
+stale speech callbacks preserve newer input. That speech transition has a host
+regression, not real on-device speech recognition evidence.
+
+Android supplies native app icons with profile badges, TextClock formatting,
+accessible Views, touch interception and batched strokes, keyboard/focus handling,
+window insets, rotation and framework Back callbacks. A native landscape grid
+keeps the six suggestions visible on the two tested profiles. Narrower landscape
+windows stack the toolbar to preserve navigation target width. Large portrait displays and landscape use two columns within a centered workspace. Ranking and recognition
+remain in Rust; AGENTS.md explains the Android boundary.
+
+The build record identifies the exact locally tested development APK and source.
+It contains arm64 and x86_64 libraries. The local compiler differs from CI, and
+rebuilding can change ZIP timestamps, so this evidence does not certify a later CI
+artifact as byte-identical. The measurements below apply to this APK; they fail the frame-time target.
+
+## Automated Android scope
+
+The suite in scripts/android-home-ui.py installs the supplied APK and verifies
+the installed base APK hash. It deletes old hierarchy dumps before inspections
+and records incomplete runs as incomplete. A fresh startup accessibility dump
+may be retried up to three times only when XML is malformed or absent; application
+assertions are not retried. Permission denial selects the native resource ID
+because API30 and API37 use different visible wording. Per-run harness hashes
+identify the selector adaptation separately from the unchanged APK. It covers direct synthetic L input,
+automatic I append, two leftward erases, no-match guidance, the actual clock
+header shortcut, secondary typing,
+Apps navigation and Back, typed Settings search and exact activity launch, Home,
+punctuation replacement, dark mode, microphone denial and typing fallback,
+rotation, selectable landscape results with the keyboard open, six visible
+landscape home targets, force-stop relaunch and the input guide.
+
+This is a subset of the release matrix. A drawer swipe checks mode retention,
+not a large installed catalog. No independent writer, real speech decoder,
+managed profile, contacts/location permission, TalkBack or large-font
+certification is claimed. A force-stop relaunch is not a complete process-death
+restore test. Native tests never substitute for Android UI evidence.
+
+## Review and media limits
+
+Required formatting, warnings-denied clippy and all 29 Rust tests pass. Two
+independent source reviews found and verified repairs to accepted-speech state,
+modern Back handling, stale XML/APK identity in the harness, hidden no-match
+feedback, row sizing, typing focus and narrow landscape touch widths. Their
+scope is the changed implementation, not a complete finished-product review.
+
+The API30 capture profile uses the AOSP keyboard's Material Dark theme with
+correction suggestions disabled. This is emulator configuration, not a launcher
+feature or a claim of control over a user's keyboard. Emulator app icons retain
+their platform-provided artwork. Capture review judges visible presentation;
+still images do not establish recognition accuracy, TalkBack or performance.
+
+The latest fresh image-only review scored the current captures **7/10** and
+answered “not yet” to finished-launcher approval. Its remaining concerns are the
+shared Type/Hold-to-talk capsule, tall search/correction hierarchy, top-heavy
+tablet composition and persistent instructional emphasis. Fifteen layout review
+rounds were retained, with a best earlier score of 7.5/10; a sixteenth fresh
+review assessed the captures after the clock permission fix. This remains a
+development advance with the visual gate still open. Reviewed screenshots are not approved release screenshots.
+
+## Current binary and emulator evidence
+
+[Build identity](validation/home-build.json) records source `003f02d`, both ABIs,
+APK SHA-256 `9f38791065c9befa32d4006a80d2a1e1915cd28248c1941dacc827c560b1d5ab`
+and size 807548 bytes. This is development signing, not a release signature.
+Emulator 37.3.10.0 build 16970787 used default x86_64 images (API30 revision10,
+API37 revision6), two virtual CPUs, SwiftShader and disabled audio. Requested
+1536 MiB RAM was automatically raised to 2048 MiB on API30 and 4096 MiB on API37;
+these are not equivalent physical mid-range devices. Each API uses 720 × 1280
+at 320 dpi and 1200 × 1920 at 240 dpi, with portrait and landscape cases.
+
+The bounded 31-case suite results are linked individually:
+[API30 phone](validation/home-api30-phone.json),
+[API30 tablet](validation/home-api30-tablet.json),
+[API37 phone](validation/home-api37-phone.json), and
+[API37 tablet](validation/home-api37-tablet.json).
+All four records are completed with 31 of 31 checks passing on the same APK.
+All four runs use the same reviewed harness with permission-selector,
+fresh-dump, actual clock-header and explicit software-keyboard assertions. Earlier API37 runs with the hardware-keyboard override disabled established
+editing only and were superseded. Current runs enable the software
+keyboard and require a shown IME with a nonempty native touchable region while
+the landscape result remains selectable. API30 keyboard visibility is also
+visible in the independently reviewed landscape captures. Only completed,
+all-passing records count. API37 is the newest stable runtime
+for this matrix ([Android 17 release](https://android-developers.googleblog.com/2026/06/Android-17.html));
+manifest target36 is a separate build setting. This matrix does not close the
+all-feature acceptance requirement.
+
+## Current measurements
+
+[Exact measurements](validation/home-api30-metrics.json) identify the same APK
+on the API30 phone profile. Ten force-stop cold starts gave first-frame median
+1127.5 ms and nearest-rank p95 1292 ms. The launcher was temporarily replaced as
+default Home during force-stop/start measurement to avoid an automatic warm
+restart. `am start -W TotalTime` is a first-frame proxy; direct interactive
+readiness remains unmeasured. Idle PSS after ten seconds was 22958 KiB. The
+measurement JSON includes the full application-specific raw `dumpsys meminfo`
+output and raw cold-start outputs.
+
+Twelve alternating drawer swipes produced 119 frames: p50 63.798176 ms,
+p95 108.042206 ms, p99 114.436853 ms, with 115 above 16.67 ms. Drawing one
+injected 33-point L and allowing recognition produced 35 frames: p50 9.793105 ms,
+p95 86.238039 ms, p99 108.586638 ms, with 10 above budget. Raw `gfxinfo framestats`
+were retained; duration is FrameCompleted minus IntendedVsync, not GPU execution
+time. The zero-miss60Hz target fails. No extrapolation to phone performance or
+optimization claim from differences between emulator runs is justified.
+Historical measurements below remain attached to their older binary.
+
+## Current interaction review and media
+
+A fresh APK-only review of the preceding home candidate reproduced a clock
+shortcut permission denial on API37. The current APK declares the normal
+SET_ALARM permission used by that system intent. The actual clock-header
+regression now passes on both APIs and both screen sizes. Query text survives
+rotation, but editing ends and Type/Edit must be reopened; this remains an
+explicit usability consideration for the unfinished product.
+
+A new APK-only review of the current binary found that API30 microphone denial
+says to enable access in Android settings to speak, although this build has no
+supported API30 speech decoder. This misleading recovery guidance remains an
+unresolved usability finding; permission alone cannot provide speech support.
+
+The current silent demo is 86.8 seconds and 916221 bytes. Fresh image-only review
+preceded parent video inspection. It shows the clock destination, incremental
+query/erase states, Apps scrolling, the software keyboard, a Settings result and
+destination, denial guidance, dark mode and the input guide. An early sampled
+clock frame caught a blue loading transition; a later frame and closer video
+inspection show the actual alarm screen. This sampling correction is retained.
+Partial rows at scrolling boundaries and native app loading transitions are
+visible. Video encoding at30fps is for playback and proves no rendering target.
+The media does not establish speech recognition, handwriting accuracy,
+accessibility or full feature completion.
+
+## Historical preview: build and code checks
 
 The implementation at `f014dbe` passed [CI](https://github.com/bddap-bot/inkthrum/actions/runs/52018095949): formatting, warnings-denied clippy, 20 Rust tests in debug and release, and an Android APK build containing arm64 and x86_64 libraries. The uploaded artifact is development-signed, not a published release.
 
@@ -40,8 +177,8 @@ permission window opened during a held gesture. Those triggered changes and
 reruns. The permission prompt now waits for touch release. A single passing
 run does not establish robustness under every timing or load condition.
 
-The [home](screenshots/home.png), [search](screenshots/search.png),
-[ink](screenshots/ink.png), and [dark](screenshots/dark.png) captures were reviewed
+The [home](https://github.com/bddap-bot/inkthrum/blob/951f0b2/docs/screenshots/home.png), [search](https://github.com/bddap-bot/inkthrum/blob/951f0b2/docs/screenshots/search.png),
+[ink](https://github.com/bddap-bot/inkthrum/blob/951f0b2/docs/screenshots/ink.png), and [dark](https://github.com/bddap-bot/inkthrum/blob/951f0b2/docs/screenshots/dark.png) captures were reviewed
 independently. They show readable content without visible overlap. Image review
 does not establish interaction behavior or TalkBack compatibility.
 
