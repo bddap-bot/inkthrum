@@ -27,6 +27,32 @@ public class WeatherTests extends PreferenceTests {
         while(platformOnline() && SystemClock.uptimeMillis()<deadline)SystemClock.sleep(100);
         if(platformOnline())throw new AssertionError("Emulator radios did not disconnect");
     }
+    private android.net.ConnectivityManager.NetworkCallback networkCallback()throws Exception {
+        Object access=field("weatherAccess");Field callback=access.getClass().getDeclaredField("network");callback.setAccessible(true);
+        return (android.net.ConnectivityManager.NetworkCallback)callback.get(access);
+    }
+    private void callbackCases()throws Exception {
+        android.net.ConnectivityManager manager=getTargetContext().getSystemService(android.net.ConnectivityManager.class);
+        android.net.Network active=manager.getActiveNetwork();
+        if(active==null || !platformOnline())throw new AssertionError("Callback race fixture requires a live synchronous network snapshot");
+        android.net.ConnectivityManager.NetworkCallback previous=networkCallback();
+        main(()->previous.onLost(active));await("offline");
+        check("H15 loss callback clears weather despite a stale online snapshot",request()==null);
+        main(()->home.startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS)));
+        long settingsDeadline=SystemClock.uptimeMillis()+10000;boolean settingsVisible=false;
+        do {
+            android.view.accessibility.AccessibilityNodeInfo root=getUiAutomation().getRootInActiveWindow();
+            settingsVisible=root!=null && "com.android.settings".contentEquals(root.getPackageName());
+            if(settingsVisible)break;
+            SystemClock.sleep(100);
+        } while(SystemClock.uptimeMillis()<settingsDeadline);
+        if(!settingsVisible)throw new AssertionError("External Settings did not become visible");
+        home();
+        long deadline=SystemClock.uptimeMillis()+10000;
+        while(header().contains("offline") && SystemClock.uptimeMillis()<deadline)SystemClock.sleep(100);
+        main(()->previous.onLost(active));SystemClock.sleep(300);
+        check("H15 obsolete foreground callback cannot change the new session",networkCallback()!=previous && !header().contains("offline") && request()==null);
+    }
     private JSONObject call(JSONObject command)throws Exception {final String[] result={null};main(()->{Method m=home.getClass().getDeclaredMethod("call",String.class);m.setAccessible(true);result[0]=(String)m.invoke(null,command.toString());});return new JSONObject(result[0]);}
     private JSONObject fix()throws Exception{return new JSONObject().put("latitude",10.1234).put("longitude",20.5678).put("accuracy",10).put("time",System.currentTimeMillis()/1000);}
     private JSONObject begin()throws Exception{return call(new JSONObject().put("action","weather_refresh").put("permission",true).put("online",true).put("fix",fix()).put("now",System.currentTimeMillis()/1000));}
@@ -89,6 +115,7 @@ public class WeatherTests extends PreferenceTests {
         locations=getTargetContext().getSystemService(LocationManager.class);locations.addTestProvider(LocationManager.GPS_PROVIDER,false,false,false,false,true,true,true,1,1);locations.setTestProviderEnabled(LocationManager.GPS_PROVIDER,true);
         Location location=new Location(LocationManager.GPS_PROVIDER);location.setLatitude(10.1234);location.setLongitude(20.5678);location.setAccuracy(10);location.setTime(System.currentTimeMillis());location.setElapsedRealtimeNanos(SystemClock.elapsedRealtimeNanos());locations.setTestProviderLocation(LocationManager.GPS_PROVIDER,location);
         sync();check("H15 granting location alone does not fetch weather",request()==null);
+        callbackCases();
         settings("Weather");tap("Refresh");await("°C");String celsius=header();
         check("H15 explicit refresh obtains live Open-Meteo data over HTTPS",celsius.contains("Open-Meteo")&&!celsius.contains("unavailable"));result.putString("live_celsius",celsius);
         Object fetched=request();check("H15 weather does not enable location learning",!state().getBoolean("location_enabled"));

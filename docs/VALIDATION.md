@@ -671,6 +671,29 @@ title-free theme and explicit system-bar insets: the previous fixture placed
 Save underneath the action bar on the newest API, despite exposing the button
 in the accessibility tree. Widget tests continue to use injected touch input.
 
+### Weather network callback ordering
+
+The API 37 phone run reproduced a stale temperature after actual radio
+disconnection: the platform was offline, but the registered foreground bridge
+had kept the reading. A controlled lost-network callback with an online
+synchronous snapshot reproduced the ordering fault separately. Android's
+[callback contract](https://developer.android.com/reference/android/net/ConnectivityManager.NetworkCallback)
+warns that synchronous queries from callbacks can return stale state.
+
+The adapter now forwards callback arguments on the main handler. Rust issues
+foreground registration tokens, rejects obsolete callbacks, updates weather
+availability and decides when transport must stop. A Rust regression checks
+that an old token can neither cancel a new request nor clear its reading.
+[All 28 Android weather checks](validation/weather-network-api37-phone.json)
+pass, including the original radio-off case, controlled callback ordering,
+foreground restart, live HTTPS, cancellation, deadlines and revocation.
+
+The revised APK is 49,965,249 bytes, SHA-256
+`4acfc5bec64f58aa57f8022d16cd2ec186ed4a7c600ac1a371449c6bd634a0cc`.
+Formatting, warnings-denied Clippy and all 70 Rust tests pass. The complete
+matrix is being rerun with 352 checks per profile. Earlier matrix attempts
+retain their own APK identities and do not certify this revision.
+
 ## Release blockers
 
 No release tag exists. The tag workflow deliberately refuses any unchecked

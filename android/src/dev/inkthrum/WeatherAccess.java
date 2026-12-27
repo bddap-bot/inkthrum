@@ -30,17 +30,18 @@ final class WeatherAccess {
     private CancellationSignal locationRequest;
     private boolean registered,refreshAfterPermission;
     private final Runnable tick=new Runnable(){public void run(){if(visible){sync();handler.postDelayed(this,60000);}}};
-    private final ConnectivityManager.NetworkCallback network=new ConnectivityManager.NetworkCallback(){
-        public void onAvailable(Network n){handler.post(()->{if(visible)sync();});}
-        public void onLost(Network n){handler.post(()->{if(visible)sync();});}
-        public void onCapabilitiesChanged(Network n,NetworkCapabilities c){handler.post(()->{if(visible)sync();});}
-    };
+    private ConnectivityManager.NetworkCallback network;
     WeatherAccess(HomeActivity home,Button header){this.home=home;this.header=header;locations=home.getSystemService(LocationManager.class);connectivity=home.getSystemService(ConnectivityManager.class);header.setOnClickListener(v->{if(home.event("settings").optBoolean("weather_enabled"))refresh();else settings();});header.setOnLongClickListener(v->{settings();return true;});}
     private long now(){return System.currentTimeMillis()/1000;}
     private boolean permitted(){return home.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED;}
     private boolean online(){NetworkCapabilities capabilities=connectivity.getNetworkCapabilities(connectivity.getActiveNetwork());return capabilities!=null&&capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);}
     private void render(JSONObject result){JSONObject weather=result.optJSONObject("weather");if(weather==null)return;header.setText(weather.optString("text"));header.setEnabled(!weather.optBoolean("loading"));header.setContentDescription(weather.optString("text")+(weather.optBoolean("enabled")?". Refresh weather":". Weather settings"));}
     void sync(){boolean permission=permitted(),connected=online();if(!permission||!connected||!home.event("settings").optBoolean("weather_enabled"))cancelWork();render(home.event("weather_state","permission",permission,"online",connected,"now",now()));}
+    private void networkChanged(long token,boolean connected){
+        JSONObject result=home.event("weather_network","token",token,"permission",permitted(),"online",connected,"now",now());
+        if(result.optBoolean("cancel_transport"))cancelWork();
+        render(result);
+    }
     void settings(){
         JSONObject preferences=home.event("settings");boolean enabled=preferences.optBoolean("weather_enabled");
         new AlertDialog.Builder(home).setTitle("Weather").setMessage(preferences.optString("weather_consent"))
@@ -51,8 +52,22 @@ final class WeatherAccess {
             .setNeutralButton("Units",(d,w)->new AlertDialog.Builder(home).setTitle("Temperature units").setSingleChoiceItems(new String[]{"Celsius","Fahrenheit"},preferences.optString("weather_unit").equals("fahrenheit")?1:0,(dialog,choice)->{JSONObject changed=home.event("preference","change",home.object("op","weather_unit","unit",choice==0?"celsius":"fahrenheit"));if(changed.has("message"))home.notice(changed.optString("message"));sync();dialog.dismiss();}).setNegativeButton("Cancel",null).show()).show();
     }
     void permissionResult(){if(!permitted()){refreshAfterPermission=false;sync();}else if(visible){refreshAfterPermission=false;refresh();}}
-    void start(){visible=true;if(!registered){connectivity.registerDefaultNetworkCallback(network);registered=true;}handler.removeCallbacks(tick);handler.postDelayed(tick,60000);sync();if(refreshAfterPermission&&permitted()){refreshAfterPermission=false;refresh();}}
-    void stop(){if(!visible)return;visible=false;handler.removeCallbacks(tick);if(registered){connectivity.unregisterNetworkCallback(network);registered=false;}cancelWork();}
+    void start(){
+        visible=true;
+        if(!registered){
+            final long token=home.event("weather_watch_start").optLong("token");
+            network=new ConnectivityManager.NetworkCallback(){
+                // Callback arguments are ordered; synchronous network queries
+                // here can still describe the network that was just lost.
+                public void onLost(Network n){networkChanged(token,false);}
+                public void onCapabilitiesChanged(Network n,NetworkCapabilities c){networkChanged(token,c.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET));}
+            };
+            connectivity.registerDefaultNetworkCallback(network,handler);registered=true;
+        }
+        handler.removeCallbacks(tick);handler.postDelayed(tick,60000);sync();
+        if(refreshAfterPermission&&permitted()){refreshAfterPermission=false;refresh();}
+    }
+    void stop(){if(!visible)return;visible=false;handler.removeCallbacks(tick);home.event("weather_watch_stop");if(registered){connectivity.unregisterNetworkCallback(network);registered=false;network=null;}cancelWork();}
     void close(){stop();executor.shutdownNow();}
     private void cancelTransport(){
         synchronized(admission){generation++;if(request!=null)request.cancel(true);if(connection!=null){connection.disconnect();connection=null;}}

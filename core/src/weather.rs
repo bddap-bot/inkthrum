@@ -55,6 +55,8 @@ impl Problem {
 #[derive(Default)]
 pub struct Weather {
     sequence: u64,
+    network_sequence: u64,
+    network_watch: Option<u64>,
     pending: Option<u64>,
     reading: Option<Reading>,
     problem: Option<Problem>,
@@ -67,6 +69,30 @@ pub struct View {
 }
 
 impl Weather {
+    pub fn watch_network(&mut self) -> Result<u64, &'static str> {
+        self.network_sequence = self
+            .network_sequence
+            .checked_add(1)
+            .ok_or("Network callback sequence exhausted")?;
+        self.network_watch = Some(self.network_sequence);
+        Ok(self.network_sequence)
+    }
+    pub fn stop_network_watch(&mut self) {
+        self.network_watch = None;
+    }
+    pub fn network_changed(
+        &mut self,
+        token: u64,
+        enabled: bool,
+        permission: bool,
+        online: bool,
+    ) -> Option<bool> {
+        if self.network_watch != Some(token) {
+            return None;
+        }
+        self.synchronize(enabled, permission, online);
+        Some(!enabled || !permission || !online)
+    }
     pub fn cancel(&mut self) {
         if self.pending.take().is_some() {
             self.problem = Some(Problem::Interrupted);
@@ -223,6 +249,45 @@ mod tests {
     }
     fn body() -> String {
         serde_json::json!({"current_units":{"temperature_2m":"°C"},"current":{"temperature_2m":20.,"weather_code":0,"time":1000}}).to_string()
+    }
+    #[test]
+    fn only_the_current_network_watch_can_cancel_or_clear_weather() {
+        let mut weather = Weather::default();
+        let old = weather.watch_network().unwrap();
+        weather.stop_network_watch();
+        assert_eq!(weather.network_changed(old, true, true, false), None);
+        let current = weather.watch_network().unwrap();
+        let fetch = weather
+            .refresh(true, true, true, Some(fix()), 1000)
+            .unwrap();
+        assert_eq!(weather.network_changed(old, true, true, false), None);
+        assert!(weather.view(true, Unit::Celsius, 1000).loading);
+        weather.finish(fetch.token, Ok(&body()), 1000);
+        assert_eq!(weather.network_changed(old, true, true, false), None);
+        assert!(weather
+            .view(true, Unit::Celsius, 1000)
+            .text
+            .contains("20°C"));
+        assert_eq!(
+            weather.network_changed(current, true, true, false),
+            Some(true)
+        );
+        assert!(weather
+            .view(true, Unit::Celsius, 1000)
+            .text
+            .contains("offline"));
+        assert_eq!(
+            weather.network_changed(current, true, true, true),
+            Some(false)
+        );
+        assert!(!weather
+            .view(true, Unit::Celsius, 1000)
+            .text
+            .contains("20°C"));
+        weather.stop_network_watch();
+        assert_eq!(weather.network_changed(current, true, true, false), None);
+        weather.network_sequence = u64::MAX;
+        assert!(weather.watch_network().is_err());
     }
     #[test]
     fn consent_permission_network_and_fresh_location_are_all_required() {

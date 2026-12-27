@@ -10,7 +10,7 @@ p.add_argument('--out', type=pathlib.Path, required=True)
 p.add_argument('parts', type=pathlib.Path, nargs='+')
 a = p.parse_args()
 counts = dict(breadth=22, preferences=43, context=14, contacts=10, calendar=8,
-              media=10, appearance=14, widgets=11, weather=26, clock=3,
+              media=10, appearance=14, widgets=11, weather=28, clock=3,
               home=31, handwriting=124, speech=20, profiles=14)
 identity = ('api', 'fingerprint', 'size', 'density', 'apk_sha256', 'profile', 'image', 'app_source_sha256')
 result = None

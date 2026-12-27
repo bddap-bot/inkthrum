@@ -97,6 +97,14 @@ enum Request {
         online: bool,
         now: u64,
     },
+    WeatherWatchStart,
+    WeatherWatchStop,
+    WeatherNetwork {
+        token: u64,
+        permission: bool,
+        online: bool,
+        now: u64,
+    },
     WeatherRefresh {
         permission: bool,
         online: bool,
@@ -537,6 +545,29 @@ impl Engine {
                 }
                 self.storage_warning = None;
                 Ok(json!({}))
+            }
+            Request::WeatherWatchStart => Ok(json!({"token":self.weather.watch_network()?})),
+            Request::WeatherWatchStop => {
+                self.weather.stop_network_watch();
+                Ok(json!({}))
+            }
+            Request::WeatherNetwork {
+                token,
+                permission,
+                online,
+                now,
+            } => {
+                let Some(cancel) = self.weather.network_changed(
+                    token,
+                    self.preferences.weather_enabled,
+                    permission,
+                    online,
+                ) else {
+                    return Ok(json!({}));
+                };
+                Ok(
+                    json!({"cancel_transport":cancel,"weather":self.weather.view(self.preferences.weather_enabled,self.preferences.weather_unit,now)}),
+                )
             }
             Request::WeatherState {
                 permission,

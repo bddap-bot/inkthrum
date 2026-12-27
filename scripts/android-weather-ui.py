@@ -45,7 +45,7 @@ def suite(restore=False):
     match = re.search(r'INSTRUMENTATION_RESULT: checks=(.*)', raw)
     require(match, 'Missing checks')
     checks = json.loads(match[1])
-    require(len(checks) == (4 if restore else 22) and all(c.get('passed') is True for c in checks), 'Missing or failed checks')
+    require(len(checks) == (4 if restore else 24) and all(c.get('passed') is True for c in checks), 'Missing or failed checks')
     require(len({c['case'] for c in checks}) == len(checks), 'Duplicate checks')
     record['checks'] += checks
     if not restore:
