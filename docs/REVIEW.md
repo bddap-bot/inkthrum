@@ -11,12 +11,12 @@ new Android UI evidence. The table separates reproduced fixes from open work.
 | Rotation reconstructs handwriting as typed text and loses speech-result presentation | Open: lifecycle reproduction and Rust-owned transient restoration required. |
 | Failed writes during location/contact/calendar/media opt-out are not visibly reported | Reproduced on all four native controls. Each now shows the Rust failure before refresh can erase it. [32 Android checks](validation/opt-out-api30-phone.json) cover unchanged effective/committed consent on failure, visible explanation, retry and cold restart. |
 | The first release workflow requires publication evidence before it can publish | Fixed policy: a quality-approved candidate may leave Q11, P07, Q14 and Q15 pending and is explicitly published as a prerelease. Final tags still require all 45 items. [Policy controls](RELEASE.md) exercise acceptance and rejection with a local publication stub; no release has been published. |
-| All-day calendar events are treated as timed UTC instants | Open: provider tests in positive/negative offsets and date-boundary correction required. |
+| All-day calendar events are treated as timed UTC instants | Reproduced at UTC+14: a later timed event displaced the current all-day event. Local date bounds now drive selection/expiry, while external intents retain provider timestamps. [40 date/provider checks](validation/calendar-dates-api30-phone.json) and [8 timed-event checks](validation/calendar-timed-dates-api30-phone.json) pass on one APK. |
 | Work-profile widget configuration uses the current profile's direct activity launch | Open: allowed managed-provider configuration test and framework host API correction required. |
 | Favorites and app-choice dialogs omit profile identity for duplicate names | Open: native and TalkBack tests with personal/work counterparts required. |
 | Loaded preference JSON validates widgets but not all favorite/identity bounds | Reproduced with five saved favorites and a configured real widget. Load/save now validate favorite uniqueness/count, app identity keys and area-map bounds. [11 Android recovery checks](validation/preference-bounds-api30-phone.json) preserve original bytes and the native binding while allowing a selected app launch. |
 
-Four independent-review findings remain open. Failed opt-out writes deliberately
+Three independent-review findings remain open. Failed opt-out writes deliberately
 retain the prior choice and say so; this fix does not claim best-effort privacy
 revocation when persistence fails. The person can retry after storage recovers.
 
@@ -77,3 +77,33 @@ fixtures. These scoped reviews do not close Q12 while other findings remain.
 
 An APK-only usability review is still outstanding. Neither screenshots nor
 repository reviews substitute for Q11.
+
+## All-day calendar dates
+
+The platform adapter reads the provider's all-day flag and converts its UTC
+dates to local midnight bounds. Rust selects and expires events using those
+bounds, including 23-hour and 25-hour days. Original provider timestamps remain
+the identity used to validate a selected event and populate its external intent.
+The header shows the date and “All day”, without a time of day. This follows the
+[Android calendar contract](https://developer.android.com/identity/providers/calendar-provider#events).
+
+The wider UTC query initially admitted expired history before the existing
+512-entry bound. Provider controls reproduced this with 513 expired timed rows
+and separately with 513 expired all-day rows. The final query excludes expired
+rows using the appropriate timed or date window before forming the bounded
+snapshot. The full suite now passes both crowded-history controls, the UTC+14
+31-day horizon, UTC+14/UTC−10 dates and local-midnight expiry across both daylight
+saving transitions. System clock and timezone are restored and checked.
+
+The all-day tests intercept external intents to verify their event IDs and
+original begin/end timestamps. The separate timed-event suite opens the actual
+calendar app and checks permission denial, event deletion, opt-out and expiry.
+[Binary/source identity](validation/calendar-dates-build.json) ties all 48 Android
+checks to the same APK. These are API 30 phone results; the updated behavior has
+not yet been rechecked on the other compatibility profiles.
+
+Both native calendar regressions failed on the original code and pass after the
+fix. Original-runtime and twelve targeted native mutation controls fail as
+expected. Independent reviews found the expired-history query issue and an
+installed-test-APK identity gap; both are fixed. A fresh correctness reviewer
+accepted the delta. Three other whole-product findings keep Q12 open.

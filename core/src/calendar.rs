@@ -6,6 +6,21 @@ pub struct Event {
     pub title: String,
     pub start: u64,
     pub end: u64,
+    /// Local midnight bounds for an all-day date interval; provider times stay unchanged.
+    #[serde(default)]
+    pub all_day: Option<DateBounds>,
+}
+#[derive(Clone, Deserialize, Serialize)]
+pub struct DateBounds {
+    pub start: u64,
+    pub end: u64,
+}
+impl Event {
+    fn bounds(&self) -> (u64, u64) {
+        self.all_day
+            .as_ref()
+            .map_or((self.start, self.end), |dates| (dates.start, dates.end))
+    }
 }
 #[derive(Default)]
 pub struct Events(Vec<Event>);
@@ -18,10 +33,9 @@ impl Events {
         if entries.len() > 512 {
             return Err("Too many upcoming events. Open Calendar to browse them.");
         }
-        if entries
-            .iter()
-            .any(|e| e.id == 0 || e.title.len() > 256 || e.end <= e.start)
-        {
+        if entries.iter().any(|e| {
+            e.id == 0 || e.title.len() > 256 || e.end <= e.start || e.bounds().1 <= e.bounds().0
+        }) {
             return Err("Calendar data is unavailable. Open Calendar to view events.");
         }
         self.0 = entries;
@@ -30,13 +44,16 @@ impl Events {
     pub fn next(&self, now: u64) -> Option<&Event> {
         self.0
             .iter()
-            .filter(|e| e.end > now && e.start.saturating_sub(now) <= 31 * 86400000)
-            .min_by_key(|e| (e.start, e.id))
+            .filter(|e| {
+                let (start, end) = e.bounds();
+                end > now && start.saturating_sub(now) <= 31 * 86400000
+            })
+            .min_by_key(|e| (e.bounds().0, e.id))
     }
     pub fn action(&self, id: u64, start: u64, now: u64) -> Option<&Event> {
         self.0
             .iter()
-            .find(|e| e.id == id && e.start == start && e.end > now)
+            .find(|e| e.id == id && e.start == start && e.bounds().1 > now)
     }
 }
 #[cfg(test)]
@@ -55,12 +72,14 @@ mod tests {
                         title: "Evening".into(),
                         start: day - 1000,
                         end: day + 1000,
+                        all_day: None,
                     },
                     Event {
                         id: 2,
                         title: "Morning".into(),
                         start: day + 2000,
                         end: day + 3000,
+                        all_day: None,
                     },
                 ],
             )
@@ -81,7 +100,8 @@ mod tests {
                     id: 0,
                     title: "Bad".into(),
                     start: 0,
-                    end: 0
+                    end: 0,
+                    all_day: None,
                 }]
             )
             .is_err());

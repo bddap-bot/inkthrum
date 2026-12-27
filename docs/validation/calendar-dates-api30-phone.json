@@ -1,0 +1,245 @@
+{
+  "history_control": null,
+  "completed": true,
+  "api": "30",
+  "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+  "size": "Physical size: 720x1280",
+  "density": "Physical density: 320",
+  "apk_sha256": "d21c17228f02001bf2dca5bc4be279d7ea4fa159828b138cd854428e8f7833f3",
+  "apk_bytes": 50006209,
+  "instrumentation_apk_sha256": "f283451cdc690c6d4ea70d854184700e8774c80388bf70e863be290de0c4c976",
+  "harness_sha256": "864ed567a591bb348cd8568e56e5409abc4778e16e099c878b7f0d1d4b8a9102",
+  "source_base": "431fad7c37ef191d3aaa63f9986f2f2ffcb7245f",
+  "source_sha256": {
+    "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+    "core/src/input.rs": "bd0fa0d026487e080126645a06f16beec0d5c739099376029642bd2167cffa94",
+    "core/src/ink.rs": "3d5a2e6450f1dd711b5594ceb608b70a7ab4ba48bd5397cdae07038738aa0132",
+    "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+    "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+    "core/src/weather.rs": "43458861a2285d95193d7553d48f6c57273de4e55fe2c46099b0f7c87c150406",
+    "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+    "core/src/context.rs": "be1e383f7df52b397e3575448effaec3e1e99758a361dc71cc376710a927d040",
+    "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+    "core/src/calendar.rs": "1a3902bba30a05d8047ac9b9f0ed58993a26fecd4cd4fca2453d05e3b51307d6",
+    "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+    "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+    "core/src/catalog.rs": "6d80d4ad2b46e136e705155a9db5b5740c57938f86451ca63698dd633734d734",
+    "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+    "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+    "core/src/storage.rs": "fcb319d7e63a478a56f8e03cc779efc6cfb898298319b760f6c43bd8946b47ec",
+    "bridge/src/lib.rs": "9676949c73d79f1cadf9dc55541e4fafaa8ad92155c12769c6414710f6058a98",
+    "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+    "android/src/dev/inkthrum/ContactAccess.java": "8a8da3c7ac513594ac149ecaac19f107509e7227323c0d904461863e8bc5637b",
+    "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+    "android/src/dev/inkthrum/MediaAccess.java": "ee43a5617d0c926a90df154b409bc318498534c3a7c82cf77004680c29974300",
+    "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+    "android/src/dev/inkthrum/WeatherAccess.java": "06a72f6bac0cae00cc81c35d7ff81c3ac1a602889a91f81ae485de1e19014e98",
+    "android/src/dev/inkthrum/LocationContext.java": "5c4a85789c25d73395f6ab3ba79ddf3dc120f195423787da64490c98e0edd1a6",
+    "android/src/dev/inkthrum/CalendarAccess.java": "95fec84af325b2fbeb31787795da05acc95ef612c3351bcf032965fe04b1bc9b",
+    "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+    "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+    "android/src/dev/inkthrum/HomeActivity.java": "1887be62f699889ddd32e084492b886bc72a6a3f91daaf5dd64a67a867c05941",
+    "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+    "android/tests/dev/inkthrum/tests/MediaTests.java": "dee909ae6fde7b446b22daf2161ce92822ebc128574a695d9414fbb7f0eac26a",
+    "android/tests/dev/inkthrum/tests/ContextTests.java": "33940263f81b4139d1b14a9a9d1cf84ba7f4a0d3a86956c3d2a5ce0899f63a6b",
+    "android/tests/dev/inkthrum/tests/RestoreTests.java": "ab7c75295d6f150bd06901efaa172eda08ad73d37cb9f21cb1c6b4827b09b820",
+    "android/tests/dev/inkthrum/tests/FixtureActivity.java": "b1d8bc164de92f2283905c098344acf1cf59d7bd890976355dd00701f1562e52",
+    "android/tests/dev/inkthrum/tests/KernelTouch.java": "7d218d3e5eba394fb9088f827b5c2f64fc8dee03a11f1d23152969eff09c21a4",
+    "android/tests/dev/inkthrum/tests/LargeTextTests.java": "a666e3086fc3171fb04b1e888c7ac8bca83b7cceaca830b4c814eb9947085b5c",
+    "android/tests/dev/inkthrum/tests/InputDriver.java": "f9ade43d3d686507353c802247e09c1e6ae363d00d1a9cf9474b66a5f4b2b53e",
+    "android/tests/dev/inkthrum/tests/StartupTests.java": "24b83184e1b425e4dda871ef735032305dfe76a347c3bb731d207094c0bd7b2b",
+    "android/tests/dev/inkthrum/tests/PermissionTests.java": "3937ffa3dc3f469858db98233df0c6e45615d9c5397f80c864f6739019886e1d",
+    "android/tests/dev/inkthrum/tests/ContactTests.java": "c0aa26cdfe91821f311025789a5391bf72dcfcf7501901bdd7a90a8b2bac45ec",
+    "android/tests/dev/inkthrum/tests/WeatherTests.java": "eca5622924705164097378188bc7ed274dcd143824422cabc42d159c6efb71ab",
+    "android/tests/dev/inkthrum/tests/WidgetInitTests.java": "e4058e85538a9a25f4c8624293da166a6d36d3c189608a99d8cc2944adc47e12",
+    "android/tests/dev/inkthrum/tests/FeatureTests.java": "f96cbedb334a4c2e4b17e5ebe9cf08fa1f9e4129a61de8e5c04d240836334838",
+    "android/tests/dev/inkthrum/tests/WidgetTests.java": "0e8bed5812b5a380ee4cd2b869c44b689035cf1f5f7bcc48d8732da807724295",
+    "android/tests/dev/inkthrum/tests/WidgetConfig.java": "5453260b5c0f452897a27a5d1d56e784f015823b582adedd91bb5979822e9be6",
+    "android/tests/dev/inkthrum/tests/PreferenceTests.java": "806cffbc2e444bb4132bf638134651f66c4aa13ec76479a9a34a207aaa0fc030",
+    "android/tests/dev/inkthrum/tests/CalendarDateTests.java": "97f9fe82e3dd4697e6949d8639a0e3453f4ce0af87594fa4bc0215dffed4a16e",
+    "android/tests/dev/inkthrum/tests/PreferenceBoundsTests.java": "58e3e270cf2217715afcae644a569ded655599599556cfd1d0b4e958445f60d3",
+    "android/tests/dev/inkthrum/tests/StockListActivity.java": "35dcc2b15bb28366d2f9c0b23e5817ad5c46804dd5ccc2b1437e78585f896420",
+    "android/tests/dev/inkthrum/tests/StorageTests.java": "14d58e2c522ddfefea5009e06870fdf4c6065a47ef79566a957031da303bb694",
+    "android/tests/dev/inkthrum/tests/HandwritingTests.java": "05f837e7730860d2f804c302355284d5afb1cb0d097cc51ab00357dce994329a",
+    "android/tests/dev/inkthrum/tests/TalkBackTests.java": "d769c496337b01efc8b412cbb7c9da4b4f0b4fc60e246ec9d10a4c681b91d352",
+    "android/tests/dev/inkthrum/tests/SpeechRouteProbe.java": "67ca06f1884d87902a5ea13831fbeefc82731fc39f23b6d3d5a4aec17c903902",
+    "android/tests/dev/inkthrum/tests/ProfileTests.java": "334c89542aacf525fb4d601e400d88be410c00c1284d4d922aefff7ef6a2c7ce",
+    "android/tests/dev/inkthrum/tests/SecondActivity.java": "32250650d96e1573bf7e723e3d5a1d714ae57fbeb9d263b485f6c7909e434c26",
+    "android/tests/dev/inkthrum/tests/StorageFiles.java": "e50a9defee33ea2a48eb7cd1d0c21a430341a3050b0cf78d8ee15b697d18ce40",
+    "android/tests/dev/inkthrum/tests/BreadthTests.java": "3131ed277aae9beafdcda8935897efa41db1e723b7b3adb436f02e44a6ecec84",
+    "android/tests/dev/inkthrum/tests/CalendarTests.java": "52b6c6a73d1f7359a1a92ffb3c7c58cff3b4f8eb8ae80587a15c2d090e1cf8d8",
+    "android/tests/dev/inkthrum/tests/CatalogTests.java": "626cf5e24a6a39ae9874692a63b9bd7071bb168cdbcfcadd3c1f81a7fb3c85b2",
+    "android/tests/dev/inkthrum/tests/FrameCountTests.java": "4e9df8b14de2e3c610e83941904fc90107a195b1641ef99a2fb2dad012309f9e",
+    "android/tests/dev/inkthrum/tests/AppearanceTests.java": "7bd482e5e8db9125b67e568e97b20d204d55d8a8e9aa22cb5abc04f9f027222b",
+    "android/tests/dev/inkthrum/tests/WidgetFixture.java": "a684d48f5ae821afc122e14cd315075a8912d3bf2d2488741b1f92850aa3bd87",
+    "android/tests/dev/inkthrum/tests/OptOutTests.java": "bb9df790e8c4199609e4c333d90dc6ded85950924fbdd43d359751c9c7114cf2",
+    "android/AndroidManifest.xml": "391f830ec953d641b9f589abbbd3213d7b0b3d13abf1e57e736933ed5a0ee397"
+  },
+  "checks": [
+    {
+      "case": "H14 date fixture uses English display",
+      "passed": true
+    },
+    {
+      "case": "H14 fixture local day has 24 hours in Pacific/Kiritimati",
+      "passed": true
+    },
+    {
+      "case": "H14 selected provider event All-day Plan",
+      "passed": true
+    },
+    {
+      "case": "H14 all-day date and date-only label in Pacific/Kiritimati",
+      "passed": true
+    },
+    {
+      "case": "H14 calendar intent retains provider UTC timestamps in Pacific/Kiritimati",
+      "passed": true
+    },
+    {
+      "case": "H14 selected provider event All-day Plan",
+      "passed": true
+    },
+    {
+      "case": "H14 all-day event remains visible until local midnight in Pacific/Kiritimati",
+      "passed": true
+    },
+    {
+      "case": "H14 selected provider event Next Day",
+      "passed": true
+    },
+    {
+      "case": "H14 all-day event expires at local midnight in Pacific/Kiritimati",
+      "passed": true
+    },
+    {
+      "case": "H14 fixture local day has 24 hours in Pacific/Honolulu",
+      "passed": true
+    },
+    {
+      "case": "H14 selected provider event All-day Plan",
+      "passed": true
+    },
+    {
+      "case": "H14 all-day date and date-only label in Pacific/Honolulu",
+      "passed": true
+    },
+    {
+      "case": "H14 calendar intent retains provider UTC timestamps in Pacific/Honolulu",
+      "passed": true
+    },
+    {
+      "case": "H14 selected provider event All-day Plan",
+      "passed": true
+    },
+    {
+      "case": "H14 all-day event remains visible until local midnight in Pacific/Honolulu",
+      "passed": true
+    },
+    {
+      "case": "H14 selected provider event Next Day",
+      "passed": true
+    },
+    {
+      "case": "H14 all-day event expires at local midnight in Pacific/Honolulu",
+      "passed": true
+    },
+    {
+      "case": "H14 fixture local day has 23 hours in America/Los_Angeles",
+      "passed": true
+    },
+    {
+      "case": "H14 selected provider event All-day Plan",
+      "passed": true
+    },
+    {
+      "case": "H14 all-day date and date-only label in America/Los_Angeles",
+      "passed": true
+    },
+    {
+      "case": "H14 calendar intent retains provider UTC timestamps in America/Los_Angeles",
+      "passed": true
+    },
+    {
+      "case": "H14 selected provider event All-day Plan",
+      "passed": true
+    },
+    {
+      "case": "H14 all-day event remains visible until local midnight in America/Los_Angeles",
+      "passed": true
+    },
+    {
+      "case": "H14 selected provider event Next Day",
+      "passed": true
+    },
+    {
+      "case": "H14 all-day event expires at local midnight in America/Los_Angeles",
+      "passed": true
+    },
+    {
+      "case": "H14 fixture local day has 25 hours in America/New_York",
+      "passed": true
+    },
+    {
+      "case": "H14 selected provider event All-day Plan",
+      "passed": true
+    },
+    {
+      "case": "H14 all-day date and date-only label in America/New_York",
+      "passed": true
+    },
+    {
+      "case": "H14 calendar intent retains provider UTC timestamps in America/New_York",
+      "passed": true
+    },
+    {
+      "case": "H14 selected provider event All-day Plan",
+      "passed": true
+    },
+    {
+      "case": "H14 all-day event remains visible until local midnight in America/New_York",
+      "passed": true
+    },
+    {
+      "case": "H14 selected provider event Next Day",
+      "passed": true
+    },
+    {
+      "case": "H14 all-day event expires at local midnight in America/New_York",
+      "passed": true
+    },
+    {
+      "case": "H14 selected provider event Horizon Day",
+      "passed": true
+    },
+    {
+      "case": "H14 provider query includes a UTC+14 all-day date at the local31-day horizon",
+      "passed": true
+    },
+    {
+      "case": "H14 selected provider event Upcoming after history",
+      "passed": true
+    },
+    {
+      "case": "H14 expired timed provider rows do not consume the upcoming-event limit",
+      "passed": true
+    },
+    {
+      "case": "H14 selected provider event Upcoming after history",
+      "passed": true
+    },
+    {
+      "case": "H14 expired all-day provider rows do not consume the upcoming-event limit",
+      "passed": true
+    },
+    {
+      "case": "H14 all-day titles remain ephemeral",
+      "passed": true
+    }
+  ],
+  "limitations": "API30 emulator only. Synthetic local all-day/timed provider events in four zones including23/25-hour days. External event intents intercepted to inspect original timestamps; actual external calendar launch covered by the separate timed-event suite. No real account or phone.",
+  "original_timezone": "America/Los_Angeles",
+  "restored_timezone": "America/Los_Angeles",
+  "clock_restore_error_ms": 353,
+  "cleanup_errors": []
+}

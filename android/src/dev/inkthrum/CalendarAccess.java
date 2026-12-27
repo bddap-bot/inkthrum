@@ -51,18 +51,36 @@ final class CalendarAccess {
         if(!active)return;active=false;
         if(observing)home.getContentResolver().unregisterContentObserver(changed);observing=false;home.unregisterReceiver(timeChanged);handler.removeCallbacks(minute);
     }
+    private static long localDateBoundary(long utcDate) {
+        return java.time.Instant.ofEpochMilli(utcDate).atZone(java.time.ZoneOffset.UTC)
+            .toLocalDate().atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli();
+    }
+    private static long utcDateForInstant(long instant) {
+        return java.time.Instant.ofEpochMilli(instant).atZone(java.time.ZoneId.systemDefault())
+            .toLocalDate().atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli();
+    }
     void sync(boolean requested){
         boolean allowed=permitted();JSONArray entries=new JSONArray();String error="";long now=System.currentTimeMillis();
         if(allowed && home.event("settings").optBoolean("calendar_enabled")){
             if(active && !observing)try{home.getContentResolver().registerContentObserver(CalendarContract.CONTENT_URI,true,changed);observing=true;}catch(SecurityException denied){allowed=false;}
             Uri.Builder uri=CalendarContract.Instances.CONTENT_URI.buildUpon();
-            ContentUris.appendId(uri,now);ContentUris.appendId(uri,now+31L*86400000);
-            try(Cursor c=home.getContentResolver().query(uri.build(),new String[]{CalendarContract.Instances.EVENT_ID,CalendarContract.Instances.TITLE,CalendarContract.Instances.BEGIN,CalendarContract.Instances.END},
-                CalendarContract.Instances.VISIBLE+"=1 AND "+CalendarContract.Instances.SELF_ATTENDEE_STATUS+"!=2",null,null)){
+            // Instances encode all-day dates at UTC midnight. Include the adjacent
+            // UTC dates, then let Rust select using converted local date bounds.
+            // Exclude expired history before it can consume the snapshot limit.
+            ContentUris.appendId(uri,Math.max(0,now-86400000L));ContentUris.appendId(uri,now+32L*86400000);
+            try(Cursor c=home.getContentResolver().query(uri.build(),new String[]{CalendarContract.Instances.EVENT_ID,CalendarContract.Instances.TITLE,CalendarContract.Instances.BEGIN,CalendarContract.Instances.END,CalendarContract.Instances.ALL_DAY},
+                CalendarContract.Instances.VISIBLE+"=1 AND "+CalendarContract.Instances.SELF_ATTENDEE_STATUS+"!=2 AND (("
+                    +CalendarContract.Instances.ALL_DAY+"=0 AND "+CalendarContract.Instances.END+">? AND "+CalendarContract.Instances.BEGIN+"<=?) OR ("
+                    +CalendarContract.Instances.ALL_DAY+"!=0 AND "+CalendarContract.Instances.END+">? AND "+CalendarContract.Instances.BEGIN+"<=?))",
+                new String[]{Long.toString(now),Long.toString(now+31L*86400000),Long.toString(utcDateForInstant(now)),Long.toString(utcDateForInstant(now+31L*86400000))},null)){
                 if(c==null)error="Calendar is unavailable. Try again or open Calendar.";
-                else while(entries.length()<=512 && c.moveToNext())entries.put(home.object("id",c.getLong(0),"title",c.isNull(1)?"Untitled event":c.getString(1),"start",c.getLong(2),"end",c.getLong(3)));
+                else while(entries.length()<=512 && c.moveToNext()) {
+                    JSONObject entry=home.object("id",c.getLong(0),"title",c.isNull(1)?"Untitled event":c.getString(1),"start",c.getLong(2),"end",c.getLong(3));
+                    if(c.getInt(4)!=0) entry.put("all_day",home.object("start",localDateBoundary(c.getLong(2)),"end",localDateBoundary(c.getLong(3))));
+                    entries.put(entry);
+                }
             }catch(SecurityException denied){allowed=false;}
-             catch(RuntimeException unavailable){error="Calendar is unavailable. Try again or open Calendar.";}
+             catch(JSONException | RuntimeException unavailable){error="Calendar is unavailable. Try again or open Calendar.";}
         }
         JSONObject view=home.event("calendar","permission",allowed,"requested",requested,"entries",entries,"error",error,"now",now);
         header.setVisibility(view.optBoolean("enabled")?View.VISIBLE:View.GONE);
@@ -73,7 +91,9 @@ final class CalendarAccess {
             header.setOnClickListener(v->settings());
         }else{
             long id=event.optLong("id"),start=event.optLong("start");
-            header.setText(event.optString("title")+" · "+DateUtils.formatDateTime(home,start,DateUtils.FORMAT_SHOW_DATE|DateUtils.FORMAT_SHOW_TIME|DateUtils.FORMAT_ABBREV_ALL));
+            boolean allDay=event.optJSONObject("all_day")!=null;
+            int flags=DateUtils.FORMAT_SHOW_DATE|DateUtils.FORMAT_ABBREV_ALL|(allDay?DateUtils.FORMAT_UTC:DateUtils.FORMAT_SHOW_TIME);
+            header.setText(event.optString("title")+" · "+DateUtils.formatDateTime(home,start,flags)+(allDay?" · All day":""));
             header.setContentDescription("Open calendar event "+event.optString("title"));
             header.setOnClickListener(v->{
                 sync(false);

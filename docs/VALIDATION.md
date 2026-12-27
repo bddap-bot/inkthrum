@@ -874,3 +874,11 @@ target, whole-product design/usability reviews, two final code reviews, signed
 publication and the complete release evidence package remain open. The epic and
 FEATURES.md are the current completion record; earlier sections above describe
 historical increments and retain their original scope and limitations.
+
+## All-day calendar follow-up
+
+The [40-check API 30 date suite](validation/calendar-dates-api30-phone.json) and
+[8-check timed-event regression](validation/calendar-timed-dates-api30-phone.json)
+pass on the [same APK](validation/calendar-dates-build.json). The
+[review record](REVIEW.md#all-day-calendar-dates) describes the reproduced bug,
+expired-history query controls and current compatibility limits.
