@@ -41,7 +41,7 @@ open a chosen search provider in your browser (or Android’s configured link ha
 calendar header shows the next event and opens it in the system-selected calendar
 app. Optional media controls operate active Android playback sessions. Appearance
 settings offer native or framed app icons and system wallpaper behind an opaque
-content panel. A widget page supports the system picker, configuration, three sizes, ordering and removal. Weather remains unfinished.
+content panel. A widget page supports the system picker, configuration, three sizes, ordering and removal. An optional weather header fetches current conditions from Open-Meteo after explicit consent.
 Do not interpret a working core or a development APK as full feature parity.
 
 ## Install
@@ -69,7 +69,7 @@ for the exact binary and the limits of device coverage.
 
 ## Privacy and voice
 
-There is no account, telemetry or internet permission. Learning stays in the
+There is no account or telemetry. Internet access is used only for optional weather requests described below. Learning stays in the
 app's private storage, and Reset learning removes launch history while preserving favorites, hidden apps and settings; clearing app data resets all of them. No speech audio is saved.
 Microphone and optional contacts, calendar and foreground location access are
 requested only on interaction. Contact names/numbers and event titles remain in
@@ -82,7 +82,7 @@ which apps you launch in nearby areas. Rust rounds fixes to a 0.05° latitude/lo
 grid (about 5.6 km north/south); only area counts attached to confirmed launches
 are saved, never raw coordinates. Stale or unavailable fixes fall back to time
 and frequency. Disable location learning or revoke permission to forget area
-counts; no location is sent or collected in the background.
+counts. Location learning sends no location; optional weather has separate consent and sends rounded coordinates only on explicit requests. Neither feature collects location in the background.
 The [normal alarm permission](https://developer.android.com/reference/android/Manifest.permission#SET_ALARM)
 lets the clock shortcut open the system alarm list;
 Inkthrum does not create or change alarms. REQUEST_DELETE_PACKAGES lets a long press
@@ -97,8 +97,7 @@ web option. There is no remote suggestion service.
 
 Hold to talk uses the bundled Vosk English model on API 30 and later. Press to
 record, release to decode, and tap a candidate to launch it. No audio leaves the
-phone, including when online: Inkthrum has no network permission and calls no
-system or remote speech recognizer. At most 15 seconds of audio is recorded and held only in memory during processing; recording is canceled on interruption or newer input. Microphone denial
+phone, including when online: the weather transport does not receive audio, and Inkthrum calls no system or remote speech recognizer. At most 15 seconds of audio is recorded and held only in memory during processing; recording is canceled on interruption or newer input. Microphone denial
 leaves typing and handwriting available. The model is English-only and unfamiliar
 app names may need typing; matching considers several hypotheses and tolerates
 misspellings. Recognition first considers installed app names present in the English
@@ -117,6 +116,30 @@ Media controls require an explicit opt-in and Android notification access to
 discover active media sessions. Inkthrum uses session metadata and transport
 controls only; it does not inspect or save notification content. Disable Media
 controls to hide playback, or revoke notification access in Android settings.
+
+## Optional weather
+
+Weather uses [Open-Meteo](https://open-meteo.com/en/docs), with no key or account.
+Its free endpoint is for personal, non-commercial use; this app has no advertising
+or subscriptions. [Service terms](https://open-meteo.com/en/terms) apply. Weather
+data is attributed to Open-Meteo in the header; the consent dialog names its
+[CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/).
+
+Choose **Launcher settings → Weather → Enable** to consent. Enable and each tap
+on **Refresh** send latitude and longitude rounded to 0.1°, your IP address, and
+normal HTTPS metadata (including the Inkthrum user agent) to `api.open-meteo.com`.
+These actions run while Home is visible. There is no automatic or background
+refresh. The same disclosure appears before consent. Location permission is
+requested separately; weather does not enable location-based app learning.
+Coordinates and weather readings remain in memory and are not saved.
+
+The header shows a clear unavailable state when disabled, denied, offline,
+without a recent location, or after a failed/stale response. Tap it to refresh;
+long press or use Weather settings for units and consent. Celsius/Fahrenheit
+conversion is local and makes no request. Disable prevents new requests and
+discards pending results. A request already started may still transmit while
+cancellation takes effect; transmitted data cannot be recalled.
+Audio, contacts, app names and handwriting never enter the weather request.
 
 ## Build and check
 

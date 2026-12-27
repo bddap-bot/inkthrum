@@ -3,6 +3,24 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Opt-in weather
+
+[26 API30 phone checks](validation/weather-api30-phone.json) exercise the consent
+screen, denied/revoked location, manual live Open-Meteo HTTPS, Celsius/Fahrenheit,
+offline recovery without automatic requests, malformed/stale responses,
+Disable, active/queued cancellation, a 16-second total deadline, and restart.
+The live reading was 34°C / 92°F using synthetic coordinates; conversion was
+local. Both installed APK hashes and source digests identify the tested build.
+
+Live service evidence is separate from controlled failure evidence. Invalid and
+stale JSON enter the real Rust bridge directly; a blocking HTTPS fixture tests
+transport cancellation and deadline after the live fetch. This does not certify
+all socket timing races. An admitted request can still transmit while cancellation
+takes effect; consent and README disclose that limit. Weather saves no coordinates or readings. Its requests contain only the disclosed
+rounded location and normal HTTPS metadata; audio, contacts and app queries are
+not sent. The test checks persisted state.
+Other API/screen profiles remain Q07.
+
 ## Writer-isolated handwriting
 
 The [handwriting report](HANDWRITING.md) records 20 held-out writers and 2,080

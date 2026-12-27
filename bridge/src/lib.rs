@@ -92,6 +92,26 @@ enum Request {
         now: u64,
         hour: u8,
     },
+    WeatherState {
+        permission: bool,
+        online: bool,
+        now: u64,
+    },
+    WeatherRefresh {
+        permission: bool,
+        online: bool,
+        fix: Option<inkthrum_core::context::Fix>,
+        now: u64,
+    },
+    WeatherFinish {
+        token: u64,
+        body: Option<String>,
+        failure: Option<inkthrum_core::weather::Failure>,
+        now: u64,
+    },
+    WeatherCancel {
+        now: u64,
+    },
     CurrentSearch,
     Search {
         query: String,
@@ -136,6 +156,7 @@ struct Engine {
     preferences: Preferences,
     path: Option<PathBuf>,
     recognizer: Recognizer,
+    weather: inkthrum_core::weather::Weather,
     input: Input,
     refresh_gate: RefreshGate,
     context: (u64, u8),
@@ -480,6 +501,9 @@ impl Engine {
                 storage::save(path, &next)
                     .map_err(|_| "Could not save preferences. Existing choices are unchanged.")?;
                 self.preferences = next;
+                if !self.preferences.weather_enabled {
+                    self.weather.synchronize(false, false, false);
+                }
                 if !self.preferences.media_enabled {
                     self.media.replace(false, vec![])?;
                 }
@@ -513,6 +537,57 @@ impl Engine {
                 }
                 self.storage_warning = None;
                 Ok(json!({}))
+            }
+            Request::WeatherState {
+                permission,
+                online,
+                now,
+            } => {
+                self.weather
+                    .synchronize(self.preferences.weather_enabled, permission, online);
+                Ok(
+                    json!({"weather":self.weather.view(self.preferences.weather_enabled,self.preferences.weather_unit,now)}),
+                )
+            }
+            Request::WeatherRefresh {
+                permission,
+                online,
+                fix,
+                now,
+            } => {
+                let fetch = self.weather.refresh(
+                    self.preferences.weather_enabled,
+                    permission,
+                    online,
+                    fix,
+                    now,
+                );
+                Ok(
+                    json!({"fetch":fetch,"location_needed":self.weather.location_needed(),"weather":self.weather.view(self.preferences.weather_enabled,self.preferences.weather_unit,now)}),
+                )
+            }
+            Request::WeatherFinish {
+                token,
+                body,
+                failure,
+                now,
+            } => {
+                let response = match failure {
+                    Some(failure) => Err(failure),
+                    None => body
+                        .as_deref()
+                        .ok_or(inkthrum_core::weather::Failure::Transport),
+                };
+                self.weather.finish(token, response, now);
+                Ok(
+                    json!({"weather":self.weather.view(self.preferences.weather_enabled,self.preferences.weather_unit,now)}),
+                )
+            }
+            Request::WeatherCancel { now } => {
+                self.weather.cancel();
+                Ok(
+                    json!({"weather":self.weather.view(self.preferences.weather_enabled,self.preferences.weather_unit,now)}),
+                )
             }
             Request::CurrentSearch => Ok(self.search_view("")),
             Request::Ink { strokes } => {
@@ -587,7 +662,7 @@ impl Engine {
         json!({"favorites":self.favorite_view(), "hidden":hidden, "all_apps":all,
             "web_enabled":self.preferences.web_enabled, "provider":self.preferences.provider,
             "tutorial_seen":self.preferences.tutorial_seen, "launches":launches,
-            "learned_apps":self.preferences.usage.len(), "location_enabled":self.preferences.location_enabled, "contacts_enabled":self.preferences.contacts_enabled, "calendar_enabled":self.preferences.calendar_enabled, "media_enabled":self.preferences.media_enabled, "wallpaper":self.preferences.wallpaper, "framed_icons":self.preferences.framed_icons})
+            "learned_apps":self.preferences.usage.len(), "location_enabled":self.preferences.location_enabled, "contacts_enabled":self.preferences.contacts_enabled, "calendar_enabled":self.preferences.calendar_enabled, "media_enabled":self.preferences.media_enabled, "weather_enabled":self.preferences.weather_enabled, "weather_unit":self.preferences.weather_unit, "weather_consent":inkthrum_core::weather::CONSENT, "wallpaper":self.preferences.wallpaper, "framed_icons":self.preferences.framed_icons})
     }
 
     fn search_view(&self, notice: &str) -> Value {

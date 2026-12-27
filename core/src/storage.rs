@@ -32,6 +32,8 @@ pub struct Preferences {
     pub contacts_enabled: bool,
     pub calendar_enabled: bool,
     pub media_enabled: bool,
+    pub weather_enabled: bool,
+    pub weather_unit: crate::weather::Unit,
     pub wallpaper: bool,
     pub framed_icons: bool,
     pub widgets: Vec<crate::widgets::Widget>,

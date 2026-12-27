@@ -138,3 +138,26 @@ fn appearance_and_media_choices_survive_serialization_and_learning_reset() {
         serde_json::from_slice(&serde_json::to_vec(&prefs).unwrap()).unwrap();
     assert!(restored.wallpaper && restored.framed_icons && restored.media_enabled);
 }
+
+#[test]
+fn weather_consent_and_units_persist_without_enabling_location_learning() {
+    use inkthrum_core::weather::Unit;
+    let mut prefs = Preferences::default();
+    assert!(!prefs.weather_enabled);
+    assert_eq!(prefs.weather_unit, Unit::Celsius);
+    prefs.apply(Change::Weather { enabled: true }).unwrap();
+    prefs
+        .apply(Change::WeatherUnit {
+            unit: Unit::Fahrenheit,
+        })
+        .unwrap();
+    prefs.apply(Change::ResetLearning).unwrap();
+    let restored: Preferences =
+        serde_json::from_slice(&serde_json::to_vec(&prefs).unwrap()).unwrap();
+    assert!(restored.weather_enabled);
+    assert!(!restored.location_enabled);
+    assert_eq!(restored.weather_unit, Unit::Fahrenheit);
+    let old: Preferences = serde_json::from_str("{}").unwrap();
+    assert!(!old.weather_enabled);
+    assert_eq!(old.weather_unit, Unit::Celsius);
+}

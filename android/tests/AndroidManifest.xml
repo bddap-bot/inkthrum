@@ -46,4 +46,5 @@
   <instrumentation android:name=".AppearanceTests" android:targetPackage="dev.inkthrum" android:label="Appearance tests"/>
   <instrumentation android:name=".WidgetTests" android:targetPackage="dev.inkthrum" android:label="Widget host tests"/>
   <instrumentation android:name=".HandwritingTests" android:targetPackage="dev.inkthrum" android:label="Recorded handwriting tests"/>
+  <instrumentation android:name=".WeatherTests" android:targetPackage="dev.inkthrum" android:label="Weather consent and network tests"/>
 </manifest>

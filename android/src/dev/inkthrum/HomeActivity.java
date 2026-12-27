@@ -70,9 +70,10 @@ public final class HomeActivity extends Activity {
     CalendarAccess calendarAccess;
     MediaAccess mediaAccess;
     WidgetAccess widgetAccess;
+    WeatherAccess weatherAccess;
     private LinearLayout mediaHeader, composition;
     private boolean framedIcons;
-    private Button eventHeader;
+    private Button eventHeader,weatherHeader;
     private Button contactsButton;
     private long activeSpeechSession;
     private int foreground, background, accent;
@@ -203,6 +204,8 @@ public final class HomeActivity extends Activity {
         heading.addView(settings, new LinearLayout.LayoutParams(dp(48), dp(48)));
         LinearLayout.LayoutParams headerSize = new LinearLayout.LayoutParams(-1, -2);
         composition.addView(heading, headerSize);
+        weatherHeader=button("Weather unavailable · enable in settings",null);weatherHeader.setTextSize(13);
+        composition.addView(weatherHeader,new LinearLayout.LayoutParams(-1,-2));
         eventHeader=button("",null);eventHeader.setTextSize(14);eventHeader.setVisibility(View.GONE);
         composition.addView(eventHeader,new LinearLayout.LayoutParams(-1,-2));
         mediaHeader=new LinearLayout(this);mediaHeader.setOrientation(LinearLayout.VERTICAL);mediaHeader.setVisibility(View.GONE);
@@ -347,6 +350,7 @@ public final class HomeActivity extends Activity {
         }
         show(event("init", "path", new java.io.File(getFilesDir(), "state.json").getAbsolutePath(), "apps", installed(), "now", now(), "hour", hour()));
         locationContext = new LocationContext(this);
+        weatherAccess = new WeatherAccess(this,weatherHeader);
         contactAccess = new ContactAccess(this);
         calendarAccess = new CalendarAccess(this,eventHeader);
         mediaAccess = new MediaAccess(this,mediaHeader);
@@ -610,6 +614,7 @@ public final class HomeActivity extends Activity {
     }
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
+        if (request == 6) { weatherAccess.permissionResult(); return; }
         if (request == 5) { calendarAccess.permissionResult(); return; }
         if (request == 4) { contactAccess.permissionResult(); return; }
         if (request == 3) { locationContext.permissionResult(); return; }
@@ -626,9 +631,9 @@ public final class HomeActivity extends Activity {
     }
     private final Runnable settleRefresh = () -> { if (ready && event("settled").optBoolean("refresh")) refresh(); };
     private void flushRefresh() { if (event("pointer", "held", false).optBoolean("refresh")) refresh(); }
-    @Override protected void onResume() { super.onResume(); if (ready) { widgetAccess.start(); mediaAccess.start(); calendarAccess.start(); contactAccess.sync(false); locationContext.start(); if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
-    @Override protected void onPause() { if (widgetAccess != null) widgetAccess.stop(); if (mediaAccess != null) mediaAccess.stop(); if (calendarAccess != null) calendarAccess.stop(); if (contactAccess != null) contactAccess.close(); if (locationContext != null) locationContext.stop(); ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
-    @Override protected void onDestroy() { launcher.unregisterCallback(changes); destroySpeech(); super.onDestroy(); }
+    @Override protected void onResume() { super.onResume(); if (ready) { weatherAccess.start(); widgetAccess.start(); mediaAccess.start(); calendarAccess.start(); contactAccess.sync(false); locationContext.start(); if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
+    @Override protected void onPause() { if (weatherAccess != null) weatherAccess.stop(); if (widgetAccess != null) widgetAccess.stop(); if (mediaAccess != null) mediaAccess.stop(); if (calendarAccess != null) calendarAccess.stop(); if (contactAccess != null) contactAccess.close(); if (locationContext != null) locationContext.stop(); ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
+    @Override protected void onDestroy() { if (weatherAccess != null) weatherAccess.close(); launcher.unregisterCallback(changes); destroySpeech(); super.onDestroy(); }
     @Override protected void onSaveInstanceState(Bundle out) { out.putString("query", query.getText().toString()); out.putBoolean("all_apps", allApps); out.putString("permission_notice", permissionNotice); super.onSaveInstanceState(out); }
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); home(); }
     private void back() { if (query.getVisibility() == View.VISIBLE) closeTyping(); else home(); }

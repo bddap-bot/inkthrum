@@ -14,6 +14,7 @@ implemented product, not completion of unfinished features.
 | Persisted state | Versioned JSON, bounded reads, atomic synchronized replacement in `core/src/storage.rs` | Android supplies its private storage directory; saved-instance UI fields restore native editing/focus |
 | Speech sessions and matching | `core/src/voice.rs`, `core/src/catalog.rs`, Rust engine | `AudioRecord` supplies bounded PCM and Android handles microphone permission/lifecycle |
 | Offline acoustic decoding | `bridge/src/decoder.rs` invokes bundled native Vosk, builds supported vocabulary and selects conditional fallback | `OfflineSpeech` adapts assets, the recorder and callback delivery; it does not rank or persist audio |
+| Weather consent, URL, response freshness and units | `core/src/weather.rs`, preferences and Rust engine request tokens | `WeatherAccess` adapts Android location/connectivity and bounded HTTPS; foreground lifecycle cancels transport |
 | Clock/date | No custom calendar calculation | Android TextClock respects the system locale, format and time updates; standard alarm/calendar intents open native handlers |
 | Presentation and system integration | Semantic results/choices are supplied by Rust | Native Views, icons/profile badges, insets, keyboard, accessibility, orientation, package callbacks, role chooser, details/uninstall and browser intents require Android APIs |
 

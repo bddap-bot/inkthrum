@@ -20,3 +20,5 @@ pub mod calendar;
 pub mod media;
 
 pub mod widgets;
+
+pub mod weather;
