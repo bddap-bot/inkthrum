@@ -44,7 +44,7 @@ public class AppearanceTests extends PreferenceTests {
             android.content.pm.ResolveInfo wallpaper=getTargetContext().getPackageManager().resolveActivity(new Intent(Intent.ACTION_SET_WALLPAPER),android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
             check("H18 Android has a system wallpaper handler",wallpaper!=null);
             settings("Appearance");tap("Choose system wallpaper");SystemClock.sleep(500);
-            check("H18 wallpaper action opens Android chooser",java.util.regex.Pattern.compile("mResumedActivity:[^\n]*"+java.util.regex.Pattern.quote(wallpaper.activityInfo.packageName)+"/").matcher(shell("dumpsys activity activities")).find());
+            check("H18 wallpaper action opens Android chooser",java.util.regex.Pattern.compile("(?:mResumedActivity:|topResumedActivity=)[^\n]*"+java.util.regex.Pattern.quote(wallpaper.activityInfo.packageName)+"/").matcher(shell("dumpsys activity activities")).find());
             home();icon("Framed icons");check("H18 framed style changes actual row icon; preference="+state().optBoolean("framed_icons")+" field="+field("framedIcons")+" drawable="+firstIcon().getClass().getName(),firstIcon() instanceof LayerDrawable);
             icon("Native icons");check("H18 native style restores actual row icon",!state().getBoolean("framed_icons")&&!(firstIcon() instanceof LayerDrawable));
             icon("Framed icons");palette("light");

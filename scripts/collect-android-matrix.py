@@ -9,10 +9,10 @@ p = argparse.ArgumentParser()
 p.add_argument('--out', type=pathlib.Path, required=True)
 p.add_argument('parts', type=pathlib.Path, nargs='+')
 a = p.parse_args()
-counts = dict(breadth=20, preferences=43, context=14, contacts=10, calendar=8,
+counts = dict(breadth=22, preferences=43, context=14, contacts=10, calendar=8,
               media=10, appearance=14, widgets=11, weather=26, clock=3,
               home=31, handwriting=124, speech=20, profiles=14)
-identity = ('api', 'fingerprint', 'size', 'density', 'apk_sha256', 'profile', 'image')
+identity = ('api', 'fingerprint', 'size', 'density', 'apk_sha256', 'profile', 'image', 'app_source_sha256')
 result = None
 for part in a.parts:
     master = json.loads((part / 'matrix.json').read_text())
@@ -43,6 +43,7 @@ for part in a.parts:
             checks=entry['checks'], result_sha256=entry['sha256'],
             tests_sha256=master['tests_sha256'],
             source_revision=master['source_revision'],
+            source_dirty=master['source_dirty'],
             matrix_harness_sha256=master['harness_sha256'], result=suite)
 assert result is not None and set(result['suites']) == set(counts), 'Incomplete feature matrix'
 result['completed'] = True

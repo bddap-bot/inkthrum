@@ -52,13 +52,13 @@ public class ContactTests extends PreferenceTests {
             check("H06 opted-in accent-folded contact search shows real provider row");
             tap("Café Friend · 5550100");tap("Call");SystemClock.sleep(500);
             String activity=shell("dumpsys activity activities");
-            check("H06 Call opens system dialer for confirmation",activity.matches("(?s).*mResumedActivity:[^\n]*com.android.dialer/.*"));
+            check("H06 Call opens system dialer for confirmation",activity.matches("(?s).*(?:mResumedActivity:|topResumedActivity=)[^\n]*com.android.dialer/.*"));
             String dial="";long dialDeadline=SystemClock.uptimeMillis()+10000;
             do {dial=dump(getUiAutomation().getRootInActiveWindow());if(dial.contains("555") && dial.contains("0100"))break;SystemClock.sleep(100);}while(SystemClock.uptimeMillis()<dialDeadline);
             check("H06 dialer contains the selected synthetic number",dial.contains("555") && dial.contains("0100"));
             home();enter("cafe");tap("Café Friend · 5550100");tap("Message");SystemClock.sleep(500);
             activity=shell("dumpsys activity activities");
-            check("H06 Message opens system messaging composer",activity.matches("(?s).*mResumedActivity:[^\n]*com.android.messaging/.*"));
+            check("H06 Message opens system messaging composer",activity.matches("(?s).*(?:mResumedActivity:|topResumedActivity=)[^\n]*com.android.messaging/.*"));
             home();
             settings("Contact search");tap("Disable");
             check("H06 disable clears in-memory search data",core(new JSONObject().put("action","contact_search").put("query","cafe")).getJSONArray("contacts").length()==0);

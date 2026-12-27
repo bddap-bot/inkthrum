@@ -17,7 +17,7 @@ public class MediaTests extends PreferenceTests {
         shell("cmd notification disallow_listener dev.inkthrum/dev.inkthrum.MediaListener");
         home=startActivitySync(new Intent().setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));waitForIdleSync();tap("Skip");
         settings("Media controls");tap("Enable");SystemClock.sleep(500);
-        check("H16 explicit media opt-in opens Android notification-access settings",shell("dumpsys activity activities").matches("(?s).*mResumedActivity:[^\n]*com.android.settings/.*"));
+        check("H16 explicit media opt-in opens Android notification-access settings",shell("dumpsys activity activities").matches("(?s).*(?:mResumedActivity:|topResumedActivity=)[^\n]*com.android.settings/.*"));
         shell("cmd notification allow_listener dev.inkthrum/dev.inkthrum.MediaListener");home();
         check("H16 no playback leaves header hidden",((View)field("mediaHeader")).getVisibility()==View.GONE);
         main(()->{

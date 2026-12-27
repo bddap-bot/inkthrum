@@ -26,10 +26,18 @@ public class BreadthTests extends PreferenceTests {
         home=startActivitySync(new Intent().setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         waitForIdleSync();if(find(getUiAutomation().getRootInActiveWindow(),"Skip")!=null)tap("Skip");
         home();check("H01 six home suggestions are rendered",((JSONArray)field("rows")).length()==6 && ((AbsListView)field("list")).getChildCount()==6);
+        tap("Type an app name");node("Done");
+        String installed=shell("pm install -r --user 0 /data/local/tmp/inkthrum-refresh.apk");
+        long refreshed=SystemClock.uptimeMillis()+10000;
+        while(!field("rows").toString().contains("dev.inkthrum.changefixture") && SystemClock.uptimeMillis()<refreshed)SystemClock.sleep(100);
+        check("H01 real catalog install updates native suggestion rows while typing",installed.contains("Success") && field("rows").toString().contains("dev.inkthrum.changefixture"));
+        final boolean[] editing={false};
+        main(()->{EditText input=(EditText)field("query");editing[0]=input.getVisibility()==View.VISIBLE && input.hasFocus() && input.length()==0;});
+        check("H01 catalog refresh retains empty editor and input focus",editing[0]);node("Done");tap("Done");home();
         long before=state().getLong("launches");
         search("Test Orbit");JSONObject target=((JSONArray)field("rows")).getJSONObject(0);
         tap("Open Test Orbit");node("Test Orbit launched");
-        check("H05 selected activity launches in personal user",shell("dumpsys activity activities").matches("(?s).*mResumedActivity:[^\\n]*u0 dev.inkthrum.tests/\\.FixtureActivity.*"));
+        check("H05 selected activity launches in personal user",shell("dumpsys activity activities").matches("(?s).*(?:mResumedActivity:|topResumedActivity=)[^\\n]*u0 dev.inkthrum.tests/\\.FixtureActivity.*"));
         home();check("H05 only confirmed platform launch trains ranking",state().getLong("launches")==before+1);
         check("H01 successful launch changes next prediction",((JSONArray)field("rows")).getJSONObject(0).getString("label").equals("Test Orbit"));
         long trained=state().getLong("launches");
@@ -40,7 +48,7 @@ public class BreadthTests extends PreferenceTests {
         invoke("launch",JSONObject.class,missingProfile);
         check("H05 absent profile cannot launch or train another profile",state().getLong("launches")==trained);
         search("Test Twin");tap("Open Test Twin");node("Second activity launched");
-        check("H05 distinct activity in same package preserves exact component",shell("dumpsys activity activities").matches("(?s).*mResumedActivity:[^\\n]*u0 dev.inkthrum.tests/\\.SecondActivity.*"));home();
+        check("H05 distinct activity in same package preserves exact component",shell("dumpsys activity activities").matches("(?s).*(?:mResumedActivity:|topResumedActivity=)[^\\n]*u0 dev.inkthrum.tests/\\.SecondActivity.*"));home();
         search("Clock");JSONObject clock=((JSONArray)field("rows")).getJSONObject(0);home();
         String order=field("rows").toString();
         // Emulate a new ranking snapshot arriving between native down and cancel.
@@ -75,11 +83,13 @@ public class BreadthTests extends PreferenceTests {
         check("H01 hardware Back drains canceled ink refresh",!core(new JSONObject().put("action","settled")).getBoolean("refresh"));
         for(String[] pair:new String[][]{{"CAFE","Café"},{"STRASSE","Straße"},{"時計","時計"},{"地图","地图"},{"ditu","Ditu"}}){search(pair[0]);node("Open "+pair[1]);check("H20 native search renders "+pair[1]);}
         search("ditu");node("Open 地图");check("H20 pinyin also finds installed Han label",field("rows").toString().contains("地图"));
-        home();tapHeader("clock");check("H13 clock opens system clock",shell("dumpsys activity activities").matches("(?s).*mResumedActivity:[^\\n]*com.android.deskclock/.*"));home();
+        android.content.pm.ResolveInfo clockHandler=getTargetContext().getPackageManager().resolveActivity(new Intent(android.provider.AlarmClock.ACTION_SHOW_ALARMS),android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
+        if(clockHandler==null)throw new AssertionError("No system clock handler");
+        home();tapHeader("clock");check("H13 clock opens system clock",java.util.regex.Pattern.compile("(?:mResumedActivity:|topResumedActivity=)[^\\n]*"+java.util.regex.Pattern.quote(clockHandler.activityInfo.packageName)+"/").matcher(shell("dumpsys activity activities")).find());home();
         Intent dateIntent=new Intent(Intent.ACTION_VIEW).setDataAndType(android.net.Uri.withAppendedPath(android.provider.CalendarContract.CONTENT_URI,"time/"+System.currentTimeMillis()),"time/epoch");
         android.content.pm.ResolveInfo dateHandler=getTargetContext().getPackageManager().resolveActivity(dateIntent,android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
         if(dateHandler==null)throw new AssertionError("No system calendar handler");
-        tapHeader("date");check("H13 date opens system calendar",java.util.regex.Pattern.compile("mResumedActivity:[^\\n]*"+java.util.regex.Pattern.quote(dateHandler.activityInfo.packageName)+"/").matcher(shell("dumpsys activity activities")).find());home();
+        tapHeader("date");check("H13 date opens system calendar",java.util.regex.Pattern.compile("(?:mResumedActivity:|topResumedActivity=)[^\\n]*"+java.util.regex.Pattern.quote(dateHandler.activityInfo.packageName)+"/").matcher(shell("dumpsys activity activities")).find());home();
         result.putString("checks",checks.toString());finish(Activity.RESULT_OK,result);
     }catch(Throwable e){result.putString("failure",e.toString());result.putString("ui",dump(getUiAutomation().getRootInActiveWindow()));result.putString("checks",checks.toString());finish(Activity.RESULT_CANCELED,result);}}
 }

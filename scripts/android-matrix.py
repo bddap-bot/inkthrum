@@ -21,7 +21,7 @@ p.add_argument('--audio', type=pathlib.Path)
 p.add_argument('--pulse-server')
 p.add_argument('--suites', nargs='+', default=['breadth', 'preferences', 'context', 'contacts', 'calendar', 'media', 'appearance', 'widgets', 'weather', 'clock', 'home', 'handwriting', 'speech', 'profiles'])
 a = p.parse_args()
-counts = dict(breadth=20, preferences=43, context=14, contacts=10, calendar=8, media=10, appearance=14, widgets=11, weather=26, clock=3, home=31, handwriting=124, speech=20, profiles=14)
+counts = dict(breadth=22, preferences=43, context=14, contacts=10, calendar=8, media=10, appearance=14, widgets=11, weather=26, clock=3, home=31, handwriting=124, speech=20, profiles=14)
 if len(set(a.suites)) != len(a.suites) or any(s not in counts for s in a.suites):
     raise SystemExit('Select distinct known suites')
 if a.tests.resolve() != pathlib.Path('build/tests.apk').resolve():
@@ -65,6 +65,12 @@ record = dict(completed=False, api=run('shell','getprop','ro.build.version.sdk')
               apk_sha256=digest(a.apk), tests_sha256=digest(a.tests),
               harness_sha256=digest(pathlib.Path(__file__)), suites={}, requested_suites=a.suites,
               profile=a.size, source_revision=subprocess.check_output(['git','rev-parse','HEAD']).decode().strip(),
+              source_dirty=bool(subprocess.check_output(['git','status','--porcelain'])),
+              app_source_sha256={str(f):digest(f) for pattern in (
+                  'core/src/**/*.rs', 'bridge/src/**/*.rs', 'android/src/**/*.java',
+                  'core/data/*', 'android/AndroidManifest.xml', 'Cargo.toml', 'Cargo.lock',
+                  'core/Cargo.toml', 'bridge/Cargo.toml', 'bridge/build.rs')
+                  for f in pathlib.Path('.').glob(pattern) if f.is_file()},
               image=json.loads(a.image_info.read_text()),
               scope='Requested suites on the recorded emulator profile only. Full Q07 requires all feature suites at both sizes/APIs. Writer accuracy, whole-product accessibility, visual approval and release checks are separate gates.')
 require(re.findall(r'\d+x\d+', record['size'])[-1] == expected_size, 'Effective screen size differs')
@@ -98,7 +104,11 @@ try:
         print('START', suite, flush=True)
         if suite in ('breadth', 'preferences'):
             run('shell', 'pm', 'clear', 'dev.inkthrum')
-            component, count = ('BreadthTests', 20) if suite == 'breadth' else ('PreferenceTests', 34)
+            if suite == 'breadth':
+                if run('shell', 'pm', 'list', 'packages', 'dev.inkthrum.changefixture') == 'package:dev.inkthrum.changefixture':
+                    run('uninstall', 'dev.inkthrum.changefixture')
+                run('push', 'build/catalog-fixtures/change-new.apk', '/data/local/tmp/inkthrum-refresh.apk')
+            component, count = ('BreadthTests', 22) if suite == 'breadth' else ('PreferenceTests', 34)
             checks = instrument('dev.inkthrum.tests/.' + component, destination, count)
             if suite == 'preferences':
                 run('shell', 'am', 'force-stop', 'dev.inkthrum')

@@ -1,0 +1,189 @@
+{
+  "before": {
+    "api": "37",
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys",
+    "size": "Physical size: 720x1280",
+    "density": "Physical density: 320",
+    "apk_sha256": "56126724bc0015f1442e966b1ab0baee1ce2dfdb16d20aa6a458035d3ea4a65c",
+    "fixture_install": "Success",
+    "empty_editor_visible_before": true,
+    "empty_editor_visible_after": false,
+    "input_focused_after": false,
+    "native_output_sha256": "87d0170f758e9c9e4706726dff6da41b493592d72273ce842f899aa4cb1c86c6",
+    "probe_source_sha256": "258c1128639b2be8c02fdcabae200f41b51f297f0ded57ad8c634d6dbfc22cad"
+  },
+  "after": {
+    "completed": true,
+    "api": "37",
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys",
+    "size": "Physical size: 720x1280",
+    "density": "Physical density: 320",
+    "apk_sha256": "55e7415306c8dab8f7364b42dc51a3119d8ef650a2b56e6f8a2fcd7816565400",
+    "tests_sha256": "e4ed3d1c8cf7cf6983383fbb74403b56154bb92330c91fd301a8132d73c81141",
+    "harness_sha256": "e8c9c3f86e9b3b50ad987a8d6b83073b065b0b6dbb12cf10ed656da8f2560c61",
+    "requested_suites": [
+      "breadth",
+      "preferences",
+      "context",
+      "contacts",
+      "calendar",
+      "media",
+      "appearance",
+      "widgets",
+      "weather",
+      "clock",
+      "home",
+      "handwriting",
+      "speech",
+      "profiles"
+    ],
+    "profile": "phone",
+    "source_revision": "a9b7e5452bb31aa2e7d70100622d15c0a4395e37",
+    "image": {
+      "api": "37.2",
+      "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys",
+      "package": "system-images;android-37.2;google_apis;x86_64",
+      "image_revision": 8,
+      "cpus": 2,
+      "ram_mib": 4096,
+      "requested_ram_mib": 2048,
+      "ram_note": "Emulator increases the request to 4096 MiB; confirmed in its startup log and effective hardware configuration.",
+      "renderer": "SwiftShader OpenGL; Vulkan disabled",
+      "source": "https://dl.google.com/android/repository/sys-img/google_apis/sys-img2-3.xml"
+    },
+    "scope": "Requested suites on the recorded emulator profile only. Full Q07 requires all feature suites at both sizes/APIs. Writer accuracy, whole-product accessibility, visual approval and release checks are separate gates.",
+    "checks": [
+      {
+        "case": "H01 six home suggestions are rendered",
+        "passed": true
+      },
+      {
+        "case": "H01 real catalog install updates native suggestion rows while typing",
+        "passed": true
+      },
+      {
+        "case": "H01 catalog refresh retains empty editor and input focus",
+        "passed": true
+      },
+      {
+        "case": "H05 selected activity launches in personal user",
+        "passed": true
+      },
+      {
+        "case": "H05 only confirmed platform launch trains ranking",
+        "passed": true
+      },
+      {
+        "case": "H01 successful launch changes next prediction",
+        "passed": true
+      },
+      {
+        "case": "H05 missing activity fails visibly without training",
+        "passed": true
+      },
+      {
+        "case": "H05 absent profile cannot launch or train another profile",
+        "passed": true
+      },
+      {
+        "case": "H05 distinct activity in same package preserves exact component",
+        "passed": true
+      },
+      {
+        "case": "H01 ranking remains stable while pointer is held",
+        "passed": true
+      },
+      {
+        "case": "H01 deferred refresh applies after pointer cancellation",
+        "passed": true
+      },
+      {
+        "case": "H01 refreshed Clock is the first native row",
+        "passed": true
+      },
+      {
+        "case": "H01 ink completion preserves a newer held pointer",
+        "passed": true
+      },
+      {
+        "case": "H01 hardware Back drains canceled ink refresh",
+        "passed": true
+      },
+      {
+        "case": "H20 native search renders Caf\u00e9",
+        "passed": true
+      },
+      {
+        "case": "H20 native search renders Stra\u00dfe",
+        "passed": true
+      },
+      {
+        "case": "H20 native search renders \u6642\u8a08",
+        "passed": true
+      },
+      {
+        "case": "H20 native search renders \u5730\u56fe",
+        "passed": true
+      },
+      {
+        "case": "H20 native search renders Ditu",
+        "passed": true
+      },
+      {
+        "case": "H20 pinyin also finds installed Han label",
+        "passed": true
+      },
+      {
+        "case": "H13 clock opens system clock",
+        "passed": true
+      },
+      {
+        "case": "H13 date opens system calendar",
+        "passed": true
+      }
+    ]
+  },
+  "build_scope": "The after source_revision is the checkout base before the Java presentation fix was committed. The application source hashes below identify the tested source contents. Only Java bytecode and APK signing metadata changed; bundled native libraries and models are byte-identical.",
+  "app_source_sha256": {
+    "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+    "core/src/input.rs": "1d223d0ea7c7c951c738d93e79e63ce68919154b4759d7c0b06295606eba4886",
+    "core/src/ink.rs": "21847a20f02c35273a2c3e1e127f4531b0f6f46b09318066fcbb6aba2413f09e",
+    "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+    "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+    "core/src/weather.rs": "f9c5a5b6638ba7b90a46fc9888896feda781ff565193fb92dc561399c9d76fb9",
+    "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+    "core/src/context.rs": "ab390e9474c5f6f69e3cf239d96115a0900b2ef531fab6a1d9dfa756992d2435",
+    "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+    "core/src/calendar.rs": "b3f8ad1eed929ff8751184a98dd750776fd9b0ea9983b4a707b09b72a18a426b",
+    "core/src/widgets.rs": "eefa9f8128bc7052924e90fc1d645a8d63c7316dcae82ecca45ac3e860a93878",
+    "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+    "core/src/catalog.rs": "dca30d6b425a9125123c4b26694a99bf5e413261d13dad168a84ceb1ea15f16b",
+    "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+    "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+    "core/src/storage.rs": "0e6dd5912f39ba25936345dbc961a0b3a65d98e5b4b5563ef109224923d9a8f3",
+    "bridge/src/lib.rs": "b06e347eb9f00612097ab9a4bfef2335cdfcece7ecfed8886d10fd75023b431f",
+    "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+    "android/src/dev/inkthrum/ContactAccess.java": "8f85786972f58f737672a4f4ce8a07fc845b84563b17358ffe7ac836e7322e81",
+    "android/src/dev/inkthrum/WidgetAccess.java": "9ed160d5d8bce334ad42f8cad7cc028efe410f5f7d6b0c8baa3996a679b3e866",
+    "android/src/dev/inkthrum/MediaAccess.java": "13ca7662bd4e10d7a5d32171ce43f359a8ea0e6b6cbf7a0c1466cb09c953321b",
+    "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+    "android/src/dev/inkthrum/WeatherAccess.java": "9055f501f4e0b09bde8d42233c8356b5ac313856b67200ec3e4e9b3c4e52ab16",
+    "android/src/dev/inkthrum/LocationContext.java": "a90364d91fc2c84f66b16fe4e4a1b35657d4bcb2fd06ae7ff9a3c53e8f7027cc",
+    "android/src/dev/inkthrum/CalendarAccess.java": "dac56e2f3bf06ebcd96240727618f6bd25da55e717484ef4dce4737e850431f0",
+    "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+    "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+    "android/src/dev/inkthrum/HomeActivity.java": "d1fea719b11d0da5ff42bc850adb82b75386c4dd1cf039d84976a5074772dbbc",
+    "android/src/dev/inkthrum/LauncherSettings.java": "809374aa2e0faf40988e67091383b9fb4af24e272ac0b6da5ecfc5c51a68c9ef",
+    "core/data/README.md": "0d3f487d352d614b8781363897fe2db2167703acd4542faac5f0f2f4743b155b",
+    "core/data/handwriting.bin": "609944ba11c484d1e09875991263715cf7f98310097db09bcb9606d069e73937",
+    "core/data/handwriting-parity.bin": "0fd0d8389f6ddaeb3e4184943117603f7d15f3403e53a11050ce059453e6f93d",
+    "android/AndroidManifest.xml": "391f830ec953d641b9f589abbbd3213d7b0b3d13abf1e57e736933ed5a0ee397",
+    "Cargo.toml": "46485ae30a1dd4b4dae3055bf0ff33d188aa5ef78fc2b8542d2f108a228b4739",
+    "Cargo.lock": "d348b0d369857993d4a2396e894fb498883defaf06907ac5c401e5b66124c417",
+    "core/Cargo.toml": "35f9ecd68a011296feb061f813f1efc3303ddc7650ae32865350e345af874d7e",
+    "bridge/Cargo.toml": "40389457a76ff46ffb806b84a9ded7440a0ca7bfcd443dc05cf59740c2c71694",
+    "bridge/build.rs": "ed312003237736f1029d5390f5c606eb8b2de59d87fe63896001365146526d82"
+  },
+  "source_patch_sha256": "d1144856e1956cdddad0a4263298d9e46fc056155c35fdf9d1d29fb43ee34a5e",
+  "limitations": "Native API 37 phone regression with a real synthetic package installation. Remaining feature/API/size runs must use the repaired APK; historical 348-case API 30 records describe the earlier APK. No visual, writer-accuracy, accessibility or release approval."
+}

@@ -468,6 +468,7 @@ public final class HomeActivity extends Activity {
         show(event("refresh", "apps", installed()));
         if (allApps) show(event("all"));
         else if (query.length() > 0) show(event("current_search"));
+        else if (query.getVisibility() == View.VISIBLE) show(event("home", "now", now(), "hour", hour()));
         else home();
     }
     private final LauncherApps.Callback changes = new LauncherApps.Callback() {

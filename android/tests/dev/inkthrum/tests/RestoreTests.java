@@ -7,7 +7,7 @@ import org.json.*;
 
 public class RestoreTests extends PreferenceTests {
     private boolean awaitResumed(String componentPattern)throws Exception {
-        java.util.regex.Pattern expected=java.util.regex.Pattern.compile("mResumedActivity:[^\\n]*"+componentPattern);
+        java.util.regex.Pattern expected=java.util.regex.Pattern.compile("(?:mResumedActivity:|topResumedActivity=)[^\\n]*"+componentPattern);
         long deadline=SystemClock.uptimeMillis()+10000;
         do {
             if(expected.matcher(shell("dumpsys activity activities")).find())return true;

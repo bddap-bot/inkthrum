@@ -24,7 +24,7 @@ public class PermissionTests extends PreferenceTests {
         if(!settled)throw new AssertionError("Clock target did not settle after closing keyboard");
         android.graphics.Rect row=new android.graphics.Rect(),viewport=new android.graphics.Rect();node("Open Clock").getBoundsInScreen(row);android.view.View list=(android.view.View)field("list");list.getGlobalVisibleRect(viewport);layout="row="+row+" list="+viewport+" listHeight="+list.getHeight()+" messageHeight="+((TextView)field("message")).getHeight();
         tap("Open Clock");long end=SystemClock.uptimeMillis()+10000;boolean launched=false;
-        do{launched=java.util.regex.Pattern.compile("mResumedActivity:[^\\n]*com\\.android\\.deskclock/\\.DeskClock").matcher(shell("dumpsys activity activities")).find();if(launched)break;SystemClock.sleep(100);}while(SystemClock.uptimeMillis()<end);
+        do{launched=java.util.regex.Pattern.compile("(?:mResumedActivity:|topResumedActivity=)[^\\n]*com\\.android\\.deskclock/\\.DeskClock").matcher(shell("dumpsys activity activities")).find();if(launched)break;SystemClock.sleep(100);}while(SystemClock.uptimeMillis()<end);
         check(name,launched);home();
     }
     private void microphone()throws Exception{longPress("Hold to talk. Speak an app name and release.");tap("Deny");awaitNotice("Microphone denied");}

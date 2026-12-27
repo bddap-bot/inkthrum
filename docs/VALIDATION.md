@@ -636,6 +636,24 @@ suite resets the default Home fixture after the role suite selects another app.
 The two newest-API combinations remain open; these runs do not complete Q07 or
 the independent-writer H03 gate.
 
+### Empty editor during catalog refresh
+
+The newest-API run exposed a presentation fault: installing an app while the
+empty typing editor was open returned to resting Home and cleared input focus.
+A [native API 37 phone diagnostic and regression](validation/empty-editor-api37-phone.json)
+reproduces that with an actual synthetic package installation. The refresh path
+now requests the updated Rust suggestions while preserving the active native
+editor. All 22 breadth checks pass, including visible updated suggestions and
+the empty editor retaining input focus.
+
+The repaired APK is 49,961,153 bytes, SHA-256
+`55e7415306c8dab8f7364b42dc51a3119d8ef650a2b56e6f8a2fcd7816565400`.
+Its native libraries and bundled models are byte-identical to the preceding
+APK; only Java bytecode and signing metadata changed. The diagnostic record
+identifies the checkout base, patch digest and actual application source hashes.
+The full matrix is being rerun on this APK with 350 checks per profile. The
+348-check API 30 records above remain historical evidence for the earlier APK.
+
 ## Release blockers
 
 No release tag exists. The tag workflow deliberately refuses any unchecked

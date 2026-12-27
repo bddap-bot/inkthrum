@@ -4,7 +4,9 @@
   "package": "system-images;android-37.2;google_apis;x86_64",
   "image_revision": 8,
   "cpus": 2,
-  "ram_mib": 2048,
+  "ram_mib": 4096,
+  "requested_ram_mib": 2048,
+  "ram_note": "Emulator increases the request to 4096 MiB; confirmed in its startup log and effective hardware configuration.",
   "renderer": "SwiftShader OpenGL; Vulkan disabled",
   "source": "https://dl.google.com/android/repository/sys-img/google_apis/sys-img2-3.xml"
 }

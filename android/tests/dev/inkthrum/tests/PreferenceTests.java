@@ -84,7 +84,7 @@ public class PreferenceTests extends Instrumentation {
             android.content.pm.ResolveInfo browser=getTargetContext().getPackageManager().resolveActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse((String)field("webUrl"))),android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
             check("H07 system resolves the selected browser",browser!=null);
             tap("Search web");SystemClock.sleep(700);
-            check("H07 explicit web action opens browser",java.util.regex.Pattern.compile("mResumedActivity:[^\\n]*"+java.util.regex.Pattern.quote(browser.activityInfo.packageName+"/")).matcher(shell("dumpsys activity activities")).find() && shell("dumpsys activity activities").contains("https://www.bing.com"));
+            check("H07 explicit web action opens browser",java.util.regex.Pattern.compile("(?:mResumedActivity:|topResumedActivity=)[^\\n]*"+java.util.regex.Pattern.quote(browser.activityInfo.packageName+"/")).matcher(shell("dumpsys activity activities")).find() && shell("dumpsys activity activities").contains("https://www.bing.com"));
             home();settings("Web actions");tap("Disable");search("test orbit");
             check("H07 web actions can be disabled",((View)field("webButton")).getVisibility()==View.GONE);
             }
@@ -132,12 +132,15 @@ public class PreferenceTests extends Instrumentation {
     protected void search(String label)throws Exception{home();tap("Type an app name");main(()->((EditText)field("query")).setText(label));tap("Done");}
     private AccessibilityNodeInfo scrollable(AccessibilityNodeInfo n){if(n==null)return null;if(n.isScrollable())return n;for(int i=0;i<n.getChildCount();i++){AccessibilityNodeInfo found=scrollable(n.getChild(i));if(found!=null)return found;}return null;}
     protected void tapListChoice(String label)throws Exception {
-        for(int i=0;i<8 && find(getUiAutomation().getRootInActiveWindow(),label)==null;i++) {
+        for(int i=0;i<12;i++) {
+            AccessibilityNodeInfo target=find(getUiAutomation().getRootInActiveWindow(),label);
+            if(target!=null && target.isVisibleToUser()){tap(label);return;}
             AccessibilityNodeInfo list=scrollable(getUiAutomation().getRootInActiveWindow());
-            if(list==null || !list.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD))break;
-            getUiAutomation().waitForIdle(150,5000);
+            if(list!=null)list.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD);
+            SystemClock.sleep(350);
+            getUiAutomation().waitForIdle(300,5000);
         }
-        tap(label);
+        throw new AssertionError("Choice did not become visible: "+label);
     }
     protected void settings(String choice)throws Exception{
         home();tap("Launcher settings");node("Home settings");
