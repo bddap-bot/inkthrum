@@ -3,6 +3,22 @@
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements; no signed release is published.
 
+## Current phone captures
+
+[Capture provenance](validation/provider-widget-captures.json) identifies the
+four current README screenshots and the silent 71.841-second, 1,605,942-byte raw
+demo. A fresh viewer inspected six phone stills, seven sampled video frames and
+two landscape stills before maintainer inspection. Text and controls were legible
+without obvious overlap. Duplicate Settings labels are separate installed
+activities, including a synthetic fixture. The configured widget is deliberately
+plain test content. The sparse video samples missed query and ink; denser
+maintainer inspection confirms typed search at 10.75 seconds and an L result at
+19.394 seconds. The raw video retains a pause in fixture configuration.
+
+This is one bounded phone sanity check. Tablet composition, TalkBack, large fonts,
+whole-product usability and the final design gate remain open. No release or
+complete evidence-package claim follows from these captures.
+
 ## Standard widgets
 
 [Eleven widget cases](validation/widgets-api30-phone.json) cover the visible page,

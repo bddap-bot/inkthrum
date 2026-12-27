@@ -58,9 +58,9 @@ APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 | --- | --- | --- | --- |
 | ![Home](docs/screenshots/home.png) | ![Search](docs/screenshots/search.png) | ![Handwriting](docs/screenshots/ink.png) | ![Dark theme](docs/screenshots/dark.png) |
 
-These captures show the handwriting-first development UI. They were independently
-reviewed for visible layout and compared with established launcher designs;
-they are not a release claim. See the [validation record](docs/VALIDATION.md)
+These API30 phone captures show the current development UI. A fresh image-only
+sanity check found the text and controls legible; this is not finished-product
+approval. Synthetic installed-app fixtures are visible in the list. See the [validation record](docs/VALIDATION.md)
 for the exact binary and the limits of device coverage.
 
 ## Privacy and voice

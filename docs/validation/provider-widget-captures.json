@@ -1,0 +1,46 @@
+{
+  "production_commit": "851600ace48092aaf8d37e03e912b026bea3da99",
+  "apk_sha256": "485c3f7071d87bc83256271347889b5a506ca6f05d81719f20dcec038e1385b8",
+  "apk_bytes": 48597185,
+  "api": 30,
+  "image_revision": "default x86_64 revision 10",
+  "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+  "resolution": [
+    720,
+    1280
+  ],
+  "density_dpi": 320,
+  "screenshots": {
+    "docs/screenshots/home.png": "c0f4524f63d78167494d0660c99080262eb28c50580501654aceda387ea817b1",
+    "docs/screenshots/search.png": "376be64739f279dc7fdf40472777f72cd7a9e5754054e6cf4ac3dbb72fd76fec",
+    "docs/screenshots/ink.png": "f5dfe58631416546160c08e403d6b369246075ed9c6b96aea9c0b17836138724",
+    "docs/screenshots/dark.png": "8cf8b15b243deb94c4cf7ef5ff3e725c3c979af3c645ad184ba3867c68924fb9"
+  },
+  "demo": {
+    "filename": "demo.mp4",
+    "sha256": "a15ce987330ad818eff83a7ed0fc50bb47ef0ed12cab42fdc6731990786e1e24",
+    "bytes": 1605942,
+    "duration_seconds": 71.841,
+    "audio": false,
+    "flows": [
+      "Home",
+      "typed search",
+      "Settings launch",
+      "synthetic L and selectable results",
+      "alphabetical apps",
+      "system widget picker and fixture configuration",
+      "dark Home"
+    ],
+    "inspection": "Fresh image-only account of seven sampled frames followed by maintainer overview and dense handwriting-window inspection. Raw recording retains a fixture configuration pause."
+  },
+  "review": {
+    "scope": "One fresh image-only sanity check followed by maintainer inspection; not finished-product review.",
+    "findings": [
+      "Legible phone and landscape layouts without obvious overlapping controls.",
+      "Duplicate Settings labels belong to system and synthetic fixture activities.",
+      "Widget content is a deliberately plain standard provider fixture.",
+      "Sparse video samples missed typing and ink; denser maintainer inspection found both."
+    ]
+  },
+  "limitations": "API30 phone only. No TalkBack, large fonts, real phone, tablet design approval or release evidence-package completion. Raw video stays outside git."
+}
