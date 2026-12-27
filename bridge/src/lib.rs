@@ -720,8 +720,7 @@ impl Engine {
                     .as_ref(),
             )
         } else {
-            self.catalog
-                .search_hypotheses(&self.input.search_queries(), &self.preferences)
+            self.catalog.search_input(&self.input, &self.preferences)
         };
         let message = if apps.is_empty() {
             "No matching apps. Try another name or Apps."

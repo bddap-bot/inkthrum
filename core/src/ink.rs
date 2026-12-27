@@ -19,22 +19,30 @@ pub struct Candidate {
 }
 pub struct Recognizer {
     weights: &'static [f32],
+    temperature: f32,
 }
 impl Default for Recognizer {
     fn default() -> Self {
         Self {
             weights: network::weights(),
+            temperature: include_str!("../data/handwriting-temperature.txt")
+                .trim()
+                .parse()
+                .expect("fitted temperature"),
         }
     }
 }
 impl Recognizer {
     /// Coordinates are density-independent pixels. Invalid, tap-size and bounded
-    /// adversarial paths return no letter. Valid paths offer three corrections.
+    /// adversarial paths return no letter. Valid paths retain all 26 letter probabilities.
     pub fn recognize(&self, strokes: &[Stroke]) -> Vec<Candidate> {
         let Some(image) = raster::raster(strokes) else {
             return Vec::new();
         };
-        let logits = network::infer(&image, self.weights);
+        let logits: Vec<_> = network::infer(&image, self.weights)
+            .into_iter()
+            .map(|x| x / self.temperature)
+            .collect();
         let maximum = logits.iter().copied().fold(f32::NEG_INFINITY, f32::max);
         let log_total = logits.iter().map(|x| (x - maximum).exp()).sum::<f32>().ln();
         let mut candidates: Vec<_> = logits
@@ -46,7 +54,6 @@ impl Recognizer {
             })
             .collect();
         candidates.sort_by(|a, b| a.error.total_cmp(&b.error).then(a.letter.cmp(&b.letter)));
-        candidates.truncate(3);
         candidates
     }
 }
@@ -54,6 +61,20 @@ impl Recognizer {
 #[cfg(test)]
 mod parity_tests {
     use super::*;
+    #[test]
+    fn a_valid_letter_keeps_a_normalized_distribution_over_every_class() {
+        let candidates = Recognizer::default().recognize(&[vec![
+            Point { x: 0., y: 0. },
+            Point { x: 0., y: 100. },
+            Point { x: 100., y: 100. },
+        ]]);
+        let mut letters: Vec<_> = candidates.iter().map(|c| c.letter).collect();
+        letters.sort();
+        assert_eq!(letters, ('A'..='Z').collect::<Vec<_>>());
+        let probability: f32 = candidates.iter().map(|c| (-c.error).exp()).sum();
+        assert!((probability - 1.).abs() < 0.0001);
+    }
+
     #[test]
     fn raster_and_logits_match_the_training_implementation() {
         let shapes = vec![
@@ -101,6 +122,21 @@ mod parity_tests {
                     (actual - reference).abs() < 0.001,
                     "logit {actual} != {reference}"
                 );
+            }
+            let temperature: f32 = include_str!("../data/handwriting-temperature.txt")
+                .trim()
+                .parse()
+                .unwrap();
+            let scaled: Vec<_> = expected[offset..offset + logits.len()]
+                .iter()
+                .map(|x| x / temperature)
+                .collect();
+            let maximum = scaled.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+            let log_total = scaled.iter().map(|x| (x - maximum).exp()).sum::<f32>().ln();
+            for candidate in Recognizer::default().recognize(&strokes) {
+                let reference =
+                    maximum - scaled[candidate.letter as usize - 'A' as usize] + log_total;
+                assert!((candidate.error - reference).abs() < 0.001);
             }
             offset += logits.len();
             let reversed: Vec<Stroke> = strokes

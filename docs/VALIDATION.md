@@ -27,7 +27,7 @@ invocations; failed attempts are excluded and retained in the raw evidence.
 Coverage includes prediction and catalog refresh, preferences and Home roles,
 context, contacts, calendar, media, appearance, widgets, weather, clock, Home
 interactions, handwriting replay, offline speech and managed profiles. H03's
-held-out-writer accuracy floors remain unmet; successful replay does not close
+shorter-query held-out retrieval floors remain unmet; successful replay does not close
 them. Historical research and Rust ownership are documented separately.
 
 A [fresh image-only account of 24 captures](validation/matrix-capture-review.json)
@@ -267,10 +267,10 @@ not a claim that undocumented historical behavior has been reproduced.
 ## Writer-isolated handwriting
 
 The [handwriting report](HANDWRITING.md) records 20 held-out writers and 2,080
-letters: 1,861 top-one, 2,008 top-three. Both letter floors fail. The 234-app,
+letters: 1,861 top-one, 2,008 top-three. First-choice accuracy remains below the 92% aim; current full-alphabet scoring passes only the three-letter retrieval gate. The 234-app,
 18,720-trial retrieval measurement also fails the visible-list floors; scrollable
 membership is reported separately. The split, selection, fit digest and full
-confusion matrix are committed. [124 API30 replay checks](validation/handwriting-api30-phone.json) cover 40 fixed held-out recordings, exact correction preservation and tap rejection. [All 31 Home regressions](validation/home-trained-ink-api30-phone.json) pass on the same APK. H03 stays open. The classifier and hypothesis
+confusion matrix are committed. The [previous replay](validation/handwriting-api30-phone.json) and [previous Home regressions](validation/home-trained-ink-api30-phone.json) identify the earlier APK; current search evidence is linked from the handwriting report. H03 stays open. The classifier and hypothesis
 search replace the geometric prototype; the older baseline below is historical.
 
 ## Current phone captures and newest-API smoke

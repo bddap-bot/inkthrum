@@ -89,6 +89,10 @@ def main():
                 best_accuracy = accuracy
                 torch.save(network.state_dict(),args.out/'selected.pt')
                 (args.out/'selected.json').write_text(json.dumps(selection[-1],indent=2)+'\n')
+                metadata = dict(checkpoint_sha256=hashlib.sha256((args.out/'selected.pt').read_bytes()).hexdigest(),
+                    fit_writers=split['fit'], development_writers=split['development'],
+                    selection=selection[-1], seed=1731, epochs=args.epochs)
+                (args.out/'selection-metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
         if epoch % 10 == 0:
             print(json.dumps(dict(epoch=epoch,loss=loss.item())),flush=True)
     if args.select:

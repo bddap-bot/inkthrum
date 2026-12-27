@@ -1,0 +1,20 @@
+{
+  "1": {
+    "lost_true_visible_trials": 974,
+    "missing_true_letter_top3": 345,
+    "excluded_by_beam": 0,
+    "ranking_loss_with_true_prefix_retained": 629
+  },
+  "2": {
+    "lost_true_visible_trials": 1148,
+    "missing_true_letter_top3": 1064,
+    "excluded_by_beam": 0,
+    "ranking_loss_with_true_prefix_retained": 84
+  },
+  "3": {
+    "lost_true_visible_trials": 1483,
+    "missing_true_letter_top3": 1482,
+    "excluded_by_beam": 0,
+    "ranking_loss_with_true_prefix_retained": 1
+  }
+}

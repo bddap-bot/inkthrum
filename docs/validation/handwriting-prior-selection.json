@@ -1,0 +1,127 @@
+{
+  "samples": 832,
+  "writers": [
+    "trn_UJI_W01",
+    "trn_UJI_W06",
+    "trn_UJI_W11",
+    "trn_UPV_W23",
+    "trn_UPV_W31",
+    "trn_UPV_W38",
+    "trn_UPV_W46",
+    "trn_UPV_W53"
+  ],
+  "trials": 7488,
+  "temperature": 1.9647867799988397,
+  "true_top6": [
+    4192,
+    7136,
+    7264
+  ],
+  "candidates": [
+    {
+      "scale": 0.5,
+      "eligible": true,
+      "top6": [
+        3860,
+        6762,
+        7213
+      ],
+      "loss_points": [
+        4.433760683760684,
+        4.994658119658119,
+        0.6810897435897436
+      ]
+    },
+    {
+      "scale": 1,
+      "eligible": true,
+      "top6": [
+        3865,
+        6867,
+        7237
+      ],
+      "loss_points": [
+        4.36698717948718,
+        3.59241452991453,
+        0.3605769230769231
+      ]
+    },
+    {
+      "scale": 2,
+      "eligible": true,
+      "top6": [
+        3870,
+        6975,
+        7251
+      ],
+      "loss_points": [
+        4.3002136752136755,
+        2.1501068376068377,
+        0.1736111111111111
+      ]
+    },
+    {
+      "scale": 4,
+      "eligible": true,
+      "top6": [
+        3876,
+        6997,
+        7257
+      ],
+      "loss_points": [
+        4.22008547008547,
+        1.8563034188034189,
+        0.09348290598290598
+      ]
+    },
+    {
+      "scale": 8,
+      "eligible": false,
+      "top6": [
+        3876,
+        6998,
+        7258
+      ],
+      "loss_points": [
+        4.22008547008547,
+        1.8429487179487178,
+        0.08012820512820513
+      ]
+    },
+    {
+      "scale": 16,
+      "eligible": false,
+      "top6": [
+        3876,
+        6998,
+        7247
+      ],
+      "loss_points": [
+        4.22008547008547,
+        1.8429487179487178,
+        0.22702991452991453
+      ]
+    },
+    {
+      "scale": 32,
+      "eligible": false,
+      "top6": [
+        3876,
+        6998,
+        7213
+      ],
+      "loss_points": [
+        4.22008547008547,
+        1.8429487179487178,
+        0.6810897435897436
+      ]
+    }
+  ],
+  "selected_scale": 4,
+  "authored_L_cost_gap": 12589.0,
+  "authored_fixture_sha256": "0fd0d8389f6ddaeb3e4184943117603f7d15f3403e53a11050ce059453e6f93d",
+  "policy": "Require confident authored L to rank Clock above Zebra prefix fixtures; choose scale from 0.5,1,2,4,8,16,32 nats; minimize worst paired top-six loss over lengths one/two/three, then summed loss, then scale. Match penalties exact/prefix/word-prefix/substring are 0/1/2/3 times scale. Pinyin adds one scale.",
+  "calibration_sha256": "5bed30d596937a50936fcd475481326aec01480efaa2de1cd9a2302a41046056",
+  "development_logits_sha256": "57322ad34d3d16e5f044e006a6ef8bac844f22455b54afcc3ce3d4dac1b45071",
+  "catalog_sha256": "ace190c755c6f96dccb65b7ef2243842f882461a6bc85cc52a43c5ee0ad106fd"
+}

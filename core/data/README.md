@@ -25,3 +25,12 @@ the repository's MIT OR Apache-2.0 license.
 authored polylines. `scripts/handwriting-parity.py` generates its rasters and
 model logits; Rust checks every value and stroke-order/direction invariance.
 Its model-derived outputs carry the same CC BY 4.0 notice above.
+
+`handwriting-temperature.txt` holds the scalar fitted on development writers
+using the fitting-only selection checkpoint. The final weights are unchanged.
+[Calibration provenance](../../docs/validation/handwriting-calibration.json)
+records writer lists, checkpoint identity and negative log-likelihood.
+
+`handwriting-match-prior.txt` stores the match-tier penalty in millinats.
+[Development selection](../../docs/validation/handwriting-prior-selection.json)
+records the candidate scales and the authored-L regression constraint.

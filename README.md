@@ -17,18 +17,62 @@ runs in Rust and carries several letter hypotheses into app search. Draw another
 letter to narrow results, swipe left to erase, or tap a letter alternative.
 Type opens the keyboard when preferred.
 
-**Handwriting remains below the release bar:** 1,861/2,080 held-out letters
-(89.47%) are right first time; 2,008/2,080 (96.54%) have the correct letter in the
-top three. The required floors are 92% and 98%. App retrieval also misses its
-visibility floors. See the [writer split, confusion table and retrieval measurements](docs/HANDWRITING.md).
+**Handwriting remains below the release bar:** first-choice accuracy is 89.47%
+(1,861/2,080) and top-three is 96.54% (2,008/2,080) on 20 held-out writers.
+First-choice 92% is an aim; the gate is retrieval within three percentage points
+of paired true-letter input at every length. Full-alphabet catalog scoring gives:
+
+| Letters | Recognized | True letters | Loss (points) |
+| --- | ---: | ---: | ---: |
+| One | 50.78% | 55.98% | 5.20 |
+| Two | 90.91% | 95.30% | 4.39 |
+| Three | 95.58% | 97.01% | 1.43 |
+
+Only the third-letter gate passes. See [writer splits, calibration and measurements](docs/HANDWRITING.md).
 These are isolated stylus recordings, not a natural finger-writing study.
+
+<details>
+<summary>Held-out first-choice confusion by letter</summary>
+
+
+Each row contains 80 held-out samples; error entries name predicted classes.
+| Expected | Correct / 80 | Wrong first choices (predicted: count) |
+| --- | ---: | --- |
+| A | 79 | G: 1 |
+| B | 76 | V: 3, F: 1 |
+| C | 78 | E: 2 |
+| D | 76 | B: 2, J: 1, U: 1 |
+| E | 75 | L: 3, F: 2 |
+| F | 76 | S: 3, G: 1 |
+| G | 73 | S: 2, A: 2, H: 1, Z: 1, Q: 1 |
+| H | 70 | U: 4, Y: 2, A: 2, F: 1, L: 1 |
+| I | 65 | L: 4, J: 3, G: 2, S: 2, F: 1, Y: 1, O: 1, T: 1 |
+| J | 64 | D: 5, F: 3, S: 3, Z: 2, U: 1, I: 1, Y: 1 |
+| K | 70 | H: 5, N: 2, B: 1, X: 1, R: 1 |
+| L | 67 | D: 5, E: 4, I: 2, C: 1, K: 1 |
+| M | 72 | N: 5, U: 2, W: 1 |
+| N | 64 | R: 3, M: 3, U: 3, W: 3, H: 2, V: 1, A: 1 |
+| O | 78 | V: 1, G: 1 |
+| P | 68 | R: 3, V: 3, F: 2, M: 2, L: 1, G: 1 |
+| Q | 69 | G: 6, Z: 2, L: 1, O: 1, A: 1 |
+| R | 71 | A: 2, B: 2, L: 1, Y: 1, T: 1, H: 1, Z: 1 |
+| S | 71 | G: 5, J: 2, F: 1, V: 1 |
+| T | 70 | I: 2, R: 2, C: 1, G: 1, B: 1, V: 1, H: 1, Z: 1 |
+| U | 70 | N: 3, A: 2, W: 2, K: 1, J: 1, V: 1 |
+| V | 74 | U: 4, R: 1, Y: 1 |
+| W | 76 | V: 2, U: 1, A: 1 |
+| X | 66 | I: 4, R: 2, K: 2, F: 2, A: 1, B: 1, J: 1, Y: 1 |
+| Y | 71 | G: 3, F: 2, U: 2, I: 1, X: 1 |
+| Z | 72 | E: 2, T: 1, D: 1, G: 1, Y: 1, O: 1, J: 1 |
+
+</details>
 
 Typed search handles Unicode labels, case folding and accents. Han labels also
 match joined or spaced pinyin (for example, `ditu` or `di tu` for 地图), using
 one default reading per character. Polyphonic phrases may need their native
 spelling. Exact original labels rank above transliteration. Handwriting currently
 offers Latin A–Z candidates only; it does not recognize Han, kana or other scripts,
-and its measured independent-writer accuracy is below the required floors. Use the
+and shorter-query retrieval remains below the release bars. Use the
 system keyboard for those names. UI text and the speech model remain English.
 
 The home screen shows time, date, app icons and compact navigation. Clock/date

@@ -165,39 +165,39 @@ impl Catalog {
         let Some(query) = search::Query::new(query) else {
             return Vec::new();
         };
-        self.scored_search(&[(query, 0)], prefs)
-    }
-
-    pub fn search_hypotheses(
-        &self,
-        hypotheses: &[(String, u32)],
-        prefs: &Preferences,
-    ) -> Vec<&App> {
-        let queries: Vec<_> = hypotheses
+        let mut matches: Vec<_> = self
+            .entries
             .iter()
-            .take(32)
-            .filter_map(|(text, cost)| search::Query::new(text).map(|q| (q, *cost)))
+            .filter(|e| e.app.available && !prefs.hidden.contains(&e.app.id.key()))
+            .filter_map(|e| e.score(&query).map(|score| (score, &e.app)))
             .collect();
-        self.scored_search(&queries, prefs)
+        matches.sort_by_key(|(score, _)| std::cmp::Reverse(*score));
+        matches.into_iter().map(|(_, app)| app).collect()
     }
 
-    fn scored_search(&self, queries: &[(search::Query, u32)], prefs: &Preferences) -> Vec<&App> {
+    pub fn search_input(&self, input: &crate::input::Input, prefs: &Preferences) -> Vec<&App> {
+        if !input.has_ink() {
+            return self.search(input.query(), prefs);
+        }
+        let search = input.search();
         let mut matches: Vec<_> = self
             .entries
             .iter()
             .filter(|e| e.app.available && !prefs.hidden.contains(&e.app.id.key()))
             .filter_map(|e| {
-                queries
-                    .iter()
-                    .filter_map(|(q, cost)| {
-                        e.score(q)
-                            .map(|score| i64::from(score) * 1000 - i64::from(*cost))
-                    })
-                    .max()
-                    .map(|score| (score, &e.app))
+                search
+                    .label_cost(&e.normalized)
+                    .into_iter()
+                    .chain(e.pinyin.iter().filter_map(|alias| {
+                        search
+                            .label_cost(alias)
+                            .map(|cost| cost.saturating_add(search.alias_penalty()))
+                    }))
+                    .min()
+                    .map(|cost| (cost, &e.app))
             })
             .collect();
-        matches.sort_by_key(|(score, _)| std::cmp::Reverse(*score));
+        matches.sort_by_key(|(cost, _)| *cost);
         matches.into_iter().map(|(_, app)| app).collect()
     }
 

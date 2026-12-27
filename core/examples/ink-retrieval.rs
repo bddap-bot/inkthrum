@@ -80,7 +80,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                     prefixes.insert(prefix.clone(), input);
                 }
                 let input = &prefixes[&prefix];
-                let rows = catalog.search_hypotheses(&input.search_queries(), &preferences);
+                let rows = catalog.search_input(input, &preferences);
                 ranks.push(
                     rows.iter()
                         .position(|app| app.label == *label)
@@ -88,7 +88,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                 );
                 let mut truth = Input::default();
                 truth.set_text(prefix.clone())?;
-                let rows = catalog.search_hypotheses(&truth.search_queries(), &preferences);
+                let rows = catalog.search_input(&truth, &preferences);
                 true_ranks.push(
                     rows.iter()
                         .position(|app| app.label == *label)
