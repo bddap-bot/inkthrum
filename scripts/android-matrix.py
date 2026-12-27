@@ -81,13 +81,15 @@ def validate_checks(checks, expected):
     require(len(checks) == expected and all(c.get('passed') is True for c in checks), 'Missing/failed checks')
     require(len({c['case'] for c in checks}) == expected, 'Duplicate checks')
 def instrument(component, destination, expected, restore=False):
+    transcript = destination / ('restore.txt' if restore else 'instrumentation.txt')
     try:
-        raw = run('shell', 'am', 'instrument', '-w', component, timeout=300)
-    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
-        partial = error.output or b''
-        (destination / 'interrupted-instrumentation.txt').write_bytes(partial if isinstance(partial, bytes) else partial.encode())
+        with transcript.open('w') as log:
+            subprocess.run(adb + ['shell', 'am', 'instrument', '-w', component],
+                           stdout=log, stderr=subprocess.STDOUT, timeout=300, check=True)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        (destination / 'interrupted-instrumentation.txt').write_bytes(transcript.read_bytes())
         raise
-    (destination / ('restore.txt' if restore else 'instrumentation.txt')).write_text(raw)
+    raw = transcript.read_text()
     require('INSTRUMENTATION_CODE: -1' in raw and 'failure=' not in raw, raw)
     match = re.search(r'INSTRUMENTATION_RESULT: checks=(.*)', raw)
     require(match is not None, 'Missing checks')

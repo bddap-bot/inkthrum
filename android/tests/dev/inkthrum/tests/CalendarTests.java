@@ -45,7 +45,14 @@ public class CalendarTests extends PreferenceTests {
             android.content.pm.ResolveInfo destination=getTargetContext().getPackageManager().resolveActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("content://com.android.calendar/events/1")),android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
             check("H14 external event handler is available",destination!=null);
             String expectedPackage=destination.activityInfo.packageName;
-            tap("Open calendar event Night Plan");node("Night Plan");
+            tap("Open calendar event Night Plan");
+            if(expectedPackage.equals("android")) {
+                node("Just once");
+                if(find(getUiAutomation().getRootInActiveWindow(),"Open with Etar")==null)tap("Etar");
+                tap("Just once");
+                expectedPackage="ws.xsoh.etar";
+            }
+            node("Night Plan");
             check("H14 header opens system calendar event",java.util.regex.Pattern.compile("(?:mResumedActivity:|topResumedActivity=)[^\n]*"+java.util.regex.Pattern.quote(expectedPackage)+"/").matcher(shell("dumpsys activity activities")).find());
             home();shell("cmd alarm set-time "+(day+86400000+180000));
             node("Open calendar event Next Plan");check("H14 header updates after date/time change and event expiry");

@@ -109,23 +109,28 @@ public class PreferenceTests extends Instrumentation {
     protected String fav(int slot)throws Exception{return state().getJSONArray("favorites").getJSONObject(slot).getString("label");}
     protected void check(String name,boolean passed)throws Exception{if(!passed)throw new AssertionError(name);checks.put(new JSONObject().put("case",name).put("passed",true));Bundle progress=new Bundle();progress.putString("last_passed",name);sendStatus(0,progress);}
     protected void check(String name)throws Exception{check(name,true);}
-    protected AccessibilityNodeInfo find(AccessibilityNodeInfo root,String label){if(root==null)return null;CharSequence t=root.getText(),d=root.getContentDescription();if(label.equalsIgnoreCase(t==null?"":t.toString())||label.equalsIgnoreCase(d==null?"":d.toString()))return root;for(int i=0;i<root.getChildCount();i++){AccessibilityNodeInfo found=find(root.getChild(i),label);if(found!=null)return found;}return null;}
+    protected AccessibilityNodeInfo find(AccessibilityNodeInfo root,String label){if(root==null)return null;CharSequence t=root.getText(),d=root.getContentDescription();String id=root.getViewIdResourceName(),pkg=String.valueOf(root.getPackageName());boolean denied="Deny".equalsIgnoreCase(label) && (pkg.equals("com.android.permissioncontroller")||pkg.equals("com.google.android.permissioncontroller")) && id!=null && id.endsWith(":id/permission_deny_button");if(denied||label.equalsIgnoreCase(t==null?"":t.toString())||label.equalsIgnoreCase(d==null?"":d.toString()))return root;for(int i=0;i<root.getChildCount();i++){AccessibilityNodeInfo found=find(root.getChild(i),label);if(found!=null)return found;}return null;}
     protected AccessibilityNodeInfo node(String label)throws Exception{long end=SystemClock.uptimeMillis()+5000;do{AccessibilityNodeInfo n=find(getUiAutomation().getRootInActiveWindow(),label);if(n!=null)return n;SystemClock.sleep(100);}while(SystemClock.uptimeMillis()<end);throw new AssertionError("Missing UI: "+label);}
     protected void tap(String label)throws Exception {
+        android.accessibilityservice.AccessibilityServiceInfo service=getUiAutomation().getServiceInfo();
+        service.flags|=android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS|android.accessibilityservice.AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS;
+        getUiAutomation().setServiceInfo(service);
         Rect previous=null;long stable=SystemClock.uptimeMillis(),deadline=stable+5000;
+        int previousWindow=-1;
         do {
             AccessibilityNodeInfo target=node(label);Rect bounds=new Rect();target.getBoundsInScreen(bounds);
-            if(target.isVisibleToUser() && target.isEnabled() && !bounds.isEmpty() && bounds.equals(previous)) {
+            android.view.accessibility.AccessibilityWindowInfo window=target.getWindow();
+            if(target.isVisibleToUser() && target.isEnabled() && window!=null && window.isFocused() && target.getWindowId()==previousWindow && !bounds.isEmpty() && bounds.equals(previous)) {
                 if(SystemClock.uptimeMillis()-stable>=300) {
                     touch(MotionEvent.ACTION_DOWN,bounds.centerX(),bounds.centerY());touch(MotionEvent.ACTION_UP,bounds.centerX(),bounds.centerY());
                     waitForIdleSync();getUiAutomation().waitForIdle(150,5000);return;
                 }
-            } else {stable=SystemClock.uptimeMillis();previous=bounds;}
+            } else {stable=SystemClock.uptimeMillis();previous=bounds;previousWindow=target.getWindowId();}
             SystemClock.sleep(50);
         } while(SystemClock.uptimeMillis()<deadline);
         throw new AssertionError("Target did not settle: "+label);
     }
-    protected void touch(int action,float x,float y){long t=SystemClock.uptimeMillis();if(action==MotionEvent.ACTION_DOWN)gestureDownTime=t;MotionEvent e=MotionEvent.obtain(gestureDownTime,t,action,x,y,0);e.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);getUiAutomation().injectInputEvent(e,true);e.recycle();}
+    protected void touch(int action,float x,float y){long t=SystemClock.uptimeMillis();if(action==MotionEvent.ACTION_DOWN)gestureDownTime=t;MotionEvent e=MotionEvent.obtain(gestureDownTime,t,action,x,y,0);e.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);try{if(!getUiAutomation().injectInputEvent(e,true))throw new IllegalStateException("Android rejected injected touch");}finally{e.recycle();}}
     protected void longPress(String label)throws Exception{Rect r=new Rect();node(label).getBoundsInScreen(r);touch(MotionEvent.ACTION_DOWN,r.centerX(),r.centerY());SystemClock.sleep(700);touch(MotionEvent.ACTION_UP,r.centerX(),r.centerY());waitForIdleSync();getUiAutomation().waitForIdle(150,5000);}
     protected void swipe(int x,int y,int end,int ey){touch(MotionEvent.ACTION_DOWN,x,y);for(int i=1;i<8;i++){touch(MotionEvent.ACTION_MOVE,x+(end-x)*i/8,y+(ey-y)*i/8);SystemClock.sleep(25);}touch(MotionEvent.ACTION_UP,end,ey);waitForIdleSync();}
     protected void home(){getUiAutomation().injectInputEvent(new KeyEvent(KeyEvent.ACTION_DOWN,KeyEvent.KEYCODE_HOME),true);getUiAutomation().injectInputEvent(new KeyEvent(KeyEvent.ACTION_UP,KeyEvent.KEYCODE_HOME),true);waitForIdleSync();SystemClock.sleep(200);}

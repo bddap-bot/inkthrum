@@ -654,6 +654,16 @@ identifies the checkout base, patch digest and actual application source hashes.
 The full matrix is being rerun on this APK with 350 checks per profile. The
 348-check API 30 records above remain historical evidence for the earlier APK.
 
+The newest-image test harness identifies permission denial by the platform
+button resource ID, waits for focused and settled touch targets, and verifies
+the actual default Home after the system's additional confirmation. Contact
+destinations are checked against the image's resolved dialer and message
+handlers. Calendar testing selects the real Etar fixture through the system
+chooser when needed and grants that fixture its own provider permissions;
+Inkthrum's denial and opt-in assertions remain separate. Each calendar result
+records the external fixture APK hash. These are test adaptations, with no
+additional application behavior change.
+
 ## Release blockers
 
 No release tag exists. The tag workflow deliberately refuses any unchecked

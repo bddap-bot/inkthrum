@@ -27,6 +27,13 @@ record = {'completed': False, 'api': run('shell','getprop','ro.build.version.sdk
           'source_sha256': {str(f):hashlib.sha256(f.read_bytes()).hexdigest() for pattern in ('core/src/*.rs','bridge/src/*.rs','android/src/dev/inkthrum/*.java','android/tests/dev/inkthrum/tests/*.java','android/AndroidManifest.xml') for f in pathlib.Path('.').glob(pattern)},
           'checks': [], 'limitations': 'Recorded emulator profile only. Synthetic local calendar with two events; system time changes restored. no real account or phone used.'}
 try:
+    # The external calendar fixture needs its own provider grants before an
+    # event deep link. These do not grant anything to the launcher under test.
+    calendar_apk = run('shell','pm','path','ws.xsoh.etar').removeprefix('package:')
+    assert calendar_apk.startswith('/'), 'Install the documented Etar fixture first'
+    record['calendar_fixture_sha256'] = hashlib.sha256(run('exec-out','cat',calendar_apk,binary=True)).hexdigest()
+    run('shell','pm','grant','ws.xsoh.etar','android.permission.READ_CALENDAR')
+    run('shell','pm','grant','ws.xsoh.etar','android.permission.WRITE_CALENDAR')
     run('shell','pm','clear','dev.inkthrum')
     raw = run('shell','am','instrument','-w','dev.inkthrum.tests/.CalendarTests',timeout=180)
     (a.out/'instrumentation.txt').write_text(raw)

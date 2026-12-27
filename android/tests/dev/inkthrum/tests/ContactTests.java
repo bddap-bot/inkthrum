@@ -9,6 +9,23 @@ import org.json.*;
 import java.util.ArrayList;
 
 public class ContactTests extends PreferenceTests {
+    private String handler(String action,String uri)throws Exception {
+        String output=shell("cmd package resolve-activity --brief -a "+action+" -d "+uri);
+        for(String line:output.split("\\r?\\n")) {
+            ComponentName component=ComponentName.unflattenFromString(line.trim());
+            if(component!=null && !component.getPackageName().equals("android"))return component.getPackageName();
+        }
+        throw new AssertionError("No unambiguous system handler: "+action);
+    }
+    private boolean awaitHandler(String packageName)throws Exception {
+        java.util.regex.Pattern expected=java.util.regex.Pattern.compile("(?:mResumedActivity:|topResumedActivity=)[^\\n]*u0 "+java.util.regex.Pattern.quote(packageName)+"/");
+        long deadline=SystemClock.uptimeMillis()+10000;
+        do {
+            if(expected.matcher(shell("dumpsys activity activities")).find())return true;
+            SystemClock.sleep(100);
+        } while(SystemClock.uptimeMillis()<deadline);
+        return false;
+    }
     private boolean restore;
     public void onCreate(Bundle args) {restore="true".equals(args.getString("restore"));super.onCreate(args);}
     @Override protected void home(){try{main(()->getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));SystemClock.sleep(300);}catch(Exception e){throw new RuntimeException(e);}}
@@ -50,15 +67,14 @@ public class ContactTests extends PreferenceTests {
             shell("pm grant dev.inkthrum android.permission.READ_CONTACTS");
             settings("Contact search");tap("Enable");enter("cafe");
             check("H06 opted-in accent-folded contact search shows real provider row");
-            tap("Café Friend · 5550100");tap("Call");SystemClock.sleep(500);
-            String activity=shell("dumpsys activity activities");
-            check("H06 Call opens system dialer for confirmation",activity.matches("(?s).*(?:mResumedActivity:|topResumedActivity=)[^\n]*com.android.dialer/.*"));
+            String dialer=handler(Intent.ACTION_DIAL,"tel:5550100"),messenger=handler(Intent.ACTION_SENDTO,"smsto:5550100");
+            tap("Café Friend · 5550100");tap("Call");
+            check("H06 Call opens system dialer for confirmation",awaitHandler(dialer));
             String dial="";long dialDeadline=SystemClock.uptimeMillis()+10000;
             do {dial=dump(getUiAutomation().getRootInActiveWindow());if(dial.contains("555") && dial.contains("0100"))break;SystemClock.sleep(100);}while(SystemClock.uptimeMillis()<dialDeadline);
             check("H06 dialer contains the selected synthetic number",dial.contains("555") && dial.contains("0100"));
-            home();enter("cafe");tap("Café Friend · 5550100");tap("Message");SystemClock.sleep(500);
-            activity=shell("dumpsys activity activities");
-            check("H06 Message opens system messaging composer",activity.matches("(?s).*(?:mResumedActivity:|topResumedActivity=)[^\n]*com.android.messaging/.*"));
+            home();enter("cafe");tap("Café Friend · 5550100");tap("Message");
+            check("H06 Message opens system messaging composer",awaitHandler(messenger));
             home();
             settings("Contact search");tap("Disable");
             check("H06 disable clears in-memory search data",core(new JSONObject().put("action","contact_search").put("query","cafe")).getJSONArray("contacts").length()==0);
