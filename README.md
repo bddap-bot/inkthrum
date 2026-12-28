@@ -227,7 +227,7 @@ fixes and actual TalkBack checks are recorded separately in the
 Vocabulary adaptation now passes 19 direct/replay/microphone checks, including ten
 fresh virtual captures, plus the 20-case held-button suite. This narrow result
 does not establish broad recognition accuracy. The first whole-product visual review remains **No, 6/10**;
-[review findings](docs/REVIEW.md) document the remaining design and code issues.
+[review record](docs/REVIEW.md) documents remaining design issues and verified code-review corrections.
 A reproduced oversized-label startup failure now preserves configured widget
 bindings and saved preferences; its Android regression is linked there.
 

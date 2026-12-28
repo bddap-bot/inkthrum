@@ -83,6 +83,9 @@ final class CalendarAccess {
              catch(JSONException | RuntimeException unavailable){error="Calendar is unavailable. Try again or open Calendar.";}
         }
         JSONObject view=home.event("calendar","permission",allowed,"requested",requested,"entries",entries,"error",error,"now",now);
+        if(!view.has("enabled"))
+            view=home.event("calendar","permission",allowed,"requested",requested,"entries",new JSONArray(),
+                "error","Calendar could not be refreshed safely. Open Calendar.","now",now);
         header.setVisibility(view.optBoolean("enabled")?View.VISIBLE:View.GONE);
         JSONObject event=view.optJSONObject("event");
         if(event==null){

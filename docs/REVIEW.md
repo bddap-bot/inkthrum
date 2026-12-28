@@ -1,6 +1,10 @@
 # Whole-product review status
 
-The release gates remain open. Two independent repository reviews examined
+Q12 is complete for the reviewed source snapshot: two fresh independent source
+reviews have no unresolved findings after the calendar correction below.
+Handwriting, frame timing, design, usability and publication gates remain open.
+
+The initial two independent repository reviews examined
 revision `f71ab0abf302f1d9a005c2a343730afa195fc309`; neither had access to the
 other's report. Findings were initially source/control-flow observations, not
 new Android UI evidence. The table separates reproduced fixes from open work.
@@ -16,7 +20,8 @@ new Android UI evidence. The table separates reproduced fixes from open work.
 | Favorites and app-choice dialogs omit profile identity for duplicate names | Reproduced with personal/work counterparts: the app menu omitted the selected profile. One shared label now marks work choices and unavailable favorites. [21 choice checks](validation/profile-choices-api30-phone.json) verify visible/accessibility text and exact launched users. |
 | Loaded preference JSON validates widgets but not all favorite/identity bounds | Reproduced with five saved favorites and a configured real widget. Load/save now validate favorite uniqueness/count, app identity keys and area-map bounds. [11 Android recovery checks](validation/preference-bounds-api30-phone.json) preserve original bytes and the native binding while allowing a selected app launch. |
 
-All findings in the earlier review table are now fixed. Two later source-review findings remain open below. Failed opt-out writes deliberately
+All findings in the earlier review table are now fixed. Later source findings and
+their verified corrections are recorded below. Failed opt-out writes deliberately
 retain the prior choice and say so; this fix does not claim best-effort privacy
 revocation when persistence fails. The person can retry after storage recovers.
 
@@ -27,8 +32,7 @@ supplement the configured-widget Android case; they do not replace it. The
 also passes on the fixed APK, including interruption, failed replacement,
 corruption, future schema, migration and restart. Both independent reviewers
 accepted the scoped startup fix after matching source digests and reading the
-12-case device evidence, including committed launch/widget storage readback. Q12 is
-not approved while the other findings remain unresolved.
+12-case device evidence, including committed launch/widget storage readback.
 
 ## First visual review
 
@@ -73,7 +77,7 @@ Scoped correctness and design reviews found no remaining production defect.
 They strengthened the notice visibility assertion and independent cleanup steps.
 Tests caught 19 deliberate removals of validation checks and three narrower variants after
 adding nonnumeric/overflow area, multibyte-component and nonadjacent-duplicate
-fixtures. These scoped reviews do not close Q12 while other findings remain.
+fixtures. These were scoped reviews; the final independent source reviews are recorded below.
 
 An APK-only usability review is still outstanding. Neither screenshots nor
 repository reviews substitute for Q11.
@@ -210,8 +214,8 @@ one additional source-level issue. Subsequent reproduction status is tracked bel
 | An oversized contact refresh is rejected at the JNI request-size boundary before clearing the old contact snapshot; the adapter ignores that failure and can continue with an old action | Fixed: the API 30 provider reproducer and recovery regression pass; see the contact-refresh follow-up below. |
 | Process death while an external widget configuration Activity is open loses the pending Rust transaction; startup reconciliation can delete its binding before the result is processed | Fixed: actual stopped-process Save/Cancel and saved picker restoration pass; see the pending-widget follow-up below. |
 
-The later calendar transport finding below blocks Q12. The source/binary record above identifies the reviewed
-candidate; neither source review substitutes for the APK-only usability review.
+The later calendar transport finding is resolved below. The source/binary record
+above identifies the reviewed candidate; APK-only usability remains a separate gate.
 
 
 ## Rejected contact refresh
@@ -282,6 +286,49 @@ Rust logic, JNI boundary, Android adapters, tests and release workflows. Both
 reported the same additional P2 finding: CalendarAccess can send a snapshot over
 the JNI request limit; rejection occurs before clearing the cached Rust events,
 and an already-running header click can continue to authorize its captured old
-event. This is source evidence awaiting a real-provider reproduction. Neither
-review found another concrete defect within its stated coverage; neither is an
-APK-only usability review. Q12 remains unchecked pending this calendar finding.
+event. The real-provider reproduction and correction below close that finding.
+Neither review found another concrete defect within its stated coverage.
+
+
+## Rejected calendar refresh and final source review
+
+The [unchanged APK control](validation/calendar-boundary-control-api30-phone.json)
+issued an intent for a deleted event after a 1,090,554-byte provider snapshot
+was rejected at the JNI boundary. The test used 32 provider rows and invoked the
+visible previous-event header in the same UI callback as provider replacement,
+keeping observer notifications queued. This reproduces an in-flight click whose
+revalidation fails; the external intent was intercepted.
+
+CalendarAccess now sends a small empty error snapshot when the transport response
+lacks the calendar result. Existing Rust state transitions clear the cached
+events, preserve consent and return recovery guidance. The original click then
+fails authorization. A subsequent valid snapshot restores the header normally.
+
+[Eleven boundary checks](validation/calendar-boundary-api30-phone.json),
+[40 date/provider checks](validation/calendar-boundary-dates-api30-phone.json) and
+[eight timed-event regressions](validation/calendar-boundary-timed-api30-phone.json)
+pass on the [same application and test APKs](validation/calendar-boundary-build.json).
+They verify rejected stale actions, no old intent, visible recovery, retained
+consent, valid refresh, ephemeral content and continued app search. The date
+suite covers UTC+14, UTC−10, 23/25-hour days, the query horizon and expired rows;
+the timed suite opens the external calendar and exercises denial, expiry,
+deletion and opt-out. Fixture cleanup and installed APK readback are verified.
+These 59 checks cover API 30 at 720×1280 and 320 dpi. Other compatibility profiles
+have not been rerun for this correction, and no real phone was tested.
+
+All 95 Rust tests, formatting and warnings-denied Clippy pass. Four native fault
+controls fail as expected. A fresh delta review accepted smaller per-row provider
+writes after an initial fixture hit Binder's transaction buffer limit; both old
+and fixed APKs were then rerun with identical final inputs.
+
+Two fresh independent source reviewers ([review A and closure](reviews/source-a.md),
+[review B and closure](reviews/source-b.md)) inspected Rust search/ranking, state and
+storage, provider and speech boundaries, Android lifecycle/profile/widget
+adapters, tests, CI and release policy. Each independently found the calendar
+fault and no other concrete defect in that coverage. Each then inspected the
+fix and matched old/new Android records, closing that sole finding. Home layout
+construction was sampled in one review; neither reviewer performed APK usability,
+visual design, model-accuracy or performance evaluation. Their source review
+and evidence-based closure complete Q12 for this snapshot. The source digests in
+the build records identify the reviewed runtime, including the pending-widget
+correction. P06 and Q11 remain open.

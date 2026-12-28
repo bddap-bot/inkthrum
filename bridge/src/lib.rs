@@ -888,6 +888,9 @@ mod configuration_tests;
 mod contact_tests;
 
 #[cfg(test)]
+mod calendar_refresh_tests;
+
+#[cfg(test)]
 mod widget_restore_tests;
 
 #[cfg(test)]

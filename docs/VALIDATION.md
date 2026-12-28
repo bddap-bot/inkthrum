@@ -869,7 +869,7 @@ remain pending. Final tags require every acceptance item and its evidence.
 Signing secrets are configured, but signed release publication has not been exercised.
 
 Held-out handwriting retrieval, stock-reference frame parity, whole-product
-design/usability, unresolved code-review findings, signed publication and the
+design/usability, signed publication and the
 complete release evidence package remain open. The epic and
 FEATURES.md are the current completion record; earlier sections above describe
 historical increments and retain their original scope and limitations.
@@ -906,7 +906,7 @@ The [20 configuration checks](validation/configuration-api30-phone.json),
 and [20 speech regression checks](validation/speech-configuration-api30-phone.json)
 pass on one API 30 phone [candidate](validation/configuration-build.json).
 The [review record](REVIEW.md#configuration-restoration) states the same-process
-retention policy, cold-process and audio limits, and remaining source findings.
+retention policy, cold-process and audio limits, and subsequent source findings.
 
 
 ## Contact-refresh boundary follow-up
@@ -927,3 +927,16 @@ stale action, invalidation and recovery, fixture cleanup and compatibility limit
 pass on one API 30 phone [candidate](validation/widgets-pending-build.json).
 The [review record](REVIEW.md#pending-widget-across-process-death) distinguishes
 stopped-process restoration from the observed unsaved visible-process limitation.
+
+
+## Calendar-refresh boundary follow-up
+
+[Eleven real-provider boundary checks](validation/calendar-boundary-api30-phone.json),
+[40 date/provider checks](validation/calendar-boundary-dates-api30-phone.json) and
+[eight timed-event checks](validation/calendar-boundary-timed-api30-phone.json)
+pass on one API 30 phone [candidate](validation/calendar-boundary-build.json).
+The [review record](REVIEW.md#rejected-calendar-refresh-and-final-source-review)
+describes the rejected stale action, bounded recovery, paired old/new fixture,
+independent source-review closure and compatibility limits. All 95 Rust tests,
+formatting and warnings-denied Clippy pass. Q12 is complete for this snapshot;
+remaining release gates are listed above.
