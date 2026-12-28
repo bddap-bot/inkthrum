@@ -1,0 +1,116 @@
+{
+  "H01": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/326be0291fd9fd7b553ceee1394a4453e9487c69/docs/validation/matrix-api30-phone.json"
+  },
+  "H02": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/0d492a9b1938d225cf35ce9d47c23fc8725c495e/docs/validation/context-api30-phone.json"
+  },
+  "H04": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/7e8b6e54bdbcf51c1527da45d8d5f799bb62633e/docs/validation/home-breadth-api30-phone.json"
+  },
+  "H05": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/7e8b6e54bdbcf51c1527da45d8d5f799bb62633e/docs/validation/breadth-api30-phone.json"
+  },
+  "H06": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/8076b7f0cdc5bd572dc5b62c6d9522b4fead3fc9/docs/validation/contacts-api30-phone.json"
+  },
+  "H07": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/4caaca8ca436c8a3bbb6eeaa215868aed923a0db/docs/validation/features-api30-phone.json"
+  },
+  "H08": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/4caaca8ca436c8a3bbb6eeaa215868aed923a0db/docs/validation/features-api30-phone.json"
+  },
+  "H09": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/4caaca8ca436c8a3bbb6eeaa215868aed923a0db/docs/validation/features-api30-phone.json"
+  },
+  "H10": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/4caaca8ca436c8a3bbb6eeaa215868aed923a0db/docs/validation/features-api30-phone.json"
+  },
+  "H11": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/4caaca8ca436c8a3bbb6eeaa215868aed923a0db/docs/validation/features-api30-phone.json"
+  },
+  "H12": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/e230039ea7880fd0ced997c1694e1eb91b7eed0d/docs/REVIEW.md#pending-widget-across-process-death"
+  },
+  "H13": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/7e8b6e54bdbcf51c1527da45d8d5f799bb62633e/docs/validation/clock-api30-phone.json"
+  },
+  "H14": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/e230039ea7880fd0ced997c1694e1eb91b7eed0d/docs/validation/calendar-boundary-build.json"
+  },
+  "H15": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/326be0291fd9fd7b553ceee1394a4453e9487c69/docs/validation/matrix-api30-phone.json"
+  },
+  "H16": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/c54e1049f9ef7458a42ea4cf4b6aba767b689bb6/docs/validation/media-api30-phone.json"
+  },
+  "H17": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/4caaca8ca436c8a3bbb6eeaa215868aed923a0db/docs/validation/features-api30-phone.json"
+  },
+  "H18": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/c54e1049f9ef7458a42ea4cf4b6aba767b689bb6/docs/validation/appearance-api30-phone.json"
+  },
+  "H19": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/4caaca8ca436c8a3bbb6eeaa215868aed923a0db/docs/validation/features-api30-phone.json"
+  },
+  "H20": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/7e8b6e54bdbcf51c1527da45d8d5f799bb62633e/README.md"
+  },
+  "H21": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/64e18b2c01e3eb3f199134ebb0178696b1a1b4a5/docs/validation/historical-source-audit.json"
+  },
+  "P01": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/382fc709eb2ad29e53dc2aa846179caeb011d995/docs/validation/speech-vocabulary-api30-phone.json"
+  },
+  "P02": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/382fc709eb2ad29e53dc2aa846179caeb011d995/docs/validation/speech-vocabulary-api30-phone.json"
+  },
+  "P03": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/382fc709eb2ad29e53dc2aa846179caeb011d995/docs/validation/speech-vocabulary-api30-phone.json"
+  },
+  "P04": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/382fc709eb2ad29e53dc2aa846179caeb011d995/docs/validation/speech-vocabulary-api30-phone.json"
+  },
+  "P05": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/7e8b6e54bdbcf51c1527da45d8d5f799bb62633e/docs/validation/breadth-api30-phone.json"
+  },
+  "P08": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/5a16e718e93ac93abde96ca786364d3a09ed4261/docs/NAMING.md"
+  },
+  "Q01": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/f7ebc15babb18cf84e3619c8c58bcee68400eeae/docs/validation/catalog-large-api30-phone.json"
+  },
+  "Q02": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/f7ebc15babb18cf84e3619c8c58bcee68400eeae/docs/validation/catalog-changes-api30-phone.json"
+  },
+  "Q03": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/c4a8897d881a93b582a10c7e96256870db7dacae/docs/validation/profiles-api30-phone.json"
+  },
+  "Q04": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/c4a8897d881a93b582a10c7e96256870db7dacae/docs/validation/home-profiles-api30-phone.json"
+  },
+  "Q05": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/1dd0466d0422b9a065f034b1fc3b702cddcf646d/docs/validation/permissions-api30-phone.json"
+  },
+  "Q06": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/5c4cbdbd8c9e2aaf47f7320539e70ef77c2e0f38/docs/validation/storage-api30-phone.json"
+  },
+  "Q07": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/d38576eb1c0c3988e531b390849e954da8180fd8/docs/validation/matrix-current-capture-review.json"
+  },
+  "Q08": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/d38576eb1c0c3988e531b390849e954da8180fd8/README.md#validation-status"
+  },
+  "Q10": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/d38576eb1c0c3988e531b390849e954da8180fd8/README.md#validation-status"
+  },
+  "Q12": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/e230039ea7880fd0ced997c1694e1eb91b7eed0d/docs/REVIEW.md#rejected-calendar-refresh-and-final-source-review"
+  },
+  "Q13": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/actions/runs/52227529009"
+  },
+  "Q16": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/d38576eb1c0c3988e531b390849e954da8180fd8/docs/SCOPE.md"
+  }
+}

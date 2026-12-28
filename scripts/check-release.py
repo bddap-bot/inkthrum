@@ -8,7 +8,7 @@ import re
 EXPECTED = {f"{group}{n:02}" for group, count in (("H", 21), ("P", 8), ("Q", 16))
             for n in range(1, count + 1)}
 # Q15's complete proof index also depends on the published-candidate checks.
-PUBLICATION_CHECKS = {"Q11", "P07", "Q14", "Q15"}
+CANDIDATE_PENDING = {"H03", "P06", "P07", "Q09", "Q11", "Q14", "Q15"}
 TAG = re.compile(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-rc\.[1-9][0-9]*)?")
 
 
@@ -23,7 +23,7 @@ def check(root, tag):
     if len(items) != len(EXPECTED) or {key for _, key in items} != EXPECTED:
         raise ValueError("acceptance inventory is incomplete or duplicated")
     pending = {key for checked, key in items if checked.lower() != "x"}
-    blocked = pending - (PUBLICATION_CHECKS if candidate else set())
+    blocked = pending - (CANDIDATE_PENDING if candidate else set())
     if blocked:
         raise ValueError("unfinished acceptance items: " + ", ".join(sorted(blocked)))
     evidence_path = root / "docs/release-evidence.json"

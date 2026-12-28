@@ -59,9 +59,9 @@ class ReleasePolicy(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, key):
                     readiness.check(self.root, "v1.0.0")
 
-    def test_candidate_allows_only_publication_checks(self):
-        allowed = {"Q11", "P07", "Q14", "Q15"}
-        for count in range(5):
+    def test_candidate_allows_only_declared_pending_checks(self):
+        allowed = {"H03", "P06", "P07", "Q09", "Q11", "Q14", "Q15"}
+        for count in range(len(allowed) + 1):
             for pending in itertools.combinations(sorted(allowed), count):
                 self.pending = set(pending)
                 self.evidence = {key: {"artifact_url": "https://example.org/proof"}
@@ -155,7 +155,7 @@ class ReleasePolicy(unittest.TestCase):
         result, args = self.publish("v1.0.0")
         self.assertNotEqual(result.returncode, 0)
         self.assertIsNone(args)
-        self.pending = {"Q09"}
+        self.pending = {"H01"}
         self.write()
         result, args = self.publish("v1.0.0-rc.1")
         self.assertNotEqual(result.returncode, 0)

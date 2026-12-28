@@ -267,9 +267,14 @@ not establish a smooth 60 Hz experience.
 
 [CI builds and tests](https://github.com/bddap-bot/inkthrum/actions/workflows/checks.yml)
 produce a development APK for arm64 and x86_64. A tag workflow is configured for
-signed releases. Final tags require every acceptance item. Candidate publication
-with H03/Q09 still open is planned after visual approval; the workflow policy
-update is pending. There is no signed release URL yet.
+signed releases. Final tags require every acceptance item. Candidate publication precedes the bounded tablet design and frame-cost passes.
+H03, P06, P07, Q09, Q11, Q14 and Q15 may remain open for a pre-release; all
+requirements must be checked or explicitly cut before the final release.
+The candidate ships unadapted handwriting: on 20 held-out writers, retrieval loses
+4.0 percentage points after two letters and 1.2 after three versus perfect letters.
+Adaptation on 30 letters reached 3.3 points after two letters and is not shipped.
+Frame cost is not yet measured, tablet layout is unfinished, and nothing has
+been checked on a real phone.
 
 ## License
 

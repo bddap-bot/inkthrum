@@ -8,7 +8,7 @@ notes='Signed Android APK. See the README for compatibility, installation and va
 case "$GITHUB_REF_NAME" in
   *-rc.*)
     flags=(--prerelease --latest=false)
-    notes='Signed release candidate for published-APK validation. See the README for the acceptance evidence and remaining publication checks.'
+    notes='Signed release candidate for published-APK validation. On 20 held-out writers, unadapted handwriting loses 4.0 percentage points after two letters and 1.2 after three versus perfect letters. Adaptation on 30 letters reached a 3.3-point two-letter loss and is not shipped. Frame cost is not yet measured. Tablet layout is unfinished. Nothing has been checked on a real phone. See the README for installation and evidence.'
     ;;
 esac
 gh release create "$GITHUB_REF_NAME" build/inkthrum.apk build/inkthrum.apk.sha256 \

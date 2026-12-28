@@ -1,12 +1,12 @@
 # Candidate and final releases
 
 A signed candidate makes the APK available for the published-artifact usability
-and distribution checks. It does not waive implementation, performance, design
-or code-review requirements.
+and distribution checks. The first candidate precedes the bounded design and performance passes.
+It is not final-release approval.
 
 | Tag | Required before publication | GitHub release status |
 | --- | --- | --- |
-| `vX.Y.Z-rc.N`, with N starting at 1 | All acceptance items except Q11, P07, Q14 and Q15 must be checked and link published evidence. Checked publication items also need evidence. | Prerelease, explicitly excluded from latest |
+| `vX.Y.Z-rc.N`, with N starting at 1 | All acceptance items except H03, P06, P07, Q09, Q11, Q14 and Q15 must be checked and link published evidence. Checked publication items also need evidence. | Prerelease, explicitly excluded from latest |
 | `vX.Y.Z` | All 45 acceptance items checked, each with published evidence | Final release |
 
 Version components are ASCII decimal integers without leading zeroes. Other tag
