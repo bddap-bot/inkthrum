@@ -134,4 +134,5 @@
   <instrumentation android:name=".OptOutTests" android:targetPackage="dev.inkthrum" android:label="Native opt-out storage failure tests"/>
   <instrumentation android:name=".PreferenceBoundsTests" android:targetPackage="dev.inkthrum" android:label="Preference bounds recovery"/>
   <instrumentation android:name=".DesignTests" android:targetPackage="dev.inkthrum" android:label="Design regression checks"/>
+  <instrumentation android:name=".SpeechDeadlineTests" android:targetPackage="dev.inkthrum" android:label="Speech deadline regression"/>
 </manifest>

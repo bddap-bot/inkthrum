@@ -94,7 +94,6 @@ calendar header shows the next event and opens it in the system-selected calenda
 app. Optional media controls operate active Android playback sessions. Appearance
 settings offer native or framed app icons and system wallpaper behind an opaque
 content panel. A widget page supports the system picker, configuration, three sizes, ordering and removal. An optional weather header fetches current conditions from Open-Meteo after explicit consent.
-Do not interpret a working core or a development APK as full feature parity.
 If the launcher dies while a widget picker is visible and unsaved, add the widget
 again after restart; that pending transaction cannot resume. [Cuts and remaining
 release work](docs/SCOPE.md).
@@ -146,7 +145,8 @@ The design gate is judged on the phone; tablet layout is a known gap:
 - [Speech results are far from retry and navigation](https://github.com/bddap-bot/inkthrum/issues/6).
 
 [Two-letter handwriting accuracy](https://github.com/bddap-bot/inkthrum/issues/7) is
-a named cut; the recognizer is unadapted. Frame CPU cost remains unmeasured. No real phone has
+a named cut; the recognizer is unadapted. Frame CPU cost remains unmeasured.
+Intermittent emulator observations remain tracked: [Home selection occasionally fails to settle](https://github.com/bddap-bot/inkthrum/issues/8) and [one tablet letter occasionally becomes two](https://github.com/bddap-bot/inkthrum/issues/9). No real phone has
 been checked for installation, timing, microphone quality or daily launcher use.
 
 ## Privacy and voice

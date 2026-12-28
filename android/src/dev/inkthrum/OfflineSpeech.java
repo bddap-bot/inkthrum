@@ -23,7 +23,7 @@ final class OfflineSpeech {
     private AudioRecord recorder;
 
     OfflineSpeech(Context context, Result callback) { this.context = context.getApplicationContext(); this.callback = callback; }
-    void start(long session) {
+    void start(long session, int sampleLimit) {
         int size = Math.max(4096, AudioRecord.getMinBufferSize(16000, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT));
         recorder = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, 16000, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, size);
         if (recorder.getState() != AudioRecord.STATE_INITIALIZED) { recorder.release(); recorder = null; throw new IllegalStateException("Microphone unavailable"); }
@@ -31,7 +31,7 @@ final class OfflineSpeech {
         catch (RuntimeException error) { recorder.release(); recorder = null; throw error; }
         new Thread(() -> {
             JSONArray alternatives = new JSONArray(); String error = "";
-            short[] pcm = new short[16000 * 15]; int used = 0;
+            short[] pcm = new short[sampleLimit]; int used = 0;
             try {
                 while (held && used < pcm.length) {
                     int count = recorder.read(pcm, used, Math.min(1600, pcm.length - used), AudioRecord.READ_BLOCKING);

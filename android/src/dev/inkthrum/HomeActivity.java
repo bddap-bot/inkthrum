@@ -624,17 +624,23 @@ public final class HomeActivity extends Activity {
         // Opening a system permission window while a pointer is down can strand
         // queued motion events on the old input window. Wait for gesture end.
         if (effect.equals("permission")) permissionRequestPending = true;
-        else if (effect.equals("start")) startSpeech(result.optLong("session"));
-        else if (effect.equals("stop") && speech != null) speech.stop();
+        else if (effect.equals("start")) startSpeech(result.optLong("session"), result.optLong("timeout_ms"));
+        else if (effect.equals("stop") && speech != null) {
+            handler.removeCallbacks(recordingLimit);
+            speech.stop();
+            handler.postDelayed(speechTimeout, result.optLong("timeout_ms"));
+        }
         else if (effect.equals("cancel")) destroySpeech();
     }
     private void destroySpeech() {
         OfflineSpeech old = speech; speech = null; activeSpeechSession = 0;
         handler.removeCallbacks(speechTimeout);
+        handler.removeCallbacks(recordingLimit);
         if (old != null) { old.cancel(); }
     }
+    private final Runnable recordingLimit = () -> show(event("release"));
     private final Runnable speechTimeout = () -> { show(event("cancel")); notice("Speech timed out. Try again or type an app name."); };
-    private void startSpeech(long session) {
+    private void startSpeech(long session, long recordingMillis) {
         destroySpeech();
         try {
             activeSpeechSession = session;
@@ -645,7 +651,8 @@ public final class HomeActivity extends Activity {
                 destroySpeech();
                 if (!error.isEmpty()) notice(error);
             });
-            speech.start(session); handler.postDelayed(speechTimeout, 15000);
+            speech.start(session, (int)(16000 * recordingMillis / 1000));
+            handler.postDelayed(recordingLimit, recordingMillis);
         } catch (RuntimeException error) { show(event("cancel")); destroySpeech(); notice("Microphone could not start. Type or draw an app name."); }
     }
 

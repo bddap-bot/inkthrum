@@ -1,0 +1,159 @@
+{
+  "device": {
+    "api": "30",
+    "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+    "size": "Physical size: 720x1280",
+    "density": "Physical density: 320",
+    "source_revision": "a5c6db94+speech-deadline-fix",
+    "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+    "apk_bytes": 45864953,
+    "audio_sha256": "e4a0741b7b0d5f83503e801f281e91957853708d80e16abc7bb037e7fc98627a",
+    "audio": "eSpeak NG English: open settings; 16 kHz mono PCM with leading/trailing silence",
+    "harness_sha256": "1f8d3f1b7dd2a29045f12c2aac5668e7e6470e98c91a19f22620878a83ab8822",
+    "installed_apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b"
+  },
+  "completed": true,
+  "checks": [
+    {
+      "case": "P01 real synthesized microphone audio produces selectable installed Settings",
+      "passed": true
+    },
+    {
+      "case": "P02 recognition with airplane mode and Wi-Fi/data disabled",
+      "passed": true
+    },
+    {
+      "case": "P01 speech does not automatically launch",
+      "passed": true
+    },
+    {
+      "case": "P01 selecting the speech result launches Settings",
+      "passed": true
+    },
+    {
+      "case": "P03 misheard-only hypothesis renders Settings first",
+      "passed": true
+    },
+    {
+      "case": "P03 multiple hypotheses preserve intended Settings",
+      "passed": true
+    },
+    {
+      "case": "P03 no-match message and empty native adapter",
+      "passed": true
+    },
+    {
+      "case": "P04 delayed result cannot replace newer visible query",
+      "passed": true
+    },
+    {
+      "case": "P04 handwriting in progress invalidates delayed speech",
+      "passed": true
+    },
+    {
+      "case": "P01 press creates recording adapter",
+      "passed": true
+    },
+    {
+      "case": "P04 timeout stops actual AudioRecord",
+      "passed": true
+    },
+    {
+      "case": "P04 timeout closes microphone and shows recovery",
+      "passed": true
+    },
+    {
+      "case": "P04 cancellation stops actual AudioRecord",
+      "passed": true
+    },
+    {
+      "case": "P04 cancellation closes microphone",
+      "passed": true
+    },
+    {
+      "case": "P04 interruption stops actual AudioRecord",
+      "passed": true
+    },
+    {
+      "case": "P04 interruption closes microphone",
+      "passed": true
+    },
+    {
+      "case": "P04 denial leaves clear fallback",
+      "passed": true
+    },
+    {
+      "case": "P04 permanent denial leaves clear fallback",
+      "passed": true
+    },
+    {
+      "case": "P04 permanent denial does not strand recording",
+      "passed": true
+    },
+    {
+      "case": "P04 typing remains useful after permanent denial",
+      "passed": true
+    }
+  ],
+  "deadline_control": {
+    "old_apk_sha256": "23c6368e237866e541675cdb28f93f75405c0ecb43f91fa55b59703cfba290b1",
+    "old_apk_result": "Fails: recording time does not consume decode budget",
+    "changed_apk_result": "Seven checks pass",
+    "test_apk_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+    "checks": [
+      {
+        "case": "Q11 release stops AudioRecord before decoding",
+        "passed": true
+      },
+      {
+        "case": "Q11 recording time does not consume decode budget",
+        "passed": true
+      },
+      {
+        "case": "Q11 delayed decode retains finding message",
+        "passed": true
+      },
+      {
+        "case": "Q11 maximum hold stops AudioRecord",
+        "passed": true
+      },
+      {
+        "case": "Q11 maximum hold starts decoding instead of canceling",
+        "passed": true
+      },
+      {
+        "case": "Q11 stuck decode remains bounded",
+        "passed": true
+      },
+      {
+        "case": "Q11 default home is visible without scrolling",
+        "passed": true
+      }
+    ],
+    "procedure": "Same test APK; old app then changed app. Hold decoderLock, record 12 seconds, release, wait four seconds. Separately verify automatic recording release and bounded decode."
+  },
+  "long_hold_virtual_audio": {
+    "hold_seconds": 14.627837332023773,
+    "observations": [
+      {
+        "after_release_seconds": 4.083911205991171,
+        "texts": [
+          "\u2039",
+          "Heard",
+          "open settings",
+          "Edit",
+          "Closest app names \u00b7 tap to open",
+          "Settings",
+          "Setings",
+          "Hold to talk",
+          "\u2039 Home",
+          "Type",
+          "Apps \u203a"
+        ]
+      }
+    ],
+    "virtual_capture_confirmed": true,
+    "audio": "synthesized open-settings fixture",
+    "bridge_explicitly_enabled": true
+  }
+}

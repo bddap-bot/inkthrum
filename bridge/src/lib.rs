@@ -845,10 +845,10 @@ fn effect(effect: Effect) -> Value {
             json!({ "message": "Offline speech is unavailable on this device. Type or draw an app name." })
         }
         Effect::Start(session) => {
-            json!({ "effect": "start", "session": session, "message": "Listening on device · release to find apps" })
+            json!({ "effect": "start", "session": session, "timeout_ms": inkthrum_core::voice::RECORD_LIMIT_MS, "message": "Listening on device · release to find apps" })
         }
         Effect::Stop(session) => {
-            json!({ "effect": "stop", "session": session, "message": "Finding matching apps…" })
+            json!({ "effect": "stop", "session": session, "timeout_ms": inkthrum_core::voice::FINISH_TIMEOUT_MS, "message": "Finding matching apps…" })
         }
         Effect::Cancel(session) => {
             json!({ "effect": "cancel", "session": session, "message": "Recording cancelled" })

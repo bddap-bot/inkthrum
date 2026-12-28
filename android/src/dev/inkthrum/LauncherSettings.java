@@ -28,6 +28,7 @@ final class LauncherSettings {
         scroll.setScrollbarFadingEnabled(false);scroll.setScrollBarSize(dp(2));
         scroll.setVerticalFadingEdgeEnabled(true);scroll.setFadingEdgeLength(dp(12));
         section(entries,"Your home");
+        row(entries,dialog,"Set as default home","Use Inkthrum when you press Home",Action.SET_HOME);
         row(entries,dialog,"Appearance",current.optBoolean("wallpaper")?"System wallpaper":"Plain background",Action.APPEARANCE);
         row(entries,dialog,"Favorites",current.optJSONArray("favorites").length()+" pinned",Action.FAVORITES);
         row(entries,dialog,"Hidden apps",current.optJSONArray("hidden").length()+" hidden",Action.HIDDEN);
@@ -45,7 +46,6 @@ final class LauncherSettings {
         row(entries,dialog,"Usage insight",current.optLong("launches")+" confirmed launches",Action.USAGE);
         row(entries,dialog,"Reset learning","Forget launch history",Action.RESET);
         section(entries,"Getting started");
-        row(entries,dialog,"Set as default home","Use Inkthrum when you press Home",Action.SET_HOME);
         row(entries,dialog,"Change default home","Choose another launcher",Action.CHANGE_HOME);
         row(entries,dialog,"Input guide","Writing, typing and speaking",Action.GUIDE);
         entries.setBackgroundColor(home.background);dialog.show();

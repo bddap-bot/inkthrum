@@ -1,4 +1,6 @@
 //! Framework-neutral push-to-talk sessions. Audio never enters persisted state.
+pub const RECORD_LIMIT_MS: u64 = 15_000;
+pub const FINISH_TIMEOUT_MS: u64 = 30_000;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum State {
     Idle,

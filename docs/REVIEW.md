@@ -332,3 +332,11 @@ visual design, model-accuracy or performance evaluation. Their source review
 and evidence-based closure complete Q12 for this snapshot. The source digests in
 the build records identify the reviewed runtime, including the pending-widget
 correction. P06 and Q11 remain open.
+
+## Published-candidate speech deadline correction
+
+The first independent APK/README/emulator reviewer used signed v0.1.0-rc.2 and completed typed launch, browsing, handwriting correction/erase, favorites, denial recovery and home-role switching. Three synthetic speech attempts returned timeout, no match and timeout. Default-home setup also required searching below optional settings. The speech route had not explicitly enabled the emulator microphone bridge, so those attempts do not isolate recognition accuracy. The review remains a failed main-task review; a new published candidate and fresh reviewer are required.
+
+The timeout defect is independently reproduced by a Android instrumentation control using the old APK: twelve seconds recording plus four seconds waiting for the decoder cancels the old session. The corrected development APK (not yet published at this validation step) separates the fifteen-second recording cap from a thirty-second decode budget. Reaching the recording cap stops capture and starts decoding; cancellation removes both callbacks. Rust supplies both policy durations. Default-home setup now appears first in settings.
+
+Two independent source reviews found no correctness or ownership issue. A mutation review inspected the same-test old/changed APK control: the old app fails the intended assertion and the correction passes all seven checks. It noted that this targeted suite does not prove every exact deadline boundary or touch path; the existing twenty-case virtual-audio and speech lifecycle suite also passes. [Device identities, seven deadline checks and twenty speech checks](validation/speech-deadlines-api30-phone.json). Formatting, warnings-denied Clippy, all 95 Rust tests and Java compilation pass. Real-phone speech remains untested.
