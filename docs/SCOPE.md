@@ -1,6 +1,6 @@
 # Scope and remaining release work
 
-A signed [pre-release candidate](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.1)
+A signed [pre-release candidate](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.2)
 is published. The phone design is accepted after one bounded tablet pass and a
 fresh full-set viewer. Tablet composition remains a known gap; each finding is
 linked from README. Final-release validation is still in progress.
@@ -30,7 +30,6 @@ linked from README. Final-release validation is still in progress.
 | ID | Remaining work | Evidence/status |
 | --- | --- | --- |
 | H03 | Meet two- and three-letter paired retrieval bars on held-out writers in a shipped implementation. | [Bounded adaptation failed](HANDWRITING.md#bounded-owner-adaptation-experiment); deployed two-letter loss remains 4.39 points. |
-| P07 | Verify human installation instructions, accepted-design screenshots and anonymous APK download. | Candidate is published; distribution review pending. |
 | Q09 | Validate CPU-per-frame accounting, run five interleaved actual-stock pairs and meet drawing UI p95 below 8 ms. | [Current parser rejected its probe](PERFORMANCE.md#cpu-accounting-probe-after-the-redesign). |
 | Q11 | Fresh APK/README/emulator-only usability review without unresolved faults. | Requires the published candidate. |
 | Q15 | Complete the reviewed evidence package with links for every item. | Current screenshots exist; published-APK and remaining-gate proofs are absent. |

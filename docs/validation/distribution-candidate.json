@@ -1,0 +1,16 @@
+{
+  "release_url": "https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.2",
+  "apk_url": "https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.2/inkthrum.apk",
+  "apk_bytes": 50075839,
+  "apk_sha256": "b6635ffba70b718b31d7e66f48c9c3b6a910f21354019cea4cef4959701d6617",
+  "anonymous_download": true,
+  "signed_ci": "https://github.com/bddap-bot/inkthrum/actions/runs/52232306398",
+  "licenses": [
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
+  ],
+  "install_instructions": "README.md#install",
+  "screenshots": "docs/validation/design-bounded.json",
+  "cold_read": "No blocking distribution issue. Clarified switching back, uninstalling and handwriting protocol labels. Separate anonymous rc.1 download also matched metadata.",
+  "limitations": "Documentation and distribution checks only; no emulator installation or usability claim from this record. No real phone checked."
+}

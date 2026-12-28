@@ -4,9 +4,9 @@ An original Android home screen for finding apps by name, handwriting and habit.
 A quiet list keeps the next action close; hold-to-talk finds spoken app names offline.
 
 **Pre-release candidate: validation is still in progress.** Download the
-[signed v0.1.0-rc.1 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.1/inkthrum.apk)
+[signed v0.1.0-rc.2 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.2/inkthrum.apk)
 (**50,075,839 bytes**), available without an account.
-[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.1) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
+[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.2) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
 scope, historical research, unfinished behavior and release gates.
 
 ## What works in the current implementation
@@ -96,7 +96,7 @@ release work](docs/SCOPE.md).
 ## Install
 
 1. On your Android phone, download **inkthrum.apk** from the
-   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.1).
+   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.2).
    No GitHub account is required.
 2. Open the downloaded file. If Android blocks installation, follow its Settings
    prompt to allow **Install unknown apps** for the browser or file manager you used,
@@ -106,7 +106,9 @@ release work](docs/SCOPE.md).
    Grant microphone permission when prompted if you want speech search.
 4. To use it as your launcher, open **Launcher settings → Set as default home**
    and select **Inkthrum** in Android's chooser. To switch back, use Android
-   **Settings → Apps → Default apps → Home app** (wording varies by phone).
+   **Settings → Apps → Default apps → Home app**, then select your previous launcher
+   (wording varies by phone). To remove Inkthrum afterward, open Android
+   **Settings → Apps → Inkthrum → Uninstall**.
 
 For an emulator, use `adb install -r inkthrum.apk`. A development APK uses a
 separate signing key: uninstall that build before installing the signed candidate;
@@ -294,7 +296,8 @@ produce a development APK for arm64 and x86_64. A tag workflow is configured for
 signed releases. Final tags require every acceptance item. Candidate publication precedes the bounded tablet design and frame-cost passes.
 H03, P06, P07, Q09, Q11, Q14 and Q15 may remain open for a pre-release; all
 requirements must be checked or explicitly cut before the final release.
-The candidate ships unadapted handwriting: on 20 held-out writers, retrieval loses
+In the broader remaining-sample adaptation comparison (table below), the
+candidate’s unadapted handwriting on 20 held-out writers loses
 4.0 percentage points after two letters and 1.2 after three versus perfect letters.
 Adaptation on 30 letters reached 3.3 points after two letters and is not shipped.
 Frame cost is not yet measured, tablet layout is unfinished, and nothing has
