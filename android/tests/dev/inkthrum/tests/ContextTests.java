@@ -39,7 +39,7 @@ public class ContextTests extends PreferenceTests {
     public void onStart(){Bundle result=new Bundle();LocationManager manager=null;long originalTime=System.currentTimeMillis(), started=SystemClock.elapsedRealtime();try{
         home=startActivitySync(new Intent().setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));waitForIdleSync();
         if(restore) {
-            node("Suggested apps");
+            node("Write anywhere to find an app");
             JSONObject preferences=new JSONObject(saved()).getJSONObject("preferences");
             check("H02 revocation restart disables location learning",!preferences.getBoolean("location_enabled"));
             JSONObject usage=preferences.getJSONObject("usage");java.util.Iterator<String> keys=usage.keys();while(keys.hasNext()){String key=keys.next();check("H02 revocation clears saved areas for "+key,usage.getJSONObject(key).getJSONObject("areas").length()==0);}

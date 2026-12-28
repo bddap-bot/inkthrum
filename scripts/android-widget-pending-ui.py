@@ -188,11 +188,11 @@ try:
             node = wait('Saved widget ' + str(widget))
             check('saved provider RemoteViews are visible', node.get('text') == 'Configured widget ' + str(widget))
             tap('Manage widget 1'); tap('Remove')
-            wait('No widgets yet. Choose Add widget.')
+            wait('A little more at a glance')
             check('removal clears saved identity and host binding', preferences('removed')[0]['widgets'] == [] and not bindings('removed'))
         else:
             check('Cancel leaves no preference or Android host binding', after['widgets'] == [] and not remaining)
-            wait('No widgets yet. Choose Add widget.')
+            wait('A little more at a glance')
             check('canceled flow returns to the empty widget page', True)
     assert len(record['checks']) == 28 and all(c['passed'] for c in record['checks'])
     suite_passed = True

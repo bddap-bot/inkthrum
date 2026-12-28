@@ -105,7 +105,7 @@ public class WeatherTests extends PreferenceTests {
             result.putString("checks",checks.toString());finish(Activity.RESULT_OK,result);return;
         }
         tap("Skip");await("enable in settings");
-        check("H15 weather is unavailable without consent",!state().getBoolean("weather_enabled")&&request()==null);
+        check("H15 disabled weather stays hidden without consent",!state().getBoolean("weather_enabled")&&request()==null&&!((android.view.View)field("weatherHeader")).isShown());
         settings("Weather");String consent=dump(getUiAutomation().getRootInActiveWindow());
         check("H15 consent names service rounded coordinates IP timing and free access",consent.contains("api.open-meteo.com")&&consent.contains("0.1°")&&consent.contains("IP address")&&consent.contains("each tap on Refresh")&&consent.contains("No key or account"));
         tap("Enable");tap("Deny");await("permission needed");check("H15 permission denial is clear and sends no request",request()==null);
@@ -130,7 +130,7 @@ public class WeatherTests extends PreferenceTests {
         long token=begin().getJSONObject("fetch").getLong("token");response(token,"{}");await("invalid or stale");check("H15 malformed transport response becomes visible unavailable state");
         token=begin().getJSONObject("fetch").getLong("token");response(token,"{\"current_units\":{\"temperature_2m\":\"°C\"},\"current\":{\"temperature_2m\":20,\"weather_code\":0,\"time\":1}}");await("invalid or stale");check("H15 stale service response is not displayed as current weather");
         settings("Weather");token=begin().getJSONObject("fetch").getLong("token");tap("Disable");response(token,"{\"current_units\":{\"temperature_2m\":\"°C\"},\"current\":{\"temperature_2m\":20,\"weather_code\":0,\"time\":"+System.currentTimeMillis()/1000+"}}");
-        check("H15 disable rejects a delayed response",!state().getBoolean("weather_enabled")&&header().contains("enable in settings"));
+        check("H15 disable rejects a delayed response",!state().getBoolean("weather_enabled")&&!((android.view.View)field("weatherHeader")).isShown());
         call(new JSONObject().put("action","preference").put("change",new JSONObject().put("op","weather").put("enabled",true)));sync();
         check("H15 a rejected delayed reading stays absent after re-enable",!header().contains("°"));
         transportCases();

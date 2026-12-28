@@ -30,7 +30,7 @@ public class WidgetTests extends PreferenceTests {
     private AppWidgetHostView findHost(View root,int id){if(root instanceof AppWidgetHostView && ((AppWidgetHostView)root).getAppWidgetId()==id)return (AppWidgetHostView)root;if(root instanceof ViewGroup){ViewGroup group=(ViewGroup)root;for(int i=0;i<group.getChildCount();i++){AppWidgetHostView found=findHost(group.getChildAt(i),id);if(found!=null)return found;}}return null;}
     public void onStart(){Bundle result=new Bundle();try{
         home=startActivitySync(new Intent().setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));waitForIdleSync();
-        if(!restore)tap("Skip");else node("Suggested apps");
+        if(!restore)tap("Skip");else node("Write anywhere to find an app");
         tap("Widgets");
         if(restore){
             JSONArray saved=widgets().getJSONArray("widgets");check("H12 configured widgets survive process death",saved.length()==2);
@@ -40,7 +40,7 @@ public class WidgetTests extends PreferenceTests {
             tap("Manage widget 2");tap("Remove");
             check("H12 removal deletes preference and Android host binding",widgets().getJSONArray("widgets").length()==1 && AppWidgetManager.getInstance(getTargetContext()).getAppWidgetInfo(second)==null);
         }else{
-            node("No widgets yet. Choose Add widget.");check("H12 widget page is reachable through visible native control");
+            node("A little more at a glance");check("H12 widget page is reachable through visible native control");
             add(false);check("H12 canceled configuration stores no widget",widgets().getJSONArray("widgets").length()==0);
             add(true);JSONArray saved=widgets().getJSONArray("widgets");int first=saved.getJSONObject(0).getInt("id");
             node("Configured widget "+first);check("H12 standard picker and configuration produce a real host view",hostView(first)!=null);

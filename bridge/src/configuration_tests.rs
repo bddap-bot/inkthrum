@@ -31,6 +31,11 @@ fn configuration_speech_results_keep_profile_identity_when_components_match() {
         })
         .unwrap();
     let accepted = accepted_settings(&mut engine);
+    assert_eq!(accepted["heard"], "open settigns");
+    assert_eq!(
+        engine.respond(current_input()).unwrap()["heard"],
+        "open settigns"
+    );
     assert_eq!(accepted["apps"].as_array().unwrap().len(), 1);
     assert_eq!(accepted["apps"][0]["id"]["profile"], 7);
     personal.available = true;
@@ -72,6 +77,7 @@ fn configuration_speech_results_yield_to_new_typed_input() {
     let refreshed = engine.respond(current_input()).unwrap();
     assert_eq!(refreshed["apps"], typed["apps"]);
     assert_eq!(refreshed["query"], "Clock");
+    assert!(refreshed.get("heard").is_none());
 }
 
 fn configuration_init(path: &std::path::Path, retain: bool) -> Request {
@@ -156,7 +162,7 @@ fn accepted_speech_survives_configuration_and_refresh_without_persisting_hypothe
         speech["apps"]
     );
     let retained = engine.respond(configuration_init(&path, true)).unwrap();
-    for key in ["query", "letters", "apps", "message"] {
+    for key in ["query", "letters", "apps", "message", "heard"] {
         assert_eq!(retained[key], speech[key], "{key}");
     }
     engine

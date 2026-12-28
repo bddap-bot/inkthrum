@@ -136,7 +136,7 @@ try:
     tree=ui()
     if any(n.get('text','').casefold()=='skip' for n in tree.iter('node')):
         tap('Skip'); tree=ui()
-    node('Suggested apps',tree)
+    node('Write anywhere to find an app',tree)
     check('home offers direct handwriting and compact navigation')
     check('home has no branding, Draw, Clear or Set home button', not any(n.get('text') in ('Inkthrum','Draw','Clear','Set home','Use ink') for n in tree.iter('node')))
     check('typing is initially secondary',not any(n.get('class')=='android.widget.EditText' for n in tree.iter('node')))
@@ -152,7 +152,7 @@ try:
     check('clock shortcut opens the system clock', wait_for_activity(('com.android.deskclock/.DeskClock', 'com.google.android.deskclock/com.android.deskclock.DeskClock')))
     home()
     tree = ui()
-    node('Suggested apps', tree)
+    node('Write anywhere to find an app', tree)
     # Exactly one MOVE must retain the L corner when the list yields touch ownership.
     left,right,top,bottom=ink_bounds(tree)
     ink([(left,top),(left,bottom),(right,bottom)])
@@ -182,14 +182,14 @@ try:
     run('shell','input','swipe',str((x1+x2)//2),str(y2-margin),str((x1+x2)//2),str(y1+margin),'400')
     check('drawer swipe keeps alphabetical mode',node('All apps · alphabetical') is not None)
     run('shell','input','keyevent','BACK')
-    node('Suggested apps')
+    node('Write anywhere to find an app')
     check('Back exits alphabetical drawer')
     search('settings'); node('Open Settings'); check('typed search finds Settings')
-    shot('02-search.png'); tap('Home'); tree=ui()
-    check('Home control clears an active search', not any(n.get('text')=='settings' for n in tree.iter('node')) and node('Suggested apps',tree) is not None)
+    shot('02-search.png'); tap('Home suggestions'); tree=ui()
+    check('Home control clears an active search', not any(n.get('text')=='settings' for n in tree.iter('node')) and node('Write anywhere to find an app',tree) is not None)
     search('settings'); tap('Open Settings')
     check('row tap launches Settings activity', wait_for_activity(('com.android.settings/.Settings', 'com.android.settings/.homepage.SettingsHomepageActivity')))
-    home(); node('Suggested apps'); check('Home returns to suggestions')
+    home(); node('Write anywhere to find an app'); check('Home returns to suggestions')
     search('clock'); tap('Type an app name')
     run('shell','input','text','---')
     tree=ui()
@@ -233,7 +233,14 @@ try:
     run('shell','settings','put','system','user_rotation','0')
     run('shell','am','force-stop','dev.inkthrum'); run('shell','am','start','-W','-n','dev.inkthrum/.HomeActivity')
     node('All apps'); check('force-stop relaunch remains usable')
-    tap('Launcher settings'); tap('Input guide'); node('Find your next app'); check('input guide is reachable in settings')
+    tap('Launcher settings')
+    for attempt in range(6):
+        tree=ui()
+        if any(n.get('text','')=='Input guide' for n in tree.iter('node')): break
+        area=next(n for n in tree.iter('node') if n.get('scrollable')=='true')
+        x1,y1,x2,y2=bounds(area)
+        run('shell','input','swipe',str((x1+x2)//2),str(y2-30),str((x1+x2)//2),str(y1+30),'300')
+    tap('Input guide'); node('Find your next app'); check('input guide is reachable in settings')
     run('shell','input','keyevent','BACK'); home()
     completed = True
 finally:

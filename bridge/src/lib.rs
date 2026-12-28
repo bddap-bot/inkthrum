@@ -189,10 +189,15 @@ struct Engine {
     widgets: inkthrum_core::widgets::Flow,
     voice: Voice,
     // Accepted matches survive Activity recreation, never process persistence.
-    speech_results: Option<Vec<AppId>>,
+    speech_results: Option<SpeechResults>,
     storage_warning: Option<String>,
     preferences_initialized: bool,
     catalog_warning: Option<String>,
+}
+
+struct SpeechResults {
+    heard: String,
+    ids: Vec<AppId>,
 }
 
 impl Engine {
@@ -713,13 +718,18 @@ impl Engine {
                     return Ok(json!({}));
                 }
                 self.input.set_text(String::new())?;
-                self.speech_results = Some(
-                    self.catalog
+                self.speech_results = Some(SpeechResults {
+                    heard: alternatives
+                        .first()
+                        .map(|text| text.chars().take(120).collect())
+                        .unwrap_or_default(),
+                    ids: self
+                        .catalog
                         .voice_matches(&alternatives, &self.preferences)
                         .into_iter()
                         .map(|app| app.id.clone())
                         .collect(),
-                );
+                });
                 Ok(self.current_view(""))
             }
         }
@@ -765,9 +775,10 @@ impl Engine {
     }
 
     fn current_view(&self, notice: &str) -> Value {
-        if let Some(ids) = &self.speech_results {
+        if let Some(speech) = &self.speech_results {
             let available = self.catalog.all();
-            let apps: Vec<_> = ids
+            let apps: Vec<_> = speech
+                .ids
                 .iter()
                 .filter_map(|id| {
                     available
@@ -782,7 +793,7 @@ impl Engine {
             } else {
                 "Closest app names · tap to open"
             };
-            json!({"query":"", "letters":[], "apps":apps, "message":message})
+            json!({"query":"", "letters":[], "apps":apps, "message":message, "heard":speech.heard})
         } else if self.input.query().is_empty() && notice.is_empty() {
             self.home(self.context.0, self.context.1)
         } else {

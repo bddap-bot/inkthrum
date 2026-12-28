@@ -202,7 +202,7 @@ try:
         if a.case == 'draw':
             tap('Home suggestions', ui(f'before-home-{index}'))
             tree = ui(f'home-{index}')
-            node('Suggested apps', tree)
+            node('Write anywhere to find an app', tree)
         else:
             tree = ui(f'before-{index}')
         visible_before = [n.get('text') for n in tree.iter('node') if n.get('text')]

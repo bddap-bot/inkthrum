@@ -35,7 +35,7 @@ final class WeatherAccess {
     private long now(){return System.currentTimeMillis()/1000;}
     private boolean permitted(){return home.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED;}
     private boolean online(){NetworkCapabilities capabilities=connectivity.getNetworkCapabilities(connectivity.getActiveNetwork());return capabilities!=null&&capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);}
-    private void render(JSONObject result){JSONObject weather=result.optJSONObject("weather");if(weather==null)return;header.setText(weather.optString("text"));header.setEnabled(!weather.optBoolean("loading"));header.setContentDescription(weather.optString("text")+(weather.optBoolean("enabled")?". Refresh weather":". Weather settings"));}
+    private void render(JSONObject result){JSONObject weather=result.optJSONObject("weather");if(weather==null)return;header.setVisibility(weather.optBoolean("enabled")?android.view.View.VISIBLE:android.view.View.GONE);header.setText(weather.optString("text"));header.setEnabled(!weather.optBoolean("loading"));header.setContentDescription(weather.optString("text")+(weather.optBoolean("enabled")?". Refresh weather":". Weather settings"));}
     void sync(){boolean permission=permitted(),connected=online();if(!permission||!connected||!home.event("settings").optBoolean("weather_enabled"))cancelWork();render(home.event("weather_state","permission",permission,"online",connected,"now",now()));}
     private void networkChanged(long token,boolean connected){
         JSONObject result=home.event("weather_network","token",token,"permission",permitted(),"online",connected,"now",now());

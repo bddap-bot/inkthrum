@@ -101,7 +101,7 @@ public class StartupTests extends Instrumentation {
             // First-run setup is outside the ten process-cold, cache-warm trials.
             shell("am start -W -n dev.inkthrum/.HomeActivity");
             tap(await("Skip", true));
-            await("Suggested apps", false).recycle();
+            await("Write anywhere to find an app", false).recycle();
             for (int trial = 1; trial <= 10; trial++) {
                 shell("input keyevent HOME");
                 shell("am force-stop dev.inkthrum");

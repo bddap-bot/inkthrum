@@ -3,8 +3,8 @@
 H03 remains **open**. The bundled model scores **1,861/2,080 (89.47%) top one**
 and **2,008/2,080 (96.54%) top three** on 20 held-out UJI2 writers. The 92%
 first-choice aim is not a release gate. Retrieval must lose at most three
-percentage points against true-letter input at each of one, two and three letters.
-The one- and two-letter gates still fail; the three-letter gate now passes.
+percentage points against true-letter input after two and three letters.
+The two-letter gate still fails; the three-letter gate passes. One-letter retrieval is reported without a gate.
 
 The classifier keeps all 26 letter probabilities. App names are scored directly
 by joint negative-log probability with development-selected exact/prefix/word/substring

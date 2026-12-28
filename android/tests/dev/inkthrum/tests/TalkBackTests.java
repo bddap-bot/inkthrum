@@ -161,13 +161,12 @@ public class TalkBackTests extends Instrumentation {
                 talkback |= info.getResolveInfo().serviceInfo.packageName.equals("com.android.talkback");
             check("P06 actual TalkBack spoken service enabled", talkback);
             check("P06 actual touch exploration enabled", manager.isTouchExplorationEnabled());
-            activate("Skip"); await("Suggested apps").recycle();
+            activate("Skip"); await("Write anywhere to find an app").recycle();
             check("P06 TalkBack can skip the first-run guide", true);
             activate("All apps"); await("All apps · alphabetical").recycle();
             check("P06 TalkBack double tap opens drawer", true);
-            explore("Home suggestions"); next("All apps"); next("Type an app name");
-            next("Hold to talk. Speak an app name and release.");
-            activate("Home suggestions"); await("Suggested apps").recycle();
+            explore("Hold to talk. Speak an app name and release."); next("Home suggestions"); next("Type an app name");
+            activate("Home suggestions"); await("Write anywhere to find an app").recycle();
             activate("Type an app name");
             AccessibilityNodeInfo query = awaitEditor(true);
             check("P06 TalkBack opens native query editor", query != null);
@@ -182,7 +181,7 @@ public class TalkBackTests extends Instrumentation {
             check("P06 TalkBack double tap launches the selected app", true);
             getContext().startActivity(new Intent().setClassName("dev.inkthrum", "dev.inkthrum.HomeActivity")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-            await("Suggested apps").recycle();
+            await("Write anywhere to find an app").recycle();
             String talk = "Hold to talk. Speak an app name and release.";
             explore(talk); SystemClock.sleep(500);
             AccessibilityNodeInfo button = await(talk); Rect bounds = new Rect();
@@ -193,7 +192,7 @@ public class TalkBackTests extends Instrumentation {
             await("Deny").recycle();
             check("P06 TalkBack double tap and hold reaches microphone permission", true);
             activate("Deny");
-            await("Suggested apps · Microphone denied. Typing and drawing still work. Enable access in Android app settings to speak.").recycle();
+            await("Microphone denied. Typing and drawing still work. Enable access in Android app settings to speak.").recycle();
             check("P06 TalkBack microphone denial leaves an explained fallback", true);
             check("P06 TalkBack remains active after interactions", manager.isTouchExplorationEnabled());
             result.putString("checks", checks.toString()); finish(Activity.RESULT_OK, result);

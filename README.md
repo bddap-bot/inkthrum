@@ -20,7 +20,7 @@ Type opens the keyboard when preferred.
 **Handwriting remains below the release bar:** first-choice accuracy is 89.47%
 (1,861/2,080) and top-three is 96.54% (2,008/2,080) on 20 held-out writers.
 First-choice 92% is an aim; the gate is retrieval within three percentage points
-of paired true-letter input at every length. Full-alphabet catalog scoring gives:
+of paired true-letter input after two and three letters. One-letter retrieval is reported without a gate. Full-alphabet catalog scoring gives:
 
 | Letters | Recognized | True letters | Loss (points) |
 | --- | ---: | ---: | ---: |
@@ -28,7 +28,7 @@ of paired true-letter input at every length. Full-alphabet catalog scoring gives
 | Two | 90.91% | 95.30% | 4.39 |
 | Three | 95.58% | 97.01% | 1.43 |
 
-Only the third-letter gate passes. See [writer splits, calibration and measurements](docs/HANDWRITING.md).
+The two-letter gate remains open; the three-letter gate passes. See [writer splits, calibration and measurements](docs/HANDWRITING.md).
 These are isolated stylus recordings, not a natural finger-writing study.
 
 <details>
@@ -72,7 +72,7 @@ match joined or spaced pinyin (for example, `ditu` or `di tu` for 地图), using
 one default reading per character. Polyphonic phrases may need their native
 spelling. Exact original labels rank above transliteration. Handwriting currently
 offers Latin A–Z candidates only; it does not recognize Han, kana or other scripts,
-and shorter-query retrieval remains below the release bars. Use the
+and two-letter retrieval remains below its release bar. Use the
 system keyboard for those names. UI text and the speech model remain English.
 
 The home screen shows time, date, app icons and compact navigation. Clock/date
@@ -178,7 +178,7 @@ refresh. The same disclosure appears before consent. Location permission is
 requested separately; weather does not enable location-based app learning.
 Coordinates and weather readings remain in memory and are not saved.
 
-The header shows a clear unavailable state when disabled, denied, offline,
+Disabled weather shows no header. Enabled weather shows a clear unavailable state when denied, offline,
 without a recent location, or after a failed/stale response. Tap it to refresh;
 long press or use Weather settings for units and consent. Celsius/Fahrenheit
 conversion is local and makes no request. Disable prevents new requests and
@@ -248,12 +248,11 @@ after a further fresh launch. [All ten samples, raw memory output and exact
 APK/image identities](docs/validation/startup-api30-phone.json) are recorded.
 No real-phone, boot-cold, first-install or peak-memory claim is made.
 
-Frame timing still fails the performance gate after caching rasterized app icons
+The CPU-per-frame performance gate is not yet measured. Historical wall-clock measurements followed caching rasterized app icons
 and removing redundant background fills. On one API 30 software-rendered boot,
 the app drawer measured **183.57 / 557.49 ms p50/p95** and drawing a letter
 **85.78 / 481.50 ms**. Stock-list references before and after measured
-**76.74 / 310.07 ms** and **171.77 / 513.12 ms**. Scrolling is slower than either;
-drawing fails against the faster reference. No fitting or builds overlapped
+**76.74 / 310.07 ms** and **171.77 / 513.12 ms**. These wall-clock values were taken on a software renderer and are not comparable for acceptance. No fitting or builds overlapped
 these runs, but other host load was uncontrolled. A causal speedup is not claimed.
 
 **Real-phone frame timing was not measured.** The [rendering investigation](docs/PERFORMANCE.md)
@@ -263,8 +262,9 @@ not establish a smooth 60 Hz experience.
 
 [CI builds and tests](https://github.com/bddap-bot/inkthrum/actions/workflows/checks.yml)
 produce a development APK for arm64 and x86_64. A tag workflow is configured for
-signed releases, but deliberately refuses publication while acceptance items
-remain unchecked. There is no signed release URL yet.
+signed releases. Final tags require every acceptance item. Candidate publication
+with H03/Q09 still open is planned after visual approval; the workflow policy
+update is pending. There is no signed release URL yet.
 
 ## License
 

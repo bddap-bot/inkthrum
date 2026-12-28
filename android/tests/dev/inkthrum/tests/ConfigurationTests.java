@@ -85,7 +85,7 @@ public class ConfigurationTests extends PreferenceTests {
         home=startActivitySync(new Intent().setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         if(phase.equals("cold")){
             check("Q02 cold process starts without accepted speech or ink",query().isEmpty() && letters().equals("[]")
-                && ((TextView)field("message")).getText().toString().contains("Suggested apps"));
+                && !((View)field("message")).isShown());
             check("Q02 cold process retains confirmed preferences",state().getBoolean("tutorial_seen"));
         }else{
             tap("Skip");

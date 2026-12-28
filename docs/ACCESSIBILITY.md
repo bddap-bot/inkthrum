@@ -4,9 +4,12 @@ These checks exercise native Android Views. They do not establish finished-produ
 visual approval, physical-phone behavior or usability for a blind person. P06
 remains open until the independent design gate also passes.
 
+The presentation has since changed in the [design gate](DESIGN.md). The records
+below describe the earlier layout; current-build regression work is in progress.
+
 ## Recorded checks
 
-The latest layout APK is 49,965,249 bytes, SHA-256
+The earlier layout APK is 49,965,249 bytes, SHA-256
 `0106492b472dfe2ab41df0a9f0d801e26a6fd36fbf89ea5927e8d23f9c531e3f`.
 [Archive comparison](validation/accessibility-apk-delta.json) confirms that only
 Java bytecode and signing metadata differ from the compatibility baseline;

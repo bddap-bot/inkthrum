@@ -46,12 +46,17 @@ final class WidgetAccess {
     private void error(String text){new AlertDialog.Builder(home).setTitle("Widget action").setMessage(text).setPositiveButton("Close",null).show();}
     void open(){
         if(page!=null)page.dismiss();
-        page=new Dialog(home);page.setTitle("Widgets");
+        page=new Dialog(home);page.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout root=new LinearLayout(home);root.setOrientation(LinearLayout.VERTICAL);root.setPadding(dp(12),dp(12),dp(12),dp(12));
-        root.addView(home.button("Add widget",v->add()));
+        root.setBackgroundColor(home.background);
+        LinearLayout toolbar=new LinearLayout(home);toolbar.setGravity(Gravity.CENTER_VERTICAL);
+        toolbar.addView(home.text("Widgets",24),new LinearLayout.LayoutParams(0,-2,1));
+        toolbar.addView(home.button("Close widgets",v->page.dismiss()));root.addView(toolbar);
         ScrollView scroll=new ScrollView(home);content=new LinearLayout(home);content.setOrientation(LinearLayout.VERTICAL);scroll.addView(content);
-        root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));root.addView(home.button("Close widgets",v->page.dismiss()));
-        page.setContentView(root);page.show();page.getWindow().setLayout(-1,-1);render();
+        root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+        page.setContentView(root);page.show();android.graphics.drawable.GradientDrawable shape=new android.graphics.drawable.GradientDrawable();shape.setColor(home.background);shape.setCornerRadius(dp(20));root.setBackground(shape);root.setClipToOutline(true);
+        page.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+        page.getWindow().setLayout(Math.min(dp(560),home.getResources().getDisplayMetrics().widthPixels-dp(32)),Math.min(dp(640),home.getResources().getDisplayMetrics().heightPixels-dp(96)));render();
     }
     private void add(){
         stop(); // API30 cannot stop an active host with a newly allocated, unbound provider.
@@ -85,8 +90,15 @@ final class WidgetAccess {
     }
     private void render(){
         content.removeAllViews();JSONArray widgets=home.event("widgets").optJSONArray("widgets");if(widgets==null)return;
-        if(widgets.length()==0)content.addView(home.text("No widgets yet. Choose Add widget.",16));
-        int width=home.getResources().getDisplayMetrics().widthPixels-dp(24);
+        page.getWindow().setLayout(Math.min(dp(560),home.getResources().getDisplayMetrics().widthPixels-dp(32)),Math.min(dp(widgets.length()==0?360:640),home.getResources().getDisplayMetrics().heightPixels-dp(96)));
+        if(widgets.length()==0){
+            TextView empty=home.text("A little more at a glance",24);empty.setGravity(Gravity.CENTER);empty.setPadding(dp(24),dp(32),dp(24),dp(16));content.addView(empty);
+            TextView help=home.text("A clock, a calendar, your next reminder.\nChoose a widget to make this space yours.",16);help.setGravity(Gravity.CENTER);help.setPadding(dp(24),0,dp(24),dp(32));content.addView(help);
+        }
+        Button add=home.button("Add widget",v->add());
+        android.graphics.drawable.GradientDrawable fill=new android.graphics.drawable.GradientDrawable();fill.setColor(add.getCurrentTextColor());fill.setCornerRadius(dp(24));add.setBackground(fill);add.setTextColor(home.background);
+        LinearLayout.LayoutParams addSize=new LinearLayout.LayoutParams(-1,-2);addSize.setMargins(dp(24),0,dp(24),dp(16));content.addView(add,addSize);
+        int width=Math.min(dp(560),home.getResources().getDisplayMetrics().widthPixels-dp(32))-dp(24);
         for(int i=0;i<widgets.length();i++){
             JSONObject widget=widgets.optJSONObject(i);int id=widget.optInt("id"),position=i;
             AppWidgetProviderInfo info=manager.getAppWidgetInfo(id);

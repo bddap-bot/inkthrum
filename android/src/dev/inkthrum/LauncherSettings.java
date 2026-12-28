@@ -17,37 +17,85 @@ final class LauncherSettings {
         if(result.has("message")) home.notice(result.optString("message"));
     }
     void open() {
-        new AlertDialog.Builder(home).setTitle("Home settings")
-            .setItems(new String[]{"Set as default home","Change default home","Input guide","Favorites","Hidden apps","Web actions","Search provider","Usage insight","Reset learning","Location learning","Contact search","Calendar events","Media controls","Appearance","Widgets","Weather"},(d,which)->{
+        JSONObject current=state();
+        android.widget.LinearLayout entries=new android.widget.LinearLayout(home);entries.setOrientation(android.widget.LinearLayout.VERTICAL);
+        android.widget.ScrollView scroll=new android.widget.ScrollView(home);scroll.addView(entries);
+        android.widget.LinearLayout panel=new android.widget.LinearLayout(home);panel.setOrientation(android.widget.LinearLayout.VERTICAL);panel.setPadding(dp(8),dp(8),dp(8),dp(8));panel.setBackgroundColor(home.background);
+        AlertDialog dialog=new AlertDialog.Builder(home).setView(panel).create();
+        android.widget.LinearLayout toolbar=new android.widget.LinearLayout(home);toolbar.setGravity(android.view.Gravity.CENTER_VERTICAL);toolbar.setPadding(dp(16),0,0,0);
+        toolbar.addView(home.text("Home settings",22),new android.widget.LinearLayout.LayoutParams(0,-2,1));toolbar.addView(home.button("Close",v->dialog.dismiss()));panel.addView(toolbar);
+        panel.addView(scroll,new android.widget.LinearLayout.LayoutParams(-1,0,1));
+        scroll.setScrollbarFadingEnabled(false);scroll.setScrollBarSize(dp(2));
+        scroll.setVerticalFadingEdgeEnabled(true);scroll.setFadingEdgeLength(dp(12));
+        section(entries,"Your home");
+        row(entries,dialog,"Appearance",current.optBoolean("wallpaper")?"System wallpaper":"Plain background",Action.APPEARANCE);
+        row(entries,dialog,"Favorites",current.optJSONArray("favorites").length()+" pinned",Action.FAVORITES);
+        row(entries,dialog,"Hidden apps",current.optJSONArray("hidden").length()+" hidden",Action.HIDDEN);
+        row(entries,dialog,"Widgets","Add and arrange widgets",Action.WIDGETS);
+        section(entries,"Search");
+        row(entries,dialog,"Web actions",onOff(current,"web_enabled"),Action.WEB);
+        row(entries,dialog,"Search provider",current.optString("provider").equals("duck_duck_go")?"DuckDuckGo":current.optString("provider").equals("google")?"Google":"Bing",Action.PROVIDER);
+        row(entries,dialog,"Contact search",onOff(current,"contacts_enabled"),Action.CONTACTS);
+        section(entries,"Optional features");
+        row(entries,dialog,"Location learning",onOff(current,"location_enabled"),Action.LOCATION);
+        row(entries,dialog,"Calendar events",onOff(current,"calendar_enabled"),Action.CALENDAR);
+        row(entries,dialog,"Media controls",onOff(current,"media_enabled"),Action.MEDIA);
+        row(entries,dialog,"Weather",onOff(current,"weather_enabled"),Action.WEATHER);
+        section(entries,"Learning");
+        row(entries,dialog,"Usage insight",current.optLong("launches")+" confirmed launches",Action.USAGE);
+        row(entries,dialog,"Reset learning","Forget launch history",Action.RESET);
+        section(entries,"Getting started");
+        row(entries,dialog,"Set as default home","Use Inkthrum when you press Home",Action.SET_HOME);
+        row(entries,dialog,"Change default home","Choose another launcher",Action.CHANGE_HOME);
+        row(entries,dialog,"Input guide","Writing, typing and speaking",Action.GUIDE);
+        entries.setBackgroundColor(home.background);dialog.show();
+        android.graphics.drawable.GradientDrawable shape=new android.graphics.drawable.GradientDrawable();shape.setColor(home.background);shape.setCornerRadius(dp(20));
+        panel.setBackground(shape);panel.setClipToOutline(true);dialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+        dialog.getWindow().setLayout(Math.min(dp(560),home.getResources().getDisplayMetrics().widthPixels-dp(32)),Math.min(dp(780),home.getResources().getDisplayMetrics().heightPixels-dp(96)));
+    }
+    private String onOff(JSONObject state,String key){return state.optBoolean(key)?"On":"Off · enable when needed";}
+    private enum Action {SET_HOME, CHANGE_HOME, GUIDE, FAVORITES, HIDDEN, WEB, PROVIDER, USAGE, RESET, LOCATION, CONTACTS, CALENDAR, MEDIA, APPEARANCE, WIDGETS, WEATHER}
+    private int dp(int value){return Math.round(value*home.getResources().getDisplayMetrics().density);}
+    private void section(android.widget.LinearLayout entries,String title){
+        android.widget.TextView heading=home.text(title,14);heading.setPadding(dp(24),dp(24),dp(24),dp(8));heading.setTypeface(android.graphics.Typeface.DEFAULT,android.graphics.Typeface.BOLD);heading.setTextColor(home.accent);heading.setAccessibilityHeading(true);entries.addView(heading);
+    }
+    private void row(android.widget.LinearLayout entries,AlertDialog dialog,String title,String detail,Action action){
+        android.widget.LinearLayout row=new android.widget.LinearLayout(home);row.setOrientation(android.widget.LinearLayout.VERTICAL);row.setPadding(dp(24),dp(12),dp(24),dp(12));row.setMinimumHeight(dp(64));
+        android.widget.LinearLayout line=new android.widget.LinearLayout(home);line.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        line.addView(home.text(title,17),new android.widget.LinearLayout.LayoutParams(0,-2,1));line.addView(home.text("›",20));row.addView(line);
+        android.widget.TextView summary=home.text(detail,13);summary.setAlpha(0.75f);row.addView(summary);row.setBackgroundResource(android.R.drawable.list_selector_background);
+        row.setFocusable(true);row.setContentDescription(title+". "+detail);
+        row.setOnClickListener(v->{dialog.dismiss();choose(action);});entries.addView(row);
+    }
+    private void choose(Action which){
                 switch(which) {
-                    case 15:home.weatherAccess.settings();break;
-                    case 14:home.widgetAccess.open();break;
-                    case 13:appearance();break;
-                    case 12:home.mediaAccess.settings();break;
-                    case 11:home.calendarAccess.settings();break;
-                    case 10:home.contactAccess.settings();break;
-                    case 9:home.locationContext.settings();break;
-                    case 0:
+                    case WEATHER:home.weatherAccess.settings();break;
+                    case WIDGETS:home.widgetAccess.open();break;
+                    case APPEARANCE:appearance();break;
+                    case MEDIA:home.mediaAccess.settings();break;
+                    case CALENDAR:home.calendarAccess.settings();break;
+                    case CONTACTS:home.contactAccess.settings();break;
+                    case LOCATION:home.locationContext.settings();break;
+                    case SET_HOME:
                         RoleManager roles=home.getSystemService(RoleManager.class);
                         if(roles.isRoleAvailable(RoleManager.ROLE_HOME)) home.startActivityForResult(roles.createRequestRoleIntent(RoleManager.ROLE_HOME),2);
                         break;
-                    case 1:home.openSystem(new Intent(Settings.ACTION_HOME_SETTINGS));break;
-                    case 2:tutorial(false);break;
-                    case 3:favorites();break;
-                    case 4:hidden();break;
-                    case 5:new AlertDialog.Builder(home).setTitle("Web actions")
+                    case CHANGE_HOME:home.openSystem(new Intent(Settings.ACTION_HOME_SETTINGS));break;
+                    case GUIDE:tutorial(false);break;
+                    case FAVORITES:favorites();break;
+                    case HIDDEN:hidden();break;
+                    case WEB:new AlertDialog.Builder(home).setTitle("Web actions")
                         .setMessage("An explicit Search web action opens your browser and sends the query to the selected provider. No query is sent while you type or draw.")
                         .setPositiveButton("Enable",(x,y)->apply(home.object("op","web","enabled",true)))
                         .setNegativeButton("Disable",(x,y)->apply(home.object("op","web","enabled",false))).show();break;
-                    case 6:provider();break;
-                    case 7:JSONObject s=state();new AlertDialog.Builder(home).setTitle("Usage insight")
+                    case PROVIDER:provider();break;
+                    case USAGE:JSONObject s=state();new AlertDialog.Builder(home).setTitle("Usage insight")
                         .setMessage(s.optLong("launches")+" successful launches across "+s.optInt("learned_apps")+" apps. Only launch history changes suggestions; favorite edits do not train them.")
                         .setPositiveButton("Close",null).show();break;
-                    case 8:new AlertDialog.Builder(home).setTitle("Reset learning?")
+                    case RESET:new AlertDialog.Builder(home).setTitle("Reset learning?")
                         .setMessage("Remove launch history. Favorites, hidden apps and search choices stay as they are.")
                         .setPositiveButton("Reset",(x,y)->apply(home.object("op","reset_learning"))).setNegativeButton("Cancel",null).show();break;
                 }
-            }).setNegativeButton("Close",null).show();
     }
     private void appearance(){
         JSONObject s=state();
@@ -59,7 +107,7 @@ final class LauncherSettings {
     }
     void tutorial(boolean first) {
         AlertDialog.Builder dialog=new AlertDialog.Builder(home).setTitle("Find your next app")
-            .setMessage("Draw a large letter over the home list, then pause to see results. Add letters to narrow the search; swipe left to erase. Tap an app to open it, or long press for favorites, hiding and app management. Apps opens the alphabetical drawer; its A–Z control jumps to a letter. Swipe in from the right edge to open Apps. Type is always available. Hold to talk, speak an English app name and release.")
+            .setMessage("Draw a large letter over the home list, then pause to see results. Add letters to narrow the search; swipe left to erase. Tap an app to open it, or long press for favorites, hiding and app management. Apps opens the alphabetical drawer; Jump to letter moves to that section. Swipe in from the right edge to open Apps. Type is always available. Hold to talk, speak an English app name and release.")
             .setPositiveButton("Got it",(d,w)->apply(home.object("op","tutorial_seen")));
         if(first) dialog.setNegativeButton("Skip",(d,w)->apply(home.object("op","tutorial_seen"))).setCancelable(false);
         dialog.show();
