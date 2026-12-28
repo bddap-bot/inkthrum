@@ -907,3 +907,12 @@ and [20 speech regression checks](validation/speech-configuration-api30-phone.js
 pass on one API 30 phone [candidate](validation/configuration-build.json).
 The [review record](REVIEW.md#configuration-restoration) states the same-process
 retention policy, cold-process and audio limits, and remaining source findings.
+
+
+## Contact-refresh boundary follow-up
+
+[Ten real-provider boundary checks](validation/contacts-boundary-api30-phone.json)
+and [ten contact regressions](validation/contacts-boundary-regression-api30-phone.json)
+pass on one API 30 phone [candidate](validation/contacts-boundary-build.json).
+The [review record](REVIEW.md#rejected-contact-refresh) describes the original
+stale action, invalidation and recovery, fixture cleanup and compatibility limits.

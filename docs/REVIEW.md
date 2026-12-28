@@ -203,12 +203,42 @@ and subsequent inspection; this did not approve the whole-product design gate.
 Two fresh reviewers independently examined the configuration candidate's Rust
 logic, Android adapters and relevant tests/workflows, without reading each other's
 report. Neither found another defect in configuration retention. Each reported
-one additional source-level issue. They are not yet Android reproductions:
+one additional source-level issue. Subsequent reproduction status is tracked below:
 
 | Source finding | Current status |
 | --- | --- |
-| An oversized contact refresh is rejected at the JNI request-size boundary before clearing the old contact snapshot; the adapter ignores that failure and can continue with an old action | Open: reproduce a removed contact followed by a real oversized provider snapshot, then verify invalidation and action rejection. |
+| An oversized contact refresh is rejected at the JNI request-size boundary before clearing the old contact snapshot; the adapter ignores that failure and can continue with an old action | Fixed: the API 30 provider reproducer and recovery regression pass; see the contact-refresh follow-up below. |
 | Process death while an external widget configuration Activity is open loses the pending Rust transaction; startup reconciliation can delete its binding before the result is processed | Open: reproduce host process death during configuration, then verify the pending transaction and result survive. Existing widget restart tests cover committed widgets. |
 
-These findings block Q12. The source/binary record above identifies the reviewed
+The remaining pending-widget finding blocks Q12. The source/binary record above identifies the reviewed
 candidate; neither source review substitutes for the APK-only usability review.
+
+
+## Rejected contact refresh
+
+A real API 30 provider snapshot of 1,210,821 bytes exceeded the JNI request limit
+after a selected synthetic contact had been deleted. The unchanged application
+kept that contact searchable and produced its old dial intent. The synchronized
+test intercepted the intent; no call was placed. The adapter now sends a bounded
+empty-contact error snapshot when transport rejects a refresh. Rust clears the
+ephemeral cache, rejects both phone actions and supplies recovery text while
+preserving the explicit contact opt-in.
+
+[Ten boundary checks](validation/contacts-boundary-api30-phone.json) and
+[ten contact regressions](validation/contacts-boundary-regression-api30-phone.json)
+pass on the [same application and test APKs](validation/contacts-boundary-build.json).
+They cover actual provider deletion and oversized refresh, no stale dial intent,
+visible recovery guidance, consent retention, a valid replacement number,
+non-persistence and continued app search. The separate contact regression opens
+the system dialer and message composer without placing a call or sending a message,
+and exercises permission revocation. Synthetic boundary fixtures are deleted from
+their own account; independent cleanup is required before the run is marked complete.
+The boundary-specific Android action is Call; Rust also tests Message rejection.
+
+All 89 Rust tests, formatting and warnings-denied Clippy pass. Independent
+correctness and design reviews accepted the small contact-specific fallback.
+Four native mutation controls fail as expected. Review strengthened exact visible
+error text and prevented cleanup failures from leaving a completed evidence record.
+A fresh delta review accepted those changes and the final navigation correction.
+This is API 30 phone evidence at 720×1280 and 320 dpi. Other emulator profiles
+have not been rerun, and no real-phone test was performed. The pending-widget source finding remains open.

@@ -114,6 +114,7 @@
   <instrumentation android:name=".BreadthTests" android:targetPackage="dev.inkthrum" android:label="Prediction and search tests"/>
   <instrumentation android:name=".ContextTests" android:targetPackage="dev.inkthrum" android:label="Context learning tests"/>
   <instrumentation android:name=".ContactTests" android:targetPackage="dev.inkthrum" android:label="Contact UI tests"/>
+  <instrumentation android:name=".ContactBoundsTests" android:targetPackage="dev.inkthrum" android:label="Contact provider boundary tests"/>
   <instrumentation android:name=".CalendarDateTests" android:targetPackage="dev.inkthrum" android:label="All-day calendar tests"/>
   <instrumentation android:name=".CalendarTests" android:targetPackage="dev.inkthrum" android:label="Calendar UI tests"/>
   <instrumentation android:name=".MediaTests" android:targetPackage="dev.inkthrum" android:label="Media controls tests"/>

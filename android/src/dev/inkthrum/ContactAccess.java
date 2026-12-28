@@ -55,7 +55,10 @@ final class ContactAccess {
             } catch(SecurityException denied) {allowed=false;}
               catch(RuntimeException unavailable) {error="Contacts are unavailable. Try again or open the Contacts app.";}
         }
-        home.event("contacts","permission",allowed,"requested",requested,"entries",entries,"error",error);
+        JSONObject result=home.event("contacts","permission",allowed,"requested",requested,"entries",entries,"error",error);
+        if(result.has("message"))
+            home.event("contacts","permission",allowed,"requested",requested,"entries",new JSONArray(),
+                "error","Contacts could not be refreshed safely. Open the Contacts app.");
         if(!allowed) close();
     }
     void open(String initial) {

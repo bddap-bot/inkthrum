@@ -382,6 +382,8 @@ impl Engine {
                 let contacts = self.contacts.search(&query);
                 let message = if !self.preferences.contacts_enabled {
                     "Enable Contact search in Launcher settings."
+                } else if let Some(notice) = &self.contacts_notice {
+                    notice
                 } else if query.trim().is_empty() {
                     "Type a contact name."
                 } else if contacts.is_empty() {
@@ -866,6 +868,9 @@ pub extern "system" fn Java_dev_inkthrum_HomeActivity_call(
 
 #[cfg(test)]
 mod configuration_tests;
+
+#[cfg(test)]
+mod contact_tests;
 
 #[cfg(test)]
 mod tests {
