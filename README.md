@@ -253,11 +253,11 @@ and recovery, and voice lifecycle. Independent review found fuzzy-score overflow
 unbounded pre-normalization queries and incomplete Unicode case handling; each
 has a regression test and fix.
 
-The current design APK passes **352 checks across fourteen feature suites on each of
+The compatibility baseline passed **352 checks across fourteen feature suites on each of
 four profiles**: API 30 and API 37.2, each at 720×1280/320 dpi and
 1440×2560/240 dpi. The [matrix records](docs/VALIDATION.md#current-compatibility-matrix)
 identify the exact APK, image revisions, named assertions and test binaries.
-Speech includes synthesized audio in airplane mode. Independent-writer
+The later candidate corrections have [684 scoped speech, deadline and large-text assertions](docs/validation/candidate-regressions.json) across these four profiles, with each phase's APK identified. API37 uses a long virtual speech capture; two shorter synthetic attempts returned no match and “open safety.” That variability is retained and is not claimed fixed. Speech includes synthesized audio in airplane mode. Independent-writer
 recognition and real-phone speech accuracy remain open. Accessibility layout
 fixes and actual TalkBack checks are recorded separately in the
 [accessibility validation](docs/ACCESSIBILITY.md); finished-product approval remains open. A reproduced synthesized-input failure was traced to missing decoder alternatives.

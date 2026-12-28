@@ -1,5 +1,12 @@
 # Development validation
 
+## Candidate correction regressions
+
+[684 scoped assertions](validation/candidate-regressions.json) cover speech capture/lifecycle, separate recording/decoding deadlines, visible home-role setup, and 200% text at phone/tablet sizes on API30 and API37.2. The phone profiles each contribute 169 checks; tablet profiles each contribute 173. Each phase identifies its APK; API30 phone speech predates the clock-only correction, while the large-text phases use the corrected clock. The historical full feature matrix below remains the baseline for unchanged features.
+
+The API37 test setup fixes display rotation to the requested orientation, restores stock home before instrumentation, and waits for the actual permission dialog. Its successful speech fixture plays at eight seconds and releases at fourteen. Two shorter synthetic attempts returned no match and `open safety`; direct PCM and a six-second virtual route capture both recognized `open settings`. These observations do not establish a general speech accuracy rate, and short-input variability is not claimed fixed. No application code changed during these setup corrections.
+
+
 This is scoped implementation evidence, not release approval. Unchecked items in
 FEATURES.md remain release requirements. A signed candidate is now published;
 see README for its URL, accepted phone design and named cuts. Historical reports

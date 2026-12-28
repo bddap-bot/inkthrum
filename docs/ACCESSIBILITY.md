@@ -1,5 +1,7 @@
 # Accessibility validation
 
+The candidate clock correction is covered by [current 200% native layout checks on both sizes and both API endpoints](validation/candidate-regressions.json). A fixed two-digit time exposes the old single-line clipping; the corrected clock wraps without reducing its text size. These layout checks supplement the earlier TalkBack evidence below.
+
 These checks exercise native Android Views. They do not establish finished-product
 visual approval, physical-phone behavior or usability for a blind person. P06
 remains open until the independent design gate also passes.
