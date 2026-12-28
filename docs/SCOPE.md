@@ -1,6 +1,6 @@
 # Scope and remaining release work
 
-A signed [pre-release candidate](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.2)
+A signed [pre-release candidate](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.3)
 is published. The phone design is accepted after one bounded tablet pass and a
 fresh full-set viewer. Tablet composition remains a known gap; each finding is
 linked from README. Final-release validation is still in progress.

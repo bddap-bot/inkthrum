@@ -6066,5 +6066,6 @@
       }
     ]
   },
-  "attempt_elapsed_seconds": 2161
+  "attempt_elapsed_seconds": 2161,
+  "calibration_required_20_percent_passed": true
 }
