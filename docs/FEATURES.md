@@ -105,7 +105,7 @@ Each feature requires Rust logic tests and automated UI coverage on the API 30 p
 - [x] Q13 Push CI. Done when every push builds the Rust library and Android APK and runs formatting, lint and tests successfully. Evidence: [successful CI run](https://github.com/bddap-bot/inkthrum/actions/runs/52052046203).
 - [ ] Q14 Signed tag release. Done when a tag builds a signed APK in CI, verifies its signature, publishes it automatically, and the release URL/size are documented. The key is stored only in CI secrets with a private offline backup; it is never committed or logged.
 - [ ] Q15 Evidence package. Done when four reviewed screenshots and a main-flow demo under 50 MB exist, every checklist item links its proof, and real-phone limitations are explicit.
-- [ ] Q16 Scope accounting. Done when all cuts have names and reasons, all remaining work is listed, and no incomplete feature is represented as released.
+- [x] Q16 Scope accounting. Done when all cuts have names and reasons, all remaining work is listed, and no incomplete feature is represented as released. Evidence: [named cuts and complete remaining-gate list](SCOPE.md), including the current unsaved visible-picker reproduction and rejected owner-adaptation attempt. No release is represented as available.
 
 [S1]: https://www.apkmirror.com/apk/nokia-apps-distribution-llc/z-launcher/z-launcher-1-3-8-beta-android-apk-download/
 [S2]: https://moreair.co/case-study/z-launcher-app

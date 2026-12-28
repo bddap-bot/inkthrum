@@ -87,6 +87,9 @@ app. Optional media controls operate active Android playback sessions. Appearanc
 settings offer native or framed app icons and system wallpaper behind an opaque
 content panel. A widget page supports the system picker, configuration, three sizes, ordering and removal. An optional weather header fetches current conditions from Open-Meteo after explicit consent.
 Do not interpret a working core or a development APK as full feature parity.
+If the launcher dies while a widget picker is visible and unsaved, add the widget
+again after restart; that pending transaction cannot resume. [Cuts and remaining
+release work](docs/SCOPE.md).
 
 ## Install
 
@@ -106,11 +109,12 @@ APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 | --- | --- | --- | --- |
 | ![Home](docs/screenshots/home.png) | ![Search](docs/screenshots/search.png) | ![Handwriting](docs/screenshots/ink.png) | ![Dark theme](docs/screenshots/dark.png) |
 
-These API30 phone captures record the compatibility baseline. A fresh image-only
-sanity check found portrait controls legible, but identified a partly obscured
-result above the landscape phone keyboard and unfinished tablet composition.
-This is not finished-product approval. Synthetic installed-app fixtures are visible in the list. See the [validation record](docs/VALIDATION.md)
-for the exact binary and the limits of device coverage.
+These API30 phone captures show the redesigned development candidate with ordinary
+installed apps. Five fresh visual rounds ended at **No, 8/10**: tablet spacing,
+typing placement, handwriting guidance and the settings boundary still need work.
+The [design record](docs/DESIGN.md) identifies the images and current regressions.
+No release candidate is approved. The earlier four-profile compatibility matrix
+precedes this redesign; it has not yet been repeated in full on the current build.
 
 ## Privacy and voice
 
@@ -275,3 +279,29 @@ matches; this is not legal trademark clearance.
 
 The [name and exact-name search record](docs/NAMING.md) document Inkthrum’s origin
 and the checked repository/product search scope.
+
+## Owner-adaptation result
+
+A bounded offline test used 30 confirmations per held-out writer, then tested the
+remaining letters. The bundled model is unchanged. The initial conditional subset
+covered only 39.32% of retrieval combinations:
+
+| Letters | Unadapted | Adapted | True letters | Loss: unadapted / adapted (points) |
+| --- | ---: | ---: | ---: | ---: |
+| One | 3,786/7,360 (51.44%) | 3,786/7,360 (51.44%) | 4,160/7,360 (56.52%) | 5.082 / 5.082 |
+| Two | 6,743/7,360 (91.62%) | 6,772/7,360 (92.01%) | 6,989/7,360 (94.96%) | 3.342 / 2.948 |
+| Three | 7,036/7,360 (95.60%) | 7,004/7,360 (95.16%) | 7,105/7,360 (96.54%) | 0.938 / 1.372 |
+
+The broader remaining-sample protocol covered 18,688 of 18,720 combinations,
+using the same 234-app catalog and identical trials for all conditions:
+
+| Letters | Unadapted | Adapted | True letters | Loss: unadapted / adapted (points) |
+| --- | ---: | ---: | ---: | ---: |
+| One | 9,449/18,688 (50.56%) | 9,467/18,688 (50.66%) | 10,448/18,688 (55.91%) | 5.346 / 5.249 |
+| Two | 17,059/18,688 (91.28%) | 17,192/18,688 (91.99%) | 17,808/18,688 (95.29%) | 4.008 / 3.296 |
+| Three | 17,909/18,688 (95.83%) | 17,840/18,688 (95.46%) | 18,128/18,688 (97.00%) | 1.172 / 1.541 |
+
+Adaptation still misses the two-letter bar, so it was not shipped and H03 remains
+open. First-choice letters were unchanged at 89.86%; top-three letters decreased
+from 96.76% to 96.62%. These are offline simulated confirmations, not an Android
+adaptation feature. [Protocol, counts and both confusion matrices](docs/HANDWRITING.md#bounded-owner-adaptation-experiment).

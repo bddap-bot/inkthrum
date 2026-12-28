@@ -270,8 +270,52 @@ Both candidates still missed the one-letter development allowance and were
 rejected. Neither was evaluated on held-out writers or integrated into Android.
 These are repeated development-set selection results, not H03 evidence or a new
 independent cohort. H03 remains open with the deployed held-out table above.
-No on-device adaptation experiment has been completed.
+No on-device adaptation experiment has been completed; the bounded offline attempt below was rejected.
 
 The [development experiment record](validation/handwriting-raster-development.json)
 contains the source revision, writer split, calibration, candidate comparisons
 and explicit rejection status.
+
+## Bounded owner-adaptation experiment
+
+The fixed offline experiment used 30 confirmed letters from each of the 20
+held-out writers and evaluated the remaining 74 letters per writer. It fit a
+26-class probability residual with ridge regularization 1 and applied strength
+0.5; constants were frozen before evaluation. No further fitting followed the
+results. Confirmation labels were simulated as correct; production app-choice
+alignment and persistence were not implemented. The bundled recognizer is unchanged.
+
+The initial protocol retained original case/repetition combinations only when
+all three prefix recordings remained in testing. Its 7,360 triples covered just
+39.32% of the original matrix, so its narrow numerical pass was rejected as
+acceptance evidence:
+
+| Letters | Unadapted | Adapted | True letters | Loss: unadapted / adapted (points) |
+| --- | ---: | ---: | ---: | ---: |
+| One | 3,786/7,360 (51.44%) | 3,786/7,360 (51.44%) | 4,160/7,360 (56.52%) | 5.082 / 5.082 |
+| Two | 6,743/7,360 (91.62%) | 6,772/7,360 (92.01%) | 6,989/7,360 (94.96%) | 3.342 / 2.948 |
+| Three | 7,036/7,360 (95.60%) | 7,004/7,360 (95.16%) | 7,105/7,360 (96.54%) | 0.938 / 1.372 |
+
+A broader protocol kept the same confirmations and algorithm. Four replay slots
+per writer cycle through every remaining recording for each letter. The complete
+234-app catalog remains the ranking reference. Only app/writer combinations
+requiring a letter with no remaining recording are omitted: 32 of 18,720 slots
+(V for one writer and J for another). All conditions use identical trials:
+
+| Letters | Unadapted | Adapted | True letters | Loss: unadapted / adapted (points) |
+| --- | ---: | ---: | ---: | ---: |
+| One | 9,449/18,688 (50.56%) | 9,467/18,688 (50.66%) | 10,448/18,688 (55.91%) | 5.346 / 5.249 |
+| Two | 17,059/18,688 (91.28%) | 17,192/18,688 (91.99%) | 17,808/18,688 (95.29%) | 4.008 / 3.296 |
+| Three | 17,909/18,688 (95.83%) | 17,840/18,688 (95.46%) | 18,128/18,688 (97.00%) | 1.172 / 1.541 |
+
+The two-letter adapted loss **3.296 points fails the 3-point bar**. Even assigning
+all 32 omitted slots maximally favorable paired outcomes would leave 3.120 points
+of loss. The attempt stopped; adaptation is not shipped and H03 stays open.
+All 1,480 remaining letters were classified: first choice is unchanged at
+1,330/1,480 (89.86%); top three falls from 1,432/1,480 (96.76%) to
+1,430/1,480 (96.62%). These reused-recording trials are not independent users or
+a real-phone accuracy estimate. Python adapted ranking is an offline surrogate;
+no claim of runtime adaptation parity follows.
+
+The [experiment record](validation/handwriting-owner-adaptation.json) includes
+the disjoint sample IDs, both confusion matrices, counts, fixed policies and hashes.

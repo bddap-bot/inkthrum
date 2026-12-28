@@ -73,3 +73,20 @@ Drawing still allocates JSON point objects during input and sends the completed
 batch to Rust. JNI runs on pointer transitions and batch completion, not every
 point. During writing the list alpha is zero, not partially translucent. These observations do not yet identify the remaining rendering cost.
 Further optimization and a passing relative measurement are required.
+
+## CPU-accounting probe after the redesign
+
+Q09 remains open. A fresh API30 phone probe used the clean development APK
+`bc97a2d0d40246dfca372109447ca9cafb9040a4e5e9f40c026d77ea6490ce97`,
+720×1280 at 320 dpi, SwiftShader, and a four-second kernel-injected drawer gesture.
+The proposed parser combined `sched_stat_runtime` CPU deltas with scheduler
+and Choreographer timestamps. It rejected the trace: one UI-thread accounting
+delta was 671,010 ns although successive task-runtime events were only
+7,000 ns apart. Another exceeded its timestamp interval by about 502 μs.
+The assumed per-frame accounting bounds therefore do not hold.
+
+No median/p95 acceptance numbers are reported from that invalid parser. The
+required five interleaved app/actual-stock-launcher pairs have not been completed.
+A replacement must validate task-clock attribution and frame boundaries before
+comparing results. Earlier wall-clock tables were measured on a software renderer
+and are not comparable acceptance measurements. Real-phone timing remains unmeasured.
