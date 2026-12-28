@@ -134,6 +134,8 @@ These API30 phone captures show the accepted phone design. A fresh viewer inspec
 all 28 light/dark phone and tablet states and accepted the phone; the tablet
 composition remains unfinished. [Image identities and review](docs/validation/design-bounded.json).
 
+[Watch the reviewed candidate demo](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.3/demo.mp4) (144.67 seconds, 698,820 bytes, silent). [Capture identities and review](docs/validation/published-candidate-demo.json). This demonstrates selected flows; it does not clear the failed usability review.
+
 ## Known gaps
 
 - **Release-blocking ANR:** the independent rc.3 review observed Android reporting Inkthrum unresponsive after returning from a speech-launched app and opening launcher settings. Recovery worked, but the cause remains unresolved; [issue #10](https://github.com/bddap-bot/inkthrum/issues/10) and the [failed usability reviews](docs/reviews/candidate-usability.md) retain the evidence. Final release is blocked.

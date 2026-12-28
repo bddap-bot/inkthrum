@@ -108,10 +108,10 @@
     "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/e230039ea7880fd0ced997c1694e1eb91b7eed0d/docs/REVIEW.md#rejected-calendar-refresh-and-final-source-review"
   },
   "Q13": {
-    "artifact_url": "https://github.com/bddap-bot/inkthrum/actions/runs/52227529009"
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/actions/runs/52253531981"
   },
   "Q16": {
-    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/d38576eb1c0c3988e531b390849e954da8180fd8/docs/SCOPE.md"
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/main/docs/SCOPE.md"
   },
   "Q14": {
     "artifact_url": "https://github.com/bddap-bot/inkthrum/actions/runs/52229360650"
@@ -131,5 +131,9 @@
   "Q11": {
     "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/main/docs/reviews/candidate-usability.md",
     "status": "failed; unresolved ANR, acceptance remains open"
+  },
+  "Q15": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/main/docs/validation/published-candidate-demo.json",
+    "status": "capture artifacts complete; final evidence approval awaits Q11"
   }
 }

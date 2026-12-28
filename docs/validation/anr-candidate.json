@@ -1,0 +1,160 @@
+{
+  "candidate_url": "https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.3",
+  "apk_sha256": "5ad69a517d635bfeffdefda89e9641b71e1659d488eb19287e892fde1672bcb4",
+  "profile": {
+    "api": 30,
+    "size": "720x1280",
+    "dpi": 320
+  },
+  "status": "unresolved; Q11 open",
+  "original_observation": {
+    "input_timeout_ms": 5002,
+    "reported_frame_ms": 8216,
+    "draw_commands_to_swap_approx_ms": 5800,
+    "late_stacks": "UI and render thread idle after reported stall; not proof of prior cause"
+  },
+  "navigation_repetitions": {
+    "count": 6,
+    "fresh_process_cases": 3,
+    "anr_recurrences": 0,
+    "scope": "Settings activity return and launcher settings, without preceding speech"
+  },
+  "traced_comparison": {
+    "count": 15,
+    "speech_launch": 5,
+    "typed_launch": 5,
+    "direct_settings": 5,
+    "anr_recurrences": 0,
+    "all_cases_force_stop_first": true,
+    "ordering": "Speech, typed, direct on even groups; direct, typed, speech on odd groups",
+    "trace_scope": "Scheduling, graphics, input, view, window/activity, binder, GC, frequency, disk and reclaim; contemporaneous emulator paging counters and host/guest time markers retained",
+    "cases": [
+      {
+        "group": 0,
+        "mode": "speech",
+        "passed_navigation": true,
+        "longest_closed_app_trace_span_ms": 480.714,
+        "span_name": "Choreographer#doFrame",
+        "trace_sha256": "6dbc8c9cb52b856975ac983de3652256e9d0d007a4b40edf95e3d0131955277e"
+      },
+      {
+        "group": 0,
+        "mode": "typed",
+        "passed_navigation": true,
+        "longest_closed_app_trace_span_ms": 1114.525,
+        "span_name": "Choreographer#doFrame",
+        "trace_sha256": "95e65cb56ffd6accd162875da0505bcb4d453a7f4d2f55b8a32948f8e78b09c1"
+      },
+      {
+        "group": 0,
+        "mode": "direct",
+        "passed_navigation": true,
+        "longest_closed_app_trace_span_ms": 692.81,
+        "span_name": "Choreographer#doFrame",
+        "trace_sha256": "2a854af29c1fe4991fb825b2f37048e21a72069e38c6a5e7c464e9c9dbed8d33"
+      },
+      {
+        "group": 1,
+        "mode": "direct",
+        "passed_navigation": true,
+        "longest_closed_app_trace_span_ms": 719.651,
+        "span_name": "Choreographer#doFrame",
+        "trace_sha256": "93efaaabb8df76bfb76f9e91d81798021ab82fc4ac8c10401698cb7de6e87e99"
+      },
+      {
+        "group": 1,
+        "mode": "typed",
+        "passed_navigation": true,
+        "longest_closed_app_trace_span_ms": 1199.92,
+        "span_name": "Choreographer#doFrame",
+        "trace_sha256": "3b792f11153ee84d8858a2f87691f44f1915c4f6cfade0b72f2efc4c1c6c5c0f"
+      },
+      {
+        "group": 1,
+        "mode": "speech",
+        "passed_navigation": true,
+        "longest_closed_app_trace_span_ms": 722.268,
+        "span_name": "Choreographer#doFrame",
+        "trace_sha256": "3a47d322bdd2702fbf66239064d63e171e5b6d3fb8016bb6d83338b033d41eee"
+      },
+      {
+        "group": 2,
+        "mode": "speech",
+        "passed_navigation": true,
+        "longest_closed_app_trace_span_ms": 775.873,
+        "span_name": "Choreographer#doFrame",
+        "trace_sha256": "651d8e4c58b848b1fbe8591a8ac48a771bd8205df684ec3594a72b1f4c0e4a03"
+      },
+      {
+        "group": 2,
+        "mode": "typed",
+        "passed_navigation": true,
+        "longest_closed_app_trace_span_ms": 461.804,
+        "span_name": "Choreographer#doFrame",
+        "trace_sha256": "f6fa7262f69b80cfea5eedb2079e3dd4bd2c9ff142b8f053da1f451f7f7b2ac5"
+      },
+      {
+        "group": 2,
+        "mode": "direct",
+        "passed_navigation": true,
+        "longest_closed_app_trace_span_ms": 295.244,
+        "span_name": "Choreographer#doFrame",
+        "trace_sha256": "6517d66f119a66c135f89457fb334d76669bed6d317e405a7bcc116a530e34ca"
+      },
+      {
+        "group": 3,
+        "mode": "direct",
+        "passed_navigation": true,
+        "longest_closed_app_trace_span_ms": 396.957,
+        "span_name": "Choreographer#doFrame",
+        "trace_sha256": "fa341854fed85651bdf99bfd599cb9a0f06cbcf673833af7591a0aa1c6e3e554"
+      },
+      {
+        "group": 3,
+        "mode": "typed",
+        "passed_navigation": true,
+        "longest_closed_app_trace_span_ms": 447.859,
+        "span_name": "Choreographer#doFrame",
+        "trace_sha256": "1214d1d09fe063f37de2c883b4ddd2762e761f4911c36c92eee26e055d42fbdf"
+      },
+      {
+        "group": 3,
+        "mode": "speech",
+        "passed_navigation": true,
+        "longest_closed_app_trace_span_ms": 317.861,
+        "span_name": "Choreographer#doFrame",
+        "trace_sha256": "e37f8f9ea8b6f613996ca9992c31aa823335d8cd5bf4a23463bb1183a26f46bd"
+      },
+      {
+        "group": 4,
+        "mode": "speech",
+        "passed_navigation": true,
+        "longest_closed_app_trace_span_ms": 856.055,
+        "span_name": "Choreographer#doFrame",
+        "trace_sha256": "47fe2f9b25ea3a9fb5b4ffc432d5537f93cd06dee94b9f1af277a07fcc7c35b1"
+      },
+      {
+        "group": 4,
+        "mode": "typed",
+        "passed_navigation": true,
+        "longest_closed_app_trace_span_ms": 1251.963,
+        "span_name": "Choreographer#doFrame",
+        "trace_sha256": "d8f06195c667cc2fe7a036d3ed66edeeda2fa5df82c6239168ca209efd26633e"
+      },
+      {
+        "group": 4,
+        "mode": "direct",
+        "passed_navigation": true,
+        "longest_closed_app_trace_span_ms": 1164.743,
+        "span_name": "Choreographer#doFrame",
+        "trace_sha256": "8fedeacee6785d69a004e5ac19ac2db75b282f4c56c881f5b21c7d9c962baeec"
+      }
+    ],
+    "limitations": "Each case restarts the app and does not recreate the original long-lived interaction history. Trace starts after speech/typing preparation. Closed synchronous spans are elapsed durations, not CPU cost or complete stall bounds; fixed waits and hierarchy overhead are not launch latency."
+  },
+  "excluded_attempts": [
+    "Initial external Settings hierarchy was invalid; retained separately, not counted.",
+    "A shorter motion-event hold recognized synthesized settings as that's it and showed no speech match; retained separately. Final comparison uses the reviewer's seven-second swipe hold."
+  ],
+  "conclusion": "No recurrence in this bounded sample does not explain or clear the observed ANR. No application change was justified. Late idle stacks and a later host swap snapshot do not prove external causality. No real phone tested."
+}

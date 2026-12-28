@@ -1,0 +1,179 @@
+{
+  "flows": [
+    {
+      "seconds": 0.0004135199706070125,
+      "flow": "Home"
+    },
+    {
+      "seconds": 9.197928415960632,
+      "flow": "Alphabetical drawer"
+    },
+    {
+      "seconds": 28.21054594195448,
+      "flow": "Typed search"
+    },
+    {
+      "seconds": 44.85528603597777,
+      "flow": "Selected Clock launch"
+    },
+    {
+      "seconds": 55.313688305963296,
+      "flow": "Drawing L begins"
+    },
+    {
+      "seconds": 60.33578867599135,
+      "flow": "Drawing L ends"
+    },
+    {
+      "seconds": 63.40739778697025,
+      "flow": "Handwritten L and correction choices"
+    },
+    {
+      "seconds": 76.03304549097084,
+      "flow": "Settings"
+    },
+    {
+      "seconds": 90.0372461839579,
+      "flow": "Widgets"
+    },
+    {
+      "seconds": 101.62555486697238,
+      "flow": "Hold to talk with synthesized offline audio"
+    },
+    {
+      "seconds": 114.91857446095673,
+      "flow": "Selectable offline speech result"
+    },
+    {
+      "seconds": 127.82236848899629,
+      "flow": "Selected Settings launch"
+    }
+  ],
+  "flow_start_offset_seconds": 5.191906601015944,
+  "api": 30,
+  "size": "720x1280",
+  "density": 320,
+  "apk_sha256": "5ad69a517d635bfeffdefda89e9641b71e1659d488eb19287e892fde1672bcb4",
+  "demo_sha256": "e06c5d03339ffb2507c6729c958516aab95498e83b419da3b3e012153eb5eb6c",
+  "demo_bytes": 698820,
+  "audio": "Silent recording. Speech input is synthesized open settings through an isolated virtual monitor; no physical microphone.",
+  "limitations": "Published candidate demonstration on one emulator, not usability approval. The independent review retains an unresolved ANR (issue #10). No real-phone or natural-speech claim.",
+  "host_flow_duration_seconds": 139.49409083498176,
+  "encoded_duration_seconds": 144.666667,
+  "timing_note": "Flow markers use host monotonic time; recording-start alignment includes command startup and is approximate. Encoded duration is measured by ffprobe.",
+  "transcode": "15 fps H.264, no audio, trimmed to flow end, retaining recording lead-in; event times are relative to flow start.",
+  "demo_url": "https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.3/demo.mp4",
+  "candidate_url": "https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.3",
+  "review": "../reviews/published-demo.md",
+  "installed_identity_verified": {
+    "installed_apk_sha256": "5ad69a517d635bfeffdefda89e9641b71e1659d488eb19287e892fde1672bcb4",
+    "package": "dev.inkthrum",
+    "api": "30"
+  },
+  "screenshots": [
+    {
+      "file": "../screenshots/home.png",
+      "bytes": 79159,
+      "sha256": "8df326e9123ace2570da361d99e650477bc18f2b23113c48aaa42ea4d8cd15e9",
+      "review": "../reviews/phone-tablet-bounded.md"
+    },
+    {
+      "file": "../screenshots/search.png",
+      "bytes": 63481,
+      "sha256": "d1022700fc37bec78ab91de7b5393191bf044569c8dc4d66eae905b3c6dd556a",
+      "review": "../reviews/phone-tablet-bounded.md"
+    },
+    {
+      "file": "../screenshots/ink.png",
+      "bytes": 77254,
+      "sha256": "6fd8d355d6f329ede07939ebffd75828adf0ce82436b0249b61487722be0fa47",
+      "review": "../reviews/phone-tablet-bounded.md"
+    },
+    {
+      "file": "../screenshots/dark.png",
+      "bytes": 80603,
+      "sha256": "c3508ca7eba6a37055f71cace0be8a58c085274ac67c2d22732999758da51f7a",
+      "review": "../reviews/phone-tablet-bounded.md"
+    }
+  ],
+  "reviewed_frames": [
+    {
+      "seconds": 3.0,
+      "sha256": "d69656cb0fc2d9c8254d621f6159707fc66b684a588ddaf2f08d05671355e6a1"
+    },
+    {
+      "seconds": 14.333,
+      "sha256": "a7c8bb17e9b7a424495f5f13102505b76de574c164d1608bb8b0a45cf0440a35"
+    },
+    {
+      "seconds": 15.0,
+      "sha256": "25018f303fd0ff3bb01b5c9044638f9a476888fda715e6c1571eb5bc6576b2e7"
+    },
+    {
+      "seconds": 28.6,
+      "sha256": "40203a9a2d4db2dd8a0c6d9dd90b86d4ad388d3e5123f38bdaeec463b230988b"
+    },
+    {
+      "seconds": 35.0,
+      "sha256": "8aae943b203215207735e71baccc1b34b1f9fcaf2554601da035e685d65405b6"
+    },
+    {
+      "seconds": 51.0,
+      "sha256": "49956d947c59fe557afb943670d85d3c634def0347f4028da09d1a246a390dad"
+    },
+    {
+      "seconds": 59.0,
+      "sha256": "d28897bc76897c3d79f86e3e4140fc30fa4ac3527c965a0b687b8b5f994b7943"
+    },
+    {
+      "seconds": 60.0,
+      "sha256": "ffb8e01e3dae2465a162bdf5583ab3fb9a43705aa3f8d268e85d88affb7d677f"
+    },
+    {
+      "seconds": 61.0,
+      "sha256": "d060c6bbaea5a8f8fef22ff5da5d942b90fd0288e59f8835b910642a4e85b857"
+    },
+    {
+      "seconds": 62.0,
+      "sha256": "5a2e2c2d5bc75206c7776750fd66b5355c227c2bfc45b665b5ea668ea3ea92b4"
+    },
+    {
+      "seconds": 63.0,
+      "sha256": "9478350e197908560305f01c6dd0c304bf10906ae49b8b6cd1606df8aef2437c"
+    },
+    {
+      "seconds": 69.0,
+      "sha256": "5660dd46d68701406d5628e0fb5ee50057f11063acb923a0d24f647b8597eed7"
+    },
+    {
+      "seconds": 81.0,
+      "sha256": "9d2962942a219d1feea6f75fddfdc7bac5abbfd59126b928b60fdfd443d13378"
+    },
+    {
+      "seconds": 95.0,
+      "sha256": "6e64e7b7baacbf401dda5031285b59f08455981c1330826042f9553717bd5161"
+    },
+    {
+      "seconds": 107.0,
+      "sha256": "3611cf9eaffe93617dab5652d413403cd70026fc5df23e66216e9c875f178a10"
+    },
+    {
+      "seconds": 112.0,
+      "sha256": "ab304d04a5e5289fd473d61f0949d6ea9a469607f5a6b359baea79f306eadbfc"
+    },
+    {
+      "seconds": 120.0,
+      "sha256": "ec29ca1e7c89c7503cfcc2c71b8c88954bdb226bde68ce337758327d9d8d1163"
+    },
+    {
+      "seconds": 133.0,
+      "sha256": "3fe75526118db75ecce39990e914704ee2e861f4e7577609a8e37826b1bba6a8"
+    },
+    {
+      "seconds": 142.0,
+      "sha256": "124eafea173559daa5bbc316a2671cb7abca847d34e0f5ee809cb8e02939ba4d"
+    }
+  ],
+  "acceptance_status": "Capture artifacts complete; Q15 remains open pending the unresolved Q11 usability proof and final evidence approval.",
+  "script_markers_note": "Flow markers record when the script reached each labeled stage, often after native hierarchy verification. Drawing begin/end bracket the instrumentation call, including its startup. They are not exact visual transition timestamps, seek targets or interaction latency measurements. Reviewed frame seconds refer to encoded-video positions."
+}

@@ -37,15 +37,15 @@ linked from README. Final-release validation is still in progress.
 | ID | Remaining work | Evidence/status |
 | --- | --- | --- |
 | Q11 | Resolve the rc.3 focus-loss ANR, then obtain fresh published-APK usability approval. | [Failed review](reviews/candidate-usability.md), [issue #10](https://github.com/bddap-bot/inkthrum/issues/10). |
-| Q15 | Complete the reviewed evidence package with links for every item. | Current screenshots exist; published-APK usability approval and the completed evidence package remain open. |
+| Q15 | Complete the reviewed evidence package with links for every item. | [Reviewed candidate demo and four screenshots](validation/published-candidate-demo.json) exist; final evidence approval awaits Q11. |
 
 The compatibility baseline passes [352 checks on each of all four profiles](VALIDATION.md#current-compatibility-matrix),
 API30 and API37.2 at phone and tablet sizes, with exact binary and test identities.
 Later speech deadlines, default-home placement and large-font clock wrapping pass
 [684 focused assertions across these profiles](validation/candidate-regressions.json).
 The record distinguishes each tested APK and preserves short-speech variability
-on the newest image; it does not claim a complete matrix rerun on the candidate. A reviewed development demo and four screenshots exist;
-published-APK usability approval and the completed evidence package remain open. Final release requires
+on the newest image; it does not claim a complete matrix rerun on the candidate. A reviewed published-candidate demo and four screenshots exist;
+published-APK usability approval and final evidence approval remain open. Final release requires
 all acceptance items.
 
 The current matrix retains two unexplained intermittent observations: an API37

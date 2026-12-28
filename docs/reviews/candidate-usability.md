@@ -55,3 +55,17 @@ The review did not assess optional providers, widgets, managed profiles,
 accessibility services, tablet/landscape/dark layouts, browser installation,
 natural speech, or long-term behavior. Those have separate implementation
 records where available. Q11 remains open.
+
+## Bounded follow-up
+
+[Six navigation checks](../validation/anr-candidate.json) did not reproduce the
+ANR. A separate fifteen-case traced comparison comprised five speech-launch
+returns, five typed-launch returns and five direct-settings cases, also without
+recurrence. All fifteen comparison cases restarted the app;
+they do not recreate the original long-lived session and complete interaction
+history. Trace intervals begin after input preparation, and closed synchronous
+trace spans are not CPU measurements or bounds on every stall. An invalid
+hierarchy attempt and a separate short synthetic recognition miss are retained
+and excluded from those fifteen passes. Independent diagnostic review found
+no basis to clear the ANR or attribute it solely to infrastructure. No speculative
+application change was made. Q11 and final publication remain blocked.
