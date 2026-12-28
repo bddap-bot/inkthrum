@@ -112,5 +112,8 @@
   },
   "Q16": {
     "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/d38576eb1c0c3988e531b390849e954da8180fd8/docs/SCOPE.md"
+  },
+  "Q14": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/actions/runs/52229360650"
   }
 }

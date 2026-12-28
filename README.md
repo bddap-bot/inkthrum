@@ -3,8 +3,10 @@
 An original Android home screen for finding apps by name, handwriting and habit.
 A quiet list keeps the next action close; hold-to-talk finds spoken app names offline.
 
-**Development preview: not ready to replace your daily launcher.** There is no
-published release yet. The [feature checklist](docs/FEATURES.md) records the full
+**Pre-release candidate: validation is still in progress.** Download the
+[signed v0.1.0-rc.1 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.1/inkthrum.apk)
+(**50,075,839 bytes**), available without an account.
+[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.1) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
 scope, historical research, unfinished behavior and release gates.
 
 ## What works in the current implementation
