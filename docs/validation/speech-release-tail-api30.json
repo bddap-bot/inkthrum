@@ -1,0 +1,416 @@
+{
+ "device": "API 30 x86_64 emulator, 720x1280, 320 dpi",
+ "change": "capture continues for 300 ms after the button is released",
+ "instrumentation": {
+  "test_apk_sha256": "0147e2e93ac8d5c3e82d22d8b80d69543af96a31a6bf43c30d06cf3560405b23",
+  "before": {
+   "apk_sha256": "9aa72d164b25ba542ef9a4d75375bf9d1bd12185682b78ca50c508fecd037059",
+   "checks": [],
+   "failure": "java.lang.AssertionError: P01 release keeps capturing the end of the word"
+  },
+  "after": {
+   "apk_sha256": "0771298698ebd2e3604d0ba18816dea74e33998dda7459a0e329b90e6862af02",
+   "checks": [
+    {
+     "case": "P01 release keeps capturing the end of the word",
+     "passed": true
+    },
+    {
+     "case": "P01 capture ends shortly after release",
+     "passed": true
+    },
+    {
+     "case": "P01 cancel stops the microphone at once",
+     "passed": true
+    },
+    {
+     "case": "Q11 release stops AudioRecord before decoding",
+     "passed": true
+    },
+    {
+     "case": "Q11 recording time does not consume decode budget",
+     "passed": true
+    },
+    {
+     "case": "Q11 delayed decode retains finding message",
+     "passed": true
+    },
+    {
+     "case": "Q11 maximum hold stops AudioRecord",
+     "passed": true
+    },
+    {
+     "case": "Q11 maximum hold starts decoding instead of canceling",
+     "passed": true
+    },
+    {
+     "case": "Q11 stuck decode remains bounded",
+     "passed": true
+    },
+    {
+     "case": "Q11 default home is visible without scrolling",
+     "passed": true
+    }
+   ],
+   "failure": null
+  }
+ },
+ "release_near_word_end": {
+  "recording": "synthesized \"settings\", speech ends 706 ms into the file",
+  "note": "release_offset_s is when the release command was started relative to playback; the command takes roughly 0.6-1 s to act. heard \"Speech\" is the label shown when nothing was recognized. Twenty attempts per build; too few to measure the size of the gain.",
+  "attempts": [
+   {
+    "build": "after",
+    "repetition": 1,
+    "release_offset_s": -0.35,
+    "heard": "Speech",
+    "settings_offered": false
+   },
+   {
+    "build": "after",
+    "repetition": 1,
+    "release_offset_s": -0.2,
+    "heard": "settings",
+    "settings_offered": true
+   },
+   {
+    "build": "after",
+    "repetition": 1,
+    "release_offset_s": -0.05,
+    "heard": "settings",
+    "settings_offered": true
+   },
+   {
+    "build": "after",
+    "repetition": 1,
+    "release_offset_s": 0.1,
+    "heard": "settings",
+    "settings_offered": true
+   },
+   {
+    "build": "after",
+    "repetition": 2,
+    "release_offset_s": -0.35,
+    "heard": "search",
+    "settings_offered": false
+   },
+   {
+    "build": "after",
+    "repetition": 2,
+    "release_offset_s": -0.2,
+    "heard": "search",
+    "settings_offered": false
+   },
+   {
+    "build": "after",
+    "repetition": 2,
+    "release_offset_s": -0.05,
+    "heard": "search",
+    "settings_offered": false
+   },
+   {
+    "build": "after",
+    "repetition": 2,
+    "release_offset_s": 0.1,
+    "heard": "settings",
+    "settings_offered": true
+   },
+   {
+    "build": "after",
+    "repetition": 3,
+    "release_offset_s": -0.35,
+    "heard": "said",
+    "settings_offered": true
+   },
+   {
+    "build": "after",
+    "repetition": 3,
+    "release_offset_s": -0.2,
+    "heard": "settings",
+    "settings_offered": true
+   },
+   {
+    "build": "after",
+    "repetition": 3,
+    "release_offset_s": -0.05,
+    "heard": "strasse",
+    "settings_offered": false
+   },
+   {
+    "build": "after",
+    "repetition": 3,
+    "release_offset_s": 0.1,
+    "heard": "settings",
+    "settings_offered": true
+   },
+   {
+    "build": "after",
+    "repetition": 4,
+    "release_offset_s": -0.35,
+    "heard": "said",
+    "settings_offered": false
+   },
+   {
+    "build": "after",
+    "repetition": 4,
+    "release_offset_s": -0.2,
+    "heard": "Speech",
+    "settings_offered": false
+   },
+   {
+    "build": "after",
+    "repetition": 4,
+    "release_offset_s": -0.05,
+    "heard": "settings",
+    "settings_offered": true
+   },
+   {
+    "build": "after",
+    "repetition": 4,
+    "release_offset_s": 0.1,
+    "heard": "the",
+    "settings_offered": false
+   },
+   {
+    "build": "after",
+    "repetition": 5,
+    "release_offset_s": -0.35,
+    "heard": "after you",
+    "settings_offered": false
+   },
+   {
+    "build": "after",
+    "repetition": 5,
+    "release_offset_s": -0.2,
+    "heard": "Speech",
+    "settings_offered": false
+   },
+   {
+    "build": "after",
+    "repetition": 5,
+    "release_offset_s": -0.05,
+    "heard": "settings",
+    "settings_offered": true
+   },
+   {
+    "build": "after",
+    "repetition": 5,
+    "release_offset_s": 0.1,
+    "heard": "settings",
+    "settings_offered": true
+   },
+   {
+    "build": "before",
+    "repetition": 1,
+    "release_offset_s": -0.35,
+    "heard": "Speech",
+    "settings_offered": false
+   },
+   {
+    "build": "before",
+    "repetition": 1,
+    "release_offset_s": -0.2,
+    "heard": "Speech",
+    "settings_offered": false
+   },
+   {
+    "build": "before",
+    "repetition": 1,
+    "release_offset_s": -0.05,
+    "heard": "settings",
+    "settings_offered": true
+   },
+   {
+    "build": "before",
+    "repetition": 1,
+    "release_offset_s": 0.1,
+    "heard": "search",
+    "settings_offered": false
+   },
+   {
+    "build": "before",
+    "repetition": 2,
+    "release_offset_s": -0.35,
+    "heard": "Speech",
+    "settings_offered": false
+   },
+   {
+    "build": "before",
+    "repetition": 2,
+    "release_offset_s": -0.2,
+    "heard": "Speech",
+    "settings_offered": false
+   },
+   {
+    "build": "before",
+    "repetition": 2,
+    "release_offset_s": -0.05,
+    "heard": "settings",
+    "settings_offered": true
+   },
+   {
+    "build": "before",
+    "repetition": 2,
+    "release_offset_s": 0.1,
+    "heard": "settings",
+    "settings_offered": true
+   },
+   {
+    "build": "before",
+    "repetition": 3,
+    "release_offset_s": -0.35,
+    "heard": "Speech",
+    "settings_offered": false
+   },
+   {
+    "build": "before",
+    "repetition": 3,
+    "release_offset_s": -0.2,
+    "heard": "settings",
+    "settings_offered": true
+   },
+   {
+    "build": "before",
+    "repetition": 3,
+    "release_offset_s": -0.05,
+    "heard": "settings",
+    "settings_offered": true
+   },
+   {
+    "build": "before",
+    "repetition": 3,
+    "release_offset_s": 0.1,
+    "heard": "Speech",
+    "settings_offered": false
+   },
+   {
+    "build": "before",
+    "repetition": 4,
+    "release_offset_s": -0.35,
+    "heard": null,
+    "settings_offered": false
+   },
+   {
+    "build": "before",
+    "repetition": 4,
+    "release_offset_s": -0.2,
+    "heard": "Speech",
+    "settings_offered": false
+   },
+   {
+    "build": "before",
+    "repetition": 4,
+    "release_offset_s": -0.05,
+    "heard": "Speech",
+    "settings_offered": false
+   },
+   {
+    "build": "before",
+    "repetition": 4,
+    "release_offset_s": 0.1,
+    "heard": "search",
+    "settings_offered": false
+   },
+   {
+    "build": "before",
+    "repetition": 5,
+    "release_offset_s": -0.35,
+    "heard": "Speech",
+    "settings_offered": false
+   },
+   {
+    "build": "before",
+    "repetition": 5,
+    "release_offset_s": -0.2,
+    "heard": "Speech",
+    "settings_offered": false
+   },
+   {
+    "build": "before",
+    "repetition": 5,
+    "release_offset_s": -0.05,
+    "heard": "Speech",
+    "settings_offered": false
+   },
+   {
+    "build": "before",
+    "repetition": 5,
+    "release_offset_s": 0.1,
+    "heard": "the",
+    "settings_offered": false
+   }
+  ]
+ },
+ "off_device_decoder": [
+  "settings.wav 1190 ms",
+  " speech 15 .. 706",
+  "  full ['settings', '[unk] settings'] ['things', 'these', 'that things']",
+  "  onset -50 ['settings'] ['things', 'these', 'there are things']",
+  "  onset -100 ['settings'] ['these', 'things', 'the']",
+  "  onset -150 ['[unk]', 'settings'] ['these', 'the']",
+  "  onset -200 ['[unk]', 'settings'] ['these']",
+  "  onset -300 ['[unk]', 'settings', ''] ['these']",
+  "  tail -0 ['settings', '[unk] settings'] ['that thing', 'the', 'thing']",
+  "  tail -50 ['settings', '[unk] settings'] ['the', 'that thing', 'thing']",
+  "  tail -100 [''] ['the', 'that thing', 'happy']",
+  "  tail -150 [''] ['the', 'that', '']",
+  "  tail -200 [''] ['that', 'the', '']",
+  "  tail -300 ['', '[unk]'] ['', 'that']",
+  "clock.wav 685 ms",
+  " speech 49 .. 381",
+  "  full ['clock'] ['the lot', 'the lock', 'lot']",
+  "  onset -50 ['clock', '[unk] clock'] ['lock', 'locke', 'lot']",
+  "  onset -100 ['clock'] ['lot', 'lock', 'locke']",
+  "  onset -150 ['', '[unk]'] ['', 'the']",
+  "  onset -200 [''] ['']",
+  "  onset -300 [''] ['']",
+  "  tail -0 ['clock'] ['the law', 'the lot', 'lol']",
+  "  tail -50 ['clock'] ['the law', 'lol', 'the lot']",
+  "  tail -100 [''] ['the', '']",
+  "  tail -150 [''] ['the', '']",
+  "  tail -200 [''] ['']",
+  "  tail -300 [''] ['']",
+  "clock-slow.wav 1553 ms",
+  " speech 66 .. 998",
+  "  full ['clock clock'] ['clock clock']",
+  "  onset -50 ['clock clock'] ['lock clock', 'locke clock', 'lock lot']",
+  "  onset -100 ['clock clock'] ['clock clock', 'lock clock']",
+  "  onset -150 ['clock'] ['clark', 'clarke', 'clock']",
+  "  onset -200 ['clock', '[unk] clock'] ['clark', 'clarke', 'the clock']",
+  "  onset -300 ['clock'] ['clark', 'clarke', 'lot']",
+  "  tail -0 ['clock clock'] ['clock clock', 'clock law', 'lock law']",
+  "  tail -50 ['clock clock'] ['lock law', 'clock law', 'clock clock']",
+  "  tail -100 ['clock clock'] ['clock clock', 'lock law', 'clock law']",
+  "  tail -150 ['clock clock'] ['clock law', 'lock law', 'cloche law']",
+  "  tail -200 ['clock clock', 'clock'] ['clock', 'locke too', 'lock']",
+  "  tail -300 ['clock'] ['clock', 'lock', 'locke']",
+  "direct37.pcm 2867 ms",
+  " speech 750 .. 1883",
+  "  full ['open settings'] ['open settings', 'open standings', 'open sandy']",
+  "  onset -50 ['open settings', '[unk] open settings'] ['and standings', 'open standings', 'in standings']",
+  "  onset -100 ['open settings', '[unk] open settings'] ['and standings', 'the and standings', 'and sanding']",
+  "  onset -150 ['settings', 'open settings'] ['the and standings', 'the standings', 'the and sanding']",
+  "  onset -200 ['open settings', 'settings', 'phone settings'] ['then standings', 'the standings']",
+  "  onset -300 ['settings', '[unk] settings'] ['the standings', 'sandy', 'the settings']",
+  "  tail -0 ['open settings'] ['open sandy', 'open sanding', 'oh been standing']",
+  "  tail -50 ['open settings'] ['open sandy', 'open sanding', 'oh been standing']",
+  "  tail -100 ['open settings'] ['open sandy', 'open sadie', 'open saturday']",
+  "  tail -150 ['open settings', 'open search'] ['open said', 'open sad']",
+  "  tail -200 ['open settings', 'open search'] ['open said', 'open sad']",
+  "  tail -300 ['open search'] ['open said', 'open sad']",
+  "captured.pcm 6000 ms",
+  " speech 1781 .. 2934",
+  "  full ['open settings'] ['open air the', 'open fair the', 'open air date']",
+  "  onset -50 ['open settings', '[unk] open settings'] ['unfair the', 'open sad and', 'open fair the']",
+  "  onset -100 ['open settings', '[unk] open settings'] ['then sad and', 'unfair the', 'then savings']",
+  "  onset -150 ['open settings', 'settings', '[unk] open settings'] ['the sad thing', 'than fair the', 'then fair the']",
+  "  onset -200 ['settings'] ['then fair the', 'then sad and', 'then fair day']",
+  "  onset -300 ['settings', '[unk] settings'] ['the sad thing', \"they're doing\", 'the air date']",
+  "  tail -0 ['open settings'] ['open air the', 'open fair the', 'open fire the']",
+  "  tail -50 ['open settings'] ['open air the', 'open fair the', 'open fire the']",
+  "  tail -100 ['open settings', 'open [unk]'] ['open air the', 'open fair the', 'open fire the']",
+  "  tail -150 ['open settings', 'open search', 'open phone'] ['open air the', 'open fair the', 'open said']",
+  "  tail -200 ['open search', 'open settings', 'open phone'] ['open air the', 'open fair the', 'open said']",
+  "  tail -300 ['open search'] ['open said', 'oh been said', 'open air']"
+ ]
+}

@@ -68,4 +68,14 @@ trace spans are not CPU measurements or bounds on every stall. An invalid
 hierarchy attempt and a separate short synthetic recognition miss are retained
 and excluded from those fifteen passes. Independent diagnostic review found
 no basis to clear the ANR or attribute it solely to infrastructure. No speculative
-application change was made. Q11 and final publication remain blocked.
+application change was made.
+
+## Comparison with the stock launcher
+
+[140 interleaved runs](../validation/anr-stock-comparison.json) of rc.3 and the
+stock launcher, with and without memory pressure, produced one ANR. It hit
+Inkthrum during a freeze of the whole guest: `system_server` held its own
+activity-manager lock for 18.2 seconds while Inkthrum's main thread waited for a
+system reply. No fault was found in Inkthrum. The stock launcher never raised the
+dialog, and one event cannot show that the rates differ; the original event has
+no trace of its own. [Table and limits](https://github.com/bddap-bot/inkthrum/issues/10).

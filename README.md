@@ -4,9 +4,9 @@ An original Android home screen for finding apps by name, handwriting and habit.
 A quiet list keeps the next action close; hold-to-talk finds spoken app names offline.
 
 **Pre-release candidate: validation is still in progress.** Download the
-[signed v0.1.0-rc.3 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.3/inkthrum.apk)
-(**50,075,839 bytes**), available without an account.
-[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.3) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
+[signed v0.1.0-rc.4 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.4/inkthrum.apk)
+(about 50 MB), available without an account.
+[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.4) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
 scope, historical research, unfinished behavior and release gates.
 
 ## What works in the current implementation
@@ -101,7 +101,7 @@ release work](docs/SCOPE.md).
 ## Install
 
 1. On your Android phone, download **inkthrum.apk** from the
-   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.3).
+   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.4).
    No GitHub account is required.
 2. Open the downloaded file. If Android blocks installation, follow its Settings
    prompt to allow **Install unknown apps** for the browser or file manager you used,
@@ -134,13 +134,14 @@ These API30 phone captures show the accepted phone design. A fresh viewer inspec
 all 28 light/dark phone and tablet states and accepted the phone; the tablet
 composition remains unfinished. [Image identities and review](docs/validation/design-bounded.json).
 
-[Watch the reviewed candidate demo](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.3/demo.mp4) (144.67 seconds, 698,820 bytes, silent). [Capture identities and review](docs/validation/published-candidate-demo.json). This demonstrates selected flows; it does not clear the failed usability review.
+[Watch the reviewed candidate demo](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.3/demo.mp4) (144.67 seconds, 698,820 bytes, silent). [Capture identities and review](docs/validation/published-candidate-demo.json). It shows the previous candidate, v0.1.0-rc.3; the screens are unchanged.
 
 ## Known gaps
 
 - **Q09 frame CPU cost is unmeasured by an accepted method:** the calibration harness failed its burn-overshoot guard. The numerical 20% comparison does not override that failed record; [raw calculations and failure](docs/PERFORMANCE.md#unvalidated-aggregate-cpu-attempt) are retained as an explicit first-release cut.
 
-- **Release-blocking ANR:** the independent rc.3 review observed Android reporting Inkthrum unresponsive after returning from a speech-launched app and opening launcher settings. Recovery worked, but the cause remains unresolved; [issue #10](https://github.com/bddap-bot/inkthrum/issues/10) and the [failed usability reviews](docs/reviews/candidate-usability.md) retain the evidence. Final release is blocked.
+- **“Inkthrum isn't responding” on a starved emulator:** seen twice, never with memory to spare. The second time, under applied memory pressure, the whole emulator had frozen; [the comparison with the stock launcher](https://github.com/bddap-bot/inkthrum/issues/10) found no fault in Inkthrum. Tapping Wait recovered it. It has not been checked on a real phone.
+- **Short spoken queries can find nothing:** on an emulator, one word such as “settings” was recognized in 34 of 54 attempts. [Issue #11](https://github.com/bddap-bot/inkthrum/issues/11) has the recordings' results. Hold the button and try again, or type or draw the name.
 
 The design gate is judged on the phone; tablet layout is a known gap:
 
@@ -184,7 +185,7 @@ ranking and changing providers send no query. Disable Web actions to remove the
 web option. There is no remote suggestion service.
 
 Hold to talk uses the bundled Vosk English model on API 30 and later. Press to
-record, release to decode, and tap a candidate to launch it. No audio leaves the
+record, release to decode (the microphone stays on for 0.3 seconds so the end of the word is kept), and tap a candidate to launch it. No audio leaves the
 phone, including when online: the weather transport does not receive audio, and Inkthrum calls no system or remote speech recognizer. At most 15 seconds of audio is recorded and held only in memory during processing; recording is canceled on interruption or newer input. Microphone denial
 leaves typing and handwriting available. The model is English-only and unfamiliar
 app names may need typing; matching considers several hypotheses and tolerates
@@ -263,7 +264,7 @@ The compatibility baseline passed **352 checks across fourteen feature suites on
 four profiles**: API 30 and API 37.2, each at 720×1280/320 dpi and
 1440×2560/240 dpi. The [matrix records](docs/VALIDATION.md#current-compatibility-matrix)
 identify the exact APK, image revisions, named assertions and test binaries.
-The later candidate corrections have [684 scoped speech, deadline and large-text assertions](docs/validation/candidate-regressions.json) across these four profiles, with each phase's APK identified. API37 uses a long virtual speech capture; two shorter synthetic attempts returned no match and “open safety.” That variability is retained and is not claimed fixed. Speech includes synthesized audio in airplane mode. Independent-writer
+The later candidate corrections have [684 scoped speech, deadline and large-text assertions](docs/validation/candidate-regressions.json) across these four profiles, with each phase's APK identified. API37 uses a long virtual speech capture; two shorter synthetic attempts returned no match and “open safety.” That variability is tracked in [issue #11](https://github.com/bddap-bot/inkthrum/issues/11). Speech includes synthesized audio in airplane mode. Independent-writer
 recognition and real-phone speech accuracy remain open. Accessibility layout
 fixes and actual TalkBack checks are recorded separately in the
 [accessibility validation](docs/ACCESSIBILITY.md); finished-product approval remains open. A reproduced synthesized-input failure was traced to missing decoder alternatives.

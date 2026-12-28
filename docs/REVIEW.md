@@ -346,3 +346,12 @@ Two independent source reviews found no correctness or ownership issue. A mutati
 The 200% text-size check reproduced clipping of a two-digit hour beside Settings. Removing the clock's forced single-line constraint lets it wrap without shrinking. The regression sets both clock formats to the literal `10:59 PM`, waits for layout, and inspects actual text bounds plus remaining app-result space.
 
 In the API30 phone-portrait control, the same test APK fails only the clock-text assertion against the speech-corrected build `dc8dc81`. The corrected API30 app passes 73 phone-portrait, 69 phone-landscape, 73 tablet-portrait and 73 tablet-landscape assertions. Two independent source reviews found no blocking issue; the mutation reviewer verified the same-test old/new control and identified untested live formatting and locale coverage. [Matched control, corrected profiles, APK and source identities](validation/clock-wrap-api30.json).
+
+## Recording past the button release
+
+An independent source review of the 300 ms capture tail found two defects before
+landing: stalled audio input could keep the microphone open until the 30-second
+decode timeout, and a read error during the tail discarded speech already
+captured. A main-thread deadline now stops the recorder 600 ms after release, and
+a read that ends after release decodes what was recorded. The stall itself has no
+automated test. [Before and after](validation/speech-release-tail-api30.json).

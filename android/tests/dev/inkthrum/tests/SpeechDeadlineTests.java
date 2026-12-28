@@ -9,17 +9,16 @@ import java.lang.reflect.Method;
 import org.json.JSONObject;
 
 public final class SpeechDeadlineTests extends PreferenceTests {
-    private void action(String action) throws Exception {
-        main(() -> {
-            Method call = home.getClass().getDeclaredMethod("call", String.class);
-            call.setAccessible(true);
-            JSONObject request = new JSONObject().put("action", action);
-            if (action.equals("press")) request.put("permission", true).put("on_device", true);
-            JSONObject response = new JSONObject((String) call.invoke(null, request.toString()));
-            Method show = home.getClass().getDeclaredMethod("show", JSONObject.class);
-            show.setAccessible(true);
-            show.invoke(home, response);
-        });
+    private void action(String action) throws Exception { main(() -> send(action)); }
+    private void send(String action) throws Exception {
+        Method call = home.getClass().getDeclaredMethod("call", String.class);
+        call.setAccessible(true);
+        JSONObject request = new JSONObject().put("action", action);
+        if (action.equals("press")) request.put("permission", true).put("on_device", true);
+        JSONObject response = new JSONObject((String) call.invoke(null, request.toString()));
+        Method show = home.getClass().getDeclaredMethod("show", JSONObject.class);
+        show.setAccessible(true);
+        show.invoke(home, response);
     }
     private boolean stopped(Object speech) throws Exception {
         synchronized (speech) {
@@ -39,6 +38,18 @@ public final class SpeechDeadlineTests extends PreferenceTests {
             lockField.setAccessible(true);
             Object lock = lockField.get(null);
             try {
+                action("press");
+                Object tail = field("speech");
+                SystemClock.sleep(1000);
+                boolean[] capturing = {false};
+                main(() -> { send("release"); capturing[0] = !stopped(tail); });
+                check("P01 release keeps capturing the end of the word", capturing[0]);
+                checkEventually("P01 capture ends shortly after release", () -> stopped(tail));
+                action("cancel");
+                action("press");
+                Object canceled = field("speech");
+                action("cancel");
+                check("P01 cancel stops the microphone at once", stopped(canceled));
                 synchronized (lock) {
                     action("press");
                     Object recording = field("speech");

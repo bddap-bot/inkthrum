@@ -21,9 +21,11 @@ final class OfflineSpeech {
     private final Result callback;
     private volatile boolean held = true, cancelled;
     private AudioRecord recorder;
+    private int tailMillis;
 
     OfflineSpeech(Context context, Result callback) { this.context = context.getApplicationContext(); this.callback = callback; }
-    void start(long session, int sampleLimit) {
+    void start(long session, int limitMillis, int tailMillis) {
+        this.tailMillis = tailMillis;
         int size = Math.max(4096, AudioRecord.getMinBufferSize(16000, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT));
         recorder = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, 16000, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, size);
         if (recorder.getState() != AudioRecord.STATE_INITIALIZED) { recorder.release(); recorder = null; throw new IllegalStateException("Microphone unavailable"); }
@@ -31,11 +33,13 @@ final class OfflineSpeech {
         catch (RuntimeException error) { recorder.release(); recorder = null; throw error; }
         new Thread(() -> {
             JSONArray alternatives = new JSONArray(); String error = "";
-            short[] pcm = new short[sampleLimit]; int used = 0;
+            short[] pcm = new short[16 * limitMillis]; int used = 0, end = pcm.length; boolean released = false;
             try {
-                while (held && used < pcm.length) {
-                    int count = recorder.read(pcm, used, Math.min(1600, pcm.length - used), AudioRecord.READ_BLOCKING);
-                    if (count < 0) { if (held) throw new IOException("Microphone interrupted"); break; }
+                while (!cancelled && used < end) {
+                    if (!held && !released) { released = true; end = Math.min(end, used + 16 * tailMillis); }
+                    int count = recorder.read(pcm, used, Math.min(1600, end - used), AudioRecord.READ_BLOCKING);
+                    if (count <= 0 && !held) break;
+                    if (count < 0) throw new IOException("Microphone interrupted");
                     used += count;
                 }
                 synchronized (this) { recorder.release(); recorder = null; }
@@ -56,11 +60,15 @@ final class OfflineSpeech {
             main.post(() -> { if (!cancelled) callback.complete(session, result, message); });
         }, "speech-capture").start();
     }
-    synchronized void stop() {
+    /** The last word is still in the capture pipeline when the finger lifts. */
+    void stop() {
         held = false;
+        main.postDelayed(this::stopRecorder, 2 * tailMillis);
+    }
+    void cancel() { cancelled = true; held = false; stopRecorder(); }
+    private synchronized void stopRecorder() {
         if (recorder != null) try { recorder.stop(); } catch (IllegalStateException ignored) { }
     }
-    void cancel() { cancelled = true; stop(); }
     private void copyAsset(String asset, File target) throws IOException {
         String[] children = context.getAssets().list(asset);
         if (children != null && children.length > 0) {

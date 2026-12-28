@@ -1,5 +1,7 @@
 //! Framework-neutral push-to-talk sessions. Audio never enters persisted state.
 pub const RECORD_LIMIT_MS: u64 = 15_000;
+/// People release as the word ends; 100 ms of lost ending is enough to lose a short name.
+pub const RELEASE_TAIL_MS: u64 = 300;
 pub const FINISH_TIMEOUT_MS: u64 = 30_000;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum State {

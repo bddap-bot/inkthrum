@@ -483,6 +483,18 @@ This is a narrow repeatability repair, not real-phone, accent or broad ASR
 accuracy certification. One target phrase and one unrelated phrase were tested.
 The test-only alias/capture instrumentation is described in [Speech verification](SPEECH-TESTS.md).
 
+## End of the spoken word
+
+Off the device, the decoder recognizes every recording tried. Remove the last
+100 ms of the word and one-word queries match nothing. The app used to stop the
+microphone the instant the button was released; it now records for another 300 ms,
+and stops at 600 ms even if audio stalls. Cancelling still stops it at once.
+The [regression](validation/speech-release-tail-api30.json) fails on the old app
+and passes on the new one. Released near the end of the word, the new app offered
+Settings in 10 of 20 attempts and the old one in 5 of 20, too few to measure the
+gain. Misses with the button held well past the word remain open in
+[issue #11](https://github.com/bddap-bot/inkthrum/issues/11).
+
 ## Preferences and navigation increment
 
 The [43-case API 30 phone record](validation/features-api30-phone.json) covers
