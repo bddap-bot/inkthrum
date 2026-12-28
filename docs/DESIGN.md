@@ -20,6 +20,25 @@ Scores across the five rounds were 6, 5, 6.5, 7 and 8 out of 10, all No.
 Independent source reviews covered the layout changes, speech state and fixes;
 source correctness does not substitute for visual approval.
 
+## Native regression evidence
+
+The final production APK passes [43 preference/restore checks](validation/design-preferences-api30-phone.json),
+[11 widget checks](validation/design-widgets-api30-phone.json),
+[14 appearance/contrast checks](validation/design-appearance-api30-phone.json), and
+[28 weather checks](validation/design-weather-api30-phone.json) on API 30 phone.
+The same production APK passes [73 portrait and 69 landscape phone assertions at 200% text](validation/design-large-text-api30-phone.json), and [93 assertions in each tablet orientation at 200% text](validation/design-large-text-api30-tablet.json).
+[22 actual TalkBack checks](validation/design-talkback-api30-phone.json) pass using the emulator touchscreen path.
+Tests identify their own binary and source hashes. Earlier failing attempts exposed
+an edge-scroll gap, outdated offscreen settings selections, and redundant Home
+button taps in helpers. The drawer now occupies the complete scroll surface;
+tests scroll native choices and await the Home state after a Home intent.
+Three asynchronous outcomes retain their exact assertions with a bounded wait on
+the UI thread, after one physical tap.
+
+These are scoped regressions. They do not renew the complete four-profile matrix
+or establish visual approval. The accepted-phrase presentation checks pass nine
+assertions in each of the four screenshot configurations.
+
 ## Last viewer’s answers
 
 **Would I put this on my own phone as a finished launcher? No. Score: 8/10.**

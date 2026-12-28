@@ -12,7 +12,7 @@ public class PermissionTests extends PreferenceTests {
     private boolean revoked;
     private String layout="";
     @Override public void onCreate(Bundle args){revoked="true".equals(args.getString("revoked"));super.onCreate(args);}
-    @Override protected void home(){try{main(()->getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));SystemClock.sleep(100);tap("Home suggestions");}catch(Exception error){throw new RuntimeException(error);}}
+    @Override protected void home(){try{main(()->getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));SystemClock.sleep(100);node("Write anywhere to find an app");}catch(Exception error){throw new RuntimeException(error);}}
     private boolean notice(String part)throws Exception{TextView text=(TextView)field("message");android.graphics.Rect bounds=new android.graphics.Rect();android.view.accessibility.AccessibilityNodeInfo node=find(getUiAutomation().getRootInActiveWindow(),text.getText().toString());return text.getText().toString().contains(part)&&text.isShown()&&text.getAlpha()>0&&text.getGlobalVisibleRect(bounds)&&bounds.height()>0&&node!=null&&node.isVisibleToUser();}
     private void awaitNotice(String part)throws Exception{long end=SystemClock.uptimeMillis()+5000;while(!notice(part)&&SystemClock.uptimeMillis()<end)SystemClock.sleep(100);if(!notice(part))throw new AssertionError("Missing permission notice "+part);}
     private void useful(String name)throws Exception{

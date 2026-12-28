@@ -59,7 +59,7 @@ public class RestoreTests extends PreferenceTests {
             ComponentName stockComponent=stockHome();
             home();
             if(!shell("cmd package set-home-activity "+stockComponent.flattenToShortString()).contains("Success"))throw new AssertionError("Stock home fixture was not selected");
-            tap("Launcher settings");tap("Set as default home");tap("Inkthrum");tap("Set as default");
+            tap("Launcher settings");tapListChoice("Set as default home");tap("Inkthrum");tap("Set as default");
             if(!awaitDefaultHome("dev.inkthrum"))throw new AssertionError("Inkthrum did not become default Home");
             home();check("H19 system home-role chooser and Home return to Inkthrum",awaitResumed("dev\\.inkthrum/\\.HomeActivity"));
             String stockLabel=stockComponent.getPackageName().equals("com.google.android.apps.nexuslauncher")?"Pixel Launcher":"Quickstep";

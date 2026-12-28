@@ -9,7 +9,7 @@ import org.json.*;
 public class StorageTests extends PreferenceTests {
     private String phase;
     @Override public void onCreate(Bundle args){phase=args.getString("phase");super.onCreate(args);}
-    @Override protected void home(){try{main(()->getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));SystemClock.sleep(100);tap("Home suggestions");}catch(Exception error){throw new RuntimeException(error);}}
+    @Override protected void home(){try{main(()->getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));SystemClock.sleep(100);node("Write anywhere to find an app");}catch(Exception error){throw new RuntimeException(error);}}
     @Override protected void tap(String label)throws Exception{
         android.graphics.Rect previous=null;long stable=SystemClock.uptimeMillis(),deadline=stable+5000;
         do{android.view.accessibility.AccessibilityNodeInfo target=node(label);android.graphics.Rect bounds=new android.graphics.Rect();target.getBoundsInScreen(bounds);

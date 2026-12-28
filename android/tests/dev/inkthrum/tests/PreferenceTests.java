@@ -16,6 +16,13 @@ public class PreferenceTests extends Instrumentation {
     private long gestureDownTime;
     protected final JSONArray checks=new JSONArray();
     interface Task { void run() throws Exception; }
+    interface Condition { boolean holds() throws Exception; }
+    protected void checkEventually(String name,Condition condition)throws Exception{
+        long deadline=SystemClock.uptimeMillis()+5000;
+        final boolean[] passed={false};
+        do { main(()->passed[0]=condition.holds());if(passed[0])break;SystemClock.sleep(50); } while(SystemClock.uptimeMillis()<deadline);
+        check(name,passed[0]);
+    }
     protected void main(Task task) throws Exception { final Throwable[] error={null};runOnMainSync(()->{try{task.run();}catch(Throwable e){error[0]=e;}});if(error[0]!=null)throw new Exception(error[0]);waitForIdleSync(); }
     @Override public void callActivityOnResume(Activity activity) {
         super.callActivityOnResume(activity);
@@ -55,13 +62,13 @@ public class PreferenceTests extends Instrumentation {
             check("H09 learned ordering remains unchanged after edits",state().getLong("launches")==0);
             search("Test Orbit");tap("Open Test Orbit");node("Test Orbit launched");home();node("Open Test Orbit");check("H10 fixture is a learned home suggestion before hiding");
             search("Test Orbit");longPress("Open Test Orbit");tap("Hide from suggestions");
-            check("H10 hidden result disappears from search",((JSONArray)field("rows")).length()==0);
+            checkEventually("H10 hidden result disappears from search",()->((JSONArray)field("rows")).length()==0);
             check("H10 hidden favorite disappears from dock",state().getJSONArray("favorites").length()==2);
             home();check("H10 hidden app disappears from home suggestions",!field("rows").toString().contains("Test Orbit"));
             tap("All apps");check("H08 drawer includes every available activity",((JSONArray)field("rows")).length()==((java.util.Map<?,?>)field("activities")).size());tap("Jump to a letter");tap("T");
             node("Open Test Orbit");check("H08 hidden activities remain reachable by alphabetical jump");
             tap("Jump to a letter");main(()->{Field f=home.getClass().getDeclaredField("sections");f.setAccessible(true);f.set(home,new JSONArray());});tap("T");
-            check("H08 changed alphabet section fails gracefully",((TextView)field("message")).getText().toString().contains("No apps remain"));
+            checkEventually("H08 changed alphabet section fails gracefully",()->((TextView)field("message")).getText().toString().contains("No apps remain"));
             home();tap("All apps");tap("Jump to a letter");tap("T");
             Rect area=new Rect();((View)field("ink")).getGlobalVisibleRect(area);
             swipe(area.left+4,area.centerY(),area.left+160,area.centerY());

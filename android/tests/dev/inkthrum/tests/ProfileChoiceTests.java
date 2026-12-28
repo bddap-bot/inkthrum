@@ -25,7 +25,7 @@ public class ProfileChoiceTests extends PreferenceTests {
     @Override protected void home() {
         try {main(() -> getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
             .setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
-            SystemClock.sleep(150);tap("Home suggestions");}
+            SystemClock.sleep(150);node("Write anywhere to find an app");}
         catch(Exception error) {throw new RuntimeException(error);}
     }
     private void visibleText(String label) throws Exception {

@@ -1,0 +1,2247 @@
+{
+  "completed": true,
+  "api": "30",
+  "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+  "size": "Physical size: 720x1280",
+  "density": "Physical density: 320",
+  "font_scale": "1.0",
+  "image": {
+    "api": "30",
+    "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+    "package": "system-images;android-30;default;x86_64",
+    "image_revision": 10,
+    "cpus": 2,
+    "ram_mib": 2048,
+    "renderer": "SwiftShader OpenGL; Vulkan disabled",
+    "source": "https://dl.google.com/android/repository/sys-img/android/sys-img2-1.xml"
+  },
+  "fixture": {
+    "source": "https://github.com/google/talkback",
+    "revision": "229212fdf5842191d0a93fc95d9ca1423b346866",
+    "version": "TfPu_release_16_2",
+    "apk_sha256": "86507aafe015bf0bdb2df753372f46c5c2de573d9d05187eeca0d1ca857acc20",
+    "apk_bytes": 63494474,
+    "build": "Gradle 8.13, AGP 8.11.1, Java 17, API 36, Build Tools 35.0.1, NDK 28.1.13356709",
+    "fixture_changes": [
+      "Build x86_64 only instead of the upstream ARM ABI filters",
+      "Use installed public NDK 28.1.13356709 and Build Tools 35.0.1",
+      "Limit native build parallelism to two jobs",
+      "Enable Android core-library desugaring with desugar_jdk_libs 2.1.5 for Java APIs used by upstream on API 30"
+    ],
+    "application_logic_modified": false,
+    "espeak": {
+      "source": "https://github.com/espeak-ng/espeak-ng/releases/download/1.52.0/espeak-1.52.0-signed.apk",
+      "sha256": "741b46abf84d843f9b0cce80136f60ffee9b9fe591601b9701aa2a9ff99c9ddf"
+    }
+  },
+  "apk_sha256": "131a10ac2cea0aaa55cdeadfef65399865334f4b3482659a455d2a7789f35cb2",
+  "tests_sha256": "7f60ea211129d5f345a76c347011facf65a642133be102a3d3317e2ab683e32e",
+  "harness_sha256": "bbb8d2431c021df893fa7c2e3c051d87f679aad1a79b910dbd6d2f8fb0e26335",
+  "test_source_sha256": "cd0ed1039071332ce07bcb97d9e7e0525b3bd6cd3988fd82755995d54ca32b7b",
+  "kernel_source_sha256": "7d218d3e5eba394fb9088f827b5c2f64fc8dee03a11f1d23152969eff09c21a4",
+  "input_device": "virtio_input_multi_touch_1",
+  "input_mapping_sha256": "e9a411c385a5eb0769d4a8d977e4a864597e9127313ad9c4b65a2aebe4fd5cd2",
+  "revision": "21969103e809a26072041c018b57b3472cc24585",
+  "source_dirty": true,
+  "checks": [
+    {
+      "case": "P06 actual TalkBack spoken service enabled",
+      "pass": true
+    },
+    {
+      "case": "P06 actual touch exploration enabled",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack focus: Skip (observed SKIP)",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack can skip the first-run guide",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack focus: All apps (observed All apps)",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack double tap opens drawer",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack focus: Hold to talk. Speak an app name and release. (observed Hold to talk. Speak an app name and release.)",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack focus: Home suggestions (observed Home suggestions)",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack focus: Type an app name (observed Type an app name)",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack focus: Home suggestions (observed Home suggestions)",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack focus: Type an app name (observed Type an app name)",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack opens native query editor",
+      "pass": true
+    },
+    {
+      "case": "P06 native editor accepts accessible text input",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack focus: Done (observed Done)",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack closes query editor",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack focus: Open Test Orbit (observed Open Test Orbit)",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack double tap launches the selected app",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack focus: Hold to talk. Speak an app name and release. (observed Hold to talk. Speak an app name and release.)",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack double tap and hold reaches microphone permission",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack focus: Deny (observed DENY)",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack microphone denial leaves an explained fallback",
+      "pass": true
+    },
+    {
+      "case": "P06 TalkBack remains active after interactions",
+      "pass": true
+    }
+  ],
+  "kernel_events": [
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 448,
+          "y": 928,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              1
+            ],
+            [
+              3,
+              53,
+              20417
+            ],
+            [
+              3,
+              54,
+              23775
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 448,
+          "y": 928,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4333891056723,
+        4333972067376
+      ],
+      "host_dispatch_ms": 983.2155509502627
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 448,
+          "y": 928,
+          "delay_ms": 60,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              2
+            ],
+            [
+              3,
+              53,
+              20417
+            ],
+            [
+              3,
+              54,
+              23775
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 448,
+          "y": 928,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 0,
+          "x": 448,
+          "y": 928,
+          "delay_ms": 60,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              3
+            ],
+            [
+              3,
+              53,
+              20417
+            ],
+            [
+              3,
+              54,
+              23775
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 448,
+          "y": 928,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4335214625073,
+        4335276633156,
+        4335356974373,
+        4335417191375
+      ],
+      "host_dispatch_ms": 1014.5394079736434
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 573,
+          "y": 1208,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              4
+            ],
+            [
+              3,
+              53,
+              26113
+            ],
+            [
+              3,
+              54,
+              30948
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 573,
+          "y": 1208,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4336760971353,
+        4336841312229
+      ],
+      "host_dispatch_ms": 768.2537640212104
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 573,
+          "y": 1208,
+          "delay_ms": 60,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              5
+            ],
+            [
+              3,
+              53,
+              26113
+            ],
+            [
+              3,
+              54,
+              30948
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 573,
+          "y": 1208,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 0,
+          "x": 573,
+          "y": 1208,
+          "delay_ms": 60,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              6
+            ],
+            [
+              3,
+              53,
+              26113
+            ],
+            [
+              3,
+              54,
+              30948
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 573,
+          "y": 1208,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4337990798691,
+        4338051196212,
+        4338131412464,
+        4338192034566
+      ],
+      "host_dispatch_ms": 1046.8035590020008
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 360,
+          "y": 1096,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              7
+            ],
+            [
+              3,
+              53,
+              16406
+            ],
+            [
+              3,
+              54,
+              28079
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 360,
+          "y": 1096,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4339367906683,
+        4339449944864
+      ],
+      "host_dispatch_ms": 780.123258009553
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 240,
+          "y": 640,
+          "delay_ms": 10,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              8
+            ],
+            [
+              3,
+              53,
+              10938
+            ],
+            [
+              3,
+              54,
+              16396
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 2,
+          "x": 300,
+          "y": 640,
+          "delay_ms": 10,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              53,
+              13672
+            ],
+            [
+              3,
+              54,
+              16396
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 2,
+          "x": 360,
+          "y": 640,
+          "delay_ms": 10,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              53,
+              16406
+            ],
+            [
+              3,
+              54,
+              16396
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 2,
+          "x": 420,
+          "y": 640,
+          "delay_ms": 10,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              53,
+              19141
+            ],
+            [
+              3,
+              54,
+              16396
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 2,
+          "x": 480,
+          "y": 640,
+          "delay_ms": 10,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              53,
+              21875
+            ],
+            [
+              3,
+              54,
+              16396
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 480,
+          "y": 640,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4340654869310,
+        4340666294219,
+        4340676621429,
+        4340686804128,
+        4340696980785,
+        4340707270535
+      ],
+      "host_dispatch_ms": 692.5235880189575
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 240,
+          "y": 640,
+          "delay_ms": 10,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              9
+            ],
+            [
+              3,
+              53,
+              10938
+            ],
+            [
+              3,
+              54,
+              16396
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 2,
+          "x": 300,
+          "y": 640,
+          "delay_ms": 10,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              53,
+              13672
+            ],
+            [
+              3,
+              54,
+              16396
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 2,
+          "x": 360,
+          "y": 640,
+          "delay_ms": 10,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              53,
+              16406
+            ],
+            [
+              3,
+              54,
+              16396
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 2,
+          "x": 420,
+          "y": 640,
+          "delay_ms": 10,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              53,
+              19141
+            ],
+            [
+              3,
+              54,
+              16396
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 2,
+          "x": 480,
+          "y": 640,
+          "delay_ms": 10,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              53,
+              21875
+            ],
+            [
+              3,
+              54,
+              16396
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 480,
+          "y": 640,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4341917401932,
+        4341927681051,
+        4341937857969,
+        4341948065845,
+        4341958272579,
+        4341969379622
+      ],
+      "host_dispatch_ms": 1277.6835080003366
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 146,
+          "y": 1208,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              10
+            ],
+            [
+              3,
+              53,
+              6654
+            ],
+            [
+              3,
+              54,
+              30948
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 146,
+          "y": 1208,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4343201269721,
+        4343281686669
+      ],
+      "host_dispatch_ms": 796.8828370212577
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 146,
+          "y": 1208,
+          "delay_ms": 60,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              11
+            ],
+            [
+              3,
+              53,
+              6654
+            ],
+            [
+              3,
+              54,
+              30948
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 146,
+          "y": 1208,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 0,
+          "x": 146,
+          "y": 1208,
+          "delay_ms": 60,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              12
+            ],
+            [
+              3,
+              53,
+              6654
+            ],
+            [
+              3,
+              54,
+              30948
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 146,
+          "y": 1208,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4344426338168,
+        4344486515315,
+        4344566686282,
+        4344626833343
+      ],
+      "host_dispatch_ms": 791.4812659728341
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 359,
+          "y": 1208,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              13
+            ],
+            [
+              3,
+              53,
+              16361
+            ],
+            [
+              3,
+              54,
+              30948
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 359,
+          "y": 1208,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4346123369130,
+        4346203766352
+      ],
+      "host_dispatch_ms": 1099.6120300260372
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 359,
+          "y": 1208,
+          "delay_ms": 60,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              14
+            ],
+            [
+              3,
+              53,
+              16361
+            ],
+            [
+              3,
+              54,
+              30948
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 359,
+          "y": 1208,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 0,
+          "x": 359,
+          "y": 1208,
+          "delay_ms": 60,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              15
+            ],
+            [
+              3,
+              53,
+              16361
+            ],
+            [
+              3,
+              54,
+              30948
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 359,
+          "y": 1208,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4347633071165,
+        4347693296873,
+        4347773535838,
+        4347833743843
+      ],
+      "host_dispatch_ms": 1259.554686024785
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 608,
+          "y": 144,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              16
+            ],
+            [
+              3,
+              53,
+              27708
+            ],
+            [
+              3,
+              54,
+              3689
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 608,
+          "y": 144,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4349432848078,
+        4349513406282
+      ],
+      "host_dispatch_ms": 913.5933690122329
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 608,
+          "y": 144,
+          "delay_ms": 60,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              17
+            ],
+            [
+              3,
+              53,
+              27708
+            ],
+            [
+              3,
+              54,
+              3689
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 608,
+          "y": 144,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 0,
+          "x": 608,
+          "y": 144,
+          "delay_ms": 60,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              18
+            ],
+            [
+              3,
+              53,
+              27708
+            ],
+            [
+              3,
+              54,
+              3689
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 608,
+          "y": 144,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4350781893528,
+        4350842138493,
+        4350922532288,
+        4350983368372
+      ],
+      "host_dispatch_ms": 978.2803599955514
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 360,
+          "y": 248,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              19
+            ],
+            [
+              3,
+              53,
+              16406
+            ],
+            [
+              3,
+              54,
+              6354
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 360,
+          "y": 248,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4352188915606,
+        4352269124414
+      ],
+      "host_dispatch_ms": 709.3423589831218
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 360,
+          "y": 248,
+          "delay_ms": 60,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              20
+            ],
+            [
+              3,
+              53,
+              16406
+            ],
+            [
+              3,
+              54,
+              6354
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 360,
+          "y": 248,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 0,
+          "x": 360,
+          "y": 248,
+          "delay_ms": 60,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              21
+            ],
+            [
+              3,
+              53,
+              16406
+            ],
+            [
+              3,
+              54,
+              6354
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 360,
+          "y": 248,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4353393444489,
+        4353453654108,
+        4353533838289,
+        4353594126896
+      ],
+      "host_dispatch_ms": 1129.577043990139
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 360,
+          "y": 1096,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              22
+            ],
+            [
+              3,
+              53,
+              16406
+            ],
+            [
+              3,
+              54,
+              28079
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 360,
+          "y": 1096,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4355739949160,
+        4355820151085
+      ],
+      "host_dispatch_ms": 993.4355729492381
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 360,
+          "y": 1096,
+          "delay_ms": 60,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              23
+            ],
+            [
+              3,
+              53,
+              16406
+            ],
+            [
+              3,
+              54,
+              28079
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 360,
+          "y": 1096,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 0,
+          "x": 360,
+          "y": 1096,
+          "delay_ms": 1200,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              24
+            ],
+            [
+              3,
+              53,
+              16406
+            ],
+            [
+              3,
+              54,
+              28079
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 360,
+          "y": 1096,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4356942258829,
+        4357002447438,
+        4357082635747,
+        4358283026225
+      ],
+      "host_dispatch_ms": 1976.8538979697041
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 360,
+          "y": 907,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              25
+            ],
+            [
+              3,
+              53,
+              16406
+            ],
+            [
+              3,
+              54,
+              23237
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 360,
+          "y": 907,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4359360362962,
+        4359440540982
+      ],
+      "host_dispatch_ms": 1105.9538350091316
+    },
+    {
+      "points": [
+        {
+          "action": 0,
+          "x": 360,
+          "y": 907,
+          "delay_ms": 60,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              26
+            ],
+            [
+              3,
+              53,
+              16406
+            ],
+            [
+              3,
+              54,
+              23237
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 360,
+          "y": 907,
+          "delay_ms": 80,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 0,
+          "x": 360,
+          "y": 907,
+          "delay_ms": 60,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              27
+            ],
+            [
+              3,
+              53,
+              16406
+            ],
+            [
+              3,
+              54,
+              23237
+            ],
+            [
+              3,
+              58,
+              512
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "action": 1,
+          "x": 360,
+          "y": 907,
+          "delay_ms": 0,
+          "events": [
+            [
+              3,
+              47,
+              0
+            ],
+            [
+              3,
+              57,
+              -1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "frame_times_ns": [
+        4360671014112,
+        4360731341862,
+        4360811567231,
+        4360871775907
+      ],
+      "host_dispatch_ms": 915.841119014658
+    }
+  ],
+  "procedure": "Actual upstream TalkBack stays bound with DONT_SUPPRESS_ACCESSIBILITY_SERVICES. The observer requests touchscreen points, the host writes Linux multitouch events to the verified primary emulator device, and the observer verifies accessibility focus and visible results. UiAutomation input injection is not used for gestures. Query text uses the native editable node ACTION_SET_TEXT.",
+  "limitations": "Synthetic gestures on a rooted emulator, not a blind-user usability review or physical-phone test.",
+  "accessibility_after": "ACCESSIBILITY MANAGER (dumpsys accessibility)\n\ncurrentUserId=0\nUser state[\n     attributes:{id=0, touchExplorationEnabled=true, serviceHandlesDoubleTap=false, requestMultiFingerGestures=false, displayMagnificationEnabled=false, autoclickEnabled=false, nonInteractiveUiTimeout=0, interactiveUiTimeout=10000, installedServiceCount=1}\n     shortcut key:{}\n     button:{}\n     button target:{null}\n     Bound services:{Service[label=TalkBack_TfP, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE], capabilities=251, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}\n     Enabled services:{{com.android.talkback/com.google.android.marvin.talkback.TalkBackService}}\n     Binding services:{}\n     Crashed services:{}]\nDisplay[0] : \nWindow[AccessibilityWindowInfo[title=null, displayId=0, id=4210, type=TYPE_SYSTEM, layer=1, region=SkRegion((0,0,720,48)), bounds=Rect(0, 0 - 720, 48), focused=false, active=false, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]],\nWindow[AccessibilityWindowInfo[title=Inkthrum, displayId=0, id=4221, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,720,1280)), bounds=Rect(0, 0 - 720, 1280), focused=true, active=true, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]]"
+}

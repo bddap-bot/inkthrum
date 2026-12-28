@@ -1,0 +1,1765 @@
+{
+  "completed": true,
+  "api": "30",
+  "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+  "image": {
+    "api": "30",
+    "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+    "package": "system-images;android-30;default;x86_64",
+    "image_revision": 10,
+    "cpus": 2,
+    "ram_mib": 2048,
+    "renderer": "SwiftShader OpenGL; Vulkan disabled",
+    "source": "https://dl.google.com/android/repository/sys-img/android/sys-img2-1.xml"
+  },
+  "apk_sha256": "131a10ac2cea0aaa55cdeadfef65399865334f4b3482659a455d2a7789f35cb2",
+  "tests_sha256": "7f60ea211129d5f345a76c347011facf65a642133be102a3d3317e2ab683e32e",
+  "harness_sha256": "5683dee686eae520b6d4af266795776e555eb3e7c04b6f7427f87521db1b24ed",
+  "test_source_sha256": "a666e3086fc3171fb04b1e888c7ac8bca83b7cceaca830b4c814eb9947085b5c",
+  "revision": "21969103e809a26072041c018b57b3472cc24585",
+  "source_dirty": true,
+  "app_source_sha256": {
+    "android/src/dev/inkthrum/CalendarAccess.java": "b47fbd4c158d011f0d087bb5d7dd8312f871310fed66a1b68009703a432f8459",
+    "android/src/dev/inkthrum/ContactAccess.java": "43268847ecbb0ba4398a9102680a8055e301777c521ee6300536e85938e98996",
+    "android/src/dev/inkthrum/HomeActivity.java": "d6c0b88dfc429b3aff681ec92c8019745f239a1a673ff9237eeb2a7ce9d9f255",
+    "android/src/dev/inkthrum/LauncherSettings.java": "d95f62936945df16bfceaeadc47cc6b90cfbd61fae88063d475d0fcaab3f83af",
+    "android/src/dev/inkthrum/LocationContext.java": "5c4a85789c25d73395f6ab3ba79ddf3dc120f195423787da64490c98e0edd1a6",
+    "android/src/dev/inkthrum/MediaAccess.java": "ee43a5617d0c926a90df154b409bc318498534c3a7c82cf77004680c29974300",
+    "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+    "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+    "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+    "android/src/dev/inkthrum/WeatherAccess.java": "25ee88f2748a5a3d9d40fabff7d1757572f5d3d55ddef599721c27956dfce65f",
+    "android/src/dev/inkthrum/WidgetAccess.java": "b0d2d4cec2e385c75da2f29011fcd899939f2102339345cad1a70e77199525f4"
+  },
+  "font_scale": 2.0,
+  "profile": "tablet",
+  "orientations": {
+    "portrait": {
+      "checks": [
+        {
+          "case": "P06 home target: 7:06 PM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: 7:06 PM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home exposes a 48dp app result",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Jump to a letter (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Jump to a letter (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer exposes a 48dp app result",
+          "pass": true
+        },
+        {
+          "case": "P06 typing keeps the native editor visible",
+          "pass": true
+        },
+        {
+          "case": "P06 typing shows the system keyboard",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Type an app name (EditText)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Type an app name (EditText)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Done (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Done (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typed result exposes a 48dp target above keyboard",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Clock (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Clock (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search exposes a 48dp app result",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes a query",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes correction choices",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: L (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: L (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Change last letter to I (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Change last letter to I (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Change last letter to H (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Change last letter to H (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes a 48dp app result",
+          "pass": true
+        }
+      ],
+      "controls": [
+        {
+          "screen": "home",
+          "label": "7:06 PM",
+          "text": "7:06 PM",
+          "text_px": 96,
+          "bounds_px": "[156,668][500,797]",
+          "width_dp": 229.3333282470703,
+          "height_dp": 86,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Sun, Dec 27",
+          "text": "Sun, Dec 27",
+          "text_px": 42,
+          "bounds_px": "[500,696][737,768]",
+          "width_dp": 158,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Launcher settings",
+          "text": "Settings",
+          "text_px": 42,
+          "bounds_px": "[1092,668][1284,740]",
+          "width_dp": 128,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Favorite Files",
+          "text": "Files",
+          "text_px": 33,
+          "bounds_px": "[156,1657][720,1729]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Favorite Contacts",
+          "text": "Contacts",
+          "text_px": 33,
+          "bounds_px": "[720,1657][1284,1729]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 39,
+          "bounds_px": "[607,1802][832,1874]",
+          "width_dp": 150,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Widgets",
+          "text": "\u2039 Widgets",
+          "text_px": 42,
+          "bounds_px": "[156,1886][532,1958]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 42,
+          "bounds_px": "[532,1886][908,1958]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "All apps",
+          "text": "Apps \u203a",
+          "text_px": 42,
+          "bounds_px": "[908,1886][1284,1958]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Jump to a letter",
+          "text": "A\u2013Z \u2193",
+          "text_px": 42,
+          "bounds_px": "[1137,668][1284,740]",
+          "width_dp": 98,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Favorite Files",
+          "text": "Files",
+          "text_px": 33,
+          "bounds_px": "[156,1718][720,1790]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Favorite Contacts",
+          "text": "Contacts",
+          "text_px": 33,
+          "bounds_px": "[720,1718][1284,1790]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 39,
+          "bounds_px": "[607,1802][832,1874]",
+          "width_dp": 150,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Home suggestions",
+          "text": "\u2039 Home",
+          "text_px": 42,
+          "bounds_px": "[156,1886][532,1958]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 42,
+          "bounds_px": "[532,1886][908,1958]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Return home",
+          "text": "\u2039",
+          "text_px": 33,
+          "bounds_px": "[174,408][246,480]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Type an app name",
+          "text": "Clock",
+          "text_px": 66,
+          "bounds_px": "[333,400][1157,488]",
+          "width_dp": 549.3333129882812,
+          "height_dp": 58.66666793823242,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Done",
+          "text": "Done",
+          "text_px": 42,
+          "bounds_px": "[1157,408][1278,480]",
+          "width_dp": 80.66666412353516,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Favorite Files",
+          "text": "Files",
+          "text_px": 33,
+          "bounds_px": "[156,1528][720,1600]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Favorite Contacts",
+          "text": "Contacts",
+          "text_px": 33,
+          "bounds_px": "[720,1528][1284,1600]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Home suggestions",
+          "text": "\u2039 Home",
+          "text_px": 42,
+          "bounds_px": "[156,1600][532,1672]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "All apps",
+          "text": "Apps \u203a",
+          "text_px": 42,
+          "bounds_px": "[908,1600][1284,1672]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Return home",
+          "text": "\u2039",
+          "text_px": 33,
+          "bounds_px": "[174,694][246,766]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Clock",
+          "text": "Clock",
+          "text_px": 66,
+          "bounds_px": "[333,686][1157,774]",
+          "width_dp": 549.3333129882812,
+          "height_dp": 58.66666793823242,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Edit",
+          "text": "Edit",
+          "text_px": 42,
+          "bounds_px": "[1157,694][1278,766]",
+          "width_dp": 80.66666412353516,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Favorite Files",
+          "text": "Files",
+          "text_px": 33,
+          "bounds_px": "[156,1657][720,1729]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Favorite Contacts",
+          "text": "Contacts",
+          "text_px": 33,
+          "bounds_px": "[720,1657][1284,1729]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 39,
+          "bounds_px": "[607,1802][832,1874]",
+          "width_dp": 150,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Home suggestions",
+          "text": "\u2039 Home",
+          "text_px": 42,
+          "bounds_px": "[156,1886][532,1958]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 42,
+          "bounds_px": "[532,1886][908,1958]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "All apps",
+          "text": "Apps \u203a",
+          "text_px": 42,
+          "bounds_px": "[908,1886][1284,1958]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Return home",
+          "text": "\u2039",
+          "text_px": 33,
+          "bounds_px": "[174,694][246,766]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "L",
+          "text": "L",
+          "text_px": 66,
+          "bounds_px": "[333,686][1157,774]",
+          "width_dp": 549.3333129882812,
+          "height_dp": 58.66666793823242,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Edit",
+          "text": "Edit",
+          "text_px": 42,
+          "bounds_px": "[1157,694][1278,766]",
+          "width_dp": 80.66666412353516,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Change last letter to I",
+          "text": "i",
+          "text_px": 39,
+          "bounds_px": "[371,774][443,851]",
+          "width_dp": 48,
+          "height_dp": 51.33333206176758,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Change last letter to H",
+          "text": "H",
+          "text_px": 39,
+          "bounds_px": "[455,774][527,851]",
+          "width_dp": 48,
+          "height_dp": 51.33333206176758,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Favorite Files",
+          "text": "Files",
+          "text_px": 33,
+          "bounds_px": "[156,1657][720,1729]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Favorite Contacts",
+          "text": "Contacts",
+          "text_px": 33,
+          "bounds_px": "[720,1657][1284,1729]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 39,
+          "bounds_px": "[607,1802][832,1874]",
+          "width_dp": 150,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Home suggestions",
+          "text": "\u2039 Home",
+          "text_px": 42,
+          "bounds_px": "[156,1886][532,1958]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 42,
+          "bounds_px": "[532,1886][908,1958]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "All apps",
+          "text": "Apps \u203a",
+          "text_px": 42,
+          "bounds_px": "[908,1886][1284,1958]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        }
+      ],
+      "phases": [
+        {
+          "phase": "after Type tap",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": false
+        },
+        {
+          "phase": "after query input",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": true
+        },
+        {
+          "phase": "after settling",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": true
+        }
+      ],
+      "raw_sha256": "3b12eb48bff6f023f63f3b3cfafaedc3acfc0d92f921115d483f77b9c23eb303",
+      "raw": "INSTRUMENTATION_RESULT: checks=[{\"case\":\"P06 home target: 7:06 PM (TextClock)\",\"pass\":true},{\"case\":\"P06 home text: 7:06 PM (TextClock)\",\"pass\":true},{\"case\":\"P06 home target: Sun, Dec 27 (TextClock)\",\"pass\":true},{\"case\":\"P06 home text: Sun, Dec 27 (TextClock)\",\"pass\":true},{\"case\":\"P06 home target: Launcher settings (Button)\",\"pass\":true},{\"case\":\"P06 home text: Launcher settings (Button)\",\"pass\":true},{\"case\":\"P06 home target: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 home text: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 home target: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 home text: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 home target: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 home text: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 home target: Widgets (Button)\",\"pass\":true},{\"case\":\"P06 home text: Widgets (Button)\",\"pass\":true},{\"case\":\"P06 home target: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 home text: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 home target: All apps (Button)\",\"pass\":true},{\"case\":\"P06 home text: All apps (Button)\",\"pass\":true},{\"case\":\"P06 home exposes a 48dp app result\",\"pass\":true},{\"case\":\"P06 drawer target: Jump to a letter (Button)\",\"pass\":true},{\"case\":\"P06 drawer text: Jump to a letter (Button)\",\"pass\":true},{\"case\":\"P06 drawer target: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 drawer text: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 drawer target: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 drawer text: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 drawer target: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 drawer text: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 drawer target: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 drawer text: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 drawer target: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 drawer text: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 drawer exposes a 48dp app result\",\"pass\":true},{\"case\":\"P06 typing keeps the native editor visible\",\"pass\":true},{\"case\":\"P06 typing shows the system keyboard\",\"pass\":true},{\"case\":\"P06 typing target: Return home (Button)\",\"pass\":true},{\"case\":\"P06 typing text: Return home (Button)\",\"pass\":true},{\"case\":\"P06 typing target: Type an app name (EditText)\",\"pass\":true},{\"case\":\"P06 typing text: Type an app name (EditText)\",\"pass\":true},{\"case\":\"P06 typing target: Done (Button)\",\"pass\":true},{\"case\":\"P06 typing text: Done (Button)\",\"pass\":true},{\"case\":\"P06 typing target: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 typing text: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 typing target: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 typing text: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 typing target: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 typing text: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 typing target: All apps (Button)\",\"pass\":true},{\"case\":\"P06 typing text: All apps (Button)\",\"pass\":true},{\"case\":\"P06 typed result exposes a 48dp target above keyboard\",\"pass\":true},{\"case\":\"P06 search target: Return home (Button)\",\"pass\":true},{\"case\":\"P06 search text: Return home (Button)\",\"pass\":true},{\"case\":\"P06 search target: Clock (TextView)\",\"pass\":true},{\"case\":\"P06 search text: Clock (TextView)\",\"pass\":true},{\"case\":\"P06 search target: Edit (Button)\",\"pass\":true},{\"case\":\"P06 search text: Edit (Button)\",\"pass\":true},{\"case\":\"P06 search target: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 search text: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 search target: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 search text: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 search target: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 search text: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 search target: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 search text: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 search target: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 search text: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 search target: All apps (Button)\",\"pass\":true},{\"case\":\"P06 search text: All apps (Button)\",\"pass\":true},{\"case\":\"P06 search exposes a 48dp app result\",\"pass\":true},{\"case\":\"P06 handwriting exposes a query\",\"pass\":true},{\"case\":\"P06 handwriting exposes correction choices\",\"pass\":true},{\"case\":\"P06 handwriting target: Return home (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Return home (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: L (TextView)\",\"pass\":true},{\"case\":\"P06 handwriting text: L (TextView)\",\"pass\":true},{\"case\":\"P06 handwriting target: Edit (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Edit (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: Change last letter to I (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Change last letter to I (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: Change last letter to H (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Change last letter to H (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: All apps (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: All apps (Button)\",\"pass\":true},{\"case\":\"P06 handwriting exposes a 48dp app result\",\"pass\":true}]\nINSTRUMENTATION_RESULT: controls=[{\"screen\":\"home\",\"label\":\"7:06 PM\",\"text\":\"7:06 PM\",\"text_px\":96,\"bounds_px\":\"[156,668][500,797]\",\"width_dp\":229.3333282470703,\"height_dp\":86,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"Sun, Dec 27\",\"text\":\"Sun, Dec 27\",\"text_px\":42,\"bounds_px\":\"[500,696][737,768]\",\"width_dp\":158,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"Launcher settings\",\"text\":\"Settings\",\"text_px\":42,\"bounds_px\":\"[1092,668][1284,740]\",\"width_dp\":128,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"Favorite Files\",\"text\":\"Files\",\"text_px\":33,\"bounds_px\":\"[156,1657][720,1729]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"Favorite Contacts\",\"text\":\"Contacts\",\"text_px\":33,\"bounds_px\":\"[720,1657][1284,1729]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"Hold to talk. Speak an app name and release.\",\"text\":\"Hold to talk\",\"text_px\":39,\"bounds_px\":\"[607,1802][832,1874]\",\"width_dp\":150,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"Widgets\",\"text\":\"\u2039 Widgets\",\"text_px\":42,\"bounds_px\":\"[156,1886][532,1958]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"Type an app name\",\"text\":\"Type\",\"text_px\":42,\"bounds_px\":\"[532,1886][908,1958]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"All apps\",\"text\":\"Apps \u203a\",\"text_px\":42,\"bounds_px\":\"[908,1886][1284,1958]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"drawer\",\"label\":\"Jump to a letter\",\"text\":\"A\u2013Z \u2193\",\"text_px\":42,\"bounds_px\":\"[1137,668][1284,740]\",\"width_dp\":98,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"drawer\",\"label\":\"Favorite Files\",\"text\":\"Files\",\"text_px\":33,\"bounds_px\":\"[156,1718][720,1790]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"drawer\",\"label\":\"Favorite Contacts\",\"text\":\"Contacts\",\"text_px\":33,\"bounds_px\":\"[720,1718][1284,1790]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"drawer\",\"label\":\"Hold to talk. Speak an app name and release.\",\"text\":\"Hold to talk\",\"text_px\":39,\"bounds_px\":\"[607,1802][832,1874]\",\"width_dp\":150,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"drawer\",\"label\":\"Home suggestions\",\"text\":\"\u2039 Home\",\"text_px\":42,\"bounds_px\":\"[156,1886][532,1958]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"drawer\",\"label\":\"Type an app name\",\"text\":\"Type\",\"text_px\":42,\"bounds_px\":\"[532,1886][908,1958]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"typing\",\"label\":\"Return home\",\"text\":\"\u2039\",\"text_px\":33,\"bounds_px\":\"[174,408][246,480]\",\"width_dp\":48,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"typing\",\"label\":\"Type an app name\",\"text\":\"Clock\",\"text_px\":66,\"bounds_px\":\"[333,400][1157,488]\",\"width_dp\":549.3333129882812,\"height_dp\":58.66666793823242,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"typing\",\"label\":\"Done\",\"text\":\"Done\",\"text_px\":42,\"bounds_px\":\"[1157,408][1278,480]\",\"width_dp\":80.66666412353516,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"typing\",\"label\":\"Favorite Files\",\"text\":\"Files\",\"text_px\":33,\"bounds_px\":\"[156,1528][720,1600]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"typing\",\"label\":\"Favorite Contacts\",\"text\":\"Contacts\",\"text_px\":33,\"bounds_px\":\"[720,1528][1284,1600]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"typing\",\"label\":\"Home suggestions\",\"text\":\"\u2039 Home\",\"text_px\":42,\"bounds_px\":\"[156,1600][532,1672]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"typing\",\"label\":\"All apps\",\"text\":\"Apps \u203a\",\"text_px\":42,\"bounds_px\":\"[908,1600][1284,1672]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Return home\",\"text\":\"\u2039\",\"text_px\":33,\"bounds_px\":\"[174,694][246,766]\",\"width_dp\":48,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Clock\",\"text\":\"Clock\",\"text_px\":66,\"bounds_px\":\"[333,686][1157,774]\",\"width_dp\":549.3333129882812,\"height_dp\":58.66666793823242,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Edit\",\"text\":\"Edit\",\"text_px\":42,\"bounds_px\":\"[1157,694][1278,766]\",\"width_dp\":80.66666412353516,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Favorite Files\",\"text\":\"Files\",\"text_px\":33,\"bounds_px\":\"[156,1657][720,1729]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Favorite Contacts\",\"text\":\"Contacts\",\"text_px\":33,\"bounds_px\":\"[720,1657][1284,1729]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Hold to talk. Speak an app name and release.\",\"text\":\"Hold to talk\",\"text_px\":39,\"bounds_px\":\"[607,1802][832,1874]\",\"width_dp\":150,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Home suggestions\",\"text\":\"\u2039 Home\",\"text_px\":42,\"bounds_px\":\"[156,1886][532,1958]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Type an app name\",\"text\":\"Type\",\"text_px\":42,\"bounds_px\":\"[532,1886][908,1958]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"All apps\",\"text\":\"Apps \u203a\",\"text_px\":42,\"bounds_px\":\"[908,1886][1284,1958]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Return home\",\"text\":\"\u2039\",\"text_px\":33,\"bounds_px\":\"[174,694][246,766]\",\"width_dp\":48,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"L\",\"text\":\"L\",\"text_px\":66,\"bounds_px\":\"[333,686][1157,774]\",\"width_dp\":549.3333129882812,\"height_dp\":58.66666793823242,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Edit\",\"text\":\"Edit\",\"text_px\":42,\"bounds_px\":\"[1157,694][1278,766]\",\"width_dp\":80.66666412353516,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Change last letter to I\",\"text\":\"i\",\"text_px\":39,\"bounds_px\":\"[371,774][443,851]\",\"width_dp\":48,\"height_dp\":51.33333206176758,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Change last letter to H\",\"text\":\"H\",\"text_px\":39,\"bounds_px\":\"[455,774][527,851]\",\"width_dp\":48,\"height_dp\":51.33333206176758,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Favorite Files\",\"text\":\"Files\",\"text_px\":33,\"bounds_px\":\"[156,1657][720,1729]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Favorite Contacts\",\"text\":\"Contacts\",\"text_px\":33,\"bounds_px\":\"[720,1657][1284,1729]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Hold to talk. Speak an app name and release.\",\"text\":\"Hold to talk\",\"text_px\":39,\"bounds_px\":\"[607,1802][832,1874]\",\"width_dp\":150,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Home suggestions\",\"text\":\"\u2039 Home\",\"text_px\":42,\"bounds_px\":\"[156,1886][532,1958]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Type an app name\",\"text\":\"Type\",\"text_px\":42,\"bounds_px\":\"[532,1886][908,1958]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"All apps\",\"text\":\"Apps \u203a\",\"text_px\":42,\"bounds_px\":\"[908,1886][1284,1958]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true}]\nINSTRUMENTATION_RESULT: density_dpi=240\nINSTRUMENTATION_RESULT: font_scale=2.0\nINSTRUMENTATION_RESULT: orientation=1\nINSTRUMENTATION_RESULT: phases=[{\"phase\":\"after Type tap\",\"query_shown\":true,\"query_focused\":true,\"ime_visible\":false},{\"phase\":\"after query input\",\"query_shown\":true,\"query_focused\":true,\"ime_visible\":true},{\"phase\":\"after settling\",\"query_shown\":true,\"query_focused\":true,\"ime_visible\":true}]\nINSTRUMENTATION_RESULT: screen_height_dp=1682\nINSTRUMENTATION_RESULT: screen_width_dp=960\nINSTRUMENTATION_CODE: -1"
+    },
+    "landscape": {
+      "checks": [
+        {
+          "case": "P06 home target: 7:07 PM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: 7:07 PM (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Sun, Dec 27 (TextClock)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Launcher settings (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Widgets (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 home exposes a 48dp app result",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Jump to a letter (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Jump to a letter (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 drawer exposes a 48dp app result",
+          "pass": true
+        },
+        {
+          "case": "P06 typing keeps the native editor visible",
+          "pass": true
+        },
+        {
+          "case": "P06 typing shows the system keyboard",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Type an app name (EditText)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Type an app name (EditText)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Done (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Done (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typing text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 typed result exposes a 48dp target above keyboard",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Clock (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Clock (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 search exposes a 48dp app result",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes a query",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes correction choices",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Return home (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: L (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: L (TextView)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Edit (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Change last letter to I (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Change last letter to I (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Change last letter to H (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Change last letter to H (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Favorite Files (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Favorite Contacts (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Hold to talk. Speak an app name and release. (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Home suggestions (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: Type an app name (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting target: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting text: All apps (Button)",
+          "pass": true
+        },
+        {
+          "case": "P06 handwriting exposes a 48dp app result",
+          "pass": true
+        }
+      ],
+      "controls": [
+        {
+          "screen": "home",
+          "label": "7:07 PM",
+          "text": "7:07 PM",
+          "text_px": 96,
+          "bounds_px": "[716,111][1060,240]",
+          "width_dp": 229.3333282470703,
+          "height_dp": 86,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Sun, Dec 27",
+          "text": "Sun, Dec 27",
+          "text_px": 42,
+          "bounds_px": "[1060,139][1291,211]",
+          "width_dp": 154,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Launcher settings",
+          "text": "Settings",
+          "text_px": 42,
+          "bounds_px": "[1652,111][1844,183]",
+          "width_dp": 128,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Favorite Files",
+          "text": "Files",
+          "text_px": 33,
+          "bounds_px": "[716,1124][1280,1196]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Favorite Contacts",
+          "text": "Contacts",
+          "text_px": 33,
+          "bounds_px": "[1280,1124][1844,1196]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 39,
+          "bounds_px": "[1167,1257][1392,1329]",
+          "width_dp": 150,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Widgets",
+          "text": "\u2039 Widgets",
+          "text_px": 42,
+          "bounds_px": "[716,1329][1092,1401]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 42,
+          "bounds_px": "[1092,1329][1468,1401]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "home",
+          "label": "All apps",
+          "text": "Apps \u203a",
+          "text_px": 42,
+          "bounds_px": "[1468,1329][1844,1401]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Jump to a letter",
+          "text": "A\u2013Z \u2193",
+          "text_px": 42,
+          "bounds_px": "[1697,111][1844,183]",
+          "width_dp": 98,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Favorite Files",
+          "text": "Files",
+          "text_px": 33,
+          "bounds_px": "[716,1185][1280,1257]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Favorite Contacts",
+          "text": "Contacts",
+          "text_px": 33,
+          "bounds_px": "[1280,1185][1844,1257]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 39,
+          "bounds_px": "[1167,1257][1392,1329]",
+          "width_dp": 150,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Home suggestions",
+          "text": "\u2039 Home",
+          "text_px": 42,
+          "bounds_px": "[716,1329][1092,1401]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "drawer",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 42,
+          "bounds_px": "[1092,1329][1468,1401]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Return home",
+          "text": "\u2039",
+          "text_px": 33,
+          "bounds_px": "[734,128][806,200]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Type an app name",
+          "text": "Clock",
+          "text_px": 66,
+          "bounds_px": "[893,120][1717,208]",
+          "width_dp": 549.3333129882812,
+          "height_dp": 58.66666793823242,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Done",
+          "text": "Done",
+          "text_px": 42,
+          "bounds_px": "[1717,128][1838,200]",
+          "width_dp": 80.66666412353516,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Favorite Files",
+          "text": "Files",
+          "text_px": 33,
+          "bounds_px": "[716,651][1280,723]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Favorite Contacts",
+          "text": "Contacts",
+          "text_px": 33,
+          "bounds_px": "[1280,651][1844,723]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "Home suggestions",
+          "text": "\u2039 Home",
+          "text_px": 42,
+          "bounds_px": "[716,723][1092,795]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "typing",
+          "label": "All apps",
+          "text": "Apps \u203a",
+          "text_px": 42,
+          "bounds_px": "[1468,723][1844,795]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Return home",
+          "text": "\u2039",
+          "text_px": 33,
+          "bounds_px": "[734,137][806,209]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Clock",
+          "text": "Clock",
+          "text_px": 66,
+          "bounds_px": "[893,129][1717,217]",
+          "width_dp": 549.3333129882812,
+          "height_dp": 58.66666793823242,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Edit",
+          "text": "Edit",
+          "text_px": 42,
+          "bounds_px": "[1717,137][1838,209]",
+          "width_dp": 80.66666412353516,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Favorite Files",
+          "text": "Files",
+          "text_px": 33,
+          "bounds_px": "[716,1124][1280,1196]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Favorite Contacts",
+          "text": "Contacts",
+          "text_px": 33,
+          "bounds_px": "[1280,1124][1844,1196]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 39,
+          "bounds_px": "[1167,1257][1392,1329]",
+          "width_dp": 150,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Home suggestions",
+          "text": "\u2039 Home",
+          "text_px": 42,
+          "bounds_px": "[716,1329][1092,1401]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 42,
+          "bounds_px": "[1092,1329][1468,1401]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "search",
+          "label": "All apps",
+          "text": "Apps \u203a",
+          "text_px": 42,
+          "bounds_px": "[1468,1329][1844,1401]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Return home",
+          "text": "\u2039",
+          "text_px": 33,
+          "bounds_px": "[734,137][806,209]",
+          "width_dp": 48,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "L",
+          "text": "L",
+          "text_px": 66,
+          "bounds_px": "[893,129][1717,217]",
+          "width_dp": 549.3333129882812,
+          "height_dp": 58.66666793823242,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Edit",
+          "text": "Edit",
+          "text_px": 42,
+          "bounds_px": "[1717,137][1838,209]",
+          "width_dp": 80.66666412353516,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Change last letter to I",
+          "text": "i",
+          "text_px": 39,
+          "bounds_px": "[931,217][1003,294]",
+          "width_dp": 48,
+          "height_dp": 51.33333206176758,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Change last letter to H",
+          "text": "H",
+          "text_px": 39,
+          "bounds_px": "[1015,217][1087,294]",
+          "width_dp": 48,
+          "height_dp": 51.33333206176758,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Favorite Files",
+          "text": "Files",
+          "text_px": 33,
+          "bounds_px": "[716,1124][1280,1196]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Favorite Contacts",
+          "text": "Contacts",
+          "text_px": 33,
+          "bounds_px": "[1280,1124][1844,1196]",
+          "width_dp": 376,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Hold to talk. Speak an app name and release.",
+          "text": "Hold to talk",
+          "text_px": 39,
+          "bounds_px": "[1167,1257][1392,1329]",
+          "width_dp": 150,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Home suggestions",
+          "text": "\u2039 Home",
+          "text_px": 42,
+          "bounds_px": "[716,1329][1092,1401]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "Type an app name",
+          "text": "Type",
+          "text_px": 42,
+          "bounds_px": "[1092,1329][1468,1401]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        },
+        {
+          "screen": "handwriting",
+          "label": "All apps",
+          "text": "Apps \u203a",
+          "text_px": 42,
+          "bounds_px": "[1468,1329][1844,1401]",
+          "width_dp": 250.6666717529297,
+          "height_dp": 48,
+          "text_fits": true,
+          "target_48dp": true
+        }
+      ],
+      "phases": [
+        {
+          "phase": "after Type tap",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": false
+        },
+        {
+          "phase": "after query input",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": true
+        },
+        {
+          "phase": "after settling",
+          "query_shown": true,
+          "query_focused": true,
+          "ime_visible": true
+        }
+      ],
+      "raw_sha256": "d6d1ef8b242c290fd589bfa8338985cf492906985dbada987fed0e6e5caa085f",
+      "raw": "INSTRUMENTATION_RESULT: checks=[{\"case\":\"P06 home target: 7:07 PM (TextClock)\",\"pass\":true},{\"case\":\"P06 home text: 7:07 PM (TextClock)\",\"pass\":true},{\"case\":\"P06 home target: Sun, Dec 27 (TextClock)\",\"pass\":true},{\"case\":\"P06 home text: Sun, Dec 27 (TextClock)\",\"pass\":true},{\"case\":\"P06 home target: Launcher settings (Button)\",\"pass\":true},{\"case\":\"P06 home text: Launcher settings (Button)\",\"pass\":true},{\"case\":\"P06 home target: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 home text: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 home target: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 home text: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 home target: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 home text: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 home target: Widgets (Button)\",\"pass\":true},{\"case\":\"P06 home text: Widgets (Button)\",\"pass\":true},{\"case\":\"P06 home target: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 home text: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 home target: All apps (Button)\",\"pass\":true},{\"case\":\"P06 home text: All apps (Button)\",\"pass\":true},{\"case\":\"P06 home exposes a 48dp app result\",\"pass\":true},{\"case\":\"P06 drawer target: Jump to a letter (Button)\",\"pass\":true},{\"case\":\"P06 drawer text: Jump to a letter (Button)\",\"pass\":true},{\"case\":\"P06 drawer target: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 drawer text: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 drawer target: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 drawer text: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 drawer target: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 drawer text: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 drawer target: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 drawer text: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 drawer target: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 drawer text: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 drawer exposes a 48dp app result\",\"pass\":true},{\"case\":\"P06 typing keeps the native editor visible\",\"pass\":true},{\"case\":\"P06 typing shows the system keyboard\",\"pass\":true},{\"case\":\"P06 typing target: Return home (Button)\",\"pass\":true},{\"case\":\"P06 typing text: Return home (Button)\",\"pass\":true},{\"case\":\"P06 typing target: Type an app name (EditText)\",\"pass\":true},{\"case\":\"P06 typing text: Type an app name (EditText)\",\"pass\":true},{\"case\":\"P06 typing target: Done (Button)\",\"pass\":true},{\"case\":\"P06 typing text: Done (Button)\",\"pass\":true},{\"case\":\"P06 typing target: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 typing text: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 typing target: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 typing text: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 typing target: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 typing text: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 typing target: All apps (Button)\",\"pass\":true},{\"case\":\"P06 typing text: All apps (Button)\",\"pass\":true},{\"case\":\"P06 typed result exposes a 48dp target above keyboard\",\"pass\":true},{\"case\":\"P06 search target: Return home (Button)\",\"pass\":true},{\"case\":\"P06 search text: Return home (Button)\",\"pass\":true},{\"case\":\"P06 search target: Clock (TextView)\",\"pass\":true},{\"case\":\"P06 search text: Clock (TextView)\",\"pass\":true},{\"case\":\"P06 search target: Edit (Button)\",\"pass\":true},{\"case\":\"P06 search text: Edit (Button)\",\"pass\":true},{\"case\":\"P06 search target: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 search text: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 search target: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 search text: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 search target: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 search text: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 search target: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 search text: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 search target: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 search text: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 search target: All apps (Button)\",\"pass\":true},{\"case\":\"P06 search text: All apps (Button)\",\"pass\":true},{\"case\":\"P06 search exposes a 48dp app result\",\"pass\":true},{\"case\":\"P06 handwriting exposes a query\",\"pass\":true},{\"case\":\"P06 handwriting exposes correction choices\",\"pass\":true},{\"case\":\"P06 handwriting target: Return home (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Return home (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: L (TextView)\",\"pass\":true},{\"case\":\"P06 handwriting text: L (TextView)\",\"pass\":true},{\"case\":\"P06 handwriting target: Edit (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Edit (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: Change last letter to I (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Change last letter to I (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: Change last letter to H (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Change last letter to H (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Favorite Files (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Favorite Contacts (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Hold to talk. Speak an app name and release. (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Home suggestions (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: Type an app name (Button)\",\"pass\":true},{\"case\":\"P06 handwriting target: All apps (Button)\",\"pass\":true},{\"case\":\"P06 handwriting text: All apps (Button)\",\"pass\":true},{\"case\":\"P06 handwriting exposes a 48dp app result\",\"pass\":true}]\nINSTRUMENTATION_RESULT: controls=[{\"screen\":\"home\",\"label\":\"7:07 PM\",\"text\":\"7:07 PM\",\"text_px\":96,\"bounds_px\":\"[716,111][1060,240]\",\"width_dp\":229.3333282470703,\"height_dp\":86,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"Sun, Dec 27\",\"text\":\"Sun, Dec 27\",\"text_px\":42,\"bounds_px\":\"[1060,139][1291,211]\",\"width_dp\":154,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"Launcher settings\",\"text\":\"Settings\",\"text_px\":42,\"bounds_px\":\"[1652,111][1844,183]\",\"width_dp\":128,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"Favorite Files\",\"text\":\"Files\",\"text_px\":33,\"bounds_px\":\"[716,1124][1280,1196]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"Favorite Contacts\",\"text\":\"Contacts\",\"text_px\":33,\"bounds_px\":\"[1280,1124][1844,1196]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"Hold to talk. Speak an app name and release.\",\"text\":\"Hold to talk\",\"text_px\":39,\"bounds_px\":\"[1167,1257][1392,1329]\",\"width_dp\":150,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"Widgets\",\"text\":\"\u2039 Widgets\",\"text_px\":42,\"bounds_px\":\"[716,1329][1092,1401]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"Type an app name\",\"text\":\"Type\",\"text_px\":42,\"bounds_px\":\"[1092,1329][1468,1401]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"home\",\"label\":\"All apps\",\"text\":\"Apps \u203a\",\"text_px\":42,\"bounds_px\":\"[1468,1329][1844,1401]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"drawer\",\"label\":\"Jump to a letter\",\"text\":\"A\u2013Z \u2193\",\"text_px\":42,\"bounds_px\":\"[1697,111][1844,183]\",\"width_dp\":98,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"drawer\",\"label\":\"Favorite Files\",\"text\":\"Files\",\"text_px\":33,\"bounds_px\":\"[716,1185][1280,1257]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"drawer\",\"label\":\"Favorite Contacts\",\"text\":\"Contacts\",\"text_px\":33,\"bounds_px\":\"[1280,1185][1844,1257]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"drawer\",\"label\":\"Hold to talk. Speak an app name and release.\",\"text\":\"Hold to talk\",\"text_px\":39,\"bounds_px\":\"[1167,1257][1392,1329]\",\"width_dp\":150,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"drawer\",\"label\":\"Home suggestions\",\"text\":\"\u2039 Home\",\"text_px\":42,\"bounds_px\":\"[716,1329][1092,1401]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"drawer\",\"label\":\"Type an app name\",\"text\":\"Type\",\"text_px\":42,\"bounds_px\":\"[1092,1329][1468,1401]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"typing\",\"label\":\"Return home\",\"text\":\"\u2039\",\"text_px\":33,\"bounds_px\":\"[734,128][806,200]\",\"width_dp\":48,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"typing\",\"label\":\"Type an app name\",\"text\":\"Clock\",\"text_px\":66,\"bounds_px\":\"[893,120][1717,208]\",\"width_dp\":549.3333129882812,\"height_dp\":58.66666793823242,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"typing\",\"label\":\"Done\",\"text\":\"Done\",\"text_px\":42,\"bounds_px\":\"[1717,128][1838,200]\",\"width_dp\":80.66666412353516,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"typing\",\"label\":\"Favorite Files\",\"text\":\"Files\",\"text_px\":33,\"bounds_px\":\"[716,651][1280,723]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"typing\",\"label\":\"Favorite Contacts\",\"text\":\"Contacts\",\"text_px\":33,\"bounds_px\":\"[1280,651][1844,723]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"typing\",\"label\":\"Home suggestions\",\"text\":\"\u2039 Home\",\"text_px\":42,\"bounds_px\":\"[716,723][1092,795]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"typing\",\"label\":\"All apps\",\"text\":\"Apps \u203a\",\"text_px\":42,\"bounds_px\":\"[1468,723][1844,795]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Return home\",\"text\":\"\u2039\",\"text_px\":33,\"bounds_px\":\"[734,137][806,209]\",\"width_dp\":48,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Clock\",\"text\":\"Clock\",\"text_px\":66,\"bounds_px\":\"[893,129][1717,217]\",\"width_dp\":549.3333129882812,\"height_dp\":58.66666793823242,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Edit\",\"text\":\"Edit\",\"text_px\":42,\"bounds_px\":\"[1717,137][1838,209]\",\"width_dp\":80.66666412353516,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Favorite Files\",\"text\":\"Files\",\"text_px\":33,\"bounds_px\":\"[716,1124][1280,1196]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Favorite Contacts\",\"text\":\"Contacts\",\"text_px\":33,\"bounds_px\":\"[1280,1124][1844,1196]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Hold to talk. Speak an app name and release.\",\"text\":\"Hold to talk\",\"text_px\":39,\"bounds_px\":\"[1167,1257][1392,1329]\",\"width_dp\":150,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Home suggestions\",\"text\":\"\u2039 Home\",\"text_px\":42,\"bounds_px\":\"[716,1329][1092,1401]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"Type an app name\",\"text\":\"Type\",\"text_px\":42,\"bounds_px\":\"[1092,1329][1468,1401]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"search\",\"label\":\"All apps\",\"text\":\"Apps \u203a\",\"text_px\":42,\"bounds_px\":\"[1468,1329][1844,1401]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Return home\",\"text\":\"\u2039\",\"text_px\":33,\"bounds_px\":\"[734,137][806,209]\",\"width_dp\":48,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"L\",\"text\":\"L\",\"text_px\":66,\"bounds_px\":\"[893,129][1717,217]\",\"width_dp\":549.3333129882812,\"height_dp\":58.66666793823242,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Edit\",\"text\":\"Edit\",\"text_px\":42,\"bounds_px\":\"[1717,137][1838,209]\",\"width_dp\":80.66666412353516,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Change last letter to I\",\"text\":\"i\",\"text_px\":39,\"bounds_px\":\"[931,217][1003,294]\",\"width_dp\":48,\"height_dp\":51.33333206176758,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Change last letter to H\",\"text\":\"H\",\"text_px\":39,\"bounds_px\":\"[1015,217][1087,294]\",\"width_dp\":48,\"height_dp\":51.33333206176758,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Favorite Files\",\"text\":\"Files\",\"text_px\":33,\"bounds_px\":\"[716,1124][1280,1196]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Favorite Contacts\",\"text\":\"Contacts\",\"text_px\":33,\"bounds_px\":\"[1280,1124][1844,1196]\",\"width_dp\":376,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Hold to talk. Speak an app name and release.\",\"text\":\"Hold to talk\",\"text_px\":39,\"bounds_px\":\"[1167,1257][1392,1329]\",\"width_dp\":150,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Home suggestions\",\"text\":\"\u2039 Home\",\"text_px\":42,\"bounds_px\":\"[716,1329][1092,1401]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"Type an app name\",\"text\":\"Type\",\"text_px\":42,\"bounds_px\":\"[1092,1329][1468,1401]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true},{\"screen\":\"handwriting\",\"label\":\"All apps\",\"text\":\"Apps \u203a\",\"text_px\":42,\"bounds_px\":\"[1468,1329][1844,1401]\",\"width_dp\":250.6666717529297,\"height_dp\":48,\"text_fits\":true,\"target_48dp\":true}]\nINSTRUMENTATION_RESULT: density_dpi=240\nINSTRUMENTATION_RESULT: font_scale=2.0\nINSTRUMENTATION_RESULT: orientation=2\nINSTRUMENTATION_RESULT: phases=[{\"phase\":\"after Type tap\",\"query_shown\":true,\"query_focused\":true,\"ime_visible\":false},{\"phase\":\"after query input\",\"query_shown\":true,\"query_focused\":true,\"ime_visible\":true},{\"phase\":\"after settling\",\"query_shown\":true,\"query_focused\":true,\"ime_visible\":true}]\nINSTRUMENTATION_RESULT: screen_height_dp=936\nINSTRUMENTATION_RESULT: screen_width_dp=1706\nINSTRUMENTATION_CODE: -1"
+    }
+  },
+  "limitations": "Native layout and actual UI navigation only. This is not a TalkBack or visual-design approval. Partially scrolled app rows may be clipped; main controls must expose a 48 dp target. A typed Clock result must expose at least 48 dp above the system keyboard.",
+  "size": "Physical size: 720x1280\nOverride size: 1440x2560",
+  "density": "Physical density: 320\nOverride density: 240"
+}

@@ -19,7 +19,7 @@ public class PreferenceBoundsTests extends PreferenceTests {
             main(() -> getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN)
                     .addCategory(Intent.CATEGORY_HOME).setClassName("dev.inkthrum", "dev.inkthrum.HomeActivity")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
-            tap("Home suggestions");
+            node("Write anywhere to find an app");
         } catch (Exception error) { throw new RuntimeException(error); }
     }
     @Override public void onCreate(Bundle args) {

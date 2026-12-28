@@ -5,7 +5,10 @@ visual approval, physical-phone behavior or usability for a blind person. P06
 remains open until the independent design gate also passes.
 
 The presentation has since changed in the [design gate](DESIGN.md). The records
-below describe the earlier layout; current-build regression work is in progress.
+below describe the earlier layout. The current candidate passes
+[22 TalkBack checks](validation/design-talkback-api30-phone.json),
+[73 portrait and 69 landscape phone assertions at 200% text](validation/design-large-text-api30-phone.json), and
+[93 tablet assertions in each orientation at 200% text](validation/design-large-text-api30-tablet.json).
 
 ## Recorded checks
 

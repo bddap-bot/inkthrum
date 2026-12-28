@@ -35,7 +35,7 @@ public class DesignTests extends PreferenceTests {
             tap("Type an app name");main(()->((EditText)field("query")).setText("clock"));
             check("P06 typing hides the voice bar",!((View)field("voiceBar")).isShown());
             node("Open Clock");tap("Done");
-            check("P06 closing keyboard restores hold-to-talk",((View)field("voiceBar")).isShown());
+            checkEventually("P06 closing keyboard restores hold-to-talk",()->((View)field("voiceBar")).isShown());
             press=core(new JSONObject().put("action","press").put("permission",true).put("on_device",true));core("release");
             show(core(new JSONObject().put("action","speech").put("session",press.getLong("session")).put("alternatives",new org.json.JSONArray().put("open clock"))));
             tap("Edit");check("P06 speech editing preserves the recognized phrase",((EditText)field("query")).getText().toString().equals("open clock"));

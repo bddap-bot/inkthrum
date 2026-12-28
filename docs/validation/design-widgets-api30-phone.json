@@ -1,0 +1,138 @@
+{
+  "completed": true,
+  "api": "30",
+  "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+  "size": "Physical size: 720x1280",
+  "density": "Physical density: 320",
+  "apk_sha256": "131a10ac2cea0aaa55cdeadfef65399865334f4b3482659a455d2a7789f35cb2",
+  "apk_bytes": 45864953,
+  "instrumentation_apk_sha256": "3c5406a44b1e9b452c7deaa327267be9bd53a83789827e232c62f491de1cafd6",
+  "harness_sha256": "d14dc1656194b2a2cb09d99b8f5cced6d22c8f4e36f24da0bc0e6136a82e280c",
+  "source_base": "21969103e809a26072041c018b57b3472cc24585",
+  "source_sha256": {
+    "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+    "core/src/input.rs": "bd0fa0d026487e080126645a06f16beec0d5c739099376029642bd2167cffa94",
+    "core/src/ink.rs": "3d5a2e6450f1dd711b5594ceb608b70a7ab4ba48bd5397cdae07038738aa0132",
+    "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+    "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+    "core/src/weather.rs": "43458861a2285d95193d7553d48f6c57273de4e55fe2c46099b0f7c87c150406",
+    "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+    "core/src/context.rs": "be1e383f7df52b397e3575448effaec3e1e99758a361dc71cc376710a927d040",
+    "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+    "core/src/calendar.rs": "1a3902bba30a05d8047ac9b9f0ed58993a26fecd4cd4fca2453d05e3b51307d6",
+    "core/src/widgets.rs": "1adb48eb0009c06e70506d270d4e650576e50bfdf2153ba10140fa3abb391e40",
+    "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+    "core/src/catalog.rs": "6d80d4ad2b46e136e705155a9db5b5740c57938f86451ca63698dd633734d734",
+    "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+    "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+    "core/src/storage.rs": "fcb319d7e63a478a56f8e03cc779efc6cfb898298319b760f6c43bd8946b47ec",
+    "bridge/src/contact_tests.rs": "645499dd21528e8b3914164a8302b884669a0896297de998678c69ef78ca5fec",
+    "bridge/src/lib.rs": "6464498698d3cb03f21a29ff3549bc27f318c593615066c8cf8a77ca3bdf8bb3",
+    "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+    "bridge/src/calendar_refresh_tests.rs": "7ea6e3525c3eae2793b9eb8bbca4c64dd5e4df26a5d39cf1403845a4cb22ea17",
+    "bridge/src/widget_restore_tests.rs": "489fad7238227a16f31ca6434690d88fb604e6b56d4afa66c7a378d9bb8fa683",
+    "bridge/src/configuration_tests.rs": "fd9c6d00c43db8e6a1d7eb9f05b34cf2b00be482beb39cc153b010d997adc7f4",
+    "android/src/dev/inkthrum/ContactAccess.java": "43268847ecbb0ba4398a9102680a8055e301777c521ee6300536e85938e98996",
+    "android/src/dev/inkthrum/WidgetAccess.java": "b0d2d4cec2e385c75da2f29011fcd899939f2102339345cad1a70e77199525f4",
+    "android/src/dev/inkthrum/MediaAccess.java": "ee43a5617d0c926a90df154b409bc318498534c3a7c82cf77004680c29974300",
+    "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+    "android/src/dev/inkthrum/WeatherAccess.java": "25ee88f2748a5a3d9d40fabff7d1757572f5d3d55ddef599721c27956dfce65f",
+    "android/src/dev/inkthrum/LocationContext.java": "5c4a85789c25d73395f6ab3ba79ddf3dc120f195423787da64490c98e0edd1a6",
+    "android/src/dev/inkthrum/CalendarAccess.java": "b47fbd4c158d011f0d087bb5d7dd8312f871310fed66a1b68009703a432f8459",
+    "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+    "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+    "android/src/dev/inkthrum/HomeActivity.java": "d6c0b88dfc429b3aff681ec92c8019745f239a1a673ff9237eeb2a7ce9d9f255",
+    "android/src/dev/inkthrum/LauncherSettings.java": "d95f62936945df16bfceaeadc47cc6b90cfbd61fae88063d475d0fcaab3f83af",
+    "android/tests/dev/inkthrum/tests/MediaTests.java": "dee909ae6fde7b446b22daf2161ce92822ebc128574a695d9414fbb7f0eac26a",
+    "android/tests/dev/inkthrum/tests/DesignTests.java": "a4438c1d2b1f090f4fe073c315472111b91c1509a05b9d5f3c920bde511dccf2",
+    "android/tests/dev/inkthrum/tests/ContextTests.java": "decb2d7faf7f117a15eff2ed82bcfa70a88c6c59db5ee7fdcc2af237efcbffa5",
+    "android/tests/dev/inkthrum/tests/RestoreTests.java": "e33d6995b06623e1ac1c93e315309c8773aaad48858bed9bc8341a97fc24d48c",
+    "android/tests/dev/inkthrum/tests/FixtureActivity.java": "b1d8bc164de92f2283905c098344acf1cf59d7bd890976355dd00701f1562e52",
+    "android/tests/dev/inkthrum/tests/KernelTouch.java": "7d218d3e5eba394fb9088f827b5c2f64fc8dee03a11f1d23152969eff09c21a4",
+    "android/tests/dev/inkthrum/tests/LargeTextTests.java": "a666e3086fc3171fb04b1e888c7ac8bca83b7cceaca830b4c814eb9947085b5c",
+    "android/tests/dev/inkthrum/tests/WidgetAdmin.java": "521c5ef3d046583db94e5a6d736a2370a61d82931ae8e0ef0fbf3ab21e77a294",
+    "android/tests/dev/inkthrum/tests/ConfigurationTests.java": "2210184b7ca9bf1a2b97f6ec9c0e69437e1cec75267b542ed602a7cb259a1462",
+    "android/tests/dev/inkthrum/tests/InputDriver.java": "f9ade43d3d686507353c802247e09c1e6ae363d00d1a9cf9474b66a5f4b2b53e",
+    "android/tests/dev/inkthrum/tests/StartupTests.java": "d0f3a2ccb58e7b32da773b0c54955b9cd3a7fffffac3d7f9be0dc071a9ad51f1",
+    "android/tests/dev/inkthrum/tests/ProfileChoiceTests.java": "6769c64bb049528dfd4a75702619a3e33bc43531af55986605190488f864aefd",
+    "android/tests/dev/inkthrum/tests/PermissionTests.java": "3937ffa3dc3f469858db98233df0c6e45615d9c5397f80c864f6739019886e1d",
+    "android/tests/dev/inkthrum/tests/ContactBoundsTests.java": "6da6702a0a94d94e88f4a2524a439441263d425aedc6bfb936fccd81a94b585f",
+    "android/tests/dev/inkthrum/tests/ContactTests.java": "e476be50874a8e3c66da50951c30c717963fe1ed29a329401bba8174d47e135f",
+    "android/tests/dev/inkthrum/tests/WeatherTests.java": "79780b1c35da28816b9541e6f4348f856a531c23d84fefcf97322eef779e5c08",
+    "android/tests/dev/inkthrum/tests/WidgetInitTests.java": "e4058e85538a9a25f4c8624293da166a6d36d3c189608a99d8cc2944adc47e12",
+    "android/tests/dev/inkthrum/tests/FeatureTests.java": "f96cbedb334a4c2e4b17e5ebe9cf08fa1f9e4129a61de8e5c04d240836334838",
+    "android/tests/dev/inkthrum/tests/WidgetTests.java": "2ffe08d4bb2c23c116ce60a0472b50952a9a28fd6485f5849beb09956d3fbb2d",
+    "android/tests/dev/inkthrum/tests/WidgetConfig.java": "2997d15f8c98ce2f877ab3c32a85a482033f1ee1827c54baa724c8bc78492973",
+    "android/tests/dev/inkthrum/tests/PreferenceTests.java": "d1a4096a2c6bff54e4635c0adf3c046730c58fd1ea26c5938a149676b506278c",
+    "android/tests/dev/inkthrum/tests/CalendarDateTests.java": "97f9fe82e3dd4697e6949d8639a0e3453f4ce0af87594fa4bc0215dffed4a16e",
+    "android/tests/dev/inkthrum/tests/PreferenceBoundsTests.java": "58e3e270cf2217715afcae644a569ded655599599556cfd1d0b4e958445f60d3",
+    "android/tests/dev/inkthrum/tests/StockListActivity.java": "35dcc2b15bb28366d2f9c0b23e5817ad5c46804dd5ccc2b1437e78585f896420",
+    "android/tests/dev/inkthrum/tests/StorageTests.java": "14d58e2c522ddfefea5009e06870fdf4c6065a47ef79566a957031da303bb694",
+    "android/tests/dev/inkthrum/tests/HandwritingTests.java": "05f837e7730860d2f804c302355284d5afb1cb0d097cc51ab00357dce994329a",
+    "android/tests/dev/inkthrum/tests/TalkBackTests.java": "cd0ed1039071332ce07bcb97d9e7e0525b3bd6cd3988fd82755995d54ca32b7b",
+    "android/tests/dev/inkthrum/tests/SpeechRouteProbe.java": "67ca06f1884d87902a5ea13831fbeefc82731fc39f23b6d3d5a4aec17c903902",
+    "android/tests/dev/inkthrum/tests/ProfileTests.java": "ce4ad3bb3e15c1d999282136a880bc57333ebc7d2563a670fdbb0d70e18da637",
+    "android/tests/dev/inkthrum/tests/WidgetPolicy.java": "57550c864a9b1c42adf128f7e65da1249676beb14ee96e946184cfbecb256978",
+    "android/tests/dev/inkthrum/tests/SecondActivity.java": "32250650d96e1573bf7e723e3d5a1d714ae57fbeb9d263b485f6c7909e434c26",
+    "android/tests/dev/inkthrum/tests/ManagedWidgetTests.java": "37de6c7981d0bb631d1669ff2d44eeb9302b6b5969e85f1a102bfb0a6119f558",
+    "android/tests/dev/inkthrum/tests/StorageFiles.java": "e50a9defee33ea2a48eb7cd1d0c21a430341a3050b0cf78d8ee15b697d18ce40",
+    "android/tests/dev/inkthrum/tests/BreadthTests.java": "3131ed277aae9beafdcda8935897efa41db1e723b7b3adb436f02e44a6ecec84",
+    "android/tests/dev/inkthrum/tests/CalendarTests.java": "52b6c6a73d1f7359a1a92ffb3c7c58cff3b4f8eb8ae80587a15c2d090e1cf8d8",
+    "android/tests/dev/inkthrum/tests/CalendarBoundsTests.java": "a24236327bea8eabe2bce07c9d07cc11d4abe9a0a79f4516518bdc9926b726c0",
+    "android/tests/dev/inkthrum/tests/CatalogTests.java": "626cf5e24a6a39ae9874692a63b9bd7071bb168cdbcfcadd3c1f81a7fb3c85b2",
+    "android/tests/dev/inkthrum/tests/FrameCountTests.java": "4e9df8b14de2e3c610e83941904fc90107a195b1641ef99a2fb2dad012309f9e",
+    "android/tests/dev/inkthrum/tests/AppearanceTests.java": "b945a7b16118a97280ab558946294284ae59563c2c35508cdb5bd12c8135d2f3",
+    "android/tests/dev/inkthrum/tests/WidgetFixture.java": "eec437b57c037f535b129ed2dc583191544e7548732a8dbc8594763ec7d5ede0",
+    "android/tests/dev/inkthrum/tests/OptOutTests.java": "bb9df790e8c4199609e4c333d90dc6ded85950924fbdd43d359751c9c7114cf2",
+    "android/AndroidManifest.xml": "391f830ec953d641b9f589abbbd3213d7b0b3d13abf1e57e736933ed5a0ee397",
+    "android/tests/res/xml/widget.xml": "52bca6bd7fa7254847af502cb7a28c1af00c3aab6d08c438dd7393f1918dfb2e",
+    "android/tests/res/xml/widget_admin.xml": "5fd75eb4536475282357bff762017bd11dd3344c31857f44bbe309027d635925"
+  },
+  "checks": [
+    {
+      "case": "H12 widget page is reachable through visible native control",
+      "passed": true
+    },
+    {
+      "case": "H12 canceled configuration stores no widget",
+      "passed": true
+    },
+    {
+      "case": "H12 standard picker and configuration produce a real host view",
+      "passed": true
+    },
+    {
+      "case": "H12 another standard widget can be added",
+      "passed": true
+    },
+    {
+      "case": "H12 resize changes Rust preference and native height",
+      "passed": true
+    },
+    {
+      "case": "H12 move changes widget order",
+      "passed": true
+    },
+    {
+      "case": "H12 left edge opens widget page",
+      "passed": true
+    },
+    {
+      "case": "H12 configured widgets survive process death",
+      "passed": true
+    },
+    {
+      "case": "H12 restored host view uses saved widget identity",
+      "passed": true
+    },
+    {
+      "case": "H12 saved size survives restart",
+      "passed": true
+    },
+    {
+      "case": "H12 removal deletes preference and Android host binding",
+      "passed": true
+    }
+  ],
+  "limitations": "Recorded emulator profile only. MediaSession fixture is silent. Widget fixture is a standard AppWidgetProvider with a configuration activity and real RemoteViews. Appearance tests exercise native controls and contrast; whole-product visual review and TalkBack remain open."
+}

@@ -1,0 +1,166 @@
+{
+  "completed": true,
+  "api": "30",
+  "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+  "size": "Physical size: 720x1280",
+  "density": "Physical density: 320",
+  "apk_sha256": "131a10ac2cea0aaa55cdeadfef65399865334f4b3482659a455d2a7789f35cb2",
+  "tests_apk_sha256": "7f60ea211129d5f345a76c347011facf65a642133be102a3d3317e2ab683e32e",
+  "apk_bytes": 45864953,
+  "source_base": "21969103e809a26072041c018b57b3472cc24585",
+  "source_sha256": {
+    "core/src/ink_network.rs": "05198f0f35f97581a6d73be61536ea153b800d260b24d616f9898a1f56f1c832",
+    "core/src/input.rs": "bd0fa0d026487e080126645a06f16beec0d5c739099376029642bd2167cffa94",
+    "core/src/ink.rs": "3d5a2e6450f1dd711b5594ceb608b70a7ab4ba48bd5397cdae07038738aa0132",
+    "core/src/search.rs": "e3839d290e795cd2ae036f86e00d252dbfdf50de4d12faaf210e25472d009067",
+    "core/src/lib.rs": "ad6c443102e4d3e8854c51a4c5d239fa6322b069a485932388f6be528fe8f263",
+    "core/src/weather.rs": "43458861a2285d95193d7553d48f6c57273de4e55fe2c46099b0f7c87c150406",
+    "core/src/media.rs": "feb74df320765948ebc9e98777d2988c367de657e46085e79229e32edb3da7f2",
+    "core/src/context.rs": "be1e383f7df52b397e3575448effaec3e1e99758a361dc71cc376710a927d040",
+    "core/src/ink_raster.rs": "cc801dc36e1a19593d663f34fbd13ec677adf51d4d812edb131eb1e736e979a1",
+    "core/src/calendar.rs": "1a3902bba30a05d8047ac9b9f0ed58993a26fecd4cd4fca2453d05e3b51307d6",
+    "core/src/widgets.rs": "1adb48eb0009c06e70506d270d4e650576e50bfdf2153ba10140fa3abb391e40",
+    "core/src/contacts.rs": "81c613a8f3fb7c583937ca886c9b63986f634ae61f9bf4fd30d58a8a4f702ea0",
+    "core/src/catalog.rs": "6d80d4ad2b46e136e705155a9db5b5740c57938f86451ca63698dd633734d734",
+    "core/src/preferences.rs": "20fdc128f02f8a3c89208ef8895413cdf55982a111215cc144a89b2dc8ed33cd",
+    "core/src/voice.rs": "885eb31e93f0a81b9498f4f57d9a073095933027d4c2a4d0057bb018b9e47329",
+    "core/src/storage.rs": "fcb319d7e63a478a56f8e03cc779efc6cfb898298319b760f6c43bd8946b47ec",
+    "bridge/src/contact_tests.rs": "645499dd21528e8b3914164a8302b884669a0896297de998678c69ef78ca5fec",
+    "bridge/src/lib.rs": "6464498698d3cb03f21a29ff3549bc27f318c593615066c8cf8a77ca3bdf8bb3",
+    "bridge/src/decoder.rs": "e234ff25b1de7fd36804692be8b287cfb982281018f46072ae734f139530eb1e",
+    "bridge/src/calendar_refresh_tests.rs": "7ea6e3525c3eae2793b9eb8bbca4c64dd5e4df26a5d39cf1403845a4cb22ea17",
+    "bridge/src/widget_restore_tests.rs": "489fad7238227a16f31ca6434690d88fb604e6b56d4afa66c7a378d9bb8fa683",
+    "bridge/src/configuration_tests.rs": "fd9c6d00c43db8e6a1d7eb9f05b34cf2b00be482beb39cc153b010d997adc7f4",
+    "android/src/dev/inkthrum/ContactAccess.java": "43268847ecbb0ba4398a9102680a8055e301777c521ee6300536e85938e98996",
+    "android/src/dev/inkthrum/WidgetAccess.java": "b0d2d4cec2e385c75da2f29011fcd899939f2102339345cad1a70e77199525f4",
+    "android/src/dev/inkthrum/MediaAccess.java": "ee43a5617d0c926a90df154b409bc318498534c3a7c82cf77004680c29974300",
+    "android/src/dev/inkthrum/ProfileAccess.java": "0514029331aaa3f2e8331badbd13cf57479578f7e14a9eec64faac11066c3976",
+    "android/src/dev/inkthrum/WeatherAccess.java": "25ee88f2748a5a3d9d40fabff7d1757572f5d3d55ddef599721c27956dfce65f",
+    "android/src/dev/inkthrum/LocationContext.java": "5c4a85789c25d73395f6ab3ba79ddf3dc120f195423787da64490c98e0edd1a6",
+    "android/src/dev/inkthrum/CalendarAccess.java": "b47fbd4c158d011f0d087bb5d7dd8312f871310fed66a1b68009703a432f8459",
+    "android/src/dev/inkthrum/MediaListener.java": "a390775ad1cea553a5a7e76109dda94c9e1e8d1e16f235dc94a356ba88c5f65c",
+    "android/src/dev/inkthrum/OfflineSpeech.java": "18ef0635d7c04005a9cdd4d0bf205331ae1826accd32168ccc40edeb62215319",
+    "android/src/dev/inkthrum/HomeActivity.java": "d6c0b88dfc429b3aff681ec92c8019745f239a1a673ff9237eeb2a7ce9d9f255",
+    "android/src/dev/inkthrum/LauncherSettings.java": "d95f62936945df16bfceaeadc47cc6b90cfbd61fae88063d475d0fcaab3f83af",
+    "android/tests/dev/inkthrum/tests/WeatherTests.java": "cf4c5cddc2fd091a0cceba64af6601cc19f758fecb6d94d42832e7bd30b34053",
+    "android/AndroidManifest.xml": "391f830ec953d641b9f589abbbd3213d7b0b3d13abf1e57e736933ed5a0ee397",
+    "scripts/android-weather-ui.py": "b51f186817e9a90f9ff824647c5d08a164f4bc2921e5358a3992de57cb05050d"
+  },
+  "checks": [
+    {
+      "case": "H15 disabled weather stays hidden without consent",
+      "passed": true
+    },
+    {
+      "case": "H15 consent names service rounded coordinates IP timing and free access",
+      "passed": true
+    },
+    {
+      "case": "H15 permission denial is clear and sends no request",
+      "passed": true
+    },
+    {
+      "case": "H15 denial leaves app search useful",
+      "passed": true
+    },
+    {
+      "case": "H15 granting location alone does not fetch weather",
+      "passed": true
+    },
+    {
+      "case": "H15 loss callback clears weather despite a stale online snapshot",
+      "passed": true
+    },
+    {
+      "case": "H15 obsolete foreground callback cannot change the new session",
+      "passed": true
+    },
+    {
+      "case": "H15 explicit refresh obtains live Open-Meteo data over HTTPS",
+      "passed": true
+    },
+    {
+      "case": "H15 weather does not enable location learning",
+      "passed": true
+    },
+    {
+      "case": "H15 Fahrenheit conversion is local and makes no new request",
+      "passed": true
+    },
+    {
+      "case": "H15 offline clears the temperature to unavailable",
+      "passed": true
+    },
+    {
+      "case": "H15 offline refresh sends no request",
+      "passed": true
+    },
+    {
+      "case": "H15 network recovers on emulator",
+      "passed": true
+    },
+    {
+      "case": "H15 network recovery does not automatically fetch",
+      "passed": true
+    },
+    {
+      "case": "H15 malformed transport response becomes visible unavailable state",
+      "passed": true
+    },
+    {
+      "case": "H15 stale service response is not displayed as current weather",
+      "passed": true
+    },
+    {
+      "case": "H15 disable rejects a delayed response",
+      "passed": true
+    },
+    {
+      "case": "H15 a rejected delayed reading stays absent after re-enable",
+      "passed": true
+    },
+    {
+      "case": "H15 disabling queued requests prevents every connection from opening",
+      "passed": true
+    },
+    {
+      "case": "H15 leaving Home disconnects active transport",
+      "passed": true
+    },
+    {
+      "case": "H15 returning Home does not restart canceled transport",
+      "passed": true
+    },
+    {
+      "case": "H15 Disable disconnects active transport",
+      "passed": true
+    },
+    {
+      "case": "H15 overall deadline disconnects a stalled response",
+      "passed": true
+    },
+    {
+      "case": "H15 coordinates and readings are absent from saved state",
+      "passed": true
+    },
+    {
+      "case": "H15 revoked location after process restart is clearly unavailable",
+      "passed": true
+    },
+    {
+      "case": "H15 saved units survive restart",
+      "passed": true
+    },
+    {
+      "case": "H15 restart and revocation start no weather request",
+      "passed": true
+    },
+    {
+      "case": "H15 disable persists after restart",
+      "passed": true
+    }
+  ],
+  "limitations": "Recorded emulator profile, synthetic GPS coordinates. One real HTTPS Open-Meteo fetch. Malformed/stale payloads enter the real Rust bridge directly; queued, active, paused and deadline transport cases use a blocking HTTPS connection fixture after the live fetch. No real-phone or physical-location claim.",
+  "live_celsius": "25\u00b0C \u00b7 Cloudy \u00b7 Open-Meteo",
+  "live_fahrenheit": "78\u00b0F \u00b7 Cloudy \u00b7 Open-Meteo"
+}

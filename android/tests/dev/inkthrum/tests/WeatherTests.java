@@ -12,7 +12,7 @@ import java.lang.reflect.*;
 public class WeatherTests extends PreferenceTests {
     private boolean restore;
     @Override public void onCreate(Bundle args){restore="true".equals(args.getString("restore"));super.onCreate(args);}
-    @Override protected void home(){try{main(()->getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));SystemClock.sleep(200);tap("Home suggestions");}catch(Exception e){throw new RuntimeException(e);}}
+    @Override protected void home(){try{main(()->getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));SystemClock.sleep(200);node("Write anywhere to find an app");}catch(Exception e){throw new RuntimeException(e);}}
     private String header()throws Exception{return ((Button)field("weatherHeader")).getText().toString();}
     private Object request()throws Exception {Object access=field("weatherAccess");Field f=access.getClass().getDeclaredField("request");f.setAccessible(true);return f.get(access);}
     private void sync()throws Exception{main(()->{Object access=field("weatherAccess");Method m=access.getClass().getDeclaredMethod("sync");m.setAccessible(true);m.invoke(access);});}
