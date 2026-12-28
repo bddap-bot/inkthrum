@@ -22,7 +22,8 @@ def ui():
    if attempt==2: raise
    time.sleep(.5)
 def node(text,tree=None):
- return next(n for n in (tree if tree is not None else ui()).iter('node') if text.casefold() in tuple((n.get(k) or '').casefold() for k in ('text','content-desc','resource-id')))
+ nodes=list((tree if tree is not None else ui()).iter('node'))
+ return next(n for key in ('content-desc','text','resource-id') for n in nodes if text.casefold()==(n.get(key) or '').casefold())
 def center(n):
  x,y,x2,y2=map(int,re.findall(r'\d+',n.get('bounds')));return str((x+x2)//2),str((y+y2)//2)
 def tap(text):run('shell','input','tap',*center(node(text)))
