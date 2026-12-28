@@ -237,3 +237,41 @@ Each row contains 80 held-out samples; error entries name predicted classes.
 | X | 66 | I: 4, R: 2, K: 2, F: 2, A: 1, B: 1, J: 1, Y: 1 |
 | Y | 71 | G: 3, F: 2, U: 2, I: 1, X: 1 |
 | Z | 72 | E: 2, T: 1, D: 1, G: 1, Y: 1, O: 1, J: 1 |
+
+## Development-only raster pretraining experiment
+
+A later experiment pretrained the same network on 12,824 Latin touchscreen
+rasters from [CoMNIST](https://github.com/GregVial/CoMNIST/blob/3716a52d7b7571e71b347039b167ea3359d14e7e/README.md),
+whose publisher licenses the dataset under CC BY-SA 4.0. Images were composited
+on white, inverted, cropped, normalized to 32×32 and blurred at sigma 0.7.
+They initialized only the occupancy channel; no stroke directions or writer
+identities were inferred. Pretraining used 20 epochs and seed 1731, followed by
+stroke fitting on the existing 32 fitting writers and selection on the same eight
+development writers. The unchanged bundled model does not contain these weights.
+
+Selected zero-based epoch 110 scored 771/832 (92.67%) first-choice letters and
+817/832 (98.20%) top-three letters on development writers. Temperature 1.86691441
+reduced development negative log likelihood from 0.35204 to 0.27175. With the
+4-nat match prior, six-row retrieval was:
+
+| Letters | Raster-pretrained candidate | Paired true letters | Loss (points) |
+| --- | ---: | ---: | ---: |
+| One | 3,912/7,488 | 4,192/7,488 | 3.7393 |
+| Two | 6,994/7,488 | 7,136/7,488 | 1.8964 |
+| Three | 7,256/7,488 | 7,264/7,488 | 0.1068 |
+
+A subsequent fixed five-mixture comparison combined this checkpoint with the
+original selection checkpoint. Its best eligible mixture used 75% original and
+25% pretrained probabilities, with a newly fitted development temperature of
+0.89482488. It retained 771/832 first choices and retrieved 3,928/7,488 one-letter
+targets against the same 4,192 true-letter targets: a 3.5256-point loss.
+
+Both candidates still missed the one-letter development allowance and were
+rejected. Neither was evaluated on held-out writers or integrated into Android.
+These are repeated development-set selection results, not H03 evidence or a new
+independent cohort. H03 remains open with the deployed held-out table above.
+No on-device adaptation experiment has been completed.
+
+The [development experiment record](validation/handwriting-raster-development.json)
+contains the source revision, writer split, calibration, candidate comparisons
+and explicit rejection status.

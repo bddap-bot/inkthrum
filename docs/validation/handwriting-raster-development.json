@@ -1,0 +1,357 @@
+{
+  "scope": "Repeated development-set selection, not held-out acceptance evidence. Runtime weights unchanged.",
+  "dataset": {
+    "source": "https://github.com/GregVial/CoMNIST",
+    "revision": "3716a52d7b7571e71b347039b167ea3359d14e7e",
+    "archive_sha256": "2581b4558629ac3b329b718487bd1d18efb083552c3bed04fd61b40cc6904182",
+    "files": 12824,
+    "folders": {
+      "Latin/A": 495,
+      "Latin/B": 496,
+      "Latin/C": 508,
+      "Latin/D": 461,
+      "Latin/E": 500,
+      "Latin/F": 482,
+      "Latin/G": 509,
+      "Latin/H": 509,
+      "Latin/I": 476,
+      "Latin/J": 458,
+      "Latin/K": 460,
+      "Latin/L": 523,
+      "Latin/M": 547,
+      "Latin/N": 521,
+      "Latin/O": 465,
+      "Latin/P": 526,
+      "Latin/Q": 484,
+      "Latin/R": 470,
+      "Latin/S": 519,
+      "Latin/T": 477,
+      "Latin/U": 475,
+      "Latin/V": 480,
+      "Latin/W": 465,
+      "Latin/X": 490,
+      "Latin/Y": 545,
+      "Latin/Z": 483
+    },
+    "license": "CC BY-SA 4.0, original publisher README",
+    "use": "Occupancy-only pretraining experiment; rejected before new held-out evaluation and not included in bundled weights."
+  },
+  "pretraining": {
+    "epochs": 20,
+    "seed": 1731,
+    "source": "CoMNIST Latin 12824 touchscreen rasters",
+    "channels": "occupancy only, channel4"
+  },
+  "selection": {
+    "checkpoint_sha256": "ce092a2083fcd8be37d184da48965872ecb6e53e5a932deb058f2ad758428617",
+    "fit_writers": [
+      "trn_UJI_W02",
+      "trn_UJI_W03",
+      "trn_UJI_W04",
+      "trn_UJI_W05",
+      "trn_UJI_W07",
+      "trn_UJI_W08",
+      "trn_UJI_W09",
+      "trn_UJI_W10",
+      "trn_UPV_W17",
+      "trn_UPV_W19",
+      "trn_UPV_W20",
+      "trn_UPV_W22",
+      "trn_UPV_W25",
+      "trn_UPV_W26",
+      "trn_UPV_W28",
+      "trn_UPV_W29",
+      "trn_UPV_W32",
+      "trn_UPV_W34",
+      "trn_UPV_W35",
+      "trn_UPV_W37",
+      "trn_UPV_W40",
+      "trn_UPV_W41",
+      "trn_UPV_W43",
+      "trn_UPV_W44",
+      "trn_UPV_W47",
+      "trn_UPV_W49",
+      "trn_UPV_W50",
+      "trn_UPV_W52",
+      "trn_UPV_W55",
+      "trn_UPV_W56",
+      "trn_UPV_W58",
+      "trn_UPV_W59"
+    ],
+    "development_writers": [
+      "trn_UJI_W01",
+      "trn_UJI_W06",
+      "trn_UJI_W11",
+      "trn_UPV_W23",
+      "trn_UPV_W31",
+      "trn_UPV_W38",
+      "trn_UPV_W46",
+      "trn_UPV_W53"
+    ],
+    "selection": {
+      "epoch": 110,
+      "top1": 0.926682710647583,
+      "top3": 0.9819711446762085
+    },
+    "seed": 1731,
+    "epochs": 150
+  },
+  "calibration": {
+    "temperature": 1.8669144059225453,
+    "nll_before": 0.3520412900666819,
+    "nll_after": 0.2717468676533534,
+    "samples": 832,
+    "writers": [
+      "trn_UJI_W01",
+      "trn_UJI_W06",
+      "trn_UJI_W11",
+      "trn_UPV_W23",
+      "trn_UPV_W31",
+      "trn_UPV_W38",
+      "trn_UPV_W46",
+      "trn_UPV_W53"
+    ],
+    "top1": 771
+  },
+  "retrieval": {
+    "samples": 832,
+    "writers": [
+      "trn_UJI_W01",
+      "trn_UJI_W06",
+      "trn_UJI_W11",
+      "trn_UPV_W23",
+      "trn_UPV_W31",
+      "trn_UPV_W38",
+      "trn_UPV_W46",
+      "trn_UPV_W53"
+    ],
+    "trials": 7488,
+    "temperature": 1.8669144059225453,
+    "true_top6": [
+      4192,
+      7136,
+      7264
+    ],
+    "candidates": [
+      {
+        "scale": 0.5,
+        "eligible": true,
+        "top6": [
+          3900,
+          6806,
+          7227
+        ],
+        "loss_points": [
+          3.8995726495726495,
+          4.407051282051282,
+          0.49412393162393164
+        ]
+      },
+      {
+        "scale": 1,
+        "eligible": true,
+        "top6": [
+          3904,
+          6890,
+          7241
+        ],
+        "loss_points": [
+          3.8461538461538463,
+          3.28525641025641,
+          0.3071581196581197
+        ]
+      },
+      {
+        "scale": 2,
+        "eligible": true,
+        "top6": [
+          3908,
+          6971,
+          7253
+        ],
+        "loss_points": [
+          3.7927350427350426,
+          2.203525641025641,
+          0.1469017094017094
+        ]
+      },
+      {
+        "scale": 4,
+        "eligible": true,
+        "top6": [
+          3912,
+          6994,
+          7256
+        ],
+        "loss_points": [
+          3.7393162393162394,
+          1.8963675213675213,
+          0.10683760683760683
+        ]
+      },
+      {
+        "scale": 8,
+        "eligible": false,
+        "top6": [
+          3913,
+          6995,
+          7256
+        ],
+        "loss_points": [
+          3.7259615384615383,
+          1.8830128205128205,
+          0.10683760683760683
+        ]
+      },
+      {
+        "scale": 16,
+        "eligible": false,
+        "top6": [
+          3913,
+          6995,
+          7252
+        ],
+        "loss_points": [
+          3.7259615384615383,
+          1.8830128205128205,
+          0.16025641025641027
+        ]
+      },
+      {
+        "scale": 32,
+        "eligible": false,
+        "top6": [
+          3913,
+          6995,
+          7215
+        ],
+        "loss_points": [
+          3.7259615384615383,
+          1.8830128205128205,
+          0.6543803418803419
+        ]
+      }
+    ],
+    "selected_scale": 4,
+    "authored_L_cost_gap": 11772.0,
+    "authored_fixture_sha256": "b8bfb07f46f8477249e922e795648e1be82ac13ca2ddb4b40b11aa975ac1bca5",
+    "policy": "Require confident authored L to rank Clock above Zebra prefix fixtures; choose scale from 0.5,1,2,4,8,16,32 nats; minimize worst paired top-six loss over lengths one/two/three, then summed loss, then scale. Match penalties exact/prefix/word-prefix/substring are 0/1/2/3 times scale. Pinyin adds one scale.",
+    "calibration_sha256": "b29e32240b46e419989f95a4bc4a9ce6ae63a7e6df7db39981d70d934c3301a4",
+    "development_logits_sha256": "3b8a62afbb05159d5c21eadeeb157963bafde1cd66853b313672c44213940026",
+    "catalog_sha256": "ace190c755c6f96dccb65b7ef2243842f882461a6bc85cc52a43c5ee0ad106fd"
+  },
+  "ensemble": {
+    "policy": {
+      "scope": "Development-only ensemble admission experiment; no further fitting or held-out predictions.",
+      "members": [
+        "Original UJI selection checkpoint represented by calibration-verified/development-logits.npz",
+        "CoMNIST-initialized selection epoch110 represented by transfer-calibration/development-logits.npz"
+      ],
+      "original_weights": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "blend": "Arithmetic mixture of the two independently development-calibrated class probability vectors; refit a single probability-power temperature on development writers only.",
+      "selection": "Maximize one-letter paired development retrieval count among authored-L-safe mixtures, then minimum calibrated NLL, then prefer larger original weight.",
+      "admission": "Selected mixture must pass all three paired development retrieval losses<=3 points plus authored-L guard before any held-out evaluation or runtime integration.",
+      "final_models": "Existing frozen original all40-writer weights and CoMNIST-initialized all40-writer111epoch weights; no retraining or test-derived selection.",
+      "disclosure": "Development set reused for prior selection and checkpoint selection. Existing original held-out benchmark has already been evaluated repeatedly; ensemble held-out predictions unopened."
+    },
+    "members_temperature": [
+      1.9647867799988397,
+      1.8669144059225453
+    ],
+    "candidates": [
+      {
+        "original_weight": 0,
+        "temperature": 0.9999999619726494,
+        "nll": 0.27174686765335393,
+        "top1": 771,
+        "top6": 3912,
+        "true_top6": 4192,
+        "trials": 7488,
+        "loss_points": 3.7393162393162394,
+        "authored_L_cost_gap": 8609,
+        "eligible": true
+      },
+      {
+        "original_weight": 0.25,
+        "temperature": 0.8904613149228937,
+        "nll": 0.25603171941889774,
+        "top1": 771,
+        "top6": 3926,
+        "true_top6": 4192,
+        "trials": 7488,
+        "loss_points": 3.552350427350427,
+        "authored_L_cost_gap": 9991,
+        "eligible": true
+      },
+      {
+        "original_weight": 0.5,
+        "temperature": 0.8645540649120392,
+        "nll": 0.2619384916935716,
+        "top1": 770,
+        "top6": 3913,
+        "true_top6": 4192,
+        "trials": 7488,
+        "loss_points": 3.7259615384615383,
+        "authored_L_cost_gap": 10752,
+        "eligible": true
+      },
+      {
+        "original_weight": 0.75,
+        "temperature": 0.8948248768893269,
+        "nll": 0.2833581452023302,
+        "top1": 771,
+        "top6": 3928,
+        "true_top6": 4192,
+        "trials": 7488,
+        "loss_points": 3.5256410256410255,
+        "authored_L_cost_gap": 11129,
+        "eligible": true
+      },
+      {
+        "original_weight": 1,
+        "temperature": 0.9999999890362662,
+        "nll": 0.3320597199769692,
+        "top1": 762,
+        "top6": 3876,
+        "true_top6": 4192,
+        "trials": 7488,
+        "loss_points": 4.22008547008547,
+        "authored_L_cost_gap": 12589,
+        "eligible": true
+      }
+    ],
+    "selected": {
+      "original_weight": 0.75,
+      "temperature": 0.8948248768893269,
+      "nll": 0.2833581452023302,
+      "top1": 771,
+      "top6": 3928,
+      "true_top6": 4192,
+      "trials": 7488,
+      "loss_points": 3.5256410256410255,
+      "authored_L_cost_gap": 11129,
+      "eligible": true
+    },
+    "passes_one_letter": false,
+    "held_out_evaluated": false,
+    "source_sha256": "8eb97960dc9b15edbf6e24065e88f398a880d3b3fea54e019a2a26591d189962"
+  },
+  "admitted": false,
+  "held_out_evaluated": false,
+  "runtime_model_changed": false,
+  "on_device_adaptation_evaluated": false,
+  "raw_record_sha256": {
+    "transfer-selection/selection.json": "e5721aa11bfb649515b8e8eed262d082f29ebddd436bed5bb3b77835ef155468",
+    "transfer-calibration/calibration.json": "b29e32240b46e419989f95a4bc4a9ce6ae63a7e6df7db39981d70d934c3301a4",
+    "transfer-prior/prior-selection.json": "43fc739dc19cdc3cf0cc1e3fffb1686364217ff9164d64211c8ee48a2687fe15",
+    "ensemble-development/selection.json": "4bb28d4e3442b4d85cdad3ffdd5e3600db3be49cfdd0abaedf1f2229c4d94340",
+    "transfer-admission.json": "c5a96911e554f8240216f19dc31710e8a73ab3a5c6d1e9a57bf54ac6f0e6cc7a",
+    "ensemble-admission.json": "455eebe2a47d42300c9541c18140cf9be318c4b2d950c66b766f748c9fe31b2b"
+  }
+}
