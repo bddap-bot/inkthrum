@@ -180,7 +180,6 @@ public final class HomeActivity extends Activity {
         heading = new LinearLayout(this); heading.setGravity(Gravity.TOP); heading.setBaselineAligned(false);
         dateTime = new LinearLayout(this); dateTime.setOrientation(LinearLayout.VERTICAL);
         clock = new TextClock(this); clock.setTextSize(40); clock.setTextColor(foreground);
-        clock.setSingleLine(true);
         clock.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
         actionLabel(clock, "Open clock"); clock.setMinHeight(dp(48));
         clock.setOnClickListener(v -> openSystem(new Intent(AlarmClock.ACTION_SHOW_ALARMS)));

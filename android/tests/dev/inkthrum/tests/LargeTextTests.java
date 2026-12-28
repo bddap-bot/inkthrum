@@ -103,6 +103,12 @@ public class LargeTextTests extends PreferenceTests {
             home = startActivitySync(new Intent().setClassName("dev.inkthrum", "dev.inkthrum.HomeActivity")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             if (find(getUiAutomation().getRootInActiveWindow(), "Skip") != null) tap("Skip");
+            main(() -> {
+                android.widget.TextClock clock = (android.widget.TextClock) field("clock");
+                clock.setFormat12Hour("'10:59 PM'");
+                clock.setFormat24Hour("'10:59 PM'");
+            });
+            waitForIdleSync();
             main(() -> { inspect((View) field("root"), "home"); firstResult("home"); });
             tap("All apps");
             main(() -> { inspect((View) field("root"), "drawer"); firstResult("drawer"); });
