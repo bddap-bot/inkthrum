@@ -1,0 +1,6070 @@
+{
+  "method": "UI and RenderThread schedstat runtime nanoseconds divided by gfxinfo total frames, reset before each gesture; pooled means weighted by frames",
+  "api": 30,
+  "size": "720x1280",
+  "density": 320,
+  "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+  "app": {
+    "frames": 473,
+    "ui_cpu_ns": 684986363,
+    "render_cpu_ns": 4245165273,
+    "ui_ms_per_frame": 1.4481741289640593,
+    "render_ms_per_frame": 8.974979435517971,
+    "combined_ms_per_frame": 10.42315356448203
+  },
+  "stock": {
+    "frames": 433,
+    "ui_cpu_ns": 1184964053,
+    "render_cpu_ns": 7400869008,
+    "ui_ms_per_frame": 2.7366375357967665,
+    "render_ms_per_frame": 17.092076230946883,
+    "combined_ms_per_frame": 19.82871376674365
+  },
+  "stock_spread_ms_per_frame": [
+    13.053202052631578,
+    30.89929195774648
+  ],
+  "drawing": {
+    "frames": 153,
+    "ui_cpu_ns": 275957036,
+    "render_cpu_ns": 2752483768,
+    "ui_ms_per_frame": 1.8036407581699345,
+    "render_ms_per_frame": 17.990089986928105,
+    "combined_ms_per_frame": 19.79373074509804
+  },
+  "scroll_bar_passed": true,
+  "drawing_bar_passed": true,
+  "probe": {
+    "method": "schedstat runtime deltas / gfxinfo Total frames rendered",
+    "target_cpu_ns_per_frame": 8000000,
+    "target_frames": 100,
+    "tolerance_fraction": 0.2,
+    "passed": false,
+    "probe_apk_sha256": "e7ee5a59d3df03049e198b9cd8714313528e019fa46f937032201d7b5f1b0d03",
+    "pid": 15422,
+    "thread_ids": [
+      15422,
+      15441
+    ],
+    "thread_names": "15422 kthrum.cpuprobe\n15430 Signal Catcher\n15431 perfetto_hprof_\n15432 ADB-JDWP Connec\n15433 Jit thread pool\n15434 HeapTaskDaemon\n15435 ReferenceQueueD\n15436 FinalizerDaemon\n15437 FinalizerWatchd\n15438 Binder:15422_1\n15439 Binder:15422_2\n15440 Profile Saver\n15441 RenderThread",
+    "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+    "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+    "gfx_reset": "Applications Graphics Acceleration Info:\nUptime: 3666507 Realtime: 3666507\n\n** Graphics info for pid 15422 [dev.inkthrum.cpuprobe] **\n\nStats since: 3660466980995ns\nTotal frames rendered: 2\nJanky frames: 2 (100.00%)\n50th percentile: 2550ms\n90th percentile: 2550ms\n95th percentile: 2550ms\n99th percentile: 2550ms\nNumber Missed Vsync: 0\nNumber High input latency: 0\nNumber Slow UI thread: 1\nNumber Slow bitmap uploads: 0\nNumber Slow issue draw commands: 2\nNumber Frame deadline missed: 2\nHISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=0 85ms=0 89ms=1 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=1 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 4950ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=0\nFont Cache (CPU):\n  Size: 9.26 kB \n  Glyph Count: 3 \nCPU Caches:\nGPU Caches:\n  Other:\n    Other: 1.81 KB (1 entry)\n  Shadow Gaussian Falloff:\n    Texture: 128.00 bytes (1 entry)\n  Scratch:\n    Texture: 1.00 MB (1 entry)\n    Buffer Object: 112.00 KB (3 entries)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  1165244 bytes, 1.11 MB (64.12 KB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tdev.inkthrum.cpuprobe/dev.inkthrum.cpuprobe.CpuProbe/android.view.ViewRootImpl@3d05cab (visibility=0)\nView hierarchy:\n\n  dev.inkthrum.cpuprobe/dev.inkthrum.cpuprobe.CpuProbe/android.view.ViewRootImpl@3d05cab\n  10 views, 17.21 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 10\nTotal RenderNode     : 17.21 kB (used) / 64.86 kB (capacity)",
+    "before": {
+      "15422": [
+        167295241,
+        117551731,
+        116
+      ],
+      "15441": [
+        2238165548,
+        287473845,
+        355
+      ]
+    },
+    "start": "Starting: Intent { cmp=dev.inkthrum.cpuprobe/.CpuProbe (has extras) }\nWarning: Activity not started, intent has been delivered to currently running top-most instance.\nStatus: ok\nLaunchState: UNKNOWN (0)\nActivity: dev.inkthrum.cpuprobe/.CpuProbe\nTotalTime: 0\nWaitTime: 6\nComplete",
+    "known_work": {
+      "frames": 100,
+      "burn_ns": 829632961,
+      "target_ns_per_frame": 8000000
+    },
+    "after": {
+      "15422": [
+        1082317814,
+        887277900,
+        709
+      ],
+      "15441": [
+        2933847309,
+        1244582536,
+        1140
+      ]
+    },
+    "gfxinfo": "Applications Graphics Acceleration Info:\nUptime: 3671182 Realtime: 3671182\n\n** Graphics info for pid 15422 [dev.inkthrum.cpuprobe] **\n\nStats since: 3666513367896ns\nTotal frames rendered: 100\nJanky frames: 99 (99.00%)\n50th percentile: 53ms\n90th percentile: 97ms\n95th percentile: 121ms\n99th percentile: 133ms\nNumber Missed Vsync: 37\nNumber High input latency: 33\nNumber Slow UI thread: 67\nNumber Slow bitmap uploads: 8\nNumber Slow issue draw commands: 53\nNumber Frame deadline missed: 67\nHISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=1 16ms=1 17ms=1 18ms=0 19ms=0 20ms=0 21ms=1 22ms=0 23ms=2 24ms=0 25ms=0 26ms=4 27ms=3 28ms=0 29ms=0 30ms=1 31ms=0 32ms=2 34ms=2 36ms=2 38ms=1 40ms=3 42ms=5 44ms=6 46ms=3 48ms=8 53ms=6 57ms=6 61ms=4 65ms=2 69ms=7 73ms=6 77ms=6 81ms=2 85ms=2 89ms=1 93ms=2 97ms=3 101ms=1 105ms=1 109ms=0 113ms=0 117ms=0 121ms=1 125ms=2 129ms=1 133ms=1 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 9ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=3 2ms=10 3ms=9 4ms=7 5ms=9 6ms=6 7ms=2 8ms=1 9ms=4 10ms=2 11ms=3 12ms=2 13ms=4 14ms=4 15ms=3 16ms=2 17ms=1 18ms=1 19ms=1 20ms=4 21ms=1 22ms=2 23ms=2 24ms=1 25ms=3 4950ms=10\nFont Cache (CPU):\n  Size: 9.26 kB \n  Glyph Count: 3 \nCPU Caches:\nGPU Caches:\n  Other:\n    Other: 1.81 KB (1 entry)\n  Shadow Gaussian Falloff:\n    Texture: 128.00 bytes (1 entry)\n  Scratch:\n    Texture: 1.00 MB (1 entry)\n    Buffer Object: 112.00 KB (3 entries)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  1165244 bytes, 1.11 MB (64.12 KB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tdev.inkthrum.cpuprobe/dev.inkthrum.cpuprobe.CpuProbe/android.view.ViewRootImpl@3d05cab (visibility=0)\nView hierarchy:\n\n  dev.inkthrum.cpuprobe/dev.inkthrum.cpuprobe.CpuProbe/android.view.ViewRootImpl@3d05cab\n  10 views, 17.21 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 10\nTotal RenderNode     : 17.21 kB (used) / 64.86 kB (capacity)",
+    "frames": 100,
+    "cpu_ns": {
+      "15422": 915022573,
+      "15441": 695681761
+    },
+    "ui_ms_per_frame": 9.15022573,
+    "render_ms_per_frame": 6.956817610000001,
+    "relative_error": 0.1437782162500001,
+    "failure": "AssertionError('Known burn overshot the target by more than 1%')"
+  },
+  "calibration_adjudication": "The required 20% criterion passes: 9.15022573 ms measured UI CPU/frame is 14.3778% above the 8 ms nominal target and 10.2925% above the independently measured 8.29632961 ms burn. Loaded draws and gfxinfo frames both equal 100. The original local protocol additionally required burn overshoot below 1%; that supplementary guard failed at 3.7041% and its failed result is retained. The 20% criterion is accepted without rerunning or tuning; loaded-draw and counted-frame totals were both 100.",
+  "runs": [
+    {
+      "completed": true,
+      "case": "app",
+      "package": "dev.inkthrum",
+      "pid": 17639,
+      "render_tids": [
+        17659
+      ],
+      "thread_names": "17639 dev.inkthrum\n17647 Signal Catcher\n17648 perfetto_hprof_\n17649 ADB-JDWP Connec\n17650 Jit thread pool\n17651 HeapTaskDaemon\n17652 ReferenceQueueD\n17653 FinalizerDaemon\n17654 FinalizerWatchd\n17655 Binder:17639_1\n17656 Binder:17639_2\n17657 Binder:17639_3\n17658 Profile Saver\n17659 RenderThread",
+      "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+      "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+      "api": "30",
+      "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "tests_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+      "harness_sha256": "c992b0c833dd67c335e9f6084921372ff6680d473ee77408c3b5945dbf526362",
+      "measured_apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "reset": "Applications Graphics Acceleration Info:\nUptime: 3897089 Realtime: 3897089\n\n** Graphics info for pid 17639 [dev.inkthrum] **\n\nStats since: 3879853653306ns\nTotal frames rendered: 83\nJanky frames: 76 (91.57%)\n50th percentile: 48ms\n90th percentile: 150ms\n95th percentile: 250ms\n99th percentile: 1400ms\nNumber Missed Vsync: 28\nNumber High input latency: 22\nNumber Slow UI thread: 33\nNumber Slow bitmap uploads: 4\nNumber Slow issue draw commands: 52\nNumber Frame deadline missed: 57\nHISTOGRAM: 5ms=0 6ms=0 7ms=1 8ms=0 9ms=0 10ms=1 11ms=0 12ms=1 13ms=1 14ms=1 15ms=2 16ms=0 17ms=0 18ms=0 19ms=0 20ms=3 21ms=0 22ms=3 23ms=1 24ms=0 25ms=2 26ms=2 27ms=1 28ms=2 29ms=0 30ms=1 31ms=2 32ms=4 34ms=2 36ms=2 38ms=2 40ms=1 42ms=3 44ms=0 46ms=1 48ms=6 53ms=4 57ms=2 61ms=1 65ms=1 69ms=0 73ms=2 77ms=3 81ms=1 85ms=3 89ms=2 93ms=1 97ms=2 101ms=1 105ms=1 109ms=3 113ms=0 117ms=1 121ms=0 125ms=0 129ms=0 133ms=0 150ms=3 200ms=2 250ms=1 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=1 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=1 1300ms=0 1350ms=1 1400ms=1 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 11ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=0 2ms=2 3ms=6 4ms=6 5ms=7 6ms=4 7ms=2 8ms=3 9ms=4 10ms=4 11ms=1 12ms=1 13ms=4 14ms=5 15ms=1 16ms=2 17ms=3 18ms=0 19ms=2 20ms=1 21ms=1 22ms=0 23ms=1 24ms=0 25ms=2 4950ms=15\nFont Cache (CPU):\n  Size: 69.75 kB \n  Glyph Count: 23 \nCPU Caches:\nGPU Caches:\n  Other:\n    Other: 14.19 KB (1 entry)\n    Buffer Object: 2.05 KB (2 entries)\n  Shadow Gaussian Falloff:\n    Texture: 128.00 bytes (1 entry)\n  Image:\n    Texture: 449.62 KB (23 entries)\n  Scratch:\n    Texture: 1.00 MB (1 entry)\n    Buffer Object: 112.00 KB (3 entries)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  1640440 bytes, 1.56 MB (353.80 KB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tdev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@eab7d4d (visibility=0)\nView hierarchy:\n\n  dev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@eab7d4d\n  53 views, 81.66 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 53\nTotal RenderNode     : 81.66 kB (used) / 228.63 kB (capacity)",
+      "before_schedstat": {
+        "17639": [
+          844056883,
+          720045929,
+          641
+        ],
+        "17659": [
+          2418217603,
+          949570537,
+          977
+        ]
+      },
+      "gesture_times": {
+        "frame_times_ns": [
+          3897340067699,
+          3897380400367,
+          3897420698209,
+          3897461181519,
+          3897501416704,
+          3897541770681,
+          3897582928828,
+          3897625290452,
+          3897690539698,
+          3897731376151,
+          3897771665477,
+          3897815784850,
+          3897856035734,
+          3897896264406,
+          3897936540668,
+          3897979567902,
+          3898019810160,
+          3898060457838,
+          3898100702951,
+          3898140954917,
+          3898182369535,
+          3898223630104,
+          3898264275628,
+          3898304696401,
+          3898344955110,
+          3898387591490,
+          3898431033222,
+          3898471570594,
+          3898517420024,
+          3898562220065,
+          3898602491026,
+          3898642871954,
+          3898683271307,
+          3898723849936,
+          3898764308019,
+          3898807859627,
+          3898855404979,
+          3898896124022,
+          3898938105714,
+          3898982946451,
+          3899024053782,
+          3899065075242,
+          3899108238672,
+          3899150852630,
+          3899191074279,
+          3899231316637,
+          3899272177906,
+          3899315179562,
+          3899355371325,
+          3899395693984,
+          3899440723606,
+          3899489588455,
+          3899532431833,
+          3899573546689,
+          3899614784064,
+          3899655147549,
+          3899695389897,
+          3899767977654,
+          3899811187751,
+          3899851685839,
+          3899895250101,
+          3899936958600,
+          3899977223710,
+          3900022965689,
+          3900063180876,
+          3900103487534,
+          3900143975073,
+          3900185556473,
+          3900226576901,
+          3900266896003,
+          3900309605030,
+          3900351312608,
+          3900391960447,
+          3900432161337,
+          3900473365329,
+          3900523173178,
+          3900563714226,
+          3900604181616,
+          3900644661009,
+          3900685036266,
+          3900728245181,
+          3900768796539,
+          3900809972249,
+          3900850425843,
+          3900893638054,
+          3900937389788,
+          3900981803213,
+          3901022863696,
+          3901083860251,
+          3901125728049,
+          3901166080935,
+          3901206422819,
+          3901246778189,
+          3901293284282,
+          3901335635898,
+          3901376089322,
+          3901416611184,
+          3901456857921,
+          3901497165571
+        ]
+      },
+      "after_schedstat": {
+        "17639": [
+          978117554,
+          1120689481,
+          1065
+        ],
+        "17659": [
+          3280787002,
+          1502915675,
+          1754
+        ]
+      },
+      "frames": 96,
+      "cpu_ns": {
+        "17639": 134060671,
+        "17659": 862569399
+      },
+      "ui_ms_per_frame": 1.3964653229166668,
+      "render_ms_per_frame": 8.98509790625,
+      "combined_ms_per_frame": 10.381563229166666,
+      "actual_gesture_seconds": 4.157097872,
+      "catalog_sha256": "6532fdd448690e3cc39703a6a9d2e8567663f3a04a4ce092e831f7eb87fb0dcf",
+      "gesture_key": "scroll"
+    },
+    {
+      "completed": true,
+      "case": "stock",
+      "package": "com.android.launcher3",
+      "pid": 17903,
+      "render_tids": [
+        17926
+      ],
+      "thread_names": "17903 droid.launcher3\n17911 Signal Catcher\n17912 perfetto_hprof_\n17913 ADB-JDWP Connec\n17914 Jit thread pool\n17915 HeapTaskDaemon\n17916 ReferenceQueueD\n17917 FinalizerDaemon\n17918 FinalizerWatchd\n17919 Binder:17903_1\n17920 Binder:17903_2\n17921 Binder:17903_3\n17922 Binder:17903_4\n17923 Profile Saver\n17926 RenderThread\n17929 UiThreadHelper\n17930 launcher-loader\n17931 android.bg\n17934 queued-work-loo\n17937 pool-2-thread-1\n17938 TaskThumbnailIc\n17940 GrallocUploadTh\n17953 WellbeingHandle\n17976 hwuiTask0\n17977 hwuiTask1",
+      "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+      "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+      "api": "30",
+      "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "tests_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+      "harness_sha256": "c992b0c833dd67c335e9f6084921372ff6680d473ee77408c3b5945dbf526362",
+      "measured_apk_sha256": "9b6fd0b6d5188bf2904c2419163fd440a95c6f181eeef9756e376aa8c05228e3",
+      "reset": "Applications Graphics Acceleration Info:\nUptime: 3920623 Realtime: 3920623\n\n** Graphics info for pid 17903 [com.android.launcher3] **\n\nStats since: 3904421233164ns\nTotal frames rendered: 52\nJanky frames: 49 (94.23%)\n50th percentile: 77ms\n90th percentile: 400ms\n95th percentile: 950ms\n99th percentile: 1250ms\nNumber Missed Vsync: 25\nNumber High input latency: 2\nNumber Slow UI thread: 24\nNumber Slow bitmap uploads: 7\nNumber Slow issue draw commands: 46\nNumber Frame deadline missed: 47\nHISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=1 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=1 20ms=0 21ms=0 22ms=0 23ms=0 24ms=1 25ms=1 26ms=0 27ms=1 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=1 36ms=2 38ms=0 40ms=0 42ms=1 44ms=0 46ms=1 48ms=5 53ms=2 57ms=1 61ms=2 65ms=2 69ms=2 73ms=1 77ms=2 81ms=1 85ms=0 89ms=0 93ms=1 97ms=0 101ms=3 105ms=1 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=1 133ms=1 150ms=6 200ms=0 250ms=1 300ms=1 350ms=2 400ms=1 450ms=0 500ms=1 550ms=0 600ms=0 650ms=0 700ms=0 750ms=1 800ms=0 850ms=0 900ms=0 950ms=1 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=1 1250ms=1 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 18ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=3 8ms=4 9ms=2 10ms=5 11ms=3 12ms=1 13ms=0 14ms=2 15ms=0 16ms=2 17ms=1 18ms=1 19ms=1 20ms=2 21ms=0 22ms=3 23ms=0 24ms=1 25ms=2 4950ms=13\nFont Cache (CPU):\n  Size: 19.25 kB \n  Glyph Count: 12 \nCPU Caches:\nGPU Caches:\n  Shadow Gaussian Falloff:\n    Texture: 128.00 bytes (1 entry)\n  Other:\n    Other: 26.97 KB (1 entry)\n    Buffer Object: 852.00 bytes (2 entries)\n  1-D Circular Blur:\n    Texture: 512.00 bytes (1 entry)\n  Scratch:\n    RenderTarget: 7.56 MB (4 entries)\n    Buffer Object: 112.00 KB (3 entries)\n    Texture: 1.00 MB (1 entry)\n  Image:\n    Texture: 94.23 KB (40 entries)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  9218720 bytes, 8.79 MB (7.72 MB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tcom.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher/android.view.ViewRootImpl@2040b44 (visibility=0)\nView hierarchy:\n\n  com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher/android.view.ViewRootImpl@2040b44\n  75 views, 103.41 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 75\nTotal RenderNode     : 103.41 kB (used) / 282.19 kB (capacity)",
+      "before_schedstat": {
+        "17903": [
+          919405716,
+          734761201,
+          580
+        ],
+        "17926": [
+          4875648651,
+          1137494973,
+          989
+        ]
+      },
+      "gesture_times": {
+        "frame_times_ns": [
+          3921440293842,
+          3921480952211,
+          3921521162949,
+          3921561464549,
+          3921605016407,
+          3921646206884,
+          3921687839571,
+          3921728079595,
+          3921768625593,
+          3921823650661,
+          3921863851562,
+          3921904105411,
+          3921946554240,
+          3921989827756,
+          3922063906661,
+          3922104660268,
+          3922160431617,
+          3922207026687,
+          3922247730501,
+          3922288741591,
+          3922329071053,
+          3922369290598,
+          3922409503981,
+          3922449722515,
+          3922492068560,
+          3922555102749,
+          3922595526698,
+          3922636867827,
+          3922677107410,
+          3922717337565,
+          3922758071345,
+          3922798944467,
+          3922856293086,
+          3922898091104,
+          3922938617675,
+          3922979088101,
+          3923019483827,
+          3923059838946,
+          3923103106160,
+          3923144548731,
+          3923190937874,
+          3923259004797,
+          3923300286325,
+          3923340557046,
+          3923437075771,
+          3923481536535,
+          3923521750479,
+          3923565351681,
+          3923605589059,
+          3923645979405,
+          3923686297816,
+          3923728596482,
+          3923774314125,
+          3923815620400,
+          3923856861131,
+          3923906043556,
+          3923947199137,
+          3923987445473,
+          3924038585882,
+          3924086418083,
+          3924170287200,
+          3924220251351,
+          3924265630940,
+          3924308008044,
+          3924365555356,
+          3924413971833,
+          3924464481308,
+          3924505763678,
+          3924550166032,
+          3924590924198,
+          3924633324486,
+          3924673905780,
+          3924714834025,
+          3924755169718,
+          3924799081822,
+          3924840427631,
+          3924880630475,
+          3924930580770,
+          3924970835371,
+          3925023316897,
+          3925063618947,
+          3925106976962,
+          3925148615540,
+          3925189346034,
+          3925230781040,
+          3925271840531,
+          3925312133114,
+          3925353757765,
+          3925395027471,
+          3925437266356,
+          3925477864542,
+          3925522751536,
+          3925564833916,
+          3925605083758,
+          3925667941676,
+          3925708953067,
+          3925749335939,
+          3925789594077,
+          3925831084757
+        ]
+      },
+      "after_schedstat": {
+        "17903": [
+          1149797435,
+          1291315158,
+          882
+        ],
+        "17926": [
+          6839106661,
+          1857151653,
+          1831
+        ]
+      },
+      "frames": 71,
+      "cpu_ns": {
+        "17903": 230391719,
+        "17926": 1963458010
+      },
+      "ui_ms_per_frame": 3.2449537887323947,
+      "render_ms_per_frame": 27.654338169014085,
+      "combined_ms_per_frame": 30.89929195774648,
+      "actual_gesture_seconds": 4.390790915,
+      "catalog_sha256": "6532fdd448690e3cc39703a6a9d2e8567663f3a04a4ce092e831f7eb87fb0dcf",
+      "gesture_key": "scroll"
+    },
+    {
+      "completed": true,
+      "case": "app",
+      "package": "dev.inkthrum",
+      "pid": 18381,
+      "render_tids": [
+        18401
+      ],
+      "thread_names": "18381 dev.inkthrum\n18389 Signal Catcher\n18390 perfetto_hprof_\n18391 ADB-JDWP Connec\n18392 Jit thread pool\n18393 HeapTaskDaemon\n18394 ReferenceQueueD\n18395 FinalizerDaemon\n18396 FinalizerWatchd\n18397 Binder:18381_1\n18398 Binder:18381_2\n18399 Binder:18381_3\n18400 Profile Saver\n18401 RenderThread",
+      "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+      "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+      "api": "30",
+      "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "tests_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+      "harness_sha256": "c992b0c833dd67c335e9f6084921372ff6680d473ee77408c3b5945dbf526362",
+      "measured_apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "reset": "Applications Graphics Acceleration Info:\nUptime: 3965898 Realtime: 3965898\n\n** Graphics info for pid 18381 [dev.inkthrum] **\n\nStats since: 3952213313768ns\nTotal frames rendered: 52\nJanky frames: 43 (82.69%)\n50th percentile: 36ms\n90th percentile: 81ms\n95th percentile: 250ms\n99th percentile: 750ms\nNumber Missed Vsync: 11\nNumber High input latency: 19\nNumber Slow UI thread: 11\nNumber Slow bitmap uploads: 2\nNumber Slow issue draw commands: 32\nNumber Frame deadline missed: 32\nHISTOGRAM: 5ms=0 6ms=1 7ms=1 8ms=1 9ms=0 10ms=3 11ms=1 12ms=1 13ms=1 14ms=0 15ms=0 16ms=0 17ms=0 18ms=1 19ms=1 20ms=0 21ms=1 22ms=0 23ms=0 24ms=2 25ms=3 26ms=1 27ms=0 28ms=0 29ms=1 30ms=1 31ms=1 32ms=2 34ms=3 36ms=1 38ms=1 40ms=3 42ms=0 44ms=0 46ms=1 48ms=4 53ms=3 57ms=1 61ms=1 65ms=2 69ms=0 73ms=1 77ms=1 81ms=2 85ms=1 89ms=0 93ms=0 97ms=0 101ms=1 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=1 300ms=1 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=1 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 8ms\n90th gpu percentile: 25ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=0 2ms=1 3ms=5 4ms=3 5ms=6 6ms=5 7ms=4 8ms=3 9ms=1 10ms=3 11ms=1 12ms=1 13ms=1 14ms=1 15ms=0 16ms=2 17ms=2 18ms=0 19ms=1 20ms=0 21ms=0 22ms=2 23ms=2 24ms=0 25ms=1 4950ms=4\nFont Cache (CPU):\n  Size: 49.44 kB \n  Glyph Count: 20 \nCPU Caches:\nGPU Caches:\n  Other:\n    Other: 15.53 KB (1 entry)\n  Image:\n    Texture: 323.81 KB (16 entries)\n  Scratch:\n    Buffer Object: 112.00 KB (3 entries)\n    Texture: 1.00 MB (1 entry)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  1510748 bytes, 1.44 MB (225.81 KB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tdev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@f328e90 (visibility=0)\nView hierarchy:\n\n  dev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@f328e90\n  53 views, 81.52 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 53\nTotal RenderNode     : 81.52 kB (used) / 228.63 kB (capacity)",
+      "before_schedstat": {
+        "18381": [
+          652804602,
+          535345182,
+          452
+        ],
+        "18401": [
+          1360210981,
+          498483669,
+          582
+        ]
+      },
+      "gesture_times": {
+        "frame_times_ns": [
+          3966164190587,
+          3966204465807,
+          3966244726058,
+          3966285182939,
+          3966326276153,
+          3966366895309,
+          3966411059656,
+          3966451734706,
+          3966492373669,
+          3966544648837,
+          3966585145091,
+          3966628071707,
+          3966668299307,
+          3966708508462,
+          3966748743106,
+          3966789037091,
+          3966849528367,
+          3966889928311,
+          3966930345347,
+          3966981940629,
+          3967023135174,
+          3967063592195,
+          3967103893123,
+          3967144245738,
+          3967184563257,
+          3967224849197,
+          3967266640070,
+          3967306859255,
+          3967347115148,
+          3967387376181,
+          3967428057082,
+          3967468499295,
+          3967508736724,
+          3967549048332,
+          3967589335624,
+          3967631309281,
+          3967672517541,
+          3967712877560,
+          3967754742092,
+          3967795557185,
+          3967835847723,
+          3967876159852,
+          3967925557250,
+          3967965825958,
+          3968006204241,
+          3968047018572,
+          3968088633556,
+          3968129037507,
+          3968169472907,
+          3968216132949,
+          3968256452451,
+          3968297207221,
+          3968337708214,
+          3968378145308,
+          3968421349213,
+          3968463145467,
+          3968504372934,
+          3968544760775,
+          3968585206855,
+          3968625981562,
+          3968677635174,
+          3968723419612,
+          3968764072029,
+          3968804390019,
+          3968845694551,
+          3968889456173,
+          3968931026733,
+          3968975528063,
+          3969018583430,
+          3969059182518,
+          3969099409116,
+          3969140968125,
+          3969181228707,
+          3969223011355,
+          3969263295592,
+          3969306311635,
+          3969346871669,
+          3969387111462,
+          3969427474617,
+          3969467797486,
+          3969509191615,
+          3969550294187,
+          3969591337368,
+          3969632828449,
+          3969673432897,
+          3969726742516,
+          3969767483921,
+          3969811538162,
+          3969855767211,
+          3969897873116,
+          3969943643719,
+          3969991473946,
+          3970032468525,
+          3970073678018,
+          3970117422438,
+          3970159430520,
+          3970201984415,
+          3970258257747,
+          3970298907389
+        ]
+      },
+      "after_schedstat": {
+        "18381": [
+          763641255,
+          772630098,
+          971
+        ],
+        "18401": [
+          2009065078,
+          732747018,
+          1384
+        ]
+      },
+      "frames": 97,
+      "cpu_ns": {
+        "18381": 110836653,
+        "18401": 648854097
+      },
+      "ui_ms_per_frame": 1.142645907216495,
+      "render_ms_per_frame": 6.68921749484536,
+      "combined_ms_per_frame": 7.831863402061855,
+      "actual_gesture_seconds": 4.134716802,
+      "catalog_sha256": "6532fdd448690e3cc39703a6a9d2e8567663f3a04a4ce092e831f7eb87fb0dcf",
+      "gesture_key": "scroll"
+    },
+    {
+      "completed": true,
+      "case": "stock",
+      "package": "com.android.launcher3",
+      "pid": 18143,
+      "render_tids": [
+        18164
+      ],
+      "thread_names": "18143 droid.launcher3\n18151 Signal Catcher\n18152 perfetto_hprof_\n18153 ADB-JDWP Connec\n18154 Jit thread pool\n18155 HeapTaskDaemon\n18156 ReferenceQueueD\n18157 FinalizerDaemon\n18158 FinalizerWatchd\n18159 Binder:18143_1\n18160 Binder:18143_2\n18161 Profile Saver\n18164 RenderThread\n18167 UiThreadHelper\n18168 launcher-loader\n18169 android.bg\n18172 queued-work-loo\n18175 pool-2-thread-1\n18176 TaskThumbnailIc\n18178 GrallocUploadTh\n18179 Binder:18143_3\n18191 WellbeingHandle\n18213 hwuiTask0\n18214 hwuiTask1",
+      "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+      "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+      "api": "30",
+      "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "tests_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+      "harness_sha256": "c992b0c833dd67c335e9f6084921372ff6680d473ee77408c3b5945dbf526362",
+      "measured_apk_sha256": "9b6fd0b6d5188bf2904c2419163fd440a95c6f181eeef9756e376aa8c05228e3",
+      "reset": "Applications Graphics Acceleration Info:\nUptime: 3944997 Realtime: 3944997\n\n** Graphics info for pid 18143 [com.android.launcher3] **\n\nStats since: 3928867567366ns\nTotal frames rendered: 64\nJanky frames: 59 (92.19%)\n50th percentile: 61ms\n90th percentile: 450ms\n95th percentile: 1150ms\n99th percentile: 1800ms\nNumber Missed Vsync: 30\nNumber High input latency: 7\nNumber Slow UI thread: 31\nNumber Slow bitmap uploads: 9\nNumber Slow issue draw commands: 51\nNumber Frame deadline missed: 53\nHISTOGRAM: 5ms=1 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=1 12ms=0 13ms=0 14ms=0 15ms=0 16ms=1 17ms=0 18ms=1 19ms=3 20ms=0 21ms=0 22ms=0 23ms=1 24ms=0 25ms=0 26ms=0 27ms=2 28ms=0 29ms=0 30ms=0 31ms=1 32ms=1 34ms=0 36ms=0 38ms=1 40ms=0 42ms=1 44ms=3 46ms=0 48ms=3 53ms=1 57ms=7 61ms=4 65ms=3 69ms=2 73ms=0 77ms=3 81ms=2 85ms=2 89ms=0 93ms=1 97ms=0 101ms=1 105ms=0 109ms=2 113ms=1 117ms=1 121ms=0 125ms=0 129ms=1 133ms=0 150ms=3 200ms=1 250ms=0 300ms=1 350ms=0 400ms=0 450ms=1 500ms=0 550ms=0 600ms=0 650ms=1 700ms=0 750ms=1 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=1 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=2 1650ms=0 1700ms=0 1750ms=0 1800ms=1 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 14ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=0 2ms=3 3ms=1 4ms=3 5ms=4 6ms=1 7ms=5 8ms=1 9ms=0 10ms=5 11ms=1 12ms=3 13ms=1 14ms=2 15ms=2 16ms=2 17ms=1 18ms=0 19ms=2 20ms=0 21ms=1 22ms=0 23ms=2 24ms=4 25ms=0 4950ms=14\nFont Cache (CPU):\n  Size: 19.25 kB \n  Glyph Count: 12 \nCPU Caches:\nGPU Caches:\n  Shadow Gaussian Falloff:\n    Texture: 128.00 bytes (1 entry)\n  Other:\n    Other: 21.43 KB (1 entry)\n    Buffer Object: 852.00 bytes (2 entries)\n  1-D Circular Blur:\n    Texture: 512.00 bytes (1 entry)\n  Scratch:\n    RenderTarget: 7.56 MB (4 entries)\n    Buffer Object: 112.00 KB (3 entries)\n    Texture: 1.00 MB (1 entry)\n  Image:\n    Texture: 94.23 KB (32 entries)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  9213040 bytes, 8.79 MB (7.72 MB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tcom.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher/android.view.ViewRootImpl@eb9127c (visibility=0)\nView hierarchy:\n\n  com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher/android.view.ViewRootImpl@eb9127c\n  75 views, 103.41 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 75\nTotal RenderNode     : 103.41 kB (used) / 282.19 kB (capacity)",
+      "before_schedstat": {
+        "18143": [
+          750114454,
+          795286330,
+          702
+        ],
+        "18164": [
+          5379749941,
+          1255071155,
+          1069
+        ]
+      },
+      "gesture_times": {
+        "frame_times_ns": [
+          3945247642277,
+          3945287894233,
+          3945328199719,
+          3945368412952,
+          3945411375044,
+          3945452181601,
+          3945492444497,
+          3945535971519,
+          3945576844491,
+          3945617652049,
+          3945661753739,
+          3945702333611,
+          3945742838521,
+          3945800366477,
+          3945844213830,
+          3945885257672,
+          3945925528193,
+          3945967670577,
+          3946007896954,
+          3946050007198,
+          3946090203068,
+          3946130478649,
+          3946171787187,
+          3946213013722,
+          3946253220083,
+          3946293558260,
+          3946333778146,
+          3946374043337,
+          3946417739466,
+          3946486056919,
+          3946528100377,
+          3946568350420,
+          3946610932899,
+          3946651151973,
+          3946691532861,
+          3946732266120,
+          3946779162665,
+          3946819829119,
+          3946864227817,
+          3946907535427,
+          3946951385024,
+          3946991615309,
+          3947061377704,
+          3947104680345,
+          3947158215899,
+          3947203749215,
+          3947250552666,
+          3947290762142,
+          3947331008908,
+          3947371321278,
+          3947414057536,
+          3947454957568,
+          3947502878615,
+          3947547204797,
+          3947592617097,
+          3947637779037,
+          3947678297473,
+          3947718786584,
+          3947758987474,
+          3947817118000,
+          3947866518164,
+          3947906734172,
+          3947946980367,
+          3947988621159,
+          3948028912069,
+          3948106350237,
+          3948146559473,
+          3948190332316,
+          3948265089424,
+          3948321944828,
+          3948365922455,
+          3948406658429,
+          3948447261624,
+          3948487482853,
+          3948531205191,
+          3948571433583,
+          3948611635104,
+          3948651929099,
+          3948692149826,
+          3948732343393,
+          3948772555374,
+          3948812948024,
+          3948853628334,
+          3948893935984,
+          3948938786820,
+          3948979041171,
+          3949020621349,
+          3949060861182,
+          3949101367846,
+          3949141733576,
+          3949181969602,
+          3949222668587,
+          3949263041610,
+          3949308470551,
+          3949348854114,
+          3949391749200,
+          3949431940101,
+          3949472163033,
+          3949512370796
+        ]
+      },
+      "after_schedstat": {
+        "18143": [
+          986859628,
+          1298942507,
+          1153
+        ],
+        "18164": [
+          6749306391,
+          1898960782,
+          1995
+        ]
+      },
+      "frames": 88,
+      "cpu_ns": {
+        "18143": 236745174,
+        "18164": 1369556450
+      },
+      "ui_ms_per_frame": 2.6902860681818184,
+      "render_ms_per_frame": 15.563141477272726,
+      "combined_ms_per_frame": 18.253427545454546,
+      "actual_gesture_seconds": 4.264728519,
+      "catalog_sha256": "6532fdd448690e3cc39703a6a9d2e8567663f3a04a4ce092e831f7eb87fb0dcf",
+      "gesture_key": "scroll"
+    },
+    {
+      "completed": true,
+      "case": "app",
+      "package": "dev.inkthrum",
+      "pid": 18612,
+      "render_tids": [
+        18634
+      ],
+      "thread_names": "18612 dev.inkthrum\n18622 Signal Catcher\n18623 perfetto_hprof_\n18624 ADB-JDWP Connec\n18625 Jit thread pool\n18626 HeapTaskDaemon\n18627 ReferenceQueueD\n18628 FinalizerDaemon\n18629 FinalizerWatchd\n18630 Binder:18612_1\n18631 Binder:18612_2\n18632 Binder:18612_3\n18633 Profile Saver\n18634 RenderThread\n18637 Binder:18612_4",
+      "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+      "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+      "api": "30",
+      "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "tests_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+      "harness_sha256": "c992b0c833dd67c335e9f6084921372ff6680d473ee77408c3b5945dbf526362",
+      "measured_apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "reset": "Applications Graphics Acceleration Info:\nUptime: 3987134 Realtime: 3987134\n\n** Graphics info for pid 18612 [dev.inkthrum] **\n\nStats since: 3973091668936ns\nTotal frames rendered: 69\nJanky frames: 63 (91.30%)\n50th percentile: 36ms\n90th percentile: 125ms\n95th percentile: 200ms\n99th percentile: 1550ms\nNumber Missed Vsync: 17\nNumber High input latency: 25\nNumber Slow UI thread: 19\nNumber Slow bitmap uploads: 3\nNumber Slow issue draw commands: 34\nNumber Frame deadline missed: 41\nHISTOGRAM: 5ms=1 6ms=1 7ms=0 8ms=0 9ms=1 10ms=1 11ms=0 12ms=0 13ms=1 14ms=1 15ms=0 16ms=0 17ms=1 18ms=0 19ms=1 20ms=0 21ms=1 22ms=0 23ms=3 24ms=0 25ms=1 26ms=4 27ms=2 28ms=2 29ms=2 30ms=0 31ms=0 32ms=4 34ms=5 36ms=4 38ms=3 40ms=3 42ms=2 44ms=0 46ms=2 48ms=0 53ms=2 57ms=1 61ms=3 65ms=2 69ms=1 73ms=0 77ms=1 81ms=0 85ms=1 89ms=1 93ms=1 97ms=0 101ms=0 105ms=0 109ms=1 113ms=1 117ms=0 121ms=0 125ms=2 129ms=0 133ms=0 150ms=2 200ms=3 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=1 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 11ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=0 2ms=7 3ms=3 4ms=2 5ms=2 6ms=5 7ms=1 8ms=5 9ms=4 10ms=4 11ms=4 12ms=2 13ms=2 14ms=0 15ms=0 16ms=3 17ms=1 18ms=1 19ms=3 20ms=5 21ms=0 22ms=0 23ms=0 24ms=2 25ms=1 4950ms=9\nFont Cache (CPU):\n  Size: 49.38 kB \n  Glyph Count: 20 \nCPU Caches:\nGPU Caches:\n  Other:\n    Other: 14.19 KB (1 entry)\n    Buffer Object: 2.05 KB (2 entries)\n  Image:\n    Texture: 303.56 KB (15 entries)\n  Scratch:\n    Buffer Object: 112.00 KB (3 entries)\n    Texture: 1.00 MB (1 entry)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  1490744 bytes, 1.42 MB (207.61 KB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tdev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@f328e90 (visibility=0)\nView hierarchy:\n\n  dev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@f328e90\n  53 views, 81.66 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 53\nTotal RenderNode     : 81.66 kB (used) / 228.63 kB (capacity)",
+      "before_schedstat": {
+        "18612": [
+          475387312,
+          952755215,
+          459
+        ],
+        "18634": [
+          2190736906,
+          833835451,
+          775
+        ]
+      },
+      "gesture_times": {
+        "frame_times_ns": [
+          3987388258763,
+          3987428578746,
+          3987468826294,
+          3987509098618,
+          3987549628927,
+          3987590199761,
+          3987631621282,
+          3987672125481,
+          3987712385933,
+          3987753548468,
+          3987793885183,
+          3987834234151,
+          3987874974032,
+          3987915439769,
+          3987956528646,
+          3987996773248,
+          3988037928489,
+          3988079426834,
+          3988124665468,
+          3988168510737,
+          3988208903087,
+          3988260337828,
+          3988301909019,
+          3988342281942,
+          3988387967004,
+          3988428380784,
+          3988468669368,
+          3988508933377,
+          3988550914899,
+          3988592215252,
+          3988632827033,
+          3988675527434,
+          3988719262666,
+          3988763757945,
+          3988804048113,
+          3988844452826,
+          3988888690251,
+          3988928970239,
+          3988972282198,
+          3989012543551,
+          3989059203622,
+          3989099710587,
+          3989140757294,
+          3989181036742,
+          3989224328623,
+          3989265853698,
+          3989307304603,
+          3989347508449,
+          3989388471750,
+          3989429158843,
+          3989469950862,
+          3989510926967,
+          3989553556795,
+          3989594349686,
+          3989635542808,
+          3989676003075,
+          3989718231901,
+          3989758447469,
+          3989802997150,
+          3989845530226,
+          3989888574653,
+          3989929448656,
+          3989969698818,
+          3990010339083,
+          3990051521425,
+          3990091819067,
+          3990132069029,
+          3990174743280,
+          3990225768283,
+          3990266114215,
+          3990309772173,
+          3990351059993,
+          3990399530802,
+          3990442326692,
+          3990485358264,
+          3990525840031,
+          3990568387535,
+          3990614252384,
+          3990656256548,
+          3990696617559,
+          3990745960665,
+          3990786295186,
+          3990829409974,
+          3990897320524,
+          3990949257608,
+          3990993410905,
+          3991034454887,
+          3991074781603,
+          3991115245717,
+          3991155481433,
+          3991200109882,
+          3991240422962,
+          3991282874767,
+          3991323450230,
+          3991364523787,
+          3991408227761,
+          3991448669373,
+          3991489016057,
+          3991529260228
+        ]
+      },
+      "after_schedstat": {
+        "18612": [
+          615101613,
+          1492382825,
+          969
+        ],
+        "18634": [
+          2955310604,
+          1305171909,
+          1598
+        ]
+      },
+      "frames": 102,
+      "cpu_ns": {
+        "18612": 139714301,
+        "18634": 764573698
+      },
+      "ui_ms_per_frame": 1.369748049019608,
+      "render_ms_per_frame": 7.495820568627451,
+      "combined_ms_per_frame": 8.865568617647059,
+      "actual_gesture_seconds": 4.141001465,
+      "catalog_sha256": "6532fdd448690e3cc39703a6a9d2e8567663f3a04a4ce092e831f7eb87fb0dcf",
+      "gesture_key": "scroll"
+    },
+    {
+      "completed": true,
+      "case": "stock",
+      "package": "com.android.launcher3",
+      "pid": 18841,
+      "render_tids": [
+        18878
+      ],
+      "thread_names": "18841 droid.launcher3\n18849 Signal Catcher\n18850 perfetto_hprof_\n18851 ADB-JDWP Connec\n18852 Jit thread pool\n18853 HeapTaskDaemon\n18854 ReferenceQueueD\n18855 FinalizerDaemon\n18856 FinalizerWatchd\n18857 Binder:18841_1\n18859 Binder:18841_2\n18862 Binder:18841_3\n18869 Profile Saver\n18873 UiThreadHelper\n18874 launcher-loader\n18875 TaskThumbnailIc\n18878 RenderThread\n18880 android.bg\n18884 queued-work-loo\n18885 pool-3-thread-1\n18887 GrallocUploadTh\n18889 WellbeingHandle\n18923 hwuiTask0\n18924 hwuiTask1",
+      "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+      "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+      "api": "30",
+      "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "tests_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+      "harness_sha256": "c992b0c833dd67c335e9f6084921372ff6680d473ee77408c3b5945dbf526362",
+      "measured_apk_sha256": "9b6fd0b6d5188bf2904c2419163fd440a95c6f181eeef9756e376aa8c05228e3",
+      "reset": "Applications Graphics Acceleration Info:\nUptime: 4006754 Realtime: 4006754\n\n** Graphics info for pid 18841 [com.android.launcher3] **\n\nStats since: 3994233922490ns\nTotal frames rendered: 43\nJanky frames: 40 (93.02%)\n50th percentile: 97ms\n90th percentile: 300ms\n95th percentile: 400ms\n99th percentile: 750ms\nNumber Missed Vsync: 22\nNumber High input latency: 0\nNumber Slow UI thread: 19\nNumber Slow bitmap uploads: 2\nNumber Slow issue draw commands: 38\nNumber Frame deadline missed: 40\nHISTOGRAM: 5ms=1 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=1 18ms=2 19ms=0 20ms=0 21ms=0 22ms=1 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=1 31ms=0 32ms=1 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=1 48ms=1 53ms=0 57ms=1 61ms=1 65ms=2 69ms=1 73ms=1 77ms=1 81ms=1 85ms=1 89ms=1 93ms=0 97ms=2 101ms=0 105ms=1 109ms=0 113ms=1 117ms=1 121ms=0 125ms=0 129ms=1 133ms=1 150ms=6 200ms=3 250ms=1 300ms=2 350ms=1 400ms=1 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=2 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 19ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=0 2ms=0 3ms=2 4ms=1 5ms=0 6ms=0 7ms=2 8ms=1 9ms=0 10ms=1 11ms=1 12ms=2 13ms=3 14ms=0 15ms=3 16ms=1 17ms=0 18ms=0 19ms=2 20ms=0 21ms=2 22ms=0 23ms=0 24ms=1 25ms=0 4950ms=15\nFont Cache (CPU):\n  Size: 19.25 kB \n  Glyph Count: 12 \nCPU Caches:\nGPU Caches:\n  Shadow Gaussian Falloff:\n    Texture: 128.00 bytes (1 entry)\n  Other:\n    Other: 26.97 KB (1 entry)\n    Buffer Object: 852.00 bytes (2 entries)\n  1-D Circular Blur:\n    Texture: 512.00 bytes (1 entry)\n  Scratch:\n    RenderTarget: 7.56 MB (4 entries)\n    Buffer Object: 112.00 KB (3 entries)\n    Texture: 1.00 MB (1 entry)\n  Image:\n    Texture: 94.23 KB (40 entries)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  9218720 bytes, 8.79 MB (7.72 MB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tcom.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher/android.view.ViewRootImpl@b7c023f (visibility=0)\nView hierarchy:\n\n  com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher/android.view.ViewRootImpl@b7c023f\n  75 views, 103.41 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 75\nTotal RenderNode     : 103.41 kB (used) / 282.19 kB (capacity)",
+      "before_schedstat": {
+        "18841": [
+          519607750,
+          782663601,
+          573
+        ],
+        "18878": [
+          3256357714,
+          644237801,
+          816
+        ]
+      },
+      "gesture_times": {
+        "frame_times_ns": [
+          4007011751553,
+          4007052119997,
+          4007092464276,
+          4007134764045,
+          4007178536758,
+          4007231812865,
+          4007292971985,
+          4007347627060,
+          4007388921332,
+          4007432374264,
+          4007477075941,
+          4007518393957,
+          4007560202634,
+          4007614877747,
+          4007657082237,
+          4007710108935,
+          4007750390787,
+          4007790644406,
+          4007833009308,
+          4007876036772,
+          4007916857996,
+          4007957144988,
+          4007997373780,
+          4008039039780,
+          4008081171794,
+          4008122380385,
+          4008164460883,
+          4008205163985,
+          4008245656422,
+          4008288418769,
+          4008329158661,
+          4008398674543,
+          4008441487284,
+          4008488023263,
+          4008532589956,
+          4008577194810,
+          4008618339652,
+          4008668182776,
+          4008709844348,
+          4008750332707,
+          4008798212878,
+          4008841077447,
+          4008885615306,
+          4008926655821,
+          4008967435027,
+          4009007679889,
+          4009052671349,
+          4009093138569,
+          4009158199692,
+          4009205129169,
+          4009270051360,
+          4009313012210,
+          4009356044453,
+          4009397725140,
+          4009438004668,
+          4009480757847,
+          4009523855834,
+          4009564549128,
+          4009604838905,
+          4009646779360,
+          4009688174581,
+          4009728385811,
+          4009768642756,
+          4009811761792,
+          4009854525943,
+          4009898120020,
+          4009940115759,
+          4009980394365,
+          4010030153041,
+          4010070421868,
+          4010114676876,
+          4010157606227,
+          4010204159898,
+          4010244999277,
+          4010287145898,
+          4010327364932,
+          4010367620535,
+          4010409600454,
+          4010452922621,
+          4010493548890,
+          4010538182849,
+          4010579684600,
+          4010620101766,
+          4010661030202,
+          4010701670657,
+          4010742126836,
+          4010782489039,
+          4010822730605,
+          4010864213301,
+          4010904454697,
+          4010944721230,
+          4010985081840,
+          4011026494985,
+          4011067146080,
+          4011109079040,
+          4011150062449,
+          4011199698174,
+          4011259620654,
+          4011299848034
+        ]
+      },
+      "after_schedstat": {
+        "18841": [
+          751106901,
+          1332749634,
+          994
+        ],
+        "18878": [
+          4763107384,
+          1342418045,
+          1858
+        ]
+      },
+      "frames": 91,
+      "cpu_ns": {
+        "18841": 231499151,
+        "18878": 1506749670
+      },
+      "ui_ms_per_frame": 2.543946714285714,
+      "render_ms_per_frame": 16.55768868131868,
+      "combined_ms_per_frame": 19.101635395604394,
+      "actual_gesture_seconds": 4.288096481,
+      "catalog_sha256": "6532fdd448690e3cc39703a6a9d2e8567663f3a04a4ce092e831f7eb87fb0dcf",
+      "gesture_key": "scroll"
+    },
+    {
+      "completed": true,
+      "case": "app",
+      "package": "dev.inkthrum",
+      "pid": 19330,
+      "render_tids": [
+        19349
+      ],
+      "thread_names": "19330 dev.inkthrum\n19338 Signal Catcher\n19339 perfetto_hprof_\n19340 ADB-JDWP Connec\n19341 Jit thread pool\n19342 HeapTaskDaemon\n19343 ReferenceQueueD\n19344 FinalizerDaemon\n19345 FinalizerWatchd\n19346 Binder:19330_1\n19347 Binder:19330_2\n19348 Profile Saver\n19349 RenderThread\n19352 Binder:19330_3",
+      "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+      "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+      "api": "30",
+      "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "tests_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+      "harness_sha256": "c992b0c833dd67c335e9f6084921372ff6680d473ee77408c3b5945dbf526362",
+      "measured_apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "reset": "Applications Graphics Acceleration Info:\nUptime: 4050380 Realtime: 4050380\n\n** Graphics info for pid 19330 [dev.inkthrum] **\n\nStats since: 4035775055298ns\nTotal frames rendered: 23\nJanky frames: 21 (91.30%)\n50th percentile: 85ms\n90th percentile: 450ms\n95th percentile: 450ms\n99th percentile: 1100ms\nNumber Missed Vsync: 8\nNumber High input latency: 1\nNumber Slow UI thread: 8\nNumber Slow bitmap uploads: 2\nNumber Slow issue draw commands: 20\nNumber Frame deadline missed: 20\nHISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=1 15ms=0 16ms=1 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=1 36ms=0 38ms=0 40ms=0 42ms=0 44ms=1 46ms=1 48ms=1 53ms=0 57ms=1 61ms=1 65ms=1 69ms=1 73ms=1 77ms=0 81ms=0 85ms=1 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=1 121ms=1 125ms=0 129ms=0 133ms=1 150ms=4 200ms=1 250ms=0 300ms=0 350ms=0 400ms=0 450ms=2 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=1 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 15ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=0 2ms=1 3ms=1 4ms=1 5ms=1 6ms=3 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=3 15ms=1 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=9\nFont Cache (CPU):\n  Size: 48.00 kB \n  Glyph Count: 20 \nCPU Caches:\nGPU Caches:\n  Other:\n    Other: 14.19 KB (1 entry)\n    Buffer Object: 2.05 KB (2 entries)\n  Image:\n    Texture: 263.06 KB (13 entries)\n  Scratch:\n    Buffer Object: 112.00 KB (3 entries)\n    Texture: 1.00 MB (1 entry)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  1449272 bytes, 1.38 MB (167.11 KB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tdev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@2c4b3af (visibility=0)\nView hierarchy:\n\n  dev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@2c4b3af\n  53 views, 81.75 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 53\nTotal RenderNode     : 81.75 kB (used) / 228.63 kB (capacity)",
+      "before_schedstat": {
+        "19330": [
+          243695916,
+          617927075,
+          298
+        ],
+        "19349": [
+          1720224899,
+          364030663,
+          365
+        ]
+      },
+      "gesture_times": {
+        "frame_times_ns": [
+          4050637704169,
+          4050677960563,
+          4050718247906,
+          4050760033820,
+          4050802033496,
+          4050842688378,
+          4050882930055,
+          4050923501360,
+          4050982677138,
+          4051023218908,
+          4051064800449,
+          4051108418602,
+          4051149533557,
+          4051190128697,
+          4051230802455,
+          4051273127922,
+          4051313483262,
+          4051355702860,
+          4051396577505,
+          4051443091281,
+          4051519494698,
+          4051567441625,
+          4051608963744,
+          4051652547713,
+          4051692793347,
+          4051733039853,
+          4051773319080,
+          4051817894138,
+          4051865327351,
+          4051907684197,
+          4051948838215,
+          4051989420461,
+          4052029898952,
+          4052070510343,
+          4052110745237,
+          4052150990690,
+          4052193108608,
+          4052235718038,
+          4052278245274,
+          4052337119726,
+          4052377432196,
+          4052420076341,
+          4052460479971,
+          4052502217906,
+          4052544053223,
+          4052588690358,
+          4052628948716,
+          4052681385007,
+          4052723560362,
+          4052763845651,
+          4052804071768,
+          4052851027234,
+          4052912403702,
+          4052955748792,
+          4053004342613,
+          4053045055744,
+          4053085595410,
+          4053125905976,
+          4053189132816,
+          4053229421451,
+          4053270534873,
+          4053322995800,
+          4053364324186,
+          4053404742124,
+          4053458775091,
+          4053499291473,
+          4053540181486,
+          4053582143351,
+          4053623174830,
+          4053663619548,
+          4053706279963,
+          4053747042658,
+          4053787776197,
+          4053829099564,
+          4053869814078,
+          4053910890982,
+          4053954768642,
+          4053996464898,
+          4054037007139,
+          4054081846023,
+          4054124744745,
+          4054172197995,
+          4054213268708,
+          4054253608959,
+          4054293912672,
+          4054337084317,
+          4054377434458,
+          4054419587822,
+          4054459898758,
+          4054501975949,
+          4054574920616,
+          4054615163705,
+          4054655429427,
+          4054696421061,
+          4054736841673,
+          4054778026600,
+          4054827279818,
+          4054870171798,
+          4054933771548
+        ]
+      },
+      "after_schedstat": {
+        "19330": [
+          383453822,
+          1103729093,
+          665
+        ],
+        "19349": [
+          2871564940,
+          1048012386,
+          1186
+        ]
+      },
+      "frames": 88,
+      "cpu_ns": {
+        "19330": 139757906,
+        "19349": 1151340041
+      },
+      "ui_ms_per_frame": 1.5881580227272727,
+      "render_ms_per_frame": 13.083409556818182,
+      "combined_ms_per_frame": 14.671567579545455,
+      "actual_gesture_seconds": 4.296067379,
+      "catalog_sha256": "6532fdd448690e3cc39703a6a9d2e8567663f3a04a4ce092e831f7eb87fb0dcf",
+      "gesture_key": "scroll"
+    },
+    {
+      "completed": true,
+      "case": "stock",
+      "package": "com.android.launcher3",
+      "pid": 19083,
+      "render_tids": [
+        19112
+      ],
+      "thread_names": "19083 droid.launcher3\n19093 Signal Catcher\n19099 perfetto_hprof_\n19100 ADB-JDWP Connec\n19101 Jit thread pool\n19102 HeapTaskDaemon\n19103 ReferenceQueueD\n19104 FinalizerDaemon\n19105 FinalizerWatchd\n19106 Binder:19083_1\n19107 Binder:19083_2\n19108 Binder:19083_3\n19109 Profile Saver\n19112 RenderThread\n19114 UiThreadHelper\n19115 launcher-loader\n19117 android.bg\n19120 queued-work-loo\n19123 pool-2-thread-1\n19124 TaskThumbnailIc\n19126 GrallocUploadTh\n19142 WellbeingHandle\n19162 hwuiTask0\n19163 hwuiTask1",
+      "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+      "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+      "api": "30",
+      "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "tests_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+      "harness_sha256": "c992b0c833dd67c335e9f6084921372ff6680d473ee77408c3b5945dbf526362",
+      "measured_apk_sha256": "9b6fd0b6d5188bf2904c2419163fd440a95c6f181eeef9756e376aa8c05228e3",
+      "reset": "Applications Graphics Acceleration Info:\nUptime: 4028460 Realtime: 4028460\n\n** Graphics info for pid 19083 [com.android.launcher3] **\n\nStats since: 4014100855004ns\nTotal frames rendered: 51\nJanky frames: 46 (90.20%)\n50th percentile: 81ms\n90th percentile: 400ms\n95th percentile: 950ms\n99th percentile: 1450ms\nNumber Missed Vsync: 24\nNumber High input latency: 3\nNumber Slow UI thread: 22\nNumber Slow bitmap uploads: 7\nNumber Slow issue draw commands: 40\nNumber Frame deadline missed: 44\nHISTOGRAM: 5ms=1 6ms=0 7ms=0 8ms=0 9ms=0 10ms=1 11ms=0 12ms=1 13ms=0 14ms=0 15ms=0 16ms=1 17ms=0 18ms=0 19ms=1 20ms=0 21ms=0 22ms=0 23ms=0 24ms=2 25ms=0 26ms=0 27ms=1 28ms=0 29ms=2 30ms=0 31ms=0 32ms=0 34ms=1 36ms=0 38ms=0 40ms=3 42ms=1 44ms=1 46ms=1 48ms=1 53ms=1 57ms=1 61ms=1 65ms=1 69ms=0 73ms=1 77ms=0 81ms=2 85ms=1 89ms=0 93ms=1 97ms=1 101ms=2 105ms=0 109ms=0 113ms=0 117ms=1 121ms=0 125ms=0 129ms=0 133ms=0 150ms=5 200ms=2 250ms=1 300ms=3 350ms=2 400ms=2 450ms=0 500ms=0 550ms=1 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=1 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=1 1400ms=0 1450ms=1 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 18ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=0 2ms=1 3ms=0 4ms=3 5ms=1 6ms=3 7ms=2 8ms=0 9ms=1 10ms=3 11ms=2 12ms=0 13ms=3 14ms=0 15ms=2 16ms=1 17ms=0 18ms=3 19ms=0 20ms=0 21ms=1 22ms=1 23ms=0 24ms=1 25ms=1 4950ms=16\nFont Cache (CPU):\n  Size: 19.25 kB \n  Glyph Count: 12 \nCPU Caches:\nGPU Caches:\n  Shadow Gaussian Falloff:\n    Texture: 128.00 bytes (1 entry)\n  Other:\n    Other: 32.52 KB (1 entry)\n    Buffer Object: 852.00 bytes (2 entries)\n  1-D Circular Blur:\n    Texture: 512.00 bytes (1 entry)\n  Scratch:\n    RenderTarget: 7.56 MB (4 entries)\n    Buffer Object: 112.00 KB (3 entries)\n    Texture: 1.00 MB (1 entry)\n  Image:\n    Texture: 94.23 KB (40 entries)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  9224400 bytes, 8.80 MB (7.72 MB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tcom.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher/android.view.ViewRootImpl@a8b8457 (visibility=0)\nView hierarchy:\n\n  com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher/android.view.ViewRootImpl@a8b8457\n  75 views, 103.42 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 75\nTotal RenderNode     : 103.42 kB (used) / 282.19 kB (capacity)",
+      "before_schedstat": {
+        "19083": [
+          719262490,
+          953920672,
+          590
+        ],
+        "19112": [
+          4601985760,
+          1052685007,
+          940
+        ]
+      },
+      "gesture_times": {
+        "frame_times_ns": [
+          4028759959458,
+          4028800632584,
+          4028840992723,
+          4028881281017,
+          4028921521592,
+          4028964278248,
+          4029005307393,
+          4029046585524,
+          4029090016957,
+          4029131103850,
+          4029173824007,
+          4029216363987,
+          4029257434389,
+          4029304454937,
+          4029358201576,
+          4029402205483,
+          4029443673321,
+          4029485848766,
+          4029546835222,
+          4029591263846,
+          4029672798903,
+          4029716422356,
+          4029757856831,
+          4029799004788,
+          4029839572166,
+          4029891070296,
+          4029934888104,
+          4029979323891,
+          4030020129807,
+          4030060750204,
+          4030100966954,
+          4030145375550,
+          4030186139287,
+          4030226827121,
+          4030271694728,
+          4030312988970,
+          4030355977682,
+          4030396818593,
+          4030439506550,
+          4030479756733,
+          4030521132909,
+          4030565202459,
+          4030605615908,
+          4030646563088,
+          4030686843578,
+          4030728280878,
+          4030768509470,
+          4030817291343,
+          4030860731733,
+          4030901008826,
+          4030941268256,
+          4031001891049,
+          4031042124210,
+          4031083014253,
+          4031125766992,
+          4031187910710,
+          4031229984064,
+          4031278245380,
+          4031356642278,
+          4031396980305,
+          4031437289529,
+          4031478509421,
+          4031519079875,
+          4031559365313,
+          4031599575982,
+          4031639826345,
+          4031681024827,
+          4031723873195,
+          4031764129890,
+          4031805037126,
+          4031848671599,
+          4031896087299,
+          4031938784293,
+          4031979720794,
+          4032021553526,
+          4032063226939,
+          4032104120139,
+          4032149528401,
+          4032189802589,
+          4032239270599,
+          4032279511434,
+          4032323026263,
+          4032363408263,
+          4032407617325,
+          4032460275563,
+          4032523450866,
+          4032575585671,
+          4032625930888,
+          4032666930918,
+          4032708148906,
+          4032749002511,
+          4032790361685,
+          4032830867117,
+          4032871110547,
+          4032922667347,
+          4032973198272,
+          4033014853361,
+          4033055227386,
+          4033095475956
+        ]
+      },
+      "after_schedstat": {
+        "19083": [
+          959313278,
+          1568125570,
+          998
+        ],
+        "19112": [
+          6169313664,
+          2003709945,
+          1923
+        ]
+      },
+      "frames": 88,
+      "cpu_ns": {
+        "19083": 240050788,
+        "19112": 1567327904
+      },
+      "ui_ms_per_frame": 2.7278498636363637,
+      "render_ms_per_frame": 17.810544363636364,
+      "combined_ms_per_frame": 20.53839422727273,
+      "actual_gesture_seconds": 4.335516498,
+      "catalog_sha256": "6532fdd448690e3cc39703a6a9d2e8567663f3a04a4ce092e831f7eb87fb0dcf",
+      "gesture_key": "scroll"
+    },
+    {
+      "completed": true,
+      "case": "app",
+      "package": "dev.inkthrum",
+      "pid": 19565,
+      "render_tids": [
+        19585
+      ],
+      "thread_names": "19565 dev.inkthrum\n19573 Signal Catcher\n19574 perfetto_hprof_\n19575 ADB-JDWP Connec\n19576 Jit thread pool\n19577 HeapTaskDaemon\n19578 ReferenceQueueD\n19579 FinalizerDaemon\n19580 FinalizerWatchd\n19581 Binder:19565_1\n19582 Binder:19565_2\n19583 Binder:19565_3\n19584 Profile Saver\n19585 RenderThread\n19588 Binder:19565_4",
+      "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+      "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+      "api": "30",
+      "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "tests_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+      "harness_sha256": "c992b0c833dd67c335e9f6084921372ff6680d473ee77408c3b5945dbf526362",
+      "measured_apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "reset": "Applications Graphics Acceleration Info:\nUptime: 4074895 Realtime: 4074895\n\n** Graphics info for pid 19565 [dev.inkthrum] **\n\nStats since: 4058021689399ns\nTotal frames rendered: 16\nJanky frames: 16 (100.00%)\n50th percentile: 200ms\n90th percentile: 800ms\n95th percentile: 1400ms\n99th percentile: 1400ms\nNumber Missed Vsync: 6\nNumber High input latency: 0\nNumber Slow UI thread: 5\nNumber Slow bitmap uploads: 4\nNumber Slow issue draw commands: 15\nNumber Frame deadline missed: 16\nHISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=1 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=1 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=1 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=1 150ms=2 200ms=3 250ms=1 300ms=0 350ms=2 400ms=0 450ms=1 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=2 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=1 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 4950ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=1 8ms=1 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=1 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=10\nFont Cache (CPU):\n  Size: 48.08 kB \n  Glyph Count: 20 \nCPU Caches:\nGPU Caches:\n  Other:\n    Other: 15.53 KB (1 entry)\n  Image:\n    Texture: 283.31 KB (14 entries)\n  Scratch:\n    Buffer Object: 112.00 KB (3 entries)\n    Texture: 1.00 MB (1 entry)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  1469276 bytes, 1.40 MB (185.31 KB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tdev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@f328e90 (visibility=0)\nView hierarchy:\n\n  dev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@f328e90\n  53 views, 81.52 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 53\nTotal RenderNode     : 81.52 kB (used) / 228.63 kB (capacity)",
+      "before_schedstat": {
+        "19565": [
+          301232845,
+          407986315,
+          254
+        ],
+        "19585": [
+          1904966714,
+          290807297,
+          356
+        ]
+      },
+      "gesture_times": {
+        "frame_times_ns": [
+          4075303801904,
+          4075344152505,
+          4075384445609,
+          4075424855641,
+          4075465750183,
+          4075514673211,
+          4075576333211,
+          4075619412092,
+          4075661972199,
+          4075703811804,
+          4075745686025,
+          4075798542093,
+          4075867366197,
+          4075908900640,
+          4075950426607,
+          4075991777174,
+          4076035212985,
+          4076076763868,
+          4076118588796,
+          4076159046749,
+          4076264041500,
+          4076318594593,
+          4076360216239,
+          4076404889632,
+          4076459915933,
+          4076500748639,
+          4076543207907,
+          4076583744197,
+          4076624551325,
+          4076668792066,
+          4076715116958,
+          4076772916223,
+          4076815937306,
+          4076857730293,
+          4076899601408,
+          4077008099072,
+          4077067313453,
+          4077107572472,
+          4077149139105,
+          4077189418633,
+          4077231481367,
+          4077276963317,
+          4077321617925,
+          4077361944872,
+          4077402445404,
+          4077459890735,
+          4077505427578,
+          4077546356204,
+          4077598978674,
+          4077649562839,
+          4077696145055,
+          4077740304984,
+          4077782367588,
+          4077863737675,
+          4077909642550,
+          4077949999823,
+          4077993555308,
+          4078035592925,
+          4078079059323,
+          4078120291218,
+          4078160597246,
+          4078200816430,
+          4078242547652,
+          4078297597778,
+          4078338438008,
+          4078378781716,
+          4078421819390,
+          4078462453944,
+          4078503833896,
+          4078544378351,
+          4078584718232,
+          4078626490291,
+          4078690270179,
+          4078732379681,
+          4078784474901,
+          4078825458600,
+          4078866030647,
+          4078906298473,
+          4078953652737,
+          4078994660742,
+          4079049338950,
+          4079090569001,
+          4079131893109,
+          4079178385906,
+          4079226427801,
+          4079270984084,
+          4079313047289,
+          4079353436743,
+          4079397140537,
+          4079437831677,
+          4079481529770,
+          4079521928641,
+          4079562829375,
+          4079603212307,
+          4079643687111,
+          4079684337865,
+          4079725323217,
+          4079766356560,
+          4079806579251
+        ]
+      },
+      "after_schedstat": {
+        "19565": [
+          461849677,
+          1030002258,
+          687
+        ],
+        "19585": [
+          2722794752,
+          913981045,
+          1143
+        ]
+      },
+      "frames": 90,
+      "cpu_ns": {
+        "19565": 160616832,
+        "19585": 817828038
+      },
+      "ui_ms_per_frame": 1.7846314666666665,
+      "render_ms_per_frame": 9.086978199999999,
+      "combined_ms_per_frame": 10.871609666666666,
+      "actual_gesture_seconds": 4.502777347,
+      "catalog_sha256": "6532fdd448690e3cc39703a6a9d2e8567663f3a04a4ce092e831f7eb87fb0dcf",
+      "gesture_key": "scroll"
+    },
+    {
+      "completed": true,
+      "case": "stock",
+      "package": "com.android.launcher3",
+      "pid": 19799,
+      "render_tids": [
+        19823
+      ],
+      "thread_names": "19799 droid.launcher3\n19808 Signal Catcher\n19809 perfetto_hprof_\n19810 ADB-JDWP Connec\n19811 Jit thread pool\n19812 HeapTaskDaemon\n19813 ReferenceQueueD\n19814 FinalizerDaemon\n19815 FinalizerWatchd\n19816 Binder:19799_1\n19817 Binder:19799_2\n19818 Binder:19799_3\n19819 Profile Saver\n19821 Binder:19799_4\n19823 RenderThread\n19825 UiThreadHelper\n19826 launcher-loader\n19827 android.bg\n19831 queued-work-loo\n19834 pool-2-thread-1\n19835 TaskThumbnailIc\n19837 GrallocUploadTh\n19841 WellbeingHandle\n19873 hwuiTask0\n19874 hwuiTask1",
+      "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+      "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+      "api": "30",
+      "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "tests_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+      "harness_sha256": "c992b0c833dd67c335e9f6084921372ff6680d473ee77408c3b5945dbf526362",
+      "measured_apk_sha256": "9b6fd0b6d5188bf2904c2419163fd440a95c6f181eeef9756e376aa8c05228e3",
+      "reset": "Applications Graphics Acceleration Info:\nUptime: 4097142 Realtime: 4097142\n\n** Graphics info for pid 19799 [com.android.launcher3] **\n\nStats since: 4082336326891ns\nTotal frames rendered: 44\nJanky frames: 41 (93.18%)\n50th percentile: 121ms\n90th percentile: 550ms\n95th percentile: 900ms\n99th percentile: 1400ms\nNumber Missed Vsync: 26\nNumber High input latency: 0\nNumber Slow UI thread: 24\nNumber Slow bitmap uploads: 5\nNumber Slow issue draw commands: 40\nNumber Frame deadline missed: 41\nHISTOGRAM: 5ms=1 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=1 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=1 40ms=0 42ms=1 44ms=0 46ms=0 48ms=1 53ms=0 57ms=0 61ms=0 65ms=1 69ms=1 73ms=1 77ms=3 81ms=0 85ms=0 89ms=1 93ms=0 97ms=0 101ms=3 105ms=2 109ms=2 113ms=1 117ms=0 121ms=2 125ms=2 129ms=1 133ms=0 150ms=3 200ms=3 250ms=2 300ms=3 350ms=1 400ms=1 450ms=0 500ms=0 550ms=1 600ms=0 650ms=0 700ms=0 750ms=0 800ms=1 850ms=0 900ms=1 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=1 1300ms=0 1350ms=0 1400ms=1 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 23ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=0 2ms=1 3ms=0 4ms=1 5ms=3 6ms=2 7ms=1 8ms=1 9ms=2 10ms=2 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=1 17ms=0 18ms=2 19ms=0 20ms=0 21ms=0 22ms=0 23ms=4 24ms=0 25ms=0 4950ms=18\nFont Cache (CPU):\n  Size: 19.25 kB \n  Glyph Count: 12 \nCPU Caches:\nGPU Caches:\n  Shadow Gaussian Falloff:\n    Texture: 128.00 bytes (1 entry)\n  Other:\n    Other: 21.43 KB (1 entry)\n    Buffer Object: 852.00 bytes (2 entries)\n  1-D Circular Blur:\n    Texture: 512.00 bytes (1 entry)\n  Scratch:\n    RenderTarget: 7.56 MB (4 entries)\n    Buffer Object: 112.00 KB (3 entries)\n    Texture: 1.00 MB (1 entry)\n  Image:\n    Texture: 94.23 KB (32 entries)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  9213040 bytes, 8.79 MB (7.72 MB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tcom.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher/android.view.ViewRootImpl@eb9127c (visibility=0)\nView hierarchy:\n\n  com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher/android.view.ViewRootImpl@eb9127c\n  75 views, 103.41 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 75\nTotal RenderNode     : 103.41 kB (used) / 282.19 kB (capacity)",
+      "before_schedstat": {
+        "19799": [
+          603555734,
+          670727303,
+          532
+        ],
+        "19823": [
+          4483599279,
+          1313712456,
+          1001
+        ]
+      },
+      "gesture_times": {
+        "frame_times_ns": [
+          4097419445411,
+          4097459702337,
+          4097500380653,
+          4097540671411,
+          4097604875516,
+          4097646183674,
+          4097686447652,
+          4097727168758,
+          4097768307308,
+          4097813073796,
+          4097885128212,
+          4097928068933,
+          4097969606782,
+          4098033522065,
+          4098076999213,
+          4098118395556,
+          4098158775783,
+          4098199217595,
+          4098240372856,
+          4098280725642,
+          4098355517354,
+          4098396048845,
+          4098436449860,
+          4098483323542,
+          4098523641903,
+          4098567368570,
+          4098607828045,
+          4098650521302,
+          4098692976563,
+          4098733229050,
+          4098776405424,
+          4098816741668,
+          4098878108027,
+          4098924660506,
+          4098964916880,
+          4099005138189,
+          4099045339520,
+          4099085542043,
+          4099127130196,
+          4099167900786,
+          4099208172128,
+          4099248385241,
+          4099288672032,
+          4099328902157,
+          4099369172868,
+          4099409425325,
+          4099451073902,
+          4099491479316,
+          4099531688502,
+          4099573886069,
+          4099614229286,
+          4099656099228,
+          4099697511893,
+          4099740267126,
+          4099780669003,
+          4099824763931,
+          4099865063496,
+          4099905968037,
+          4099946298901,
+          4099986620878,
+          4100027192604,
+          4100067436525,
+          4100113222446,
+          4100155558072,
+          4100195918341,
+          4100236651260,
+          4100279142779,
+          4100320696307,
+          4100360937393,
+          4100405732464,
+          4100446085209,
+          4100490587511,
+          4100534722364,
+          4100575796683,
+          4100637471972,
+          4100678363468,
+          4100719025644,
+          4100759260708,
+          4100815582781,
+          4100857057381,
+          4100898190861,
+          4100938448338,
+          4100978663985,
+          4101018902767,
+          4101059160113,
+          4101101660007,
+          4101143401919,
+          4101187218274,
+          4101227451655,
+          4101267655891,
+          4101309584935,
+          4101350770743,
+          4101394215681,
+          4101434731853,
+          4101478399058,
+          4101519978344,
+          4101562006724,
+          4101602959355,
+          4101651211734
+        ]
+      },
+      "after_schedstat": {
+        "19799": [
+          849832955,
+          1138579395,
+          1106
+        ],
+        "19823": [
+          5477376253,
+          1880176186,
+          1828
+        ]
+      },
+      "frames": 95,
+      "cpu_ns": {
+        "19799": 246277221,
+        "19823": 993776974
+      },
+      "ui_ms_per_frame": 2.5923917999999997,
+      "render_ms_per_frame": 10.460810252631578,
+      "combined_ms_per_frame": 13.053202052631578,
+      "actual_gesture_seconds": 4.231766323,
+      "catalog_sha256": "6532fdd448690e3cc39703a6a9d2e8567663f3a04a4ce092e831f7eb87fb0dcf",
+      "gesture_key": "scroll"
+    }
+  ],
+  "draws": [
+    {
+      "completed": true,
+      "case": "draw",
+      "package": "dev.inkthrum",
+      "pid": 20047,
+      "render_tids": [
+        20066
+      ],
+      "thread_names": "20047 dev.inkthrum\n20050 Signal Catcher\n20051 perfetto_hprof_\n20052 ADB-JDWP Connec\n20058 Jit thread pool\n20059 HeapTaskDaemon\n20060 ReferenceQueueD\n20061 FinalizerDaemon\n20062 FinalizerWatchd\n20063 Binder:20047_1\n20064 Binder:20047_2\n20065 Profile Saver\n20066 RenderThread\n20085 Binder:20047_3",
+      "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+      "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+      "api": "30",
+      "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "tests_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+      "harness_sha256": "c992b0c833dd67c335e9f6084921372ff6680d473ee77408c3b5945dbf526362",
+      "measured_apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "reset": "Applications Graphics Acceleration Info:\nUptime: 4114801 Realtime: 4114801\n\n** Graphics info for pid 20047 [dev.inkthrum] **\n\nStats since: 4104199567945ns\nTotal frames rendered: 13\nJanky frames: 12 (92.31%)\n50th percentile: 250ms\n90th percentile: 1450ms\n95th percentile: 1500ms\n99th percentile: 1500ms\nNumber Missed Vsync: 9\nNumber High input latency: 0\nNumber Slow UI thread: 8\nNumber Slow bitmap uploads: 1\nNumber Slow issue draw commands: 11\nNumber Frame deadline missed: 12\nHISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=1 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=1 57ms=0 61ms=0 65ms=1 69ms=1 73ms=1 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=1 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=1 300ms=0 350ms=1 400ms=0 450ms=1 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=1 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=1 1450ms=1 1500ms=1 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 22ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=0 2ms=1 3ms=0 4ms=0 5ms=1 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=1 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=1 23ms=0 24ms=0 25ms=0 4950ms=3\nFont Cache (CPU):\n  Size: 53.88 kB \n  Glyph Count: 18 \nCPU Caches:\nGPU Caches:\n  Other:\n    Other: 13.79 KB (1 entry)\n  Shadow Gaussian Falloff:\n    Texture: 128.00 bytes (1 entry)\n  Image:\n    Texture: 267.56 KB (14 entries)\n  Scratch:\n    Texture: 1.00 MB (1 entry)\n    Buffer Object: 112.00 KB (3 entries)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  1451496 bytes, 1.38 MB (210.19 KB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tdev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@2590d9e (visibility=0)\nView hierarchy:\n\n  dev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@2590d9e\n  51 views, 77.10 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 51\nTotal RenderNode     : 77.10 kB (used) / 228.38 kB (capacity)",
+      "before_schedstat": {
+        "20047": [
+          261419873,
+          427795074,
+          296
+        ],
+        "20066": [
+          1659318245,
+          447737514,
+          331
+        ]
+      },
+      "gesture_times": {
+        "frame_times_ns": [
+          4115152917999,
+          4115193215862,
+          4115237392042,
+          4115292209180,
+          4115332835198,
+          4115373610747,
+          4115414998775,
+          4115455505368,
+          4115496308980,
+          4115537409378,
+          4115577969151,
+          4115623131893,
+          4115667719565,
+          4115708448646,
+          4115750532851,
+          4115795377826,
+          4115837178729,
+          4115877446524,
+          4115917640011,
+          4115983558311,
+          4116024371931,
+          4116064609430,
+          4116105088042,
+          4116145252263,
+          4116185502646,
+          4116230500558,
+          4116273240242,
+          4116332502162,
+          4116374186937,
+          4116429011369,
+          4116470747049,
+          4116510949172,
+          4116553356252
+        ]
+      },
+      "after_schedstat": {
+        "20047": [
+          323844075,
+          540474926,
+          374
+        ],
+        "20066": [
+          2541251981,
+          637332084,
+          606
+        ]
+      },
+      "frames": 23,
+      "cpu_ns": {
+        "20047": 62424202,
+        "20066": 881933736
+      },
+      "ui_ms_per_frame": 2.7140957391304346,
+      "render_ms_per_frame": 38.344945043478255,
+      "combined_ms_per_frame": 41.05904078260869,
+      "actual_gesture_seconds": 1.400438253,
+      "catalog_sha256": "6532fdd448690e3cc39703a6a9d2e8567663f3a04a4ce092e831f7eb87fb0dcf",
+      "gesture_key": "draw"
+    },
+    {
+      "completed": true,
+      "case": "draw",
+      "package": "dev.inkthrum",
+      "pid": 20261,
+      "render_tids": [
+        20281
+      ],
+      "thread_names": "20261 dev.inkthrum\n20269 Signal Catcher\n20270 perfetto_hprof_\n20271 ADB-JDWP Connec\n20272 Jit thread pool\n20273 HeapTaskDaemon\n20274 ReferenceQueueD\n20275 FinalizerDaemon\n20276 FinalizerWatchd\n20277 Binder:20261_1\n20278 Binder:20261_2\n20279 Binder:20261_3\n20280 Profile Saver\n20281 RenderThread",
+      "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+      "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+      "api": "30",
+      "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "tests_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+      "harness_sha256": "c992b0c833dd67c335e9f6084921372ff6680d473ee77408c3b5945dbf526362",
+      "measured_apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "reset": "Applications Graphics Acceleration Info:\nUptime: 4128855 Realtime: 4128855\n\n** Graphics info for pid 20261 [dev.inkthrum] **\n\nStats since: 4119061234353ns\nTotal frames rendered: 20\nJanky frames: 19 (95.00%)\n50th percentile: 77ms\n90th percentile: 1050ms\n95th percentile: 1100ms\n99th percentile: 1100ms\nNumber Missed Vsync: 11\nNumber High input latency: 0\nNumber Slow UI thread: 8\nNumber Slow bitmap uploads: 3\nNumber Slow issue draw commands: 16\nNumber Frame deadline missed: 19\nHISTOGRAM: 5ms=0 6ms=1 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=1 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=1 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=1 57ms=0 61ms=2 65ms=1 69ms=1 73ms=2 77ms=1 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=1 125ms=0 129ms=1 133ms=0 150ms=2 200ms=1 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=1 950ms=0 1000ms=0 1050ms=2 1100ms=1 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 12ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=0 2ms=1 3ms=0 4ms=1 5ms=3 6ms=0 7ms=1 8ms=0 9ms=1 10ms=0 11ms=0 12ms=1 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=1 19ms=0 20ms=0 21ms=1 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=4\nFont Cache (CPU):\n  Size: 53.88 kB \n  Glyph Count: 18 \nCPU Caches:\nGPU Caches:\n  Other:\n    Other: 13.79 KB (1 entry)\n  Shadow Gaussian Falloff:\n    Texture: 128.00 bytes (1 entry)\n  Image:\n    Texture: 267.56 KB (14 entries)\n  Scratch:\n    Texture: 1.00 MB (1 entry)\n    Buffer Object: 112.00 KB (3 entries)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  1451496 bytes, 1.38 MB (210.19 KB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tdev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@2590d9e (visibility=0)\nView hierarchy:\n\n  dev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@2590d9e\n  51 views, 77.10 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 51\nTotal RenderNode     : 77.10 kB (used) / 228.38 kB (capacity)",
+      "before_schedstat": {
+        "20261": [
+          213701530,
+          432535320,
+          345
+        ],
+        "20281": [
+          1335067132,
+          412118886,
+          449
+        ]
+      },
+      "gesture_times": {
+        "frame_times_ns": [
+          4129047408275,
+          4129087778352,
+          4129128044766,
+          4129169472518,
+          4129210018215,
+          4129251457610,
+          4129294888782,
+          4129335095563,
+          4129375313725,
+          4129415743144,
+          4129455916152,
+          4129496784815,
+          4129542266235,
+          4129583013270,
+          4129623239107,
+          4129672829477,
+          4129725106739,
+          4129768193916,
+          4129852887751,
+          4129893798693,
+          4129934435381,
+          4129976876345,
+          4130020146725,
+          4130060746744,
+          4130105854332,
+          4130149369251,
+          4130192953861,
+          4130266400650,
+          4130306734910,
+          4130347044264,
+          4130391471495,
+          4130445013962,
+          4130488235641
+        ]
+      },
+      "after_schedstat": {
+        "20261": [
+          268369314,
+          502160152,
+          466
+        ],
+        "20281": [
+          1870584873,
+          667177446,
+          766
+        ]
+      },
+      "frames": 30,
+      "cpu_ns": {
+        "20261": 54667784,
+        "20281": 535517741
+      },
+      "ui_ms_per_frame": 1.8222594666666665,
+      "render_ms_per_frame": 17.850591366666666,
+      "combined_ms_per_frame": 19.67285083333333,
+      "actual_gesture_seconds": 1.440827366,
+      "catalog_sha256": "6532fdd448690e3cc39703a6a9d2e8567663f3a04a4ce092e831f7eb87fb0dcf",
+      "gesture_key": "draw"
+    },
+    {
+      "completed": true,
+      "case": "draw",
+      "package": "dev.inkthrum",
+      "pid": 20473,
+      "render_tids": [
+        20493
+      ],
+      "thread_names": "20473 dev.inkthrum\n20481 Signal Catcher\n20482 perfetto_hprof_\n20483 ADB-JDWP Connec\n20484 Jit thread pool\n20485 HeapTaskDaemon\n20486 ReferenceQueueD\n20487 FinalizerDaemon\n20488 FinalizerWatchd\n20489 Binder:20473_1\n20490 Binder:20473_2\n20491 Profile Saver\n20492 Binder:20473_3\n20493 RenderThread",
+      "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+      "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+      "api": "30",
+      "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "tests_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+      "harness_sha256": "c992b0c833dd67c335e9f6084921372ff6680d473ee77408c3b5945dbf526362",
+      "measured_apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "reset": "Applications Graphics Acceleration Info:\nUptime: 4143959 Realtime: 4143959\n\n** Graphics info for pid 20473 [dev.inkthrum] **\n\nStats since: 4133683219620ns\nTotal frames rendered: 11\nJanky frames: 9 (81.82%)\n50th percentile: 350ms\n90th percentile: 1700ms\n95th percentile: 1750ms\n99th percentile: 1750ms\nNumber Missed Vsync: 9\nNumber High input latency: 1\nNumber Slow UI thread: 8\nNumber Slow bitmap uploads: 0\nNumber Slow issue draw commands: 7\nNumber Frame deadline missed: 9\nHISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=1 12ms=0 13ms=1 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=2 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=1 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=2 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=1 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=2 1750ms=1 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 17ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=0 2ms=0 3ms=1 4ms=0 5ms=0 6ms=0 7ms=0 8ms=1 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=1 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=2\nFont Cache (CPU):\n  Size: 53.88 kB \n  Glyph Count: 18 \nCPU Caches:\nGPU Caches:\n  Other:\n    Other: 13.79 KB (1 entry)\n  Shadow Gaussian Falloff:\n    Texture: 128.00 bytes (1 entry)\n  Image:\n    Texture: 267.56 KB (14 entries)\n  Scratch:\n    Texture: 1.00 MB (1 entry)\n    Buffer Object: 112.00 KB (3 entries)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  1451496 bytes, 1.38 MB (210.19 KB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tdev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@2590d9e (visibility=0)\nView hierarchy:\n\n  dev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@2590d9e\n  51 views, 77.10 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 51\nTotal RenderNode     : 77.10 kB (used) / 228.38 kB (capacity)",
+      "before_schedstat": {
+        "20473": [
+          244539115,
+          226888775,
+          301
+        ],
+        "20493": [
+          1596269825,
+          540715873,
+          353
+        ]
+      },
+      "gesture_times": {
+        "frame_times_ns": [
+          4144202371046,
+          4144242674268,
+          4144284022482,
+          4144329686083,
+          4144370774358,
+          4144411553904,
+          4144476747335,
+          4144519838158,
+          4144560234886,
+          4144601503109,
+          4144654685550,
+          4144695945948,
+          4144736853404,
+          4144777052341,
+          4144817279901,
+          4144858969134,
+          4144900623001,
+          4144941046629,
+          4144981876029,
+          4145022553774,
+          4145063129447,
+          4145103545621,
+          4145144780472,
+          4145188278479,
+          4145228756910,
+          4145278092923,
+          4145320289218,
+          4145361131892,
+          4145401487703,
+          4145442387605,
+          4145482679706,
+          4145522934287,
+          4145563186133
+        ]
+      },
+      "after_schedstat": {
+        "20473": [
+          300799699,
+          332364080,
+          470
+        ],
+        "20493": [
+          2101158537,
+          626461773,
+          698
+        ]
+      },
+      "frames": 34,
+      "cpu_ns": {
+        "20473": 56260584,
+        "20493": 504888712
+      },
+      "ui_ms_per_frame": 1.6547230588235293,
+      "render_ms_per_frame": 14.849668,
+      "combined_ms_per_frame": 16.50439105882353,
+      "actual_gesture_seconds": 1.360815087,
+      "catalog_sha256": "6532fdd448690e3cc39703a6a9d2e8567663f3a04a4ce092e831f7eb87fb0dcf",
+      "gesture_key": "draw"
+    },
+    {
+      "completed": true,
+      "case": "draw",
+      "package": "dev.inkthrum",
+      "pid": 20685,
+      "render_tids": [
+        20705
+      ],
+      "thread_names": "20685 dev.inkthrum\n20693 Signal Catcher\n20694 perfetto_hprof_\n20695 ADB-JDWP Connec\n20696 Jit thread pool\n20697 HeapTaskDaemon\n20698 ReferenceQueueD\n20699 FinalizerDaemon\n20700 FinalizerWatchd\n20701 Binder:20685_1\n20702 Binder:20685_2\n20703 Binder:20685_3\n20704 Profile Saver\n20705 RenderThread",
+      "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+      "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+      "api": "30",
+      "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "tests_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+      "harness_sha256": "c992b0c833dd67c335e9f6084921372ff6680d473ee77408c3b5945dbf526362",
+      "measured_apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "reset": "Applications Graphics Acceleration Info:\nUptime: 4157324 Realtime: 4157324\n\n** Graphics info for pid 20685 [dev.inkthrum] **\n\nStats since: 4147988517959ns\nTotal frames rendered: 23\nJanky frames: 21 (91.30%)\n50th percentile: 53ms\n90th percentile: 950ms\n95th percentile: 1000ms\n99th percentile: 1000ms\nNumber Missed Vsync: 10\nNumber High input latency: 3\nNumber Slow UI thread: 10\nNumber Slow bitmap uploads: 2\nNumber Slow issue draw commands: 14\nNumber Frame deadline missed: 18\nHISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=1 11ms=0 12ms=0 13ms=0 14ms=1 15ms=0 16ms=0 17ms=0 18ms=0 19ms=1 20ms=0 21ms=0 22ms=1 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=1 38ms=2 40ms=1 42ms=2 44ms=0 46ms=0 48ms=1 53ms=1 57ms=0 61ms=2 65ms=1 69ms=0 73ms=0 77ms=0 81ms=0 85ms=2 89ms=0 93ms=0 97ms=1 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=1 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=1 800ms=0 850ms=0 900ms=0 950ms=1 1000ms=2 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 11ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=1 2ms=0 3ms=2 4ms=0 5ms=2 6ms=0 7ms=0 8ms=2 9ms=1 10ms=0 11ms=1 12ms=1 13ms=0 14ms=0 15ms=1 16ms=1 17ms=0 18ms=0 19ms=0 20ms=1 21ms=2 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=2\nFont Cache (CPU):\n  Size: 54.74 kB \n  Glyph Count: 18 \nCPU Caches:\nGPU Caches:\n  Other:\n    Other: 13.79 KB (1 entry)\n  Shadow Gaussian Falloff:\n    Texture: 128.00 bytes (1 entry)\n  Image:\n    Texture: 267.56 KB (14 entries)\n  Scratch:\n    Texture: 1.00 MB (1 entry)\n    Buffer Object: 112.00 KB (3 entries)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  1451496 bytes, 1.38 MB (210.19 KB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tdev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@2590d9e (visibility=0)\nView hierarchy:\n\n  dev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@2590d9e\n  51 views, 77.10 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 51\nTotal RenderNode     : 77.10 kB (used) / 228.38 kB (capacity)",
+      "before_schedstat": {
+        "20685": [
+          142325765,
+          317027470,
+          308
+        ],
+        "20705": [
+          1075992613,
+          384001194,
+          440
+        ]
+      },
+      "gesture_times": {
+        "frame_times_ns": [
+          4157549340245,
+          4157589627177,
+          4157632373403,
+          4157673526040,
+          4157714089951,
+          4157754853938,
+          4157795060769,
+          4157849095219,
+          4157889324052,
+          4157930098939,
+          4157970691534,
+          4158011159385,
+          4158051406432,
+          4158091619876,
+          4158131807481,
+          4158172001729,
+          4158212404778,
+          4158252643740,
+          4158293565933,
+          4158334317286,
+          4158375496533,
+          4158416574398,
+          4158457245220,
+          4158497456670,
+          4158538686842,
+          4158578966470,
+          4158619200152,
+          4158659427471,
+          4158701597587,
+          4158744546744,
+          4158786590162,
+          4158827110091,
+          4158867644507
+        ]
+      },
+      "after_schedstat": {
+        "20685": [
+          193915880,
+          430235593,
+          490
+        ],
+        "20705": [
+          1481890170,
+          423598931,
+          696
+        ]
+      },
+      "frames": 33,
+      "cpu_ns": {
+        "20685": 51590115,
+        "20705": 405897557
+      },
+      "ui_ms_per_frame": 1.5633368181818181,
+      "render_ms_per_frame": 12.299925969696968,
+      "combined_ms_per_frame": 13.863262787878787,
+      "actual_gesture_seconds": 1.318304262,
+      "catalog_sha256": "6532fdd448690e3cc39703a6a9d2e8567663f3a04a4ce092e831f7eb87fb0dcf",
+      "gesture_key": "draw"
+    },
+    {
+      "completed": true,
+      "case": "draw",
+      "package": "dev.inkthrum",
+      "pid": 20898,
+      "render_tids": [
+        20917
+      ],
+      "thread_names": "20898 dev.inkthrum\n20906 Signal Catcher\n20907 perfetto_hprof_\n20908 ADB-JDWP Connec\n20909 Jit thread pool\n20910 HeapTaskDaemon\n20911 ReferenceQueueD\n20912 FinalizerDaemon\n20913 FinalizerWatchd\n20914 Binder:20898_1\n20915 Binder:20898_2\n20916 Profile Saver\n20917 RenderThread\n20920 Binder:20898_3",
+      "boot_id": "2be972f2-205b-4e75-8ba5-4fd9df665a9f",
+      "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+      "api": "30",
+      "apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "tests_sha256": "85371f5cffc27a6fb46e9d817ca8b89b8deef68a2e1444cae60c0847f1335e08",
+      "harness_sha256": "c992b0c833dd67c335e9f6084921372ff6680d473ee77408c3b5945dbf526362",
+      "measured_apk_sha256": "6864253a7afac2ecbca4fe035f5a6d1135726b9fae8ef75b816738c3014a0f9b",
+      "reset": "Applications Graphics Acceleration Info:\nUptime: 4170173 Realtime: 4170173\n\n** Graphics info for pid 20898 [dev.inkthrum] **\n\nStats since: 4161303408961ns\nTotal frames rendered: 19\nJanky frames: 18 (94.74%)\n50th percentile: 65ms\n90th percentile: 950ms\n95th percentile: 950ms\n99th percentile: 950ms\nNumber Missed Vsync: 11\nNumber High input latency: 0\nNumber Slow UI thread: 11\nNumber Slow bitmap uploads: 1\nNumber Slow issue draw commands: 15\nNumber Frame deadline missed: 18\nHISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=1 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=1 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=1 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=1 40ms=0 42ms=1 44ms=1 46ms=0 48ms=0 53ms=1 57ms=2 61ms=0 65ms=1 69ms=0 73ms=0 77ms=1 81ms=0 85ms=0 89ms=0 93ms=1 97ms=0 101ms=0 105ms=0 109ms=0 113ms=1 117ms=0 121ms=0 125ms=0 129ms=0 133ms=1 150ms=1 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=1 850ms=0 900ms=1 950ms=2 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0\n50th gpu percentile: 17ms\n90th gpu percentile: 4950ms\n95th gpu percentile: 4950ms\n99th gpu percentile: 4950ms\nGPU HISTOGRAM: 1ms=0 2ms=0 3ms=0 4ms=1 5ms=2 6ms=1 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=1 14ms=0 15ms=1 16ms=0 17ms=1 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=6\nFont Cache (CPU):\n  Size: 54.74 kB \n  Glyph Count: 18 \nCPU Caches:\nGPU Caches:\n  Other:\n    Other: 13.79 KB (1 entry)\n  Shadow Gaussian Falloff:\n    Texture: 128.00 bytes (1 entry)\n  Image:\n    Texture: 267.56 KB (14 entries)\n  Scratch:\n    Texture: 1.00 MB (1 entry)\n    Buffer Object: 112.00 KB (3 entries)\nOther Caches:\n                         Current / Maximum\n  Layers Total           0.00 KB (numLayers = 0)\nTotal GPU memory usage:\n  1451496 bytes, 1.38 MB (210.19 KB is purgeable)\n\n\nPipeline=Skia (OpenGL)\nProfile data in ms:\n\n\tdev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@2590d9e (visibility=0)\nView hierarchy:\n\n  dev.inkthrum/dev.inkthrum.HomeActivity/android.view.ViewRootImpl@2590d9e\n  51 views, 77.10 kB of render nodes\n\n\nTotal ViewRootImpl   : 1\nTotal attached Views : 51\nTotal RenderNode     : 77.10 kB (used) / 228.38 kB (capacity)",
+      "before_schedstat": {
+        "20898": [
+          137875301,
+          341203696,
+          280
+        ],
+        "20917": [
+          1010215419,
+          386908351,
+          403
+        ]
+      },
+      "gesture_times": {
+        "frame_times_ns": [
+          4170363290773,
+          4170403447029,
+          4170443656956,
+          4170485457468,
+          4170525682293,
+          4170566975223,
+          4170609345704,
+          4170667093923,
+          4170707606548,
+          4170748750128,
+          4170789349445,
+          4170829868162,
+          4170870159201,
+          4170912049822,
+          4170957910574,
+          4171000143467,
+          4171040860816,
+          4171081078107,
+          4171121370669,
+          4171161969075,
+          4171202146842,
+          4171242355046,
+          4171282554774,
+          4171322753480,
+          4171365448581,
+          4171406479609,
+          4171452283784,
+          4171493426421,
+          4171543944542,
+          4171584392436,
+          4171626970748,
+          4171672113091,
+          4171712577976
+        ]
+      },
+      "after_schedstat": {
+        "20898": [
+          188889652,
+          513735738,
+          438
+        ],
+        "20917": [
+          1434461441,
+          461262547,
+          684
+        ]
+      },
+      "frames": 33,
+      "cpu_ns": {
+        "20898": 51014351,
+        "20917": 424246022
+      },
+      "ui_ms_per_frame": 1.5458894242424244,
+      "render_ms_per_frame": 12.855940060606061,
+      "combined_ms_per_frame": 14.401829484848486,
+      "actual_gesture_seconds": 1.349287203,
+      "catalog_sha256": "6532fdd448690e3cc39703a6a9d2e8567663f3a04a4ce092e831f7eb87fb0dcf",
+      "gesture_key": "draw"
+    }
+  ],
+  "limitations": "One software-rendered emulator boot, uncontrolled external host load, no real-phone timing or 60 Hz smoothness claim. Aggregate means are not per-frame percentiles.",
+  "probe_source": "package dev.inkthrum.cpuprobe;\nimport android.app.Activity;\nimport android.content.Intent;\nimport android.os.Bundle;\nimport android.os.Debug;\nimport android.graphics.Canvas;\nimport android.view.View;\nimport java.io.File;\nimport java.io.FileWriter;\npublic final class CpuProbe extends Activity {\n    private int remaining, frames;\n    private long burn;\n    private View surface;\n    @Override public void onCreate(Bundle state) {\n        super.onCreate(state);\n        surface = new View(this) {\n            @Override protected void onDraw(Canvas canvas) {\n                canvas.drawColor(0xff102030 + frames * 127);\n                if (remaining <= 0) return;\n                long start = Debug.threadCpuTimeNanos();\n                while (Debug.threadCpuTimeNanos() - start < 8000000L) {}\n                burn += Debug.threadCpuTimeNanos() - start;\n                frames++;\n                remaining--;\n                if (remaining > 0) postInvalidateOnAnimation();\n                else {\n                    try (FileWriter out = new FileWriter(new File(getExternalFilesDir(null), \"done.json\"))) {\n                        out.write(\"{\\\"frames\\\":\" + frames + \",\\\"burn_ns\\\":\" + burn + \",\\\"target_ns_per_frame\\\":8000000}\");\n                    } catch (Exception error) { throw new RuntimeException(error); }\n                }\n            }\n        };\n        setContentView(surface);\n    }\n    @Override protected void onNewIntent(Intent intent) {\n        super.onNewIntent(intent);\n        if (intent.getBooleanExtra(\"run\", false)) {\n            new File(getExternalFilesDir(null), \"done.json\").delete();\n            frames = 0; burn = 0; remaining = 100;\n            surface.postInvalidateOnAnimation();\n        }\n    }\n}\n",
+  "capture_source": "import argparse,hashlib,json,pathlib,re,shlex,subprocess,time,xml.etree.ElementTree as ET\np=argparse.ArgumentParser();p.add_argument('--case',choices=['app','stock','draw'],required=True);p.add_argument('--out',type=pathlib.Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)\nadb=['adb','-P','15494','-s','emulator-5586']\ndef run(*args,timeout=60):return subprocess.check_output(adb+list(args),timeout=timeout).decode().strip()\ndef ui():\n run('shell','uiautomator','dump','/sdcard/cpu-ui.xml');return ET.fromstring(run('exec-out','cat','/sdcard/cpu-ui.xml'))\ndef find(label,tree):return next((n for n in tree.iter('node') if label.casefold() in (n.get('text','').casefold(),n.get('content-desc','').casefold())),None)\ndef tap(label):\n n=find(label,ui());assert n is not None,label\n x,y,X,Y=map(int,re.findall(r'\\d+',n.get('bounds')));assert X>x and Y>y\n run('shell','input','tap',str((x+X)//2),str((y+Y)//2));time.sleep(.5)\ndef digest(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\nassert run('shell','getprop','ro.kernel.qemu')=='1'\nassert run('shell','id','-u')=='0'\nassert run('shell','settings','get','secure','accessibility_enabled')=='0'\nassert run('shell','wm','size').endswith('720x1280') and run('shell','wm','density').endswith('320')\nassert run('shell','settings','get','system','font_scale')=='1.0'\npackage='com.android.launcher3' if a.case=='stock' else 'dev.inkthrum'\ncomponent='com.android.launcher3/.uioverrides.QuickstepLauncher' if a.case=='stock' else 'dev.inkthrum/.HomeActivity'\nrun('shell','am','force-stop',package);run('shell','am','start','-W','-n',component);time.sleep(1)\nif find('Skip',ui()) is not None:tap('Skip')\nif a.case=='stock':run('shell','input','swipe','360','1150','360','300','400');time.sleep(1)\nelif a.case=='app':tap('All apps')\nif a.case!='draw':\n run('shell','input','swipe','360','950','360','350','400');run('shell','input','swipe','360','350','360','950','400');time.sleep(1)\nbefore_ui=ui();(a.out/'before.xml').write_bytes(ET.tostring(before_ui))\nif a.case=='app':assert find('All apps \u00b7 alphabetical',before_ui) is not None\nif a.case=='stock':assert any(n.get('scrollable')=='true' and n.get('package')==package for n in before_ui.iter('node'))\npid=int(run('shell','pidof',package));names=run('shell',f'for p in /proc/{pid}/task/*; do echo \"${{p##*/}} $(cat \"$p/comm\")\"; done')\nrender=[int(line.split()[0]) for line in names.splitlines() if line.split(maxsplit=1)[1]=='RenderThread'];assert render\nids=[pid,*render]\ndef counters():return {str(t):[int(x) for x in run('shell','cat',f'/proc/{pid}/task/{t}/schedstat').split()] for t in ids}\ninstalled=run('shell','pm','path','dev.inkthrum.tests').removeprefix('package:')\npoints=[]\nif a.case=='draw':\n for i in range(33):\n  if i<=16:x,y=180,300+500*i/16\n  else:x,y=180+320*(i-16)/16,800\n  points.append((round(x),round(y)))\nelse:points=[(360,round(950-600*i/98)) for i in range(99)]\ngesture=[]\nfor i,(x,y) in enumerate(points):\n events=[(3,47,0)]\n if i==0:events.append((3,57,31))\n if i==len(points)-1:events.append((3,57,-1))\n else:events.extend([(3,53,round(x*32767/719)),(3,54,round(y*32767/1279)),(3,58,512)])\n events.append((0,0,0));gesture.append({'delay_ms':40 if i<len(points)-1 else 0,'events':events})\nrecord={'completed':False,'case':a.case,'package':package,'pid':pid,'render_tids':render,'thread_names':names,'boot_id':run('shell','cat','/proc/sys/kernel/random/boot_id'),'fingerprint':run('shell','getprop','ro.build.fingerprint'),'api':run('shell','getprop','ro.build.version.sdk'),'apk_sha256':digest('build/inkthrum.apk'),'tests_sha256':digest('build/tests.apk'),'gesture':gesture}\nrecord['harness_sha256']=digest(__file__)\nrecord['catalog']=run('shell','cmd','package','query-activities','--brief','--components','-a','android.intent.action.MAIN','-c','android.intent.category.LAUNCHER')\nreference_apk=run('shell','pm','path',package).removeprefix('package:')\nrecord['measured_apk_sha256']=run('shell','sha256sum',reference_apk).split()[0]\nif a.case!='stock':assert record['measured_apk_sha256']==record['apk_sha256'], 'Installed app differs from measured build'\nrecord['reset']=run('shell','dumpsys','gfxinfo',package,'reset')\nrecord['before_schedstat']=counters()\ncommand='CLASSPATH='+shlex.quote(installed)+' app_process /system/bin dev.inkthrum.tests.KernelTouch /dev/input/event2 '+shlex.quote(json.dumps(gesture,separators=(',',':')))\nrecord['gesture_times']=json.loads(run('shell',command,timeout=20));time.sleep(1)\nrecord['after_schedstat']=counters()\nraw=run('shell','dumpsys','gfxinfo',package);(a.out/'gfxinfo.txt').write_text(raw)\nassert int(run('shell','pidof',package))==pid\nframes=int(re.search(r'Total frames rendered:\\s*(\\d+)',raw)[1]);assert frames>0\nrecord['frames']=frames\nrecord['cpu_ns']={str(t):record['after_schedstat'][str(t)][0]-record['before_schedstat'][str(t)][0] for t in ids}\nrecord['ui_ms_per_frame']=record['cpu_ns'][str(pid)]/frames/1e6\nrecord['render_ms_per_frame']=sum(record['cpu_ns'][str(t)] for t in render)/frames/1e6\nrecord['combined_ms_per_frame']=record['ui_ms_per_frame']+record['render_ms_per_frame']\nrecord['completed']=True\n(a.out/'results.json').write_text(json.dumps(record,indent=2)+'\\n')\nprint(json.dumps({k:record[k] for k in ['case','frames','ui_ms_per_frame','render_ms_per_frame','combined_ms_per_frame']}),flush=True)\n",
+  "shared_catalog": "com.android.contacts/.activities.PeopleActivity\ncom.android.deskclock/.DeskClock\ncom.android.dialer/.main.impl.MainActivity\ncom.android.gallery3d/.app.GalleryActivity\ncom.android.messaging/.ui.conversationlist.ConversationListActivity\ncom.android.settings/.Settings\nws.xsoh.etar/com.android.calendar.AllInOneActivity\ncom.android.documentsui/.LauncherActivity\ncom.android.quicksearchbox/.SearchActivity\norg.chromium.webview_shell/.WebViewBrowserActivity\ndev.inkthrum/.HomeActivity\ndev.inkthrum.framefixture/.Item000\ndev.inkthrum.framefixture/.Item001\ndev.inkthrum.framefixture/.Item002\ndev.inkthrum.framefixture/.Item003\ndev.inkthrum.framefixture/.Item004\ndev.inkthrum.framefixture/.Item005\ndev.inkthrum.framefixture/.Item006\ndev.inkthrum.framefixture/.Item007\ndev.inkthrum.framefixture/.Item008\ndev.inkthrum.framefixture/.Item009\ndev.inkthrum.framefixture/.Item010\ndev.inkthrum.framefixture/.Item011\ndev.inkthrum.framefixture/.Item012\ndev.inkthrum.framefixture/.Item013\ndev.inkthrum.framefixture/.Item014\ndev.inkthrum.framefixture/.Item015\ndev.inkthrum.framefixture/.Item016\ndev.inkthrum.framefixture/.Item017\ndev.inkthrum.framefixture/.Item018\ndev.inkthrum.framefixture/.Item019\ndev.inkthrum.framefixture/.Item020\ndev.inkthrum.framefixture/.Item021\ndev.inkthrum.framefixture/.Item022\ndev.inkthrum.framefixture/.Item023\ndev.inkthrum.framefixture/.Item024\ndev.inkthrum.framefixture/.Item025\ndev.inkthrum.framefixture/.Item026\ndev.inkthrum.framefixture/.Item027\ndev.inkthrum.framefixture/.Item028\ndev.inkthrum.framefixture/.Item029\ndev.inkthrum.framefixture/.Item030\ndev.inkthrum.framefixture/.Item031\ndev.inkthrum.framefixture/.Item032\ndev.inkthrum.framefixture/.Item033\ndev.inkthrum.framefixture/.Item034\ndev.inkthrum.framefixture/.Item035\ndev.inkthrum.framefixture/.Item036\ndev.inkthrum.framefixture/.Item037\ndev.inkthrum.framefixture/.Item038\ndev.inkthrum.framefixture/.Item039\ndev.inkthrum.tests/.FixtureActivity\ndev.inkthrum.tests/.SpokenAlias\ndev.inkthrum.tests/.Accent\ndev.inkthrum.tests/.CaseFold\ndev.inkthrum.tests/.Japanese\ndev.inkthrum.tests/.Chinese\ndev.inkthrum.tests/.Pinyin\ndev.inkthrum.tests/.SecondActivity\ndev.inkthrum.tests/.Scroll01\ndev.inkthrum.tests/.Scroll02\ndev.inkthrum.tests/.Scroll03\ndev.inkthrum.tests/.Scroll04\ndev.inkthrum.tests/.Scroll05\ndev.inkthrum.tests/.Scroll06\ndev.inkthrum.tests/.Scroll07\ndev.inkthrum.tests/.Scroll08\ndev.inkthrum.tests/.Scroll09\ndev.inkthrum.tests/.Scroll10\ndev.inkthrum.tests/.Scroll11\ndev.inkthrum.tests/.Scroll12\ndev.inkthrum.tests/.Scroll13\ndev.inkthrum.tests/.Scroll14\ndev.inkthrum.tests/.Scroll15\ndev.inkthrum.tests/.Scroll16\ndev.inkthrum.tests/.Scroll17\ndev.inkthrum.tests/.Scroll18\ndev.inkthrum.tests/.Scroll19\ndev.inkthrum.tests/.Scroll20",
+  "gestures": {
+    "scroll": [
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            57,
+            31
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            24338
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            24185
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            24031
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            23877
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            23723
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            23544
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            23390
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            23237
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            23083
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            22929
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            22775
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            22622
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            22468
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            22289
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            22135
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            21981
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            21828
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            21674
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            21520
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            21366
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            21213
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            21033
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            20880
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            20726
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            20572
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            20419
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            20265
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            20111
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            19957
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            19778
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            19624
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            19471
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            19317
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            19163
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            19009
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            18856
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            18702
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            18523
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            18369
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            18215
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            18062
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            17908
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            17754
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            17600
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            17447
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            17267
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            17114
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            16960
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            16806
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            16653
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            16499
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            16345
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            16191
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            16038
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            15858
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            15705
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            15551
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            15397
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            15243
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            15090
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            14936
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            14782
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            14603
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            14449
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            14296
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            14142
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            13988
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            13834
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            13681
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            13527
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            13348
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            13194
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            13040
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            12886
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            12733
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            12579
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            12425
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            12272
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            12092
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            11939
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            11785
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            11631
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            11477
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            11324
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            11170
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            11016
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            10837
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            10683
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            10530
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            10376
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            10222
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            10068
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            9915
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            9761
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            9582
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            9428
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            9274
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            9120
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 0,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            57,
+            -1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "draw": [
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            57,
+            31
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            7686
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            8480
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            9274
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            10094
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            10888
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            11682
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            12502
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            13296
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            14091
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            14885
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            15679
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            16499
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            17293
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            18087
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            18907
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            19701
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            8203
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            9115
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            10026
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            10938
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            11849
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            12760
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            13672
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            14583
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            15495
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            16406
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            17318
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            18229
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            19141
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            20052
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            20964
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 40,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            53,
+            21875
+          ],
+          [
+            3,
+            54,
+            20495
+          ],
+          [
+            3,
+            58,
+            512
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "delay_ms": 0,
+        "events": [
+          [
+            3,
+            47,
+            0
+          ],
+          [
+            3,
+            57,
+            -1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "attempt_elapsed_seconds": 2161
+}

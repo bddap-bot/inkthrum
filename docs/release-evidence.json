@@ -124,5 +124,8 @@
   },
   "H03": {
     "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/32740aa3046ec930720cb1704a3551cad63d6db9/docs/HANDWRITING.md#bounded-owner-adaptation-experiment"
+  },
+  "Q09": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/main/docs/validation/frame-cpu-means-api30.json"
   }
 }

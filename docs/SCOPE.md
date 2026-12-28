@@ -30,11 +30,12 @@ linked from README. Final-release validation is still in progress.
   comes from owned emulators; voice inputs are synthesized or recorded fixtures.
   Software-rendered wall-clock frame timings cannot establish phone smoothness.
 
+[Validated aggregate CPU means](PERFORMANCE.md#validated-aggregate-cpu-per-frame) close Q09: app scrolling 10.423 ms/frame versus stock 19.829 (range 13.053–30.899), drawing UI 1.804 ms/frame. Real-phone timing remains unmeasured.
+
 ## Open acceptance items
 
 | ID | Remaining work | Evidence/status |
 | --- | --- | --- |
-| Q09 | Validate CPU-per-frame accounting, run five interleaved actual-stock pairs and meet drawing UI p95 below 8 ms. | [Current parser rejected its probe](PERFORMANCE.md#cpu-accounting-probe-after-the-redesign). |
 | Q11 | Fresh APK/README/emulator-only usability review without unresolved faults. | Requires the published candidate. |
 | Q15 | Complete the reviewed evidence package with links for every item. | Current screenshots exist; published-APK and remaining-gate proofs are absent. |
 

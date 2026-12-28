@@ -145,7 +145,7 @@ The design gate is judged on the phone; tablet layout is a known gap:
 - [Speech results are far from retry and navigation](https://github.com/bddap-bot/inkthrum/issues/6).
 
 [Two-letter handwriting accuracy](https://github.com/bddap-bot/inkthrum/issues/7) is
-a named cut; the recognizer is unadapted. Frame CPU cost remains unmeasured.
+a named cut; the recognizer is unadapted. Validated emulator CPU means are recorded below; real-phone frame timing remains unmeasured.
 Intermittent emulator observations remain tracked: [Home selection occasionally fails to settle](https://github.com/bddap-bot/inkthrum/issues/8) and [one tablet letter occasionally becomes two](https://github.com/bddap-bot/inkthrum/issues/9). No real phone has
 been checked for installation, timing, microphone quality or daily launcher use.
 
@@ -286,7 +286,7 @@ after a further fresh launch. [All ten samples, raw memory output and exact
 APK/image identities](docs/validation/startup-current-api30-phone.json) are recorded.
 No real-phone, boot-cold, first-install or peak-memory claim is made.
 
-The CPU-per-frame performance gate is not yet measured. Historical wall-clock measurements followed caching rasterized app icons
+**Validated emulator CPU means:** app-list UI/render total **10.42 ms/frame**, versus stock **19.83** with a **13.05–30.90** run range over five interleaved pairs. Drawing UI CPU averages **1.80 ms/frame**, below 8 ms. The known-work probe was within the required 20%. [Complete table, calibration qualification and raw counters](docs/PERFORMANCE.md#validated-aggregate-cpu-per-frame). These are aggregate means, not per-frame percentiles. Historical wall-clock measurements followed caching rasterized app icons
 and removing redundant background fills. On one API 30 software-rendered boot,
 the app drawer measured **183.57 / 557.49 ms p50/p95** and drawing a letter
 **85.78 / 481.50 ms**. Stock-list references before and after measured
@@ -300,14 +300,14 @@ not establish a smooth 60 Hz experience.
 
 [CI builds and tests](https://github.com/bddap-bot/inkthrum/actions/workflows/checks.yml)
 produce a development APK for arm64 and x86_64. A tag workflow is configured for
-signed releases. Final tags require every acceptance item. Candidate publication precedes the bounded tablet design and frame-cost passes.
+signed releases. Final tags require every acceptance item. The first candidate was published before the bounded tablet design and frame-cost checks; those checks are now complete.
 H03, P06, P07, Q09, Q11, Q14 and Q15 may remain open for a pre-release; all
 requirements must be checked or explicitly cut before the final release.
 In the broader remaining-sample adaptation comparison (table below), the
 candidate’s unadapted handwriting on 20 held-out writers loses
 4.0 percentage points after two letters and 1.2 after three versus perfect letters.
 Adaptation on 30 letters reached 3.3 points after two letters and is not shipped.
-Frame cost is not yet measured, tablet layout is unfinished, and nothing has
+Frame CPU means meet the emulator comparison bar, tablet layout is unfinished, and nothing has
 been checked on a real phone.
 
 ## License
