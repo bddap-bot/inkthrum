@@ -37,13 +37,15 @@ linked from README. Final-release validation is still in progress.
 | ID | Remaining work | Evidence/status |
 | --- | --- | --- |
 | Q11 | Fresh APK/README/emulator-only usability review without unresolved faults. | Requires the published candidate. |
-| Q15 | Complete the reviewed evidence package with links for every item. | Current screenshots exist; published-APK and remaining-gate proofs are absent. |
+| Q15 | Complete the reviewed evidence package with links for every item. | Current screenshots exist; published-APK usability approval and the completed evidence package remain open. |
 
-The current design build passes [352 checks on each of all four profiles](VALIDATION.md#current-compatibility-matrix),
+The compatibility baseline passes [352 checks on each of all four profiles](VALIDATION.md#current-compatibility-matrix),
 API30 and API37.2 at phone and tablet sizes, with exact binary and test identities.
-This closes the redesign's compatibility recheck, while the remaining acceptance
-items above remain open. A reviewed development demo and four screenshots exist;
-published-APK and unfinished-gate proofs are still absent. Final release requires
+Later speech deadlines, default-home placement and large-font clock wrapping pass
+[684 focused assertions across these profiles](validation/candidate-regressions.json).
+The record distinguishes each tested APK and preserves short-speech variability
+on the newest image; it does not claim a complete matrix rerun on the candidate. A reviewed development demo and four screenshots exist;
+published-APK usability approval and the completed evidence package remain open. Final release requires
 all acceptance items.
 
 The current matrix retains two unexplained intermittent observations: an API37

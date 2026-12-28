@@ -32,8 +32,8 @@ candidate subset, each prohibited candidate gap, missing evidence for every
 checked item, malformed inventories/evidence/tags, and the publication command.
 A local `gh` stub records arguments: candidate flags, final flags and rejection
 before publication are checked without creating a tag or contacting GitHub.
-Push CI runs these controls. These tests establish the policy fix, not an actual
-signed release; Q11, P07, Q14 and Q15 remain open until the published APK is checked.
+Push CI runs these controls. These tests establish the policy fix; actual signed
+publication and distribution evidence is linked from FEATURES.md.
 
 H03 and Q09 may use `- CUT ID ... Decision: ...` lines instead of checkboxes,
 with a named limitation and published evidence. Other cuts require a new policy

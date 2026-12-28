@@ -14,7 +14,7 @@ below retain their original build identities and gate status.
 
 ## Current compatibility matrix
 
-The current design build uses one 45,864,953-byte APK across all fourteen feature
+The compatibility baseline uses one 45,864,953-byte APK across all fourteen feature
 suites on all four profiles, 352 checks per profile and 1,408 checks in total. Its SHA-256 is
 `bc97a2d0d40246dfca372109447ca9cafb9040a4e5e9f40c026d77ea6490ce97`.
 
@@ -43,10 +43,10 @@ them. Historical research and Rust ownership are documented separately.
 preceded the implementer's inspection. These verify visible Home, search,
 handwriting-result, dark, landscape-typing and landscape-Home states. Fixture
 apps are intentional in this compatibility run. Static captures cannot establish
-interaction behavior or design acceptance. The final design review remains
-**No, 8/10**: tablet framing, typing placement, handwriting guidance and the
-settings boundary remain open. Q07 establishes feature compatibility, not release
-readiness. No real phone was tested.
+interaction behavior or design acceptance. At that baseline, the design review was **No, 8/10**. The later
+[bounded design review](reviews/phone-tablet-bounded.md) accepts the phone and
+retains tablet composition as a known gap under the amended P06 decision.
+Q07 establishes feature compatibility, not release readiness. No real phone was tested.
 
 The current run retained an intermittent API37 role-dialog tap failure; the
 unchanged retry passed both actual Home-role transitions. API30 retained an
