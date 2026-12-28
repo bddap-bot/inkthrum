@@ -36,7 +36,7 @@ linked from README. Final-release validation is still in progress.
 
 | ID | Remaining work | Evidence/status |
 | --- | --- | --- |
-| Q11 | Fresh APK/README/emulator-only usability review without unresolved faults. | Requires the published candidate. |
+| Q11 | Resolve the rc.3 focus-loss ANR, then obtain fresh published-APK usability approval. | [Failed review](reviews/candidate-usability.md), [issue #10](https://github.com/bddap-bot/inkthrum/issues/10). |
 | Q15 | Complete the reviewed evidence package with links for every item. | Current screenshots exist; published-APK usability approval and the completed evidence package remain open. |
 
 The compatibility baseline passes [352 checks on each of all four profiles](VALIDATION.md#current-compatibility-matrix),

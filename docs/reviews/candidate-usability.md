@@ -1,0 +1,57 @@
+# Published candidate usability
+
+The independent APK-only review has **not passed**. This record preserves the
+failed rounds rather than treating recovery or a clean retry as approval.
+Reviewers received only the published APK, README and an isolated API 30 phone
+emulator. They did not read source, tests or earlier review findings. No physical
+microphone or real phone was used.
+
+## First review: v0.1.0-rc.2
+
+APK SHA-256: `b6635ffba70b718b31d7e66f48c9c3b6a910f21354019cea4cef4959701d6617`.
+
+Typed search, browsing, handwriting correction/erase, favorites, denial recovery
+and home-role switching worked. Speech timed out in two attempts and returned
+no match in another; default-home setup was buried in the settings list.
+A separate controlled regression reproduced the deadline defect on the old APK.
+The initial review did not independently verify the virtual microphone bridge,
+so its recognition attempts alone do not identify the cause of every failure.
+Recording and decoding now have separate deadlines, and default-home setup is
+first in settings. These corrections shipped in rc.3 and have scoped Android
+[regressions on both API levels and sizes](../validation/candidate-regressions.json).
+
+## Second review: v0.1.0-rc.3
+
+APK: 50,075,839 bytes, SHA-256
+`5ad69a517d635bfeffdefda89e9641b71e1659d488eb19287e892fde1672bcb4`.
+README SHA-256: `bf6d55355dd33401abff25b9baf652f9165b23347e86c2ecd6d9742692c5ca9b`.
+Profile: Android 11/API 30 x86_64, 720×1280, 320 dpi, portrait, light theme,
+normal font size. This was an automated reviewer using native UI hierarchies,
+not a human participant study or a visual-design approval.
+
+Clean installation/onboarding, typed explicit Clock launch, alphabetical drawer
+and letter index, favorite pinning, microphone-denial fallback, handwriting
+correction/erase, synthesized speech and explicit Settings launch were observed.
+One straight stroke intended as I was recognized L; the offered I correction
+worked. This is consistent with the disclosed handwriting cut and does not
+establish an accuracy rate. Speech used one synthesized English word, “settings”,
+through an isolated virtual monitor; a selectable result appeared before the
+reviewer explicitly opened Android Settings.
+
+After that launch, Back, return-home and launcher Settings produced Android's
+“Inkthrum isn't responding” dialog. Input dispatch timed out waiting 5,002 ms
+for a focus-loss event. The log records an 8,216 ms render frame, including about
+5.80 seconds between issuing draw commands and swapping buffers. Late thread
+stacks were idle; they do not establish the earlier blocking cause. A later
+host observation showed emulator swap residency, which likewise does not prove
+that paging caused this ANR. The cause remains unresolved; [issue #10](https://github.com/bddap-bot/inkthrum/issues/10) tracks it.
+
+Choosing Wait recovered settings. Setting Inkthrum as default, pressing Home,
+and switching back to the stock launcher through Android Settings then worked.
+Recovery does not erase the failure. Several UI hierarchy reads failed during
+transitions; stale or invalid reads were excluded explicitly.
+
+The review did not assess optional providers, widgets, managed profiles,
+accessibility services, tablet/landscape/dark layouts, browser installation,
+natural speech, or long-term behavior. Those have separate implementation
+records where available. Q11 remains open.

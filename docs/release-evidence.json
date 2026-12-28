@@ -127,5 +127,9 @@
   },
   "Q09": {
     "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/main/docs/validation/frame-cpu-means-api30.json"
+  },
+  "Q11": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/main/docs/reviews/candidate-usability.md",
+    "status": "failed; unresolved ANR, acceptance remains open"
   }
 }

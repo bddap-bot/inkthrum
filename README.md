@@ -136,6 +136,8 @@ composition remains unfinished. [Image identities and review](docs/validation/de
 
 ## Known gaps
 
+- **Release-blocking ANR:** the independent rc.3 review observed Android reporting Inkthrum unresponsive after returning from a speech-launched app and opening launcher settings. Recovery worked, but the cause remains unresolved; [issue #10](https://github.com/bddap-bot/inkthrum/issues/10) and the [failed usability reviews](docs/reviews/candidate-usability.md) retain the evidence. Final release is blocked.
+
 The design gate is judged on the phone; tablet layout is a known gap:
 
 - [Home suggestions are far from navigation](https://github.com/bddap-bot/inkthrum/issues/2).
