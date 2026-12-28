@@ -121,5 +121,8 @@
   },
   "P07": {
     "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/main/docs/validation/distribution-candidate.json"
+  },
+  "H03": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/32740aa3046ec930720cb1704a3551cad63d6db9/docs/HANDWRITING.md#bounded-owner-adaptation-experiment"
   }
 }

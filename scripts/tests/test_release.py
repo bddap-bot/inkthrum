@@ -109,6 +109,37 @@ class ReleasePolicy(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "H01"):
                 readiness.check(self.root, "v1.0.0-rc.1")
 
+    def cut(self, key, reason="Named limitation. Decision: explicitly deferred with a documented limitation."):
+        path = self.root / "docs/FEATURES.md"
+        path.write_text(path.read_text().replace(f"- [x] {key} Done when verified.",
+                                                f"- CUT {key} {reason}"))
+
+    def test_authorized_cuts_require_decisions_and_evidence(self):
+        for key in ("H03", "Q09"):
+            self.write()
+            self.cut(key)
+            self.assertFalse(readiness.check(self.root, "v1.0.0"))
+            original = self.evidence.pop(key)
+            (self.root / "docs/release-evidence.json").write_text(json.dumps(self.evidence))
+            with self.assertRaisesRegex(ValueError, key):
+                readiness.check(self.root, "v1.0.0")
+            self.evidence[key] = original
+            self.write()
+            for reason in ("No recorded decision", "Decision:", "Named limitation. Decision:", "Decision: reason without a name"):
+                self.write()
+                self.cut(key, reason)
+                with self.assertRaisesRegex(ValueError, "Decision"):
+                    readiness.check(self.root, "v1.0.0")
+        self.write()
+        self.cut("H01")
+        with self.assertRaisesRegex(ValueError, "authorized"):
+            readiness.check(self.root, "v1.0.0")
+        self.write()
+        path = self.root / "docs/FEATURES.md"
+        path.write_text(path.read_text() + "\n- CUT H03 Named limitation. Decision: duplicate")
+        with self.assertRaisesRegex(ValueError, "inventory"):
+            readiness.check(self.root, "v1.0.0")
+
     def test_tag_formats_are_explicit(self):
         for tag in ("v1", "v1.0.0-beta.1", "v1.0.0-rc.0", "v1.0.0-rc.01",
                     "v01.0.0", "v1٢.0.0", "v1.0.0-rc.1٢", "v1.0.0-rc.1-extra", "v1.0.0\n", "--latest"):

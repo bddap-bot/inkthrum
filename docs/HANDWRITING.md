@@ -1,6 +1,12 @@
 # Handwriting evaluation and limits
 
-H03 remains **open**. The bundled model scores **1,861/2,080 (89.47%) top one**
+H03 is a **named first-release cut**. The recognizer ships unadapted; on 20
+held-out writers in the broader remaining-sample comparison, two-letter retrieval
+loses 4.0 points and three-letter retrieval loses 1.2 versus perfect letters.
+Adaptation on 30 confirmed letters reached 3.3 points at two letters and is not
+shipped. [Follow-up issue](https://github.com/bddap-bot/inkthrum/issues/7).
+
+The following reports retain the earlier evaluation protocols. The bundled model scores **1,861/2,080 (89.47%) top one**
 and **2,008/2,080 (96.54%) top three** on 20 held-out UJI2 writers. The 92%
 first-choice aim is not a release gate. Retrieval must lose at most three
 percentage points against true-letter input after two and three letters.
@@ -269,7 +275,7 @@ targets against the same 4,192 true-letter targets: a 3.5256-point loss.
 Both candidates still missed the one-letter development allowance and were
 rejected. Neither was evaluated on held-out writers or integrated into Android.
 These are repeated development-set selection results, not H03 evidence or a new
-independent cohort. H03 remains open with the deployed held-out table above.
+independent cohort. The deployed held-out table above did not pass the former gate.
 No on-device adaptation experiment has been completed; the bounded offline attempt below was rejected.
 
 The [development experiment record](validation/handwriting-raster-development.json)
@@ -310,7 +316,7 @@ requiring a letter with no remaining recording are omitted: 32 of 18,720 slots
 
 The two-letter adapted loss **3.296 points fails the 3-point bar**. Even assigning
 all 32 omitted slots maximally favorable paired outcomes would leave 3.120 points
-of loss. The attempt stopped; adaptation is not shipped and H03 stays open.
+of loss. The attempt stopped; adaptation is not shipped. H03 is now closed as the named first-release accuracy cut.
 All 1,480 remaining letters were classified: first choice is unchanged at
 1,330/1,480 (89.86%); top three falls from 1,432/1,480 (96.76%) to
 1,430/1,480 (96.62%). These reused-recording trials are not independent users or

@@ -19,9 +19,15 @@ runs in Rust and carries several letter hypotheses into app search. Draw another
 letter to narrow results, swipe left to erase, or tap a letter alternative.
 Type opens the keyboard when preferred.
 
-**Handwriting remains below the release bar:** first-choice accuracy is 89.47%
+**Handwriting accuracy is a named first-release cut.** The recognizer ships
+unadapted: on 20 held-out writers in the broader remaining-sample comparison,
+retrieval loses **4.0 percentage points after two letters** and **1.2 after three**
+against perfect letters. Adaptation on 30 confirmed letters reached **3.3 points**
+after two and is not shipped. The first release does not wait for further fitting.
+
+In the earlier full-alphabet evaluation, first-choice accuracy is 89.47%
 (1,861/2,080) and top-three is 96.54% (2,008/2,080) on 20 held-out writers.
-First-choice 92% is an aim; the gate is retrieval within three percentage points
+First-choice 92% was an aim; the former gate required retrieval within three percentage points
 of paired true-letter input after two and three letters. One-letter retrieval is reported without a gate. Full-alphabet catalog scoring gives:
 
 | Letters | Recognized | True letters | Loss (points) |
@@ -30,7 +36,7 @@ of paired true-letter input after two and three letters. One-letter retrieval is
 | Two | 90.91% | 95.30% | 4.39 |
 | Three | 95.58% | 97.01% | 1.43 |
 
-The two-letter gate remains open; the three-letter gate passes. See [writer splits, calibration and measurements](docs/HANDWRITING.md).
+This earlier protocol also missed the former two-letter bar. See [writer splits, calibration and measurements](docs/HANDWRITING.md).
 These are isolated stylus recordings, not a natural finger-writing study.
 
 <details>
@@ -74,7 +80,7 @@ match joined or spaced pinyin (for example, `ditu` or `di tu` for 地图), using
 one default reading per character. Polyphonic phrases may need their native
 spelling. Exact original labels rank above transliteration. Handwriting currently
 offers Latin A–Z candidates only; it does not recognize Han, kana or other scripts,
-and two-letter retrieval remains below its release bar. Use the
+and two-letter retrieval remains below the former accuracy target. Use the
 system keyboard for those names. UI text and the speech model remain English.
 
 The home screen shows time, date, app icons and compact navigation. Clock/date
@@ -139,7 +145,8 @@ The design gate is judged on the phone; tablet layout is a known gap:
 - [Handwriting results underuse tablet width](https://github.com/bddap-bot/inkthrum/issues/5).
 - [Speech results are far from retry and navigation](https://github.com/bddap-bot/inkthrum/issues/6).
 
-Handwriting is unadapted and frame CPU cost remains unmeasured. No real phone has
+[Two-letter handwriting accuracy](https://github.com/bddap-bot/inkthrum/issues/7) is
+a named cut; the recognizer is unadapted. Frame CPU cost remains unmeasured. No real phone has
 been checked for installation, timing, microphone quality or daily launcher use.
 
 ## Privacy and voice
@@ -334,7 +341,7 @@ using the same 234-app catalog and identical trials for all conditions:
 | Two | 17,059/18,688 (91.28%) | 17,192/18,688 (91.99%) | 17,808/18,688 (95.29%) | 4.008 / 3.296 |
 | Three | 17,909/18,688 (95.83%) | 17,840/18,688 (95.46%) | 18,128/18,688 (97.00%) | 1.172 / 1.541 |
 
-Adaptation still misses the two-letter bar, so it was not shipped and H03 remains
-open. First-choice letters were unchanged at 89.86%; top-three letters decreased
+Adaptation still misses the former two-letter bar, so it was not shipped; H03 is
+closed as the named accuracy cut above. First-choice letters were unchanged at 89.86%; top-three letters decreased
 from 96.76% to 96.62%. These are offline simulated confirmations, not an Android
 adaptation feature. [Protocol, counts and both confusion matrices](docs/HANDWRITING.md#bounded-owner-adaptation-experiment).

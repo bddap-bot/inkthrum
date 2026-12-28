@@ -1,7 +1,9 @@
 # Development validation
 
 This is scoped implementation evidence, not release approval. Unchecked items in
-FEATURES.md remain release requirements; no signed release is published.
+FEATURES.md remain release requirements. A signed candidate is now published;
+see README for its URL, accepted phone design and named cuts. Historical reports
+below retain their original build identities and gate status.
 
 ## Current compatibility matrix
 
@@ -287,7 +289,7 @@ The [handwriting report](HANDWRITING.md) records 20 held-out writers and 2,080
 letters: 1,861 top-one, 2,008 top-three. First-choice accuracy remains below the 92% aim; current full-alphabet scoring passes only the three-letter retrieval gate. The 234-app,
 18,720-trial retrieval measurement also fails the visible-list floors; scrollable
 membership is reported separately. The split, selection, fit digest and full
-confusion matrix are committed. The [previous replay](validation/handwriting-api30-phone.json) and [previous Home regressions](validation/home-trained-ink-api30-phone.json) identify the earlier APK; current search evidence is linked from the handwriting report. H03 stays open. The classifier and hypothesis
+confusion matrix are committed. The [previous replay](validation/handwriting-api30-phone.json) and [previous Home regressions](validation/home-trained-ink-api30-phone.json) identify the earlier APK; current search evidence is linked from the handwriting report. The historical H03 gate was not met. The classifier and hypothesis
 search replace the geometric prototype; the older baseline below is historical.
 
 ## Current phone captures and newest-API smoke
@@ -874,7 +876,7 @@ checks at 1440×2560 and 240 dpi, completing the current compatibility matrix.
 
 ## Release blockers
 
-No release tag exists. The [release policy](RELEASE.md) permits a prerelease
+At the time of this earlier evidence, no release tag existed. The [release policy](RELEASE.md) permits a prerelease
 candidate after the quality gates pass, with only Q11, P07, Q14 and Q15 allowed to
 remain pending. Final tags require every acceptance item and its evidence.
 Signing secrets are configured, but signed release publication has not been exercised.

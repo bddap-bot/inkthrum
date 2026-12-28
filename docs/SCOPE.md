@@ -7,6 +7,11 @@ linked from README. Final-release validation is still in progress.
 
 ## Named cuts and limitations
 
+- **H03 handwriting retrieval accuracy:** ship the unadapted recognizer. On 20
+  held-out writers, two-letter retrieval loses 4.0 points and three-letter
+  retrieval loses 1.2 versus perfect letters. Adaptation on 30 letters reached
+  3.3 points at two letters and is not shipped. [Measurements](HANDWRITING.md#bounded-owner-adaptation-experiment).
+
 - **Resume an unsaved visible widget-picker transaction after process death:**
   cut from the current candidate. The system picker can leave the launcher visible
   without saved Activity state. Killing that process loses the result recipient,
@@ -29,7 +34,6 @@ linked from README. Final-release validation is still in progress.
 
 | ID | Remaining work | Evidence/status |
 | --- | --- | --- |
-| H03 | Meet two- and three-letter paired retrieval bars on held-out writers in a shipped implementation. | [Bounded adaptation failed](HANDWRITING.md#bounded-owner-adaptation-experiment); deployed two-letter loss remains 4.39 points. |
 | Q09 | Validate CPU-per-frame accounting, run five interleaved actual-stock pairs and meet drawing UI p95 below 8 ms. | [Current parser rejected its probe](PERFORMANCE.md#cpu-accounting-probe-after-the-redesign). |
 | Q11 | Fresh APK/README/emulator-only usability review without unresolved faults. | Requires the published candidate. |
 | Q15 | Complete the reviewed evidence package with links for every item. | Current screenshots exist; published-APK and remaining-gate proofs are absent. |

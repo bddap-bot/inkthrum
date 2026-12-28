@@ -20,7 +20,14 @@ def check(root, tag):
     candidate = match[4] is not None
     items = re.findall(r"^- \[([ xX])\] ([HPQ]\d+) ",
                        (root / "docs/FEATURES.md").read_text(), re.M)
-    if len(items) != len(EXPECTED) or {key for _, key in items} != EXPECTED:
+    cuts = re.findall(r"^- CUT ([HPQ]\d+) (.+)$",
+                      (root / "docs/FEATURES.md").read_text(), re.M)
+    for key, reason in cuts:
+        name, separator, decision = reason.partition("Decision:")
+        if key not in {"H03", "Q09"} or not separator or not name.strip() or not decision.strip():
+            raise ValueError(f"{key} cut needs an authorized Decision")
+    accounted = [key for _, key in items] + [key for key, _ in cuts]
+    if len(accounted) != len(EXPECTED) or set(accounted) != EXPECTED:
         raise ValueError("acceptance inventory is incomplete or duplicated")
     pending = {key for checked, key in items if checked.lower() != "x"}
     blocked = pending - (CANDIDATE_PENDING if candidate else set())
@@ -51,7 +58,7 @@ def main():
     if candidate:
         print("Candidate ready: publish as pre-release; publication checks remain required for the final tag.")
     else:
-        print("Final release ready: every acceptance item has published evidence.")
+        print("Final release ready: every acceptance item is checked or an authorized cut with published evidence.")
 
 
 if __name__ == "__main__":

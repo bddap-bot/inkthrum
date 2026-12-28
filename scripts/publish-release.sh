@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 : "${GITHUB_REF_NAME:?Release tag is required}"
 python3 scripts/check-release.py --tag "$GITHUB_REF_NAME"
 flags=()
-notes='Signed Android APK. See the README for compatibility, installation and validation evidence.'
+notes='Signed Android APK. The recognizer ships unadapted: on 20 held-out writers, two-letter retrieval loses 4.0 percentage points and three-letter retrieval loses 1.2 versus perfect letters. Adaptation on 30 confirmed letters reached 3.3 points after two and is not shipped. Frame CPU cost remains unmeasured. Phone design is accepted; tablet layout is a known gap. Nothing has been checked on a real phone. See the README for installation and evidence.'
 case "$GITHUB_REF_NAME" in
   *-rc.*)
     flags=(--prerelease --latest=false)
