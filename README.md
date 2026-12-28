@@ -138,6 +138,8 @@ composition remains unfinished. [Image identities and review](docs/validation/de
 
 ## Known gaps
 
+- **Q09 frame CPU cost is unmeasured by an accepted method:** the calibration harness failed its burn-overshoot guard. The numerical 20% comparison does not override that failed record; [raw calculations and failure](docs/PERFORMANCE.md#unvalidated-aggregate-cpu-attempt) are retained as an explicit first-release cut.
+
 - **Release-blocking ANR:** the independent rc.3 review observed Android reporting Inkthrum unresponsive after returning from a speech-launched app and opening launcher settings. Recovery worked, but the cause remains unresolved; [issue #10](https://github.com/bddap-bot/inkthrum/issues/10) and the [failed usability reviews](docs/reviews/candidate-usability.md) retain the evidence. Final release is blocked.
 
 The design gate is judged on the phone; tablet layout is a known gap:
@@ -149,7 +151,7 @@ The design gate is judged on the phone; tablet layout is a known gap:
 - [Speech results are far from retry and navigation](https://github.com/bddap-bot/inkthrum/issues/6).
 
 [Two-letter handwriting accuracy](https://github.com/bddap-bot/inkthrum/issues/7) is
-a named cut; the recognizer is unadapted. Validated emulator CPU means are recorded below; real-phone frame timing remains unmeasured.
+a named cut; the recognizer is unadapted. Frame CPU cost is also cut as unmeasured because calibration failed; the unvalidated arithmetic is retained below.
 Intermittent emulator observations remain tracked: [Home selection occasionally fails to settle](https://github.com/bddap-bot/inkthrum/issues/8) and [one tablet letter occasionally becomes two](https://github.com/bddap-bot/inkthrum/issues/9). No real phone has
 been checked for installation, timing, microphone quality or daily launcher use.
 
@@ -290,7 +292,7 @@ after a further fresh launch. [All ten samples, raw memory output and exact
 APK/image identities](docs/validation/startup-current-api30-phone.json) are recorded.
 No real-phone, boot-cold, first-install or peak-memory claim is made.
 
-**Validated emulator CPU means:** app-list UI/render total **10.42 ms/frame**, versus stock **19.83** with a **13.05–30.90** run range over five interleaved pairs. Drawing UI CPU averages **1.80 ms/frame**, below 8 ms. The known-work probe was within the required 20%. [Complete table, calibration qualification and raw counters](docs/PERFORMANCE.md#validated-aggregate-cpu-per-frame). These are aggregate means, not per-frame percentiles. Historical wall-clock measurements followed caching rasterized app icons
+**Frame CPU cost is a named first-release cut.** The calibration harness failed its burn-overshoot guard, so frame cost remains unmeasured by an accepted method. Raw arithmetic yielded app/stock totals of 10.42/19.83 ms per frame and drawing UI 1.80, but these are **unvalidated**, not passing performance claims. [Failed calibration and retained raw table](docs/PERFORMANCE.md#unvalidated-aggregate-cpu-attempt). Historical wall-clock measurements followed caching rasterized app icons
 and removing redundant background fills. On one API 30 software-rendered boot,
 the app drawer measured **183.57 / 557.49 ms p50/p95** and drawing a letter
 **85.78 / 481.50 ms**. Stock-list references before and after measured
@@ -311,7 +313,7 @@ In the broader remaining-sample adaptation comparison (table below), the
 candidate’s unadapted handwriting on 20 held-out writers loses
 4.0 percentage points after two letters and 1.2 after three versus perfect letters.
 Adaptation on 30 letters reached 3.3 points after two letters and is not shipped.
-Frame CPU means meet the emulator comparison bar, tablet layout is unfinished, and nothing has
+Frame CPU cost is cut as unmeasured because calibration failed, tablet layout is unfinished, and nothing has
 been checked on a real phone.
 
 ## License

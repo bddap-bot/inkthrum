@@ -1,10 +1,12 @@
 # Rendering investigation
 
-## Validated aggregate CPU per frame
+## Unvalidated aggregate CPU attempt
+
+**Q09 is CUT: frame cost remains unmeasured by an accepted method.** The calibration harness recorded failure; the numerical 20% comparison cannot override that failed result. No new timing run was made.
 
 Five interleaved app/stock pairs and five letter gestures ran on one API 30 phone-profile boot (720×1280, 320 dpi, two CPUs, SwiftShader OpenGL, Vulkan off). The same installed catalog and application APK were used throughout. Each run resets `dumpsys gfxinfo`, reads the first `/proc/<pid>/task/<tid>/schedstat` field for the UI and RenderThread before and after the gesture, and divides runtime nanoseconds by the resulting total frame count. Pooled means divide summed CPU by summed frames; these are not frame percentiles. No local build overlapped measurement.
 
-The one-shot known-work probe requested 100 draws burning 8 ms of UI CPU each. gfxinfo counted exactly 100 frames; measured UI CPU was **9.1502 ms/frame**, **14.38%** above target, within the required 20%. Actual burn was 8.2963 ms/frame, so measured overhead was 10.29%. A supplementary predeclared 1% burn-overshoot guard failed at 3.70%; the original failed guard record is retained. Independent assessment accepted the specified 20% criterion from this same run, without retuning or repeating the probe. Loaded-draw and counted-frame totals were both 100.
+The one-shot known-work probe requested 100 draws burning 8 ms of UI CPU each. gfxinfo counted exactly 100 frames; measured UI CPU was **9.1502 ms/frame**, **14.38%** above target, within the required 20%. Actual burn was 8.2963 ms/frame, so measured overhead was 10.29%. A supplementary predeclared 1% burn-overshoot guard failed at 3.70%; the original failed guard record is retained. An earlier assessment accepted that numerical comparison despite the failed harness; that acceptance is withdrawn. The failed harness record controls Q09. Loaded-draw and counted-frame totals were both 100.
 
 | Pair | App UI | App render | App total | Stock UI | Stock render | Stock total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -14,7 +16,7 @@ The one-shot known-work probe requested 100 draws burning 8 ms of UI CPU each. g
 | 4 | 1.588 | 13.083 | 14.672 | 2.728 | 17.811 | 20.538 |
 | 5 | 1.785 | 9.087 | 10.872 | 2.592 | 10.461 | 13.053 |
 
-All costs are mean ms/frame. The order was app/stock, stock/app, app/stock, stock/app, app/stock. Each scroll uses the same 99-point path and 98 × 40 ms requested delays; actual delivery lasted 4.135–4.503 seconds. One second of rendering settlement is included before the final counters.
+All values below are unvalidated arithmetic means in ms/frame, retained for diagnosis rather than acceptance. The order was app/stock, stock/app, app/stock, stock/app, app/stock. Each scroll uses the same 99-point path and 98 × 40 ms requested delays; actual delivery lasted 4.135–4.503 seconds. One second of rendering settlement is included before the final counters.
 
 | Operation | Frames | UI ms/frame | Render ms/frame | Total ms/frame |
 | --- | ---: | ---: | ---: | ---: |
@@ -22,7 +24,7 @@ All costs are mean ms/frame. The order was app/stock, stock/app, app/stock, stoc
 | Stock list | 433 | 2.737 | 17.092 | 19.829 |
 | Letter drawing | 153 | 1.804 | 17.990 | 19.794 |
 
-The app-list pooled total **10.423 ms/frame** is below the stock mean **19.829** and its run range **13.053–30.899**. Drawing pooled UI CPU is **1.804 ms/frame**, below 8 ms. Both aggregate bars pass. Each drawing is the same 33-point L with 32 × 40 ms requested delays; actual delivery lasted 1.318–1.441 seconds. Individual drawing UI means were 2.714, 1.822, 1.655, 1.563, 1.546 ms/frame.
+The app-list pooled total **10.423 ms/frame** is below the stock mean **19.829** and its run range **13.053–30.899**. Drawing pooled UI CPU is **1.804 ms/frame**, below 8 ms. These raw inequalities do not pass Q09 because calibration failed. Each drawing is the same 33-point L with 32 × 40 ms requested delays; actual delivery lasted 1.318–1.441 seconds. Individual drawing UI means were 2.714, 1.822, 1.655, 1.563, 1.546 ms/frame.
 
 [Raw counters, frames, gesture timestamps, APK hashes, catalog, probe source and capture procedure](validation/frame-cpu-means-api30.json) preserve the complete calculation. External host load was uncontrolled. This does not establish real-phone timing or a smooth 60 Hz experience. Historical software-renderer wall-clock percentiles below remain non-comparable for this CPU gate.
 
@@ -100,7 +102,7 @@ Icons are invalidated for catalog and appearance changes.
 Drawing still allocates JSON point objects during input and sends the completed
 batch to Rust. JNI runs on pointer transitions and batch completion, not every
 point. During writing the list alpha is zero, not partially translucent. These observations do not yet identify the remaining rendering cost.
-The validated aggregate comparison above now closes Q09; these older profiles alone did not establish CPU cost.
+Q09 is now a named cut because its calibration harness failed; neither the aggregate attempt nor these older profiles establish accepted frame cost.
 
 ## CPU-accounting probe after the redesign
 

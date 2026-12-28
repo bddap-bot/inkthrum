@@ -1,4 +1,6 @@
 {
+  "q09_acceptance": "CUT: frame cost unmeasured by an accepted method; calibration harness failed its burn-overshoot guard",
+  "calibration_accepted": false,
   "method": "UI and RenderThread schedstat runtime nanoseconds divided by gfxinfo total frames, reset before each gesture; pooled means weighted by frames",
   "api": 30,
   "size": "720x1280",
@@ -91,7 +93,6 @@
     "relative_error": 0.1437782162500001,
     "failure": "AssertionError('Known burn overshot the target by more than 1%')"
   },
-  "calibration_adjudication": "The required 20% criterion passes: 9.15022573 ms measured UI CPU/frame is 14.3778% above the 8 ms nominal target and 10.2925% above the independently measured 8.29632961 ms burn. Loaded draws and gfxinfo frames both equal 100. The original local protocol additionally required burn overshoot below 1%; that supplementary guard failed at 3.7041% and its failed result is retained. The 20% criterion is accepted without rerunning or tuning; loaded-draw and counted-frame totals were both 100.",
   "runs": [
     {
       "completed": true,
@@ -6067,5 +6068,7 @@
     ]
   },
   "attempt_elapsed_seconds": 2161,
-  "calibration_required_20_percent_passed": true
+  "numerical_mean_within_20_percent": true,
+  "original_summary_fields_note": "scroll_bar_passed and drawing_bar_passed retain the original arithmetic inequality results only. They do not establish method validation or acceptance; probe.passed remains false. Earlier acceptance of the numerical comparison is withdrawn.",
+  "historical_withdrawn_calibration_adjudication": "The required 20% criterion passes: 9.15022573 ms measured UI CPU/frame is 14.3778% above the 8 ms nominal target and 10.2925% above the independently measured 8.29632961 ms burn. Loaded draws and gfxinfo frames both equal 100. The original local protocol additionally required burn overshoot below 1%; that supplementary guard failed at 3.7041% and its failed result is retained. The 20% criterion is accepted without rerunning or tuning; loaded-draw and counted-frame totals were both 100."
 }

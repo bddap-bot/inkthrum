@@ -30,7 +30,7 @@ linked from README. Final-release validation is still in progress.
   comes from owned emulators; voice inputs are synthesized or recorded fixtures.
   Software-rendered wall-clock frame timings cannot establish phone smoothness.
 
-[Validated aggregate CPU means](PERFORMANCE.md#validated-aggregate-cpu-per-frame) close Q09: app scrolling 10.423 ms/frame versus stock 19.829 (range 13.053–30.899), drawing UI 1.804 ms/frame. Real-phone timing remains unmeasured.
+- **Q09 frame CPU cost:** unmeasured by an accepted method. The known-work calibration harness failed its burn-overshoot guard; a numerical result within 20% does not override its failed record. [Failure and unvalidated calculations](PERFORMANCE.md#unvalidated-aggregate-cpu-attempt). No additional timing run was made.
 
 ## Open acceptance items
 
