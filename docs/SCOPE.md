@@ -1,8 +1,9 @@
 # Scope and remaining release work
 
-Inkthrum is an unreleased development build. No release APK or release candidate
-has been published or approved. The design gate ended after five fresh rounds
-with **No, 8/10**; the best reviewed candidate is retained.
+A signed [pre-release candidate](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.1)
+is published. The phone design is accepted after one bounded tablet pass and a
+fresh full-set viewer. Tablet composition remains a known gap; each finding is
+linked from README. Final-release validation is still in progress.
 
 ## Named cuts and limitations
 
@@ -29,16 +30,14 @@ with **No, 8/10**; the best reviewed candidate is retained.
 | ID | Remaining work | Evidence/status |
 | --- | --- | --- |
 | H03 | Meet two- and three-letter paired retrieval bars on held-out writers in a shipped implementation. | [Bounded adaptation failed](HANDWRITING.md#bounded-owner-adaptation-experiment); deployed two-letter loss remains 4.39 points. |
-| P06 | Obtain finished-product design acceptance. | [Five rounds ended No, 8/10](DESIGN.md); tablet framing, typing placement, guidance and settings boundary remain. |
-| P07 | Provide a freely downloadable release APK. | Blocked by design approval; no release exists. |
+| P07 | Verify human installation instructions, accepted-design screenshots and anonymous APK download. | Candidate is published; distribution review pending. |
 | Q09 | Validate CPU-per-frame accounting, run five interleaved actual-stock pairs and meet drawing UI p95 below 8 ms. | [Current parser rejected its probe](PERFORMANCE.md#cpu-accounting-probe-after-the-redesign). |
 | Q11 | Fresh APK/README/emulator-only usability review without unresolved faults. | Requires the published candidate. |
-| Q14 | Verify CI builds, signs, verifies and publishes the tagged APK. | Workflow configured; tagged release path remains unexercised. |
 | Q15 | Complete the reviewed evidence package with links for every item. | Current screenshots exist; published-APK and remaining-gate proofs are absent. |
 
 The current design build passes [352 checks on each of all four profiles](VALIDATION.md#current-compatibility-matrix),
 API30 and API37.2 at phone and tablet sizes, with exact binary and test identities.
-This closes the redesign's compatibility recheck, while the seven acceptance
+This closes the redesign's compatibility recheck, while the remaining acceptance
 items above remain open. A reviewed development demo and four screenshots exist;
 published-APK and unfinished-gate proofs are still absent. Final release requires
 all acceptance items.

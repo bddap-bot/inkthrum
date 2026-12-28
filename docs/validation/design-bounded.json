@@ -1,0 +1,31 @@
+{
+  "apk_sha256": "23c6368e237866e541675cdb28f93f75405c0ecb43f91fa55b59703cfba290b1",
+  "screenshots": [
+    {
+      "file": "docs/screenshots/home.png",
+      "sha256": "8df326e9123ace2570da361d99e650477bc18f2b23113c48aaa42ea4d8cd15e9"
+    },
+    {
+      "file": "docs/screenshots/search.png",
+      "sha256": "d1022700fc37bec78ab91de7b5393191bf044569c8dc4d66eae905b3c6dd556a"
+    },
+    {
+      "file": "docs/screenshots/ink.png",
+      "sha256": "6fd8d355d6f329ede07939ebffd75828adf0ce82436b0249b61487722be0fa47"
+    },
+    {
+      "file": "docs/screenshots/dark.png",
+      "sha256": "c3508ca7eba6a37055f71cace0be8a58c085274ac67c2d22732999758da51f7a"
+    }
+  ],
+  "review": "../reviews/phone-tablet-bounded.md",
+  "phone": "accepted",
+  "tablet": "known gap",
+  "capture_count": 28,
+  "design_checks_per_profile": 9,
+  "source_sha256": {
+    "android/src/dev/inkthrum/HomeActivity.java": "9dbff9b54145d222db7b82fbdbe4b058d6aadb46157fa7d19d136ba82be0b94e",
+    "android/src/dev/inkthrum/LauncherSettings.java": "a6fefb37fcdb6ca8ea3bd92ce46c69262db4864a7e3eb5b4cddf83d59f27c1e4"
+  },
+  "limitations": "Visual account only. One initial tablet Done tap did not close typing; unchanged repeat passed. Native capture transcripts retained separately."
+}

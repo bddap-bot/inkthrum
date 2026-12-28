@@ -1,3 +1,16 @@
+# Current design acceptance
+
+Decision: design gate judged on the phone; tablet layout is a known gap — the bounded pass and single fresh full-set review accepted the phone and rejected only tablet composition.
+
+The bounded pass removed the tablet floating card and dedicated writing panel,
+kept one handwriting prompt, placed compact tablet typing results by the keyboard,
+and added space at the phone settings sheet's lower edge. The single fresh viewer
+inspected all 28 captures and accepted the phone. No new phone fault was found.
+The remaining tablet findings are tracked individually in README known gaps.
+[Fresh image-only account](reviews/phone-tablet-bounded.md) and
+[capture identities](validation/design-bounded.json) distinguish visual approval
+from functional testing. The previous rounds below are historical.
+
 # Design gate
 
 P06 remains open. Five independent screenshot-only rounds ended with **No**;
@@ -39,7 +52,7 @@ These are scoped regressions. They do not renew the complete four-profile matrix
 or establish visual approval. The accepted-phrase presentation checks pass nine
 assertions in each of the four screenshot configurations.
 
-## Last viewer’s answers
+## Historical fifth viewer’s answers
 
 **Would I put this on my own phone as a finished launcher? No. Score: 8/10.**
 

@@ -20,7 +20,7 @@ final class LauncherSettings {
         JSONObject current=state();
         android.widget.LinearLayout entries=new android.widget.LinearLayout(home);entries.setOrientation(android.widget.LinearLayout.VERTICAL);
         android.widget.ScrollView scroll=new android.widget.ScrollView(home);scroll.addView(entries);
-        android.widget.LinearLayout panel=new android.widget.LinearLayout(home);panel.setOrientation(android.widget.LinearLayout.VERTICAL);panel.setPadding(dp(8),dp(8),dp(8),dp(8));panel.setBackgroundColor(home.background);
+        android.widget.LinearLayout panel=new android.widget.LinearLayout(home);panel.setOrientation(android.widget.LinearLayout.VERTICAL);panel.setPadding(dp(8),dp(8),dp(8),dp(24));panel.setBackgroundColor(home.background);
         AlertDialog dialog=new AlertDialog.Builder(home).setView(panel).create();
         android.widget.LinearLayout toolbar=new android.widget.LinearLayout(home);toolbar.setGravity(android.view.Gravity.CENTER_VERTICAL);toolbar.setPadding(dp(16),0,0,0);
         toolbar.addView(home.text("Home settings",22),new android.widget.LinearLayout.LayoutParams(0,-2,1));toolbar.addView(home.button("Close",v->dialog.dismiss()));panel.addView(toolbar);

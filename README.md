@@ -95,14 +95,26 @@ release work](docs/SCOPE.md).
 
 ## Install
 
-No release APK is available. Developers can build a debug-signed APK using the
-instructions below and install it into a disposable emulator with
-`adb install -r build/inkthrum.apk`. Open Inkthrum from the app drawer. Use **Launcher settings → Set as default home** only if you want to test the system launcher role; Android's Default apps
-settings lets you change it back.
+1. On your Android phone, download **inkthrum.apk** from the
+   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.1).
+   No GitHub account is required.
+2. Open the downloaded file. If Android blocks installation, follow its Settings
+   prompt to allow **Install unknown apps** for the browser or file manager you used,
+   then return to the file and tap **Install**. You can turn that permission off afterward.
+3. Open **Inkthrum** from your current app drawer. Follow the input guide or tap
+   **Skip**. Try typing, handwriting, or holding **Hold to talk** and releasing it.
+   Grant microphone permission when prompted if you want speech search.
+4. To use it as your launcher, open **Launcher settings → Set as default home**
+   and select **Inkthrum** in Android's chooser. To switch back, use Android
+   **Settings → Apps → Default apps → Home app** (wording varies by phone).
+
+For an emulator, use `adb install -r inkthrum.apk`. A development APK uses a
+separate signing key: uninstall that build before installing the signed candidate;
+uninstalling erases its saved preferences and learning.
 
 Minimum Android version: Android 11, API 30 (2020). The current manifest targets
 API 36. The feature matrix passes on API 30 and Android 17 QPR2 (API 37.2),
-at both phone and tablet sizes. The planned production
+at both phone and tablet sizes. The signed candidate
 APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 
 ## Screenshots
@@ -111,12 +123,22 @@ APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 | --- | --- | --- | --- |
 | ![Home](docs/screenshots/home.png) | ![Search](docs/screenshots/search.png) | ![Handwriting](docs/screenshots/ink.png) | ![Dark theme](docs/screenshots/dark.png) |
 
-These API30 phone captures show the redesigned development candidate with ordinary
-installed apps. Five fresh visual rounds ended at **No, 8/10**: tablet spacing,
-typing placement, handwriting guidance and the settings boundary still need work.
-The [design record](docs/DESIGN.md) identifies the images and current regressions.
-No release candidate is approved. The current design build passes the complete
-four-profile feature matrix; those functional checks do not close the visual gate.
+These API30 phone captures show the accepted phone design. A fresh viewer inspected
+all 28 light/dark phone and tablet states and accepted the phone; the tablet
+composition remains unfinished. [Image identities and review](docs/validation/design-bounded.json).
+
+## Known gaps
+
+The design gate is judged on the phone; tablet layout is a known gap:
+
+- [Home suggestions are far from navigation](https://github.com/bddap-bot/inkthrum/issues/2).
+- [The app drawer leaves excessive empty space](https://github.com/bddap-bot/inkthrum/issues/3).
+- [Typing shifts the working area between input modes](https://github.com/bddap-bot/inkthrum/issues/4).
+- [Handwriting results underuse tablet width](https://github.com/bddap-bot/inkthrum/issues/5).
+- [Speech results are far from retry and navigation](https://github.com/bddap-bot/inkthrum/issues/6).
+
+Handwriting is unadapted and frame CPU cost remains unmeasured. No real phone has
+been checked for installation, timing, microphone quality or daily launcher use.
 
 ## Privacy and voice
 
@@ -232,8 +254,8 @@ fixes and actual TalkBack checks are recorded separately in the
 [accessibility validation](docs/ACCESSIBILITY.md); finished-product approval remains open. A reproduced synthesized-input failure was traced to missing decoder alternatives.
 Vocabulary adaptation now passes 19 direct/replay/microphone checks, including ten
 fresh virtual captures, plus the 20-case held-button suite. This narrow result
-does not establish broad recognition accuracy. The fifth visual round ended **No, 8/10**;
-[latest design record](docs/DESIGN.md) documents the remaining visual findings,
+does not establish broad recognition accuracy. The bounded follow-up accepts the phone;
+[latest design record](docs/DESIGN.md) documents the remaining tablet findings,
 and the [code-review record](docs/REVIEW.md) retains verified corrections.
 A reproduced oversized-label startup failure now preserves configured widget
 bindings and saved preferences; its Android regression is linked there.

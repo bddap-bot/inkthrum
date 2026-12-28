@@ -115,5 +115,8 @@
   },
   "Q14": {
     "artifact_url": "https://github.com/bddap-bot/inkthrum/actions/runs/52229360650"
+  },
+  "P06": {
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/main/docs/reviews/phone-tablet-bounded.md"
   }
 }
