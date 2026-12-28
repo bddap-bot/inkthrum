@@ -113,8 +113,8 @@ These API30 phone captures show the redesigned development candidate with ordina
 installed apps. Five fresh visual rounds ended at **No, 8/10**: tablet spacing,
 typing placement, handwriting guidance and the settings boundary still need work.
 The [design record](docs/DESIGN.md) identifies the images and current regressions.
-No release candidate is approved. The earlier four-profile compatibility matrix
-precedes this redesign; it has not yet been repeated in full on the current build.
+No release candidate is approved. The current design build passes the complete
+four-profile feature matrix; those functional checks do not close the visual gate.
 
 ## Privacy and voice
 
@@ -220,7 +220,7 @@ and recovery, and voice lifecycle. Independent review found fuzzy-score overflow
 unbounded pre-normalization queries and incomplete Unicode case handling; each
 has a regression test and fix.
 
-The compatibility-matrix APK passes **352 checks across fourteen feature suites on each of
+The current design APK passes **352 checks across fourteen feature suites on each of
 four profiles**: API 30 and API 37.2, each at 720×1280/320 dpi and
 1440×2560/240 dpi. The [matrix records](docs/VALIDATION.md#current-compatibility-matrix)
 identify the exact APK, image revisions, named assertions and test binaries.
@@ -230,26 +230,27 @@ fixes and actual TalkBack checks are recorded separately in the
 [accessibility validation](docs/ACCESSIBILITY.md); finished-product approval remains open. A reproduced synthesized-input failure was traced to missing decoder alternatives.
 Vocabulary adaptation now passes 19 direct/replay/microphone checks, including ten
 fresh virtual captures, plus the 20-case held-button suite. This narrow result
-does not establish broad recognition accuracy. The first whole-product visual review remains **No, 6/10**;
-[review record](docs/REVIEW.md) documents remaining design issues and verified code-review corrections.
+does not establish broad recognition accuracy. The fifth visual round ended **No, 8/10**;
+[latest design record](docs/DESIGN.md) documents the remaining visual findings,
+and the [code-review record](docs/REVIEW.md) retains verified corrections.
 A reproduced oversized-label startup failure now preserves configured widget
 bindings and saved preferences; its Android regression is linked there.
 
-Ten force-stop launches on the API 30 phone profile measured **2,176.3 ms median /
-2,569.0 ms p95** to verified interaction. An observer in a separate process
+Ten force-stop launches on the API 30 phone profile measured **1,687.5 ms median /
+2,377.0 ms p95** to verified interaction. An observer in a separate process
 checks that Inkthrum is stopped, starts it, injects a tap on Apps in the focused
 window and waits for the alphabetical drawer to respond. This is an upper bound
 including shell dispatch, accessibility reads and touch/response observation;
 it is not a first-frame proxy or Android TTFD telemetry. The control itself was
-observed at **1,506.6 ms median / 1,830.4 ms p95**. Percentiles use nearest rank;
+observed at **1,158.2 ms median / 1,967.4 ms p95**. Percentiles use nearest rank;
 with ten trials, p95 is the largest sample.
 
 These are process-cold, filesystem-cache-warm launches after onboarding, with
 optional providers and notification-listener access off, 40 launchable fixture
 and system activities, two virtual CPUs, 2048 MiB guest RAM and SwiftShader
-graphics at 720×1280/320 dpi. Idle memory was **29,645 KiB PSS**, ten seconds
+graphics at 720×1280/320 dpi. Idle memory was **28,421 KiB PSS**, ten seconds
 after a further fresh launch. [All ten samples, raw memory output and exact
-APK/image identities](docs/validation/startup-api30-phone.json) are recorded.
+APK/image identities](docs/validation/startup-current-api30-phone.json) are recorded.
 No real-phone, boot-cold, first-install or peak-memory claim is made.
 
 The CPU-per-frame performance gate is not yet measured. Historical wall-clock measurements followed caching rasterized app icons

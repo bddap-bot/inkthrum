@@ -5,16 +5,16 @@ FEATURES.md remain release requirements; no signed release is published.
 
 ## Current compatibility matrix
 
-The compatibility baseline is the same 49,965,249-byte APK passing all fourteen feature suites on all four
-profiles, 352 checks per profile and 1,408 checks in total. Its SHA-256 is
-`4acfc5bec64f58aa57f8022d16cd2ec186ed4a7c600ac1a371449c6bd634a0cc`.
+The current design build uses one 45,864,953-byte APK across all fourteen feature
+suites on all four profiles, 352 checks per profile and 1,408 checks in total. Its SHA-256 is
+`bc97a2d0d40246dfca372109447ca9cafb9040a4e5e9f40c026d77ea6490ce97`.
 
 | Profile | Image | Display | Evidence |
 | --- | --- | --- | --- |
-| Android 11 / API 30 phone | default x86_64 revision 10 | 720×1280, 320 dpi | [352 checks](validation/matrix-api30-phone.json) |
-| Android 11 / API 30 tablet | default x86_64 revision 10 | 1440×2560, 240 dpi | [352 checks](validation/matrix-api30-tablet.json) |
-| Android 17 QPR2 / API 37.2 phone | Google APIs x86_64 revision 8 | 720×1280, 320 dpi | [352 checks](validation/matrix-api37-phone.json) |
-| Android 17 QPR2 / API 37.2 tablet | Google APIs x86_64 revision 8 | 1440×2560, 240 dpi | [352 checks](validation/matrix-api37-tablet.json) |
+| Android 11 / API 30 phone | default x86_64 revision 10 | 720×1280, 320 dpi | [352 checks](validation/matrix-current-api30-phone.json) |
+| Android 11 / API 30 tablet | default x86_64 revision 10 | 1440×2560, 240 dpi | [352 checks](validation/matrix-current-api30-tablet.json) |
+| Android 17 QPR2 / API 37.2 phone | Google APIs x86_64 revision 8 | 720×1280, 320 dpi | [352 checks](validation/matrix-current-api37-phone.json) |
+| Android 17 QPR2 / API 37.2 tablet | Google APIs x86_64 revision 8 | 1440×2560, 240 dpi | [352 checks](validation/matrix-current-api37-tablet.json) |
 
 Both images use two virtual CPUs and SwiftShader OpenGL, with Vulkan disabled.
 Effective guest RAM is 2048 MiB on API 30 and 4096 MiB on API 37.2. Records
@@ -30,27 +30,39 @@ interactions, handwriting replay, offline speech and managed profiles. H03's
 shorter-query held-out retrieval floors remain unmet; successful replay does not close
 them. Historical research and Rust ownership are documented separately.
 
-A [fresh image-only account of 24 captures](validation/matrix-capture-review.json)
-precedes the implementer's inspection. The phone landscape keyboard partly
-obscures a result despite the automated tap succeeding. Correction hints are
-cramped, tablet composition is sparse, the header icon is small and permission
-guidance is dense. These require responsive-layout and design work, followed by
-device validation, and remain open for the whole-product review. Q07 establishes
-the feature compatibility matrix, not visual/accessibility approval or release
+[Fresh image-only accounts of 24 captures](validation/matrix-current-capture-review.json)
+preceded the implementer's inspection. These verify visible Home, search,
+handwriting-result, dark, landscape-typing and landscape-Home states. Fixture
+apps are intentional in this compatibility run. Static captures cannot establish
+interaction behavior or design acceptance. The final design review remains
+**No, 8/10**: tablet framing, typing placement, handwriting guidance and the
+settings boundary remain open. Q07 establishes feature compatibility, not release
 readiness. No real phone was tested.
+
+The current run retained an intermittent API37 role-dialog tap failure; the
+unchanged retry passed both actual Home-role transitions. API30 retained an
+initial UiAutomation connection failure and a disabled personal-profile fixture
+from demonstration setup. The unchanged tests passed after retry/setup repair.
+One API37 tablet replay split a recorded H into `ij`; an unchanged repeat of all
+40 samples passed, including that H as `h`. Its cause was not established; the
+failed transcript is retained and no reliability claim is inferred from the retry.
+Two test-only corrections align handwriting guidance with the visible continuation
+prompt and select the speech result by its accessibility description before heard
+text. No production source was changed during this matrix rerun. API30 RAM
+metadata corrections explicitly preserve original child result hashes and record
+the emulator's increase from requested 1536 MiB to effective 2048 MiB.
 
 ## Accessibility follow-up
 
-The [accessibility validation](ACCESSIBILITY.md) records subsequent Java layout
-fixes and their exact APK identity. The matrix and performance numbers above and
-below identify the earlier binary; they are not relabeled as measurements of a
-new APK. Native libraries, model assets and runtime logic are unchanged by these
-presentation fixes. TalkBack gestures, enlarged native controls and keyboard
-clearance have separate device evidence; the visual gate remains open.
+The [accessibility validation](ACCESSIBILITY.md) records enlarged controls,
+keyboard clearance and actual TalkBack checks with their separate APK identities.
+The full feature matrix and startup measurement here use the clean current build;
+the five-round visual gate remains open. Historical reports below retain their
+original binary identities and are not relabeled as current-build measurements.
 
 ## Interactive cold startup
 
-[Ten API 30 phone launches](validation/startup-api30-phone.json) have distinct
+[Ten API 30 phone launches](validation/startup-current-api30-phone.json) have distinct
 process IDs and verified native drawer responses. The observer runs in the test
 package, so stopping Inkthrum does not stop the measurement. Before each trial
 it force-stops the app, checks that no PID exists, waits 500 ms and checks again.
@@ -58,8 +70,8 @@ The timer uses device `elapsedRealtimeNanos` from immediately before `am start`
 until a DOWN/UP tap on the first available focused Apps control produces the
 alphabetical drawer label. The test rejects missing responses and warm processes.
 
-The median is 2,176.3 ms and nearest-rank p95 is 2,569.0 ms. Control availability
-alone is 1,506.6 ms median / 1,830.4 ms p95. The verified endpoint includes shell,
+The current design build median is 1,687.5 ms and nearest-rank p95 is 2,377.0 ms.
+Control availability alone is 1,158.2 ms median / 1,967.4 ms p95. The verified endpoint includes shell,
 accessibility and input-observation overhead; it is an upper bound on readiness,
 not platform TTFD telemetry. Android distinguishes [initial display from usable
 startup](https://developer.android.com/topic/performance/issues/launch-time).
@@ -68,14 +80,13 @@ proof of readiness.
 
 The record identifies the APK, test binary, observer source, image, 40 launchable
 components, display and animation settings. First-run setup is outside the ten
-trials, and filesystem caches remain warm. Optional providers are off. The media
-suite's system notification-listener grant was revoked for this new-install
-consent baseline: a strict PID check caught Android restarting that service in
-an earlier incomplete attempt. No partial attempt contributes to the ten samples.
-The stock launcher is default during measurement and the original Home role is
-restored afterward. One further launch, followed by ten seconds idle, measured
-29,645 KiB PSS; the raw memory dump is included. No phone or peak-memory behavior
-is inferred.
+trials, and filesystem caches remain warm. Optional providers and the media
+notification-listener grant are off. No partial attempt contributes to the ten
+samples. The stock launcher is default during measurement. One further launch,
+followed by ten seconds idle, measured
+28,421 KiB PSS; the raw memory dump is included. No phone or peak-memory behavior
+is inferred. This is a new run, not a controlled comparison with the earlier
+2,176.3 / 2,569.0 ms run; no causal improvement is claimed.
 
 ```sh
 python3 scripts/android-startup-ui.py --serial emulator-5554 --adb-port 5037 --apk build/inkthrum.apk --tests build/tests.apk --image-info docs/validation/matrix-image-api30.json --out build/startup-evidence

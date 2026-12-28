@@ -72,7 +72,7 @@ Icons are invalidated for catalog and appearance changes.
 Drawing still allocates JSON point objects during input and sends the completed
 batch to Rust. JNI runs on pointer transitions and batch completion, not every
 point. During writing the list alpha is zero, not partially translucent. These observations do not yet identify the remaining rendering cost.
-Further optimization and a passing relative measurement are required.
+A validated CPU comparison is required before deciding whether further optimization is needed.
 
 ## CPU-accounting probe after the redesign
 

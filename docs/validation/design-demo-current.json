@@ -1,0 +1,69 @@
+{
+  "flows": [
+    {
+      "seconds": 3.335997462272644e-06,
+      "flow": "Home"
+    },
+    {
+      "seconds": 8.07740437699249,
+      "flow": "Alphabetical drawer"
+    },
+    {
+      "seconds": 25.498228316020686,
+      "flow": "Typed search"
+    },
+    {
+      "seconds": 37.956252326024696,
+      "flow": "Selected Clock launch"
+    },
+    {
+      "seconds": 53.701219153008424,
+      "flow": "Handwritten L and correction choices"
+    },
+    {
+      "seconds": 64.79428441199707,
+      "flow": "Settings"
+    },
+    {
+      "seconds": 75.79785270703724,
+      "flow": "Widgets"
+    },
+    {
+      "seconds": 86.14311375201214,
+      "flow": "Hold to talk with synthesized offline audio"
+    },
+    {
+      "seconds": 96.73075491102645,
+      "flow": "Selectable offline speech result"
+    },
+    {
+      "seconds": 112.96550812001806,
+      "flow": "Selected Settings launch"
+    }
+  ],
+  "api": 30,
+  "size": "720x1280",
+  "density": 320,
+  "apk_sha256": "bc97a2d0d40246dfca372109447ca9cafb9040a4e5e9f40c026d77ea6490ce97",
+  "demo_sha256": "33c21a2a1f4b4cd3350dde0157f007dad1c894037fad5e5d237f95445282de1c",
+  "demo_bytes": 682300,
+  "audio": "Silent video; speech input was eSpeak synthesized open settings through isolated virtual monitor, no physical microphone.",
+  "limitations": "Development demonstration; visual gate remains open; no released APK or real-phone evidence.",
+  "host_flow_duration_seconds": 124.14766789402347,
+  "encoded_duration_seconds": 124.133333,
+  "transcode": "15 fps H.264, no audio; trimmed to recorded host-flow duration.",
+  "status": "Development recording reviewed by sampled frames, not release or design approval.",
+  "review": {
+    "fresh_viewer": "All 11 selected PNG frames inspected; additional direct-video windows show the alphabetical drawer at 6\u201310 seconds and an in-progress stroke at 49.5 seconds. Clock and Android Settings destinations, the heard phrase and a selectable Settings result are visible.",
+    "primary_viewer": "Whole-recording overview inspected through video frames; Clock and Settings destinations, typed and handwriting results, grouped settings, the widget page and listening/result states are visible.",
+    "limitations": "Sampled frames do not establish continuous timing, every transition, spoken sound, real microphone quality or accessibility behavior. Video has no audio track. Settings bottom row is partially faded as recorded in the final design verdict."
+  },
+  "screenshots": {
+    "home": "03a346c3465fc0da500d60b4f399779ad2066a79c1c378b08d9b9801856e5773",
+    "search": "b990595bc4851aa04067d0fc06f9725e3d5fbf58e445ad0d989150bcca8efc6b",
+    "ink": "474fedbdf291707fcec6ea015009f4b24a9a3627a479e3041146ca9864e122a6",
+    "dark": "a4b8e79e30c511a2b96a05666246b7fc914a97303f0ec9112a0d8d772f4c70ab"
+  },
+  "screenshots_identity": "See design-candidate.json; these separately reviewed screenshots predate the clean rebuild used by this recording.",
+  "publication": "Review artifact named demo.mp4; no published release asset exists."
+}

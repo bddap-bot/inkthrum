@@ -36,8 +36,14 @@ with **No, 8/10**; the best reviewed candidate is retained.
 | Q14 | Verify CI builds, signs, verifies and publishes the tagged APK. | Workflow configured; tagged release path remains unexercised. |
 | Q15 | Complete the reviewed evidence package with links for every item. | Current screenshots exist; published-APK and remaining-gate proofs are absent. |
 
-The previous four-profile matrix predates the redesign. The current build has
-scoped API30 regressions, including clean-build configuration checks, but the
-full feature matrix must be repeated at both sizes on API30 and API37.2.
-This is outstanding verification, not a replacement for the existing historical
-evidence. Final release still requires all acceptance items.
+The current design build passes [352 checks on each of all four profiles](VALIDATION.md#current-compatibility-matrix),
+API30 and API37.2 at phone and tablet sizes, with exact binary and test identities.
+This closes the redesign's compatibility recheck, while the seven acceptance
+items above remain open. A reviewed development demo and four screenshots exist;
+published-APK and unfinished-gate proofs are still absent. Final release requires
+all acceptance items.
+
+The current matrix retains two unexplained intermittent observations: an API37
+role-dialog tap did not settle, and one tablet handwriting replay split an H
+into `ij`. Unchanged complete suite retries passed. The [failed-attempt account](VALIDATION.md#current-compatibility-matrix)
+preserves both; neither is represented as a fixed application defect.

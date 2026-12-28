@@ -57,3 +57,18 @@ What still looks unfinished:
 The tablet spacing and handwriting guidance keep the overall presentation from feeling finished to me. The phone layout otherwise looks close. Screenshots cannot establish interaction quality or runtime reliability; this is a visual judgment only.
 
 Clarification after reinspection: I withdrew the initial dark-icon damage claim. In individual full-resolution phone-dark-home and phone-dark-apps views, Etar clearly displays the complete “30”; Gallery and Messaging retain their artwork. I cannot substantiate missing pixels or damaged icons against the corresponding light views. That initial finding was an image-viewing interpretation error. With that blocker removed, my score is 8/10; the overall no verdict rests on the remaining layout findings, principally tablet composition.
+
+## Development demonstration
+
+The current [recording manifest](validation/design-demo-current.json) identifies
+a 124.13-second, 682,300-byte silent demonstration on the clean API30 phone APK.
+A fresh image-only review and a separate overview inspection saw Home, the drawer,
+typed search and Clock launch, handwriting/correction results, grouped settings,
+widgets, listening, the heard phrase with a selectable Settings result, and the
+Android Settings destination. Input used synthesized speech through an isolated
+virtual monitor. The four README screenshots were reviewed separately.
+
+An earlier recording selected the heard-text editor instead of the result row;
+its selector was corrected and the demonstration repeated with visible destination
+checks. The retained final recording is development evidence, not design approval
+or a published-APK usability verdict. The final design answer remains No, 8/10.
