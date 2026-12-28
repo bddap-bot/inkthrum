@@ -15,8 +15,15 @@ final class WidgetAccess {
     private Dialog page;
     private boolean listening;
     private LinearLayout content;
-    WidgetAccess(HomeActivity home){
+    WidgetAccess(HomeActivity home,android.os.Bundle saved){
         this.home=home;host=new AppWidgetHost(home,0x494e);manager=home.getSystemService(AppWidgetManager.class);
+        if(saved!=null && saved.containsKey("pending_widget")){
+            try{
+                JSONObject restored=home.event("widget_restore","pending",new JSONArray(saved.getString("pending_widget")),
+                    "owned",new JSONArray(host.getAppWidgetIds()));
+                if(restored.has("message"))home.notice(restored.optString("message"));
+            }catch(JSONException invalid){home.notice("The pending widget could not be restored. Add it again.");}
+        }
         JSONObject state=home.event("widgets");
         if(state.optBoolean("can_reconcile")){
             Set<Integer> retained=new HashSet<>();JSONArray values=state.optJSONArray("widgets");
@@ -24,6 +31,10 @@ final class WidgetAccess {
             retained.add(state.optInt("pending",-1));
             for(int id:host.getAppWidgetIds())if(!retained.contains(id))host.deleteAppWidgetId(id);
         }
+    }
+    void save(android.os.Bundle out){
+        JSONArray pending=home.event("widgets").optJSONArray("pending_state");
+        if(pending!=null)out.putString("pending_widget",pending.toString());
     }
     void start(){if(!listening){host.startListening();listening=true;}}
     void stop(){

@@ -71,6 +71,10 @@ enum Request {
         command: String,
     },
     Widgets,
+    WidgetRestore {
+        pending: (i32, bool),
+        owned: Vec<i32>,
+    },
     WidgetBegin {
         id: i32,
     },
@@ -449,9 +453,20 @@ impl Engine {
                 Ok(json!({"allowed":true}))
             }
             Request::Widgets => Ok(
-                json!({"widgets":self.preferences.widgets,"pending":self.widgets.pending(),"can_reconcile":self.preferences_initialized && self.storage_warning.is_none(),
+                json!({"widgets":self.preferences.widgets,"pending":self.widgets.pending(),"pending_state":self.widgets.snapshot(),"can_reconcile":self.preferences_initialized && self.storage_warning.is_none(),
                 "sizes":[{"id":"small","label":"Small"},{"id":"wide","label":"Wide"},{"id":"tall","label":"Tall"}]}),
             ),
+            Request::WidgetRestore { pending, owned } => {
+                if !self.preferences_initialized || self.storage_warning.is_some() {
+                    return Err(
+                        "Saved preferences are unavailable. The pending widget was not restored."
+                            .into(),
+                    );
+                }
+                self.widgets
+                    .restore(pending, &owned, &self.preferences.widgets)?;
+                Ok(json!({}))
+            }
             Request::WidgetBegin { id } => {
                 if self.preferences.widgets.len() >= 8 {
                     return Err(
@@ -871,6 +886,9 @@ mod configuration_tests;
 
 #[cfg(test)]
 mod contact_tests;
+
+#[cfg(test)]
+mod widget_restore_tests;
 
 #[cfg(test)]
 mod tests {

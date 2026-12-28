@@ -24,6 +24,30 @@ pub enum Effect {
     Discard(i32),
 }
 impl Flow {
+    pub fn snapshot(&self) -> Option<(i32, bool)> {
+        self.pending
+    }
+    pub fn restore(
+        &mut self,
+        pending: (i32, bool),
+        owned: &[i32],
+        confirmed: &[Widget],
+    ) -> Result<(), &'static str> {
+        // A live transaction is newer than Android's last saved instance state.
+        if self.pending.is_some() {
+            return Ok(());
+        }
+        if pending.0 <= 0
+            || owned.len() > 1024
+            || !owned.contains(&pending.0)
+            || confirmed.len() >= 8
+            || confirmed.iter().any(|widget| widget.id == pending.0)
+        {
+            return Err("The pending widget is no longer available. Add it again.");
+        }
+        self.pending = Some(pending);
+        Ok(())
+    }
     pub fn pending(&self) -> Option<i32> {
         self.pending.map(|(id, _)| id)
     }
@@ -123,6 +147,95 @@ impl crate::storage::Preferences {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn pending_widget_round_trip_preserves_stage_and_requires_matching_result() {
+        for configuration in [false, true] {
+            let mut original = Flow::default();
+            original.begin(12).unwrap();
+            if configuration {
+                original.result(12, false, true, true).unwrap();
+            }
+            let encoded = serde_json::to_vec(&original.snapshot()).unwrap();
+            let pending = serde_json::from_slice::<Option<(i32, bool)>>(&encoded)
+                .unwrap()
+                .unwrap();
+            for accepted in [false, true] {
+                let mut restored = Flow::default();
+                restored.restore(pending, &[12, 13], &[]).unwrap();
+                assert_eq!(restored.snapshot(), original.snapshot());
+                assert!(restored.result(13, configuration, accepted, false).is_err());
+                assert!(restored
+                    .result(12, !configuration, accepted, false)
+                    .is_err());
+                assert_eq!(
+                    restored.result(12, configuration, accepted, false).unwrap(),
+                    if accepted {
+                        Effect::Commit(12)
+                    } else {
+                        Effect::Discard(12)
+                    }
+                );
+                assert!(restored.snapshot().is_none());
+                assert!(restored.result(12, configuration, accepted, false).is_err());
+            }
+        }
+    }
+    #[test]
+    fn restored_widget_must_be_uncommitted_owned_and_within_capacity() {
+        let widget = Widget {
+            id: 12,
+            width: 2,
+            height: 160,
+        };
+        for (pending, owned, confirmed) in [
+            ((0, true), vec![0], vec![]),
+            ((-1, false), vec![-1], vec![]),
+            ((12, true), vec![13], vec![]),
+            ((12, false), vec![12; 1025], vec![]),
+            ((12, true), vec![12], vec![widget.clone()]),
+            (
+                (13, true),
+                vec![13],
+                (1..=8)
+                    .map(|id| Widget {
+                        id,
+                        ..widget.clone()
+                    })
+                    .collect(),
+            ),
+        ] {
+            let mut flow = Flow::default();
+            assert!(flow.restore(pending, &owned, &confirmed).is_err());
+            assert!(flow.snapshot().is_none());
+        }
+        let owned: Vec<i32> = (1..=1024).collect();
+        let confirmed: Vec<Widget> = (1..=7)
+            .map(|id| Widget {
+                id,
+                ..widget.clone()
+            })
+            .collect();
+        let mut flow = Flow::default();
+        flow.restore((12, true), &owned, &confirmed).unwrap();
+        assert_eq!(flow.snapshot(), Some((12, true)));
+        assert_eq!(
+            flow.result(12, true, true, false).unwrap(),
+            Effect::Commit(12)
+        );
+    }
+    #[test]
+    fn live_widget_transaction_is_newer_than_saved_state() {
+        let mut flow = Flow::default();
+        flow.begin(12).unwrap();
+        flow.result(12, false, true, true).unwrap();
+        flow.restore((12, false), &[12], &[]).unwrap();
+        assert_eq!(flow.snapshot(), Some((12, true)));
+        flow.restore((13, false), &[12, 13], &[]).unwrap();
+        assert_eq!(
+            flow.result(12, true, true, false).unwrap(),
+            Effect::Commit(12)
+        );
+    }
     #[test]
     fn widgets_commit_only_after_expected_picker_and_configuration() {
         let mut flow = Flow::default();

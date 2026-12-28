@@ -162,7 +162,7 @@ initial update. An added window-focus condition rejected visible content during
 a transition and was replaced by the active-window assertion. Fresh correctness
 reviews accepted the assertion changes. No additional Android mutants were run.
 The configuration follow-up below resolves the remaining rotation/input finding.
-Two additional whole-product source findings keep Q12 open.
+Two additional whole-product source findings were opened at that stage; their resolution is tracked below.
 
 ## Configuration restoration
 
@@ -208,9 +208,9 @@ one additional source-level issue. Subsequent reproduction status is tracked bel
 | Source finding | Current status |
 | --- | --- |
 | An oversized contact refresh is rejected at the JNI request-size boundary before clearing the old contact snapshot; the adapter ignores that failure and can continue with an old action | Fixed: the API 30 provider reproducer and recovery regression pass; see the contact-refresh follow-up below. |
-| Process death while an external widget configuration Activity is open loses the pending Rust transaction; startup reconciliation can delete its binding before the result is processed | Open: reproduce host process death during configuration, then verify the pending transaction and result survive. Existing widget restart tests cover committed widgets. |
+| Process death while an external widget configuration Activity is open loses the pending Rust transaction; startup reconciliation can delete its binding before the result is processed | Fixed: actual stopped-process Save/Cancel and saved picker restoration pass; see the pending-widget follow-up below. |
 
-The remaining pending-widget finding blocks Q12. The source/binary record above identifies the reviewed
+The later calendar transport finding below blocks Q12. The source/binary record above identifies the reviewed
 candidate; neither source review substitutes for the APK-only usability review.
 
 
@@ -241,4 +241,47 @@ Four native mutation controls fail as expected. Review strengthened exact visibl
 error text and prevented cleanup failures from leaving a completed evidence record.
 A fresh delta review accepted those changes and the final navigation correction.
 This is API 30 phone evidence at 720×1280 and 320 dpi. Other emulator profiles
-have not been rerun, and no real-phone test was performed. The pending-widget source finding remains open.
+have not been rerun, and no real-phone test was performed. Pending-widget restoration is covered by the follow-up below.
+
+
+## Pending widget across process death
+
+The unchanged application lost an in-progress configuration when its background
+process was killed: Android recreated Home, but startup cleanup deleted the
+pending widget binding and Save reported that the result was no longer current.
+The new adapter transfers the pending ID and stage through Android saved instance
+state. Rust validates ownership, capacity and absence from confirmed preferences
+before binding cleanup. A newer live transaction takes precedence. Only the
+existing accepted-result path writes a widget preference.
+
+[28 pending-transaction checks](validation/widgets-pending-api30-phone.json),
+[11 personal-widget regressions](validation/widgets-pending-personal-api30-phone.json),
+[seven managed configuration checks](validation/widgets-pending-managed-api30-phone.json)
+and [20 configuration regressions](validation/configuration-widgets-api30-phone.json)
+pass on the [same application and test APKs](validation/widgets-pending-build.json).
+The pending cases retain the exact binding through Save, discard it on Cancel,
+render the provider's saved RemoteViews, and verify removal. Every killed launcher
+is stopped with a framework-saved Bundle; each result returns to a different PID.
+The picker case opens an opaque fixture over the system picker before killing
+Home, then returns through Back and completes the original picker result chain.
+
+The direct-kill variant with only the translucent API 30 picker visible did not
+restore: Home was still visible/paused without saved state, and Android removed
+its ActivityRecord. This observed case remains outside the fix. No low-memory
+pressure or real-phone test is claimed. The 66 checks are API 30 phone evidence
+at 720×1280 and 320 dpi; other compatibility profiles have not been rerun.
+
+All 94 Rust tests, formatting and warnings-denied Clippy pass. Independent
+correctness/design reviews accepted the restoration. Mutation review caught nine
+controls, then two stricter-boundary controls after adding positive acceptance
+at 1,024 owned IDs and seven confirmed widgets. A fresh delta review accepted
+the lifecycle guards, asynchronous removal wait and explicit coverage limit.
+
+Two further independent whole-product source reviews examined the candidate's
+Rust logic, JNI boundary, Android adapters, tests and release workflows. Both
+reported the same additional P2 finding: CalendarAccess can send a snapshot over
+the JNI request limit; rejection occurs before clearing the cached Rust events,
+and an already-running header click can continue to authorize its captured old
+event. This is source evidence awaiting a real-provider reproduction. Neither
+review found another concrete defect within its stated coverage; neither is an
+APK-only usability review. Q12 remains unchecked pending this calendar finding.

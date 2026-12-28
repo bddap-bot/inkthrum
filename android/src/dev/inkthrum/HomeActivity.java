@@ -374,7 +374,7 @@ public final class HomeActivity extends Activity {
         contactAccess = new ContactAccess(this);
         calendarAccess = new CalendarAccess(this,eventHeader);
         mediaAccess = new MediaAccess(this,mediaHeader);
-        widgetAccess = new WidgetAccess(this);
+        widgetAccess = new WidgetAccess(this,state);
         applyAppearance();
         ready = true;
         query.addTextChangedListener(new TextWatcher() {
@@ -677,7 +677,7 @@ public final class HomeActivity extends Activity {
     @Override protected void onPause() { if (profileAccess != null) profileAccess.stop(); if (weatherAccess != null) weatherAccess.stop(); if (widgetAccess != null) widgetAccess.stop(); if (mediaAccess != null) mediaAccess.stop(); if (calendarAccess != null) calendarAccess.stop(); if (contactAccess != null) contactAccess.close(); if (locationContext != null) locationContext.stop(); ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
     @Override protected void onDestroy() { if (weatherAccess != null) weatherAccess.close(); launcher.unregisterCallback(changes); destroySpeech(); super.onDestroy(); }
     @Override public Object onRetainNonConfigurationInstance() { return ready ? Boolean.TRUE : null; }
-    @Override protected void onSaveInstanceState(Bundle out) { out.putString("query", query.getText().toString()); out.putBoolean("all_apps", allApps); out.putString("permission_notice", permissionNotice); super.onSaveInstanceState(out); }
+    @Override protected void onSaveInstanceState(Bundle out) { out.putString("query", query.getText().toString()); out.putBoolean("all_apps", allApps); out.putString("permission_notice", permissionNotice); if(widgetAccess!=null)widgetAccess.save(out); super.onSaveInstanceState(out); }
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); home(); }
     private void back() { if (query.getVisibility() == View.VISIBLE) closeTyping(); else home(); }
     @Override public void onBackPressed() { back(); }

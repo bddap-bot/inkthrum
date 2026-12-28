@@ -916,3 +916,14 @@ and [ten contact regressions](validation/contacts-boundary-regression-api30-phon
 pass on one API 30 phone [candidate](validation/contacts-boundary-build.json).
 The [review record](REVIEW.md#rejected-contact-refresh) describes the original
 stale action, invalidation and recovery, fixture cleanup and compatibility limits.
+
+
+## Pending-widget restoration follow-up
+
+[28 pending-widget checks](validation/widgets-pending-api30-phone.json),
+[11 personal-widget checks](validation/widgets-pending-personal-api30-phone.json),
+[seven managed checks](validation/widgets-pending-managed-api30-phone.json) and
+[20 configuration checks](validation/configuration-widgets-api30-phone.json)
+pass on one API 30 phone [candidate](validation/widgets-pending-build.json).
+The [review record](REVIEW.md#pending-widget-across-process-death) distinguishes
+stopped-process restoration from the observed unsaved visible-process limitation.
