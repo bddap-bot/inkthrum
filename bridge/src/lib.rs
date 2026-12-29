@@ -85,6 +85,7 @@ enum Request {
         needs_configuration: bool,
     },
     Settled,
+    DismissNotices,
     Pointer {
         held: bool,
     },
@@ -505,7 +506,16 @@ impl Engine {
                 }
             }
             Request::Settled => Ok(json!({"refresh":self.refresh_gate.settled()})),
-            Request::Pointer { held } => Ok(json!({"refresh":self.refresh_gate.pointer(held)})),
+            Request::DismissNotices => {
+                self.dismiss_denials();
+                Ok(json!({}))
+            }
+            Request::Pointer { held } => {
+                if held {
+                    self.dismiss_denials();
+                }
+                Ok(json!({"refresh":self.refresh_gate.pointer(held)}))
+            }
             Request::RefreshAllowed { writing } => {
                 Ok(json!({"allowed":self.refresh_gate.request(writing)}))
             }
@@ -550,7 +560,7 @@ impl Engine {
                         .ok_or("Favorite slots unavailable")?
                         .push(json!({"label":"Empty", "slot":slot}));
                 }
-                Ok(json!({"slots":slots}))
+                Ok(json!({"slots":slots, "hidden":self.preferences.hidden.contains(&id.key())}))
             }
             Request::Preference { change } => {
                 if let Some(id) = change.app_id() {
@@ -732,6 +742,18 @@ impl Engine {
                 });
                 Ok(self.current_view(""))
             }
+        }
+    }
+
+    // A new user action dismisses permission guidance. Passive refreshes and
+    // provider errors must survive until the user has had a chance to read them.
+    fn dismiss_denials(&mut self) {
+        self.location_notice = None;
+        if !self.preferences.calendar_enabled {
+            self.calendar_notice = None;
+        }
+        if !self.preferences.contacts_enabled {
+            self.contacts_notice = None;
         }
     }
 

@@ -1,0 +1,2382 @@
+{
+  "profile": "Android 11 API 30, 720 × 1280, 320 dpi, x86-64, Android instrumentation",
+  "before": "36d3aff application source",
+  "after": "rc.8 application source",
+  "regressions": [
+    {
+      "case": "Retry shows one microphone notice",
+      "rc7": false,
+      "gestural": true,
+      "three_button": true
+    },
+    {
+      "case": "Permanent denial points to settings without suggesting another hold",
+      "rc7": false,
+      "gestural": true,
+      "three_button": true
+    },
+    {
+      "case": "The microphone denial does not follow the user home",
+      "rc7": false,
+      "gestural": true,
+      "three_button": true
+    },
+    {
+      "case": "Sideways drag in settings selects nothing",
+      "rc7": false,
+      "gestural": true,
+      "three_button": true
+    },
+    {
+      "case": "Sideways drag in the app menu selects nothing",
+      "rc7": false,
+      "gestural": true,
+      "three_button": true
+    },
+    {
+      "case": "Sideways drag in the index selects nothing",
+      "rc7": false,
+      "gestural": true,
+      "three_button": true
+    },
+    {
+      "case": "Swipe along icons to see more matches",
+      "rc7": false,
+      "gestural": true,
+      "three_button": true
+    },
+    {
+      "case": "Swipe through speech matches",
+      "rc7": false,
+      "gestural": true,
+      "three_button": true
+    },
+    {
+      "case": "Home restores six rows after location denial",
+      "rc7": false,
+      "gestural": true,
+      "three_button": true
+    },
+    {
+      "case": "The writing hint distinguishes the list from controls",
+      "rc7": false,
+      "gestural": true,
+      "three_button": true
+    },
+    {
+      "case": "Empty hidden list explains search too",
+      "rc7": false,
+      "gestural": true,
+      "three_button": true
+    },
+    {
+      "case": "Hide explains removal from home and search",
+      "rc7": false,
+      "gestural": true,
+      "three_button": true
+    },
+    {
+      "case": "A hidden drawer entry offers restore",
+      "rc7": false,
+      "gestural": true,
+      "three_button": true
+    }
+  ],
+  "navigation": {
+    "three_button": {
+      "fields": [
+        "x y to x y (last two start with hold)",
+        "first accessible label",
+        "activity focused",
+        "drawer",
+        "editing",
+        "query",
+        "speech",
+        "first visible row"
+      ],
+      "observations": {
+        "home": [
+          [
+            "1, 990, 430, 990",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 270, 540, 270",
+            "‹",
+            true,
+            false,
+            false,
+            "t",
+            false,
+            0
+          ],
+          [
+            "530, 270, 170, 270",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 270, 270, 510",
+            "‹",
+            true,
+            false,
+            false,
+            "l",
+            false,
+            0
+          ],
+          [
+            "320, 560, 320, 270",
+            "‹",
+            true,
+            false,
+            false,
+            "l",
+            false,
+            0
+          ],
+          [
+            "250, 270, 250, 270",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 270, 450, 440",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ]
+        ],
+        "apps": [
+          [
+            "1, 990, 430, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 287, 540, 287",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "530, 287, 170, 287",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 287, 270, 527",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "320, 577, 320, 287",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            2
+          ],
+          [
+            "250, 287, 250, 287",
+            "Café",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 287, 450, 457",
+            "Café",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ]
+        ],
+        "editor": [
+          [
+            "1, 990, 430, 990",
+            "‹",
+            true,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "‹",
+            true,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "‹",
+            true,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "‹",
+            true,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ],
+          [
+            "180, 270, 540, 270",
+            "‹",
+            true,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ],
+          [
+            "530, 270, 170, 270",
+            "‹",
+            true,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ],
+          [
+            "270, 270, 270, 510",
+            "‹",
+            true,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ],
+          [
+            "320, 560, 320, 270",
+            "‹",
+            true,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ],
+          [
+            "250, 270, 250, 270",
+            "Café",
+            false,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ],
+          [
+            "250, 270, 450, 440",
+            "Café",
+            false,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ]
+        ],
+        "results": [
+          [
+            "1, 990, 430, 990",
+            "Widgets",
+            false,
+            false,
+            false,
+            "c",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "Widgets",
+            false,
+            false,
+            false,
+            "c",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 270, 540, 270",
+            "‹",
+            true,
+            false,
+            false,
+            "ct",
+            false,
+            0
+          ],
+          [
+            "530, 270, 170, 270",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 270, 270, 510",
+            "‹",
+            true,
+            false,
+            false,
+            "cl",
+            false,
+            0
+          ],
+          [
+            "320, 560, 320, 270",
+            "‹",
+            true,
+            false,
+            false,
+            "cl",
+            false,
+            0
+          ],
+          [
+            "250, 270, 250, 270",
+            "Café",
+            false,
+            false,
+            false,
+            "c",
+            false,
+            0
+          ],
+          [
+            "250, 270, 450, 440",
+            "Café",
+            false,
+            false,
+            false,
+            "c",
+            false,
+            0
+          ]
+        ],
+        "empty": [
+          [
+            "1, 990, 430, 990",
+            "Widgets",
+            false,
+            false,
+            false,
+            "zzzz",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "Widgets",
+            false,
+            false,
+            false,
+            "zzzz",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 311, 540, 311",
+            "‹",
+            true,
+            false,
+            false,
+            "zzzzt",
+            false,
+            0
+          ],
+          [
+            "530, 311, 170, 311",
+            "‹",
+            true,
+            false,
+            false,
+            "zzz",
+            false,
+            0
+          ],
+          [
+            "270, 311, 270, 551",
+            "‹",
+            true,
+            false,
+            false,
+            "zzzzl",
+            false,
+            0
+          ],
+          [
+            "320, 601, 320, 311",
+            "‹",
+            true,
+            false,
+            false,
+            "zzzzl",
+            false,
+            0
+          ],
+          [
+            "250, 311, 250, 311",
+            "‹",
+            true,
+            false,
+            false,
+            "zzzz",
+            false,
+            0
+          ],
+          [
+            "250, 311, 450, 481",
+            "‹",
+            true,
+            false,
+            false,
+            "zzzzi",
+            false,
+            0
+          ]
+        ],
+        "ink": [
+          [
+            "1, 990, 430, 990",
+            "Widgets",
+            false,
+            false,
+            false,
+            "l",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "Widgets",
+            false,
+            false,
+            false,
+            "l",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 338, 540, 338",
+            "‹",
+            true,
+            false,
+            false,
+            "lt",
+            false,
+            0
+          ],
+          [
+            "530, 338, 170, 338",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 338, 270, 578",
+            "‹",
+            true,
+            false,
+            false,
+            "ll",
+            false,
+            0
+          ],
+          [
+            "320, 628, 320, 338",
+            "‹",
+            true,
+            false,
+            false,
+            "ll",
+            false,
+            0
+          ],
+          [
+            "250, 338, 250, 338",
+            "Files",
+            false,
+            false,
+            false,
+            "l",
+            false,
+            0
+          ],
+          [
+            "250, 338, 450, 508",
+            "Files",
+            false,
+            false,
+            false,
+            "l",
+            false,
+            0
+          ]
+        ],
+        "speech": [
+          [
+            "1, 990, 430, 990",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            true,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            true,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 311, 540, 311",
+            "‹",
+            true,
+            false,
+            false,
+            "",
+            true,
+            0
+          ],
+          [
+            "530, 311, 170, 311",
+            "‹",
+            true,
+            false,
+            false,
+            "",
+            true,
+            0
+          ],
+          [
+            "270, 311, 270, 551",
+            "‹",
+            true,
+            false,
+            false,
+            "",
+            true,
+            0
+          ],
+          [
+            "320, 601, 320, 311",
+            "‹",
+            true,
+            false,
+            false,
+            "",
+            true,
+            1
+          ],
+          [
+            "250, 311, 250, 311",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            true,
+            0
+          ],
+          [
+            "250, 311, 450, 481",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            true,
+            0
+          ]
+        ],
+        "widgets": [
+          [
+            "1, 990, 430, 990",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 600, 540, 600",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "530, 600, 170, 600",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 600, 270, 840",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "320, 890, 320, 600",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 600, 250, 600",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 600, 450, 770",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ]
+        ],
+        "settings": [
+          [
+            "1, 990, 430, 990",
+            "Launcher settings",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "Launcher settings",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "Launcher settings",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "Launcher settings",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 600, 540, 600",
+            "Launcher settings",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "530, 600, 170, 600",
+            "Launcher settings",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 600, 270, 840",
+            "Launcher settings",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "320, 890, 320, 600",
+            "Launcher settings",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 600, 250, 600",
+            "Appearance",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 600, 450, 770",
+            "Launcher settings",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ]
+        ],
+        "index": [
+          [
+            "1, 990, 430, 990",
+            "Jump to a letter",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "Jump to a letter",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "Jump to a letter",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "Jump to a letter",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 600, 540, 600",
+            "Jump to a letter",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "530, 600, 170, 600",
+            "Jump to a letter",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 600, 270, 840",
+            "Jump to a letter",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "320, 890, 320, 600",
+            "Jump to a letter",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 600, 250, 600",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            6
+          ],
+          [
+            "250, 600, 450, 770",
+            "Jump to a letter",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ]
+        ],
+        "menu": [
+          [
+            "1, 990, 430, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 600, 540, 600",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "530, 600, 170, 600",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 600, 270, 840",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "320, 890, 320, 600",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 600, 250, 600",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 600, 450, 770",
+            "Clock",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ]
+        ]
+      },
+      "settings_and_home_checks_passed": {
+        "preferences": 56,
+        "appearance": 14,
+        "context": 14,
+        "contacts": 10,
+        "calendar": 8,
+        "media": 10,
+        "weather": 28,
+        "widgets": 11,
+        "home": 31
+      }
+    },
+    "gestural": {
+      "fields": [
+        "x y to x y (last two start with hold)",
+        "first accessible label",
+        "activity focused",
+        "drawer",
+        "editing",
+        "query",
+        "speech",
+        "first visible row"
+      ],
+      "observations": {
+        "home": [
+          [
+            "1, 990, 430, 990",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 270, 540, 270",
+            "‹",
+            true,
+            false,
+            false,
+            "t",
+            false,
+            0
+          ],
+          [
+            "530, 270, 170, 270",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 270, 270, 510",
+            "‹",
+            true,
+            false,
+            false,
+            "l",
+            false,
+            0
+          ],
+          [
+            "320, 560, 320, 270",
+            "‹",
+            true,
+            false,
+            false,
+            "l",
+            false,
+            0
+          ],
+          [
+            "250, 270, 250, 270",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 270, 450, 440",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ]
+        ],
+        "apps": [
+          [
+            "1, 990, 430, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 287, 540, 287",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "530, 287, 170, 287",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 287, 270, 527",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "320, 577, 320, 287",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            2
+          ],
+          [
+            "250, 287, 250, 287",
+            "Café",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 287, 450, 457",
+            "Café",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ]
+        ],
+        "editor": [
+          [
+            "1, 990, 430, 990",
+            "‹",
+            true,
+            false,
+            false,
+            "c",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "‹",
+            true,
+            false,
+            false,
+            "c",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "‹",
+            true,
+            false,
+            false,
+            "c",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "‹",
+            true,
+            false,
+            false,
+            "c",
+            false,
+            0
+          ],
+          [
+            "180, 270, 540, 270",
+            "‹",
+            true,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ],
+          [
+            "530, 270, 170, 270",
+            "‹",
+            true,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ],
+          [
+            "270, 270, 270, 510",
+            "‹",
+            true,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ],
+          [
+            "320, 560, 320, 270",
+            "‹",
+            true,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ],
+          [
+            "250, 270, 250, 270",
+            "Café",
+            false,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ],
+          [
+            "250, 270, 450, 440",
+            "Café",
+            false,
+            false,
+            true,
+            "c",
+            false,
+            0
+          ]
+        ],
+        "results": [
+          [
+            "1, 990, 430, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 270, 540, 270",
+            "‹",
+            true,
+            false,
+            false,
+            "ct",
+            false,
+            0
+          ],
+          [
+            "530, 270, 170, 270",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 270, 270, 510",
+            "‹",
+            true,
+            false,
+            false,
+            "cl",
+            false,
+            0
+          ],
+          [
+            "320, 560, 320, 270",
+            "‹",
+            true,
+            false,
+            false,
+            "cl",
+            false,
+            0
+          ],
+          [
+            "250, 270, 250, 270",
+            "Café",
+            false,
+            false,
+            false,
+            "c",
+            false,
+            0
+          ],
+          [
+            "250, 270, 450, 440",
+            "Café",
+            false,
+            false,
+            false,
+            "c",
+            false,
+            0
+          ]
+        ],
+        "empty": [
+          [
+            "1, 990, 430, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 311, 540, 311",
+            "‹",
+            true,
+            false,
+            false,
+            "zzzzt",
+            false,
+            0
+          ],
+          [
+            "530, 311, 170, 311",
+            "‹",
+            true,
+            false,
+            false,
+            "zzz",
+            false,
+            0
+          ],
+          [
+            "270, 311, 270, 551",
+            "‹",
+            true,
+            false,
+            false,
+            "zzzzl",
+            false,
+            0
+          ],
+          [
+            "320, 601, 320, 311",
+            "‹",
+            true,
+            false,
+            false,
+            "zzzzl",
+            false,
+            0
+          ],
+          [
+            "250, 311, 250, 311",
+            "‹",
+            true,
+            false,
+            false,
+            "zzzz",
+            false,
+            0
+          ],
+          [
+            "250, 311, 450, 481",
+            "‹",
+            true,
+            false,
+            false,
+            "zzzzi",
+            false,
+            0
+          ]
+        ],
+        "ink": [
+          [
+            "1, 990, 430, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 338, 540, 338",
+            "‹",
+            true,
+            false,
+            false,
+            "lt",
+            false,
+            0
+          ],
+          [
+            "530, 338, 170, 338",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 338, 270, 578",
+            "‹",
+            true,
+            false,
+            false,
+            "ll",
+            false,
+            0
+          ],
+          [
+            "320, 628, 320, 338",
+            "‹",
+            true,
+            false,
+            false,
+            "ll",
+            false,
+            0
+          ],
+          [
+            "250, 338, 250, 338",
+            "Files",
+            false,
+            false,
+            false,
+            "l",
+            false,
+            0
+          ],
+          [
+            "250, 338, 450, 508",
+            "Files",
+            false,
+            false,
+            false,
+            "l",
+            false,
+            0
+          ]
+        ],
+        "speech": [
+          [
+            "1, 990, 430, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 311, 540, 311",
+            "‹",
+            true,
+            false,
+            false,
+            "",
+            true,
+            0
+          ],
+          [
+            "530, 311, 170, 311",
+            "‹",
+            true,
+            false,
+            false,
+            "",
+            true,
+            0
+          ],
+          [
+            "270, 311, 270, 551",
+            "‹",
+            true,
+            false,
+            false,
+            "",
+            true,
+            0
+          ],
+          [
+            "320, 601, 320, 311",
+            "‹",
+            true,
+            false,
+            false,
+            "",
+            true,
+            1
+          ],
+          [
+            "250, 311, 250, 311",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            true,
+            0
+          ],
+          [
+            "250, 311, 450, 481",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            true,
+            0
+          ]
+        ],
+        "widgets": [
+          [
+            "1, 990, 430, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 600, 540, 600",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "530, 600, 170, 600",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 600, 270, 840",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "320, 890, 320, 600",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 600, 250, 600",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 600, 450, 770",
+            "Widgets",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ]
+        ],
+        "settings": [
+          [
+            "1, 990, 430, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 600, 540, 600",
+            "Launcher settings",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "530, 600, 170, 600",
+            "Launcher settings",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 600, 270, 840",
+            "Launcher settings",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "320, 890, 320, 600",
+            "Launcher settings",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 600, 250, 600",
+            "Appearance",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 600, 450, 770",
+            "Launcher settings",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ]
+        ],
+        "index": [
+          [
+            "1, 990, 430, 990",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 600, 540, 600",
+            "Jump to a letter",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "530, 600, 170, 600",
+            "Jump to a letter",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 600, 270, 840",
+            "Jump to a letter",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "320, 890, 320, 600",
+            "Jump to a letter",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 600, 250, 600",
+            "All apps",
+            true,
+            true,
+            false,
+            "",
+            false,
+            6
+          ],
+          [
+            "250, 600, 450, 770",
+            "Jump to a letter",
+            false,
+            true,
+            false,
+            "",
+            false,
+            0
+          ]
+        ],
+        "menu": [
+          [
+            "1, 990, 430, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 990, 280, 990",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "1, 290, 435, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "719, 290, 275, 290",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "180, 600, 540, 600",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "530, 600, 170, 600",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "270, 600, 270, 840",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "320, 890, 320, 600",
+            "Café",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 600, 250, 600",
+            "clock",
+            true,
+            false,
+            false,
+            "",
+            false,
+            0
+          ],
+          [
+            "250, 600, 450, 770",
+            "Clock",
+            false,
+            false,
+            false,
+            "",
+            false,
+            0
+          ]
+        ]
+      },
+      "settings_and_home_checks_passed": {
+        "preferences": 56,
+        "appearance": 14,
+        "context": 14,
+        "contacts": 10,
+        "calendar": 8,
+        "media": 10,
+        "weather": 28,
+        "widgets": 11,
+        "home": 31
+      }
+    }
+  },
+  "application_sha256": "68dfa3718f0eafa6bb0aaf373d5c3967d842968e9d657315fd62e6a2b0ce2d07"
+}

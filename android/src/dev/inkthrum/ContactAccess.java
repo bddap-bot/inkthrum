@@ -91,7 +91,7 @@ final class ContactAccess {
     private void choose(JSONObject row) {
         if(row==null)return;
         long id=row.optLong("id");
-        actionDialog=new AlertDialog.Builder(home).setTitle(row.optString("name"))
+        actionDialog=new ChoiceDialog(home).setTitle(row.optString("name"))
             .setItems(new String[]{"Call","Message"},(d,which)->{
                 sync(false);
                 JSONObject result=home.event("contact_action","id",id,"message",which==1);

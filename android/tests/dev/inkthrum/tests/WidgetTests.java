@@ -30,7 +30,7 @@ public class WidgetTests extends PreferenceTests {
     private AppWidgetHostView findHost(View root,int id){if(root instanceof AppWidgetHostView && ((AppWidgetHostView)root).getAppWidgetId()==id)return (AppWidgetHostView)root;if(root instanceof ViewGroup){ViewGroup group=(ViewGroup)root;for(int i=0;i<group.getChildCount();i++){AppWidgetHostView found=findHost(group.getChildAt(i),id);if(found!=null)return found;}}return null;}
     public void onStart(){Bundle result=new Bundle();try{
         home=startActivitySync(new Intent().setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));waitForIdleSync();
-        if(!restore)tap("Skip");else node("Write anywhere to find an app");
+        if(!restore)tap("Skip");else node("Draw on the list to find an app");
         tap("Widgets");
         if(restore){
             JSONArray saved=widgets().getJSONArray("widgets");check("H12 configured widgets survive process death",saved.length()==2);
@@ -50,7 +50,13 @@ public class WidgetTests extends PreferenceTests {
             tap("Manage widget 1");tap("Move down");
             check("H12 move changes widget order",widgets().getJSONArray("widgets").getJSONObject(1).getInt("id")==first);
             tap("Close widgets");android.graphics.Rect area=new android.graphics.Rect();((View)field("ink")).getGlobalVisibleRect(area);
-            swipe(area.left+4,area.centerY(),area.left+160,area.centerY());node("Add widget");check("H12 left edge opens widget page");tap("Close widgets");
+            if (home.getWindow().getDecorView().getRootWindowInsets()
+                    .getInsets(android.view.WindowInsets.Type.systemGestures()).left > 0) {
+                // The lower edge is excluded from Android Back when running under instrumentation.
+                node("Widgets").getBoundsInScreen(area);
+                swipe(1,area.centerY(),200,area.centerY());
+            } else swipe(area.left+4,area.centerY(),area.left+160,area.centerY());
+            node("Add widget");check("H12 left edge opens widget page");tap("Close widgets");
         }
         result.putString("checks",checks.toString());finish(Activity.RESULT_OK,result);
     }catch(Throwable error){result.putString("failure",error.toString());result.putString("checks",checks.toString());result.putString("ui",dump(getUiAutomation().getRootInActiveWindow()));finish(Activity.RESULT_CANCELED,result);}}

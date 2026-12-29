@@ -52,7 +52,7 @@ public class PreferenceTests extends Instrumentation {
             home=startActivitySync(new Intent().setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             if(!managementOnly) {
             tap("Skip");for(int i=0;i<50&&!state().getBoolean("tutorial_seen");i++)SystemClock.sleep(100);check("H19 first-run input tutorial is skippable",state().getBoolean("tutorial_seen"));
-            int unit=Math.round(home.getResources().getDisplayMetrics().density);Rect prompt=new Rect();node("Write anywhere to find an app").getBoundsInScreen(prompt);
+            int unit=Math.round(home.getResources().getDisplayMetrics().density);Rect prompt=new Rect();node("Draw on the list to find an app").getBoundsInScreen(prompt);
             swipe(prompt.centerX(),prompt.centerY(),prompt.centerX(),prompt.centerY()-150*unit);
             checkEventually("H12 a letter can start on the writing prompt",()->((EditText)field("query")).length()==1);
             swipe(prompt.right-40*unit,prompt.centerY(),prompt.left+40*unit,prompt.centerY());
@@ -82,7 +82,7 @@ public class PreferenceTests extends Instrumentation {
             settings("Favorites");tap("2 · Clock");tap("Remove");check("H09 remove favorite",state().getJSONArray("favorites").length()==3);
             check("H09 learned ordering remains unchanged after edits",state().getLong("launches")==0);
             search("Test Orbit");tap("Open Test Orbit");node("Test Orbit launched");home();node("Open Test Orbit");check("H10 fixture is a learned home suggestion before hiding");
-            search("Test Orbit");longPress("Open Test Orbit");tap("Hide from suggestions");
+            search("Test Orbit");longPress("Open Test Orbit");tap("Hide from home and search");
             checkEventually("H10 hidden result disappears from search",()->((JSONArray)field("rows")).length()==0);
             check("H10 hidden favorite disappears from dock",state().getJSONArray("favorites").length()==2);
             home();check("H10 hidden app disappears from home suggestions",!field("rows").toString().contains("Test Orbit"));
@@ -102,9 +102,14 @@ public class PreferenceTests extends Instrumentation {
             check("H08 sideways drag that returns does not open the row",state().getLong("launches")==launches && home.hasWindowFocus());
             int screen=home.getWindow().getDecorView().getWidth();
             swipe(1,area.centerY(),200,area.centerY());
-            check("H08 swipe from the left screen edge returns home",!(Boolean)field("allApps"));
-            swipe(screen-1,area.centerY(),screen-200,area.centerY());
-            check("H08 swipe from the right screen edge opens drawer",(Boolean)field("allApps"));
+            // Android delivers a system Back gesture after the injected pointer goes up.
+            checkEventually("H08 swipe from the left screen edge returns home",()->!(Boolean)field("allApps"));
+            // Android may reserve the upper edge for Back even when the role is held.
+            int edgeY = home.getWindow().getDecorView().getRootWindowInsets()
+                    .getInsets(android.view.WindowInsets.Type.systemGestures()).right > 0
+                    ? area.bottom - 10 * unit : area.centerY();
+            swipe(screen-1,edgeY,screen-200,edgeY);
+            checkEventually("H08 swipe from the right screen edge opens drawer",()->(Boolean)field("allApps"));
             main(()->((AbsListView)field("list")).setSelection(12));SystemClock.sleep(300);home();
             checkEventually("H08 home opens at its first suggestion after the drawer was scrolled",()->{AbsListView list=(AbsListView)field("list");return !(Boolean)field("allApps")&&list.getFirstVisiblePosition()==0&&list.getChildAt(0)!=null&&list.getChildAt(0).getTop()>=0;});
             for(String control:new String[]{"Hold to talk. Speak an app name and release.","All apps"}) {
@@ -145,7 +150,7 @@ public class PreferenceTests extends Instrumentation {
             settings("Reset learning");tap("Reset");check("H17 reset clears only learning",state().getLong("launches")==0 && state().getJSONArray("favorites").length()==2 && state().getString("provider").equals("bing"));
             settings("Input guide");node("Find your next app");tap("Got it");check("H19 input guide remains reachable");
             // Leave explicit choices for the separate force-stop/restart case.
-            search("Test Orbit");longPress("Open Test Orbit");tap("Hide from suggestions");
+            search("Test Orbit");longPress("Open Test Orbit");tap("Hide from home and search");
             result.putString("checks",checks.toString());result.putString("state",state().toString());finish(Activity.RESULT_OK,result);
         }catch(Throwable e){result.putString("failure",e.toString());try{result.putString("query",((EditText)field("query")).getText().toString());result.putString("rows",field("rows").toString());result.putString("ui",dump(getUiAutomation().getRootInActiveWindow()));}catch(Exception ignored){}result.putString("checks",checks.toString());finish(Activity.RESULT_CANCELED,result);}
     }

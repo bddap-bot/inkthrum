@@ -125,12 +125,12 @@ final class WidgetAccess {
     private void manage(JSONObject widget,int position,int count){
         int id=widget.optInt("id");
         ArrayList<String> choices=new ArrayList<>();choices.add("Resize");if(position>0)choices.add("Move up");if(position+1<count)choices.add("Move down");choices.add("Remove");
-        new AlertDialog.Builder(home).setTitle("Widget "+(position+1)).setItems(choices.toArray(new String[0]),(d,n)->{
+        new ChoiceDialog(home).setTitle("Widget "+(position+1)).setItems(choices.toArray(new String[0]),(d,n)->{
             String choice=choices.get(n);
             if(choice.equals("Resize")){
                 JSONArray sizes=home.event("widgets").optJSONArray("sizes");String[] labels=new String[sizes.length()];
                 for(int i=0;i<labels.length;i++)labels[i]=sizes.optJSONObject(i).optString("label");
-                new AlertDialog.Builder(home).setTitle("Widget size").setItems(labels,(s,index)->apply(home.object("op","resize_widget","id",id,"size",sizes.optJSONObject(index).optString("id")),0)).setNegativeButton("Cancel",null).show();
+                new ChoiceDialog(home).setTitle("Widget size").setItems(labels,(s,index)->apply(home.object("op","resize_widget","id",id,"size",sizes.optJSONObject(index).optString("id")),0)).setNegativeButton("Cancel",null).show();
             }else if(choice.equals("Remove"))apply(home.object("op","remove_widget","id",id),id);
             else apply(home.object("op","move_widget","id",id,"direction",choice.equals("Move up")?-1:1),0);
         }).setNegativeButton("Cancel",null).show();

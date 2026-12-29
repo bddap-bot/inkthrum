@@ -69,7 +69,7 @@ public class ContactTests extends PreferenceTests {
     public void onStart(){Bundle result=new Bundle();try {
         home=startActivitySync(new Intent().setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));waitForIdleSync();
         if(restore) {
-            node("Write anywhere to find an app");
+            node("Draw on the list to find an app");
             check("H06 revocation disables persisted contact opt-in",!state().getBoolean("contacts_enabled"));
             check("H06 revoked contact data is absent from Rust",core(new JSONObject().put("action","contact_search").put("query","cafe")).getJSONArray("contacts").length()==0);
             search("Clock");node("Open Clock");check("H06 app search works after revocation");

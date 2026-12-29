@@ -12,7 +12,7 @@ import java.lang.reflect.*;
 public class CatalogTests extends PreferenceTests {
     private boolean changes;
     @Override public void onCreate(Bundle args){changes="true".equals(args.getString("changes"));super.onCreate(args);}
-    @Override protected void home(){try{main(()->getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));SystemClock.sleep(100);node("Write anywhere to find an app");}catch(Exception error){throw new RuntimeException(error);}}
+    @Override protected void home(){try{main(()->getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));SystemClock.sleep(100);node("Draw on the list to find an app");}catch(Exception error){throw new RuntimeException(error);}}
     private JSONArray rows()throws Exception{return (JSONArray)field("rows");}
     private JSONObject row(String label)throws Exception{JSONArray items=rows();for(int i=0;i<items.length();i++)if(items.getJSONObject(i).getString("label").equals(label))return items.getJSONObject(i);return null;}
     private void awaitRow(String label,boolean present)throws Exception{long end=SystemClock.uptimeMillis()+10000;do{if((row(label)!=null)==present)return;SystemClock.sleep(50);}while(SystemClock.uptimeMillis()<end);throw new AssertionError("Catalog change missing: "+label+" "+present);}

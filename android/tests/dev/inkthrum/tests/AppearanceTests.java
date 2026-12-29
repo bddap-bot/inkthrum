@@ -37,7 +37,7 @@ public class AppearanceTests extends PreferenceTests {
     public void onStart(){Bundle result=new Bundle();try{
         home=startActivitySync(new Intent().setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));waitForIdleSync();
         if(restore) {
-            node("Write anywhere to find an app");
+            node("Draw on the list to find an app");
             check("H18 appearance survives force-stop and restart",state().getBoolean("wallpaper")&&state().getBoolean("framed_icons")&&firstIcon() instanceof LayerDrawable);
         }else{
             tap("Skip");settings("Appearance");tap("Show wallpaper");

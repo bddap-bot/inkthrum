@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+from matrix_counts import COUNTS as counts
 import re
 import subprocess
 
@@ -21,7 +22,6 @@ p.add_argument('--audio', type=pathlib.Path)
 p.add_argument('--pulse-server')
 p.add_argument('--suites', nargs='+', default=['breadth', 'preferences', 'context', 'contacts', 'calendar', 'media', 'appearance', 'widgets', 'weather', 'clock', 'home', 'handwriting', 'speech', 'profiles'])
 a = p.parse_args()
-counts = dict(breadth=22, preferences=56, context=14, contacts=10, calendar=8, media=10, appearance=14, widgets=11, weather=28, clock=3, home=31, handwriting=124, speech=20, profiles=14)
 if len(set(a.suites)) != len(a.suites) or any(s not in counts for s in a.suites):
     raise SystemExit('Select distinct known suites')
 if a.tests.resolve() != pathlib.Path('build/tests.apk').resolve():

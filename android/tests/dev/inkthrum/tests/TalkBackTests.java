@@ -161,12 +161,12 @@ public class TalkBackTests extends Instrumentation {
                 talkback |= info.getResolveInfo().serviceInfo.packageName.equals("com.android.talkback");
             check("P06 actual TalkBack spoken service enabled", talkback);
             check("P06 actual touch exploration enabled", manager.isTouchExplorationEnabled());
-            activate("Skip"); await("Write anywhere to find an app").recycle();
+            activate("Skip"); await("Draw on the list to find an app").recycle();
             check("P06 TalkBack can skip the first-run guide", true);
             activate("All apps"); await("All apps · alphabetical").recycle();
             check("P06 TalkBack double tap opens drawer", true);
             explore("Hold to talk. Speak an app name and release."); next("Home suggestions"); next("Type an app name");
-            activate("Home suggestions"); await("Write anywhere to find an app").recycle();
+            activate("Home suggestions"); await("Draw on the list to find an app").recycle();
             activate("Type an app name");
             AccessibilityNodeInfo query = awaitEditor(true);
             check("P06 TalkBack opens native query editor", query != null);
@@ -181,7 +181,7 @@ public class TalkBackTests extends Instrumentation {
             check("P06 TalkBack double tap launches the selected app", true);
             getContext().startActivity(new Intent().setClassName("dev.inkthrum", "dev.inkthrum.HomeActivity")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-            await("Write anywhere to find an app").recycle();
+            await("Draw on the list to find an app").recycle();
             String talk = "Hold to talk. Speak an app name and release.";
             explore(talk); SystemClock.sleep(500);
             AccessibilityNodeInfo button = await(talk); Rect bounds = new Rect();

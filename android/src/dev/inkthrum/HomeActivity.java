@@ -313,7 +313,7 @@ public final class HomeActivity extends Activity {
         voiceBar.addView(talk, talkSize);
         LinearLayout.LayoutParams querySize = new LinearLayout.LayoutParams(-1, -2); querySize.topMargin = dp(12);
         body.addView(queryBar, querySize);
-        writingPrompt = text("Write anywhere to find an app", largeScreen ? 15 : 13);
+        writingPrompt = text("Draw on the list to find an app", largeScreen ? 15 : 13);
         writingPrompt.setTextColor(accent); writingPrompt.setGravity(Gravity.CENTER_VERTICAL);
         writingPrompt.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
 
@@ -417,7 +417,7 @@ public final class HomeActivity extends Activity {
     private void alphabet() {
         String[] labels = new String[sections.length()];
         for (int i=0;i<labels.length;i++) labels[i]=sections.optJSONObject(i).optString("letter");
-        new AlertDialog.Builder(this).setTitle("Jump to a letter").setItems(labels,(d,n)->{
+        new ChoiceDialog(this).setTitle("Jump to a letter").setItems(labels,(d,n)->{
             for(int i=0;i<sections.length();i++) {
                 JSONObject section=sections.optJSONObject(i);
                 if(labels[n].equals(section.optString("letter"))) { list.setSelection(section.optInt("position")); return; }
@@ -483,7 +483,7 @@ public final class HomeActivity extends Activity {
         if(largeScreen && list instanceof GridView)((GridView)list).setNumColumns(allApps?2:1);
         alphabetButton.setVisibility(allApps ? View.VISIBLE : View.GONE);
         webButton.setVisibility(!webUrl.isEmpty() && query.length()>0 ? View.VISIBLE : View.GONE);
-        writingPrompt.setText(query.length()>0 ? "Keep writing to narrow results" : "Write anywhere to find an app");
+        writingPrompt.setText(query.length()>0 ? "Keep writing to narrow results" : "Draw on the list to find an app");
         writingPrompt.setVisibility(compact || editing || allApps || showingSpeech ? View.GONE : View.VISIBLE);
         body.setGravity(largeScreen && editing ? Gravity.BOTTOM : Gravity.TOP);
         LinearLayout.LayoutParams inkSize = (LinearLayout.LayoutParams) ink.getLayoutParams();
@@ -494,7 +494,7 @@ public final class HomeActivity extends Activity {
         ink.requestLayout();
     }
     void notice(String text) { message.setText(text); feedbackRequired = true; updateChrome(); }
-    private void home() { ink.reset(); closeTyping(); allApps = false; show(event("home", "now", now(), "hour", hour())); }
+    private void home() { permissionNotice = ""; event("dismiss_notices"); ink.reset(); closeTyping(); allApps = false; show(event("home", "now", now(), "hour", hour())); }
     void refresh() {
         if (locationContext != null) locationContext.sync();
         if (!event("refresh_allowed", "writing", ink.waiting || ink.drawing).optBoolean("allowed")) return;
@@ -687,13 +687,22 @@ public final class HomeActivity extends Activity {
         if (request == 4) { contactAccess.permissionResult(); return; }
         if (request == 3) { locationContext.permissionResult(); return; }
         if (request == 1) {
-            permissionNotice = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED ? "" : "Microphone denied. Typing and drawing still work. Hold to talk again to allow it, or enable it in Android app settings.";
+            permissionNotice = "";
+            if (results.length == 0 || results[0] != PackageManager.PERMISSION_GRANTED) {
+                permissionNotice = "Microphone denied. Typing and drawing still work. " +
+                        (shouldShowRequestPermissionRationale(Manifest.permission.RECORD_AUDIO)
+                            ? "Hold to talk again to allow it, or enable it in Android app settings."
+                            : "Enable the microphone in Android app settings.");
+            }
             // Resuming refreshes the list and clears notices; speak after it.
             handler.post(() -> notice(permissionNotice.isEmpty() ? "Microphone allowed. Hold to talk when ready." : permissionNotice));
         }
     }
     @Override public boolean dispatchTouchEvent(MotionEvent event) {
-        if (ready && event.getActionMasked() == MotionEvent.ACTION_DOWN) event("pointer", "held", true);
+        if (ready && event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            permissionNotice = "";
+            event("pointer", "held", true);
+        }
         boolean handled = edgeSwipe(event) || super.dispatchTouchEvent(event);
         if (ready && (event.getActionMasked() == MotionEvent.ACTION_UP || event.getActionMasked() == MotionEvent.ACTION_CANCEL)) flushRefresh();
         return handled;
@@ -763,7 +772,7 @@ public final class HomeActivity extends Activity {
         private JSONArray strokes = new JSONArray(), current;
         private int points;
         private float downX, downY, touchX, touchY;
-        private boolean drawing, waiting, overflow, sideways, scrolled, aborted;
+        private boolean drawing, waiting, overflow, sideways, scrolled, aborted, iconScroll;
         private final int slop = ViewConfiguration.get(HomeActivity.this).getScaledTouchSlop();
         private final Runnable commit = () -> {
             JSONArray complete = strokes; boolean valid = !overflow;
@@ -782,7 +791,7 @@ public final class HomeActivity extends Activity {
             handler.removeCallbacks(settleRefresh); handler.post(settleRefresh);
             path.reset(); strokes = new JSONArray(); current = null;
             points = 0; drawing = false; waiting = false; overflow = false; aborted = true; list.setAlpha(1f);
-            writingPrompt.setText("Write anywhere to find an app"); message.setAlpha(1f); root.invalidate();
+            writingPrompt.setText("Draw on the list to find an app"); message.setAlpha(1f); root.invalidate();
         }
         @Override protected void onMeasure(int widthSpec,int heightSpec){
             if (largeScreen && query.getVisibility() == View.VISIBLE) {
@@ -803,24 +812,32 @@ public final class HomeActivity extends Activity {
         /** A sideways drag is neither a tap nor a long press: end it as a cancel so the row under it does not open. */
         @Override public boolean dispatchTouchEvent(MotionEvent e) {
             int action = e.getActionMasked();
-            if (action == MotionEvent.ACTION_DOWN) { touchX = e.getX(); touchY = e.getY(); scrolled = sideways = aborted = false; }
+            if (action == MotionEvent.ACTION_DOWN) { touchX = e.getX(); touchY = e.getY(); iconScroll = scrolled = sideways = aborted = false; }
             if (action == MotionEvent.ACTION_POINTER_DOWN) aborted = true;
             float dx = Math.abs(e.getX() - touchX);
             if (action == MotionEvent.ACTION_MOVE && !scrolled && dx > slop && dx > Math.abs(e.getY() - touchY)) sideways = true;
             if (action != MotionEvent.ACTION_UP && action != MotionEvent.ACTION_CANCEL) return super.dispatchTouchEvent(e);
             MotionEvent end = MotionEvent.obtain(e);
-            if (sideways && (aborted || allApps || query.getVisibility() == View.VISIBLE)) end.setAction(MotionEvent.ACTION_CANCEL);
+            if (sideways && (aborted || showingSpeech || allApps || query.getVisibility() == View.VISIBLE)) end.setAction(MotionEvent.ACTION_CANCEL);
             sideways = false;
             boolean handled = super.dispatchTouchEvent(end); end.recycle();
             return handled;
         }
         void scrolled() { scrolled = true; sideways = false; }
         @Override public boolean onInterceptTouchEvent(MotionEvent e) {
-            if (allApps || query.getVisibility() == View.VISIBLE) return false;
+            if (allApps || showingSpeech || iconScroll || query.getVisibility() == View.VISIBLE) return false;
             if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
                 handler.removeCallbacks(commit); downX = e.getX(); downY = e.getY(); drawing = false;
                 if (waiting) { begin(); return true; }
             } else if (!aborted && e.getActionMasked() == MotionEvent.ACTION_MOVE && Math.hypot(e.getX()-downX, e.getY()-downY) > slop) {
+                // Vertical drags from an icon scroll overflow. Labels and the prompt remain writing surfaces.
+                float start = getLayoutDirection() == LAYOUT_DIRECTION_RTL ? getWidth() - downX : downX;
+                if (start >= 0 && start < dp(56) && downY >= 0 && downY < getHeight()
+                        && Math.abs(e.getY()-downY) > Math.abs(e.getX()-downX)
+                        && (list.canScrollVertically(-1) || list.canScrollVertically(1))) {
+                    iconScroll = true;
+                    return false;
+                }
                 begin(); movement(e); return true;
             } else if (e.getActionMasked() == MotionEvent.ACTION_CANCEL) reset();
             return false;
@@ -845,7 +862,7 @@ public final class HomeActivity extends Activity {
             path.lineTo(e.getX(),e.getY()); point(e.getX(),e.getY()); root.invalidate();
         }
         @Override public boolean onTouchEvent(MotionEvent e) {
-            if (allApps || query.getVisibility() == View.VISIBLE) return false;
+            if (allApps || showingSpeech || iconScroll || query.getVisibility() == View.VISIBLE) return false;
             if (e.getActionMasked() == MotionEvent.ACTION_CANCEL || e.getPointerCount() > 1) { reset(); return true; }
             if (!drawing && !aborted && e.getActionMasked() == MotionEvent.ACTION_MOVE && Math.hypot(e.getX()-downX, e.getY()-downY) > slop) begin();
             if (!drawing) return true;

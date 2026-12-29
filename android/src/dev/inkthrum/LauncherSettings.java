@@ -65,7 +65,7 @@ final class LauncherSettings {
         android.widget.LinearLayout line=new android.widget.LinearLayout(home);line.setGravity(android.view.Gravity.CENTER_VERTICAL);
         line.addView(home.text(title,17),new android.widget.LinearLayout.LayoutParams(0,-2,1));line.addView(home.text("›",20));row.addView(line);
         android.widget.TextView summary=home.text(detail,13);summary.setAlpha(0.75f);row.addView(summary);row.setBackgroundResource(android.R.drawable.list_selector_background);
-        row.setFocusable(true);row.setContentDescription(title+". "+detail);
+        ChoiceDialog.guard(row);row.setFocusable(true);row.setContentDescription(title+". "+detail);
         row.setOnClickListener(v->{dialog.dismiss();choose(action);});entries.addView(row);
     }
     private void choose(Action which){
@@ -100,44 +100,45 @@ final class LauncherSettings {
     }
     private void appearance(){
         JSONObject s=state();
-        new AlertDialog.Builder(home).setTitle("Appearance").setItems(new String[]{"Choose system wallpaper",s.optBoolean("wallpaper")?"Hide wallpaper":"Show wallpaper","Icon style"},(d,n)->{
+        new ChoiceDialog(home).setTitle("Appearance").setItems(new String[]{"Choose system wallpaper",s.optBoolean("wallpaper")?"Hide wallpaper":"Show wallpaper","Icon style"},(d,n)->{
             if(n==0)home.openSystem(new Intent(Intent.ACTION_SET_WALLPAPER));
             else if(n==1)apply(home.object("op","wallpaper","enabled",!s.optBoolean("wallpaper")));
-            else new AlertDialog.Builder(home).setTitle("Icon style").setSingleChoiceItems(new String[]{"Native icons","Framed icons"},s.optBoolean("framed_icons")?1:0,(dialog,choice)->{apply(home.object("op","framed_icons","enabled",choice==1));dialog.dismiss();}).setNegativeButton("Cancel",null).show();
+            else new ChoiceDialog(home).setTitle("Icon style").setSingleChoiceItems(new String[]{"Native icons","Framed icons"},s.optBoolean("framed_icons")?1:0,(dialog,choice)->{apply(home.object("op","framed_icons","enabled",choice==1));dialog.dismiss();}).setNegativeButton("Cancel",null).show();
         }).setNegativeButton("Close",null).show();
     }
     void tutorial(boolean first) {
         AlertDialog.Builder dialog=new AlertDialog.Builder(home).setTitle("Find your next app")
-            .setMessage("Draw a large letter over the home list, then pause for results. Add letters to narrow them; swipe left to erase.\n\nTap an app to open it. Long press for favorites, hiding and app management.\n\nApps lists everything alphabetically. You can also swipe in from the lower right edge.\n\nHold to talk, say an English app name and release. Or tap Type.")
+            .setMessage("Draw a large letter over the home list, then pause for results. Add letters to narrow them; swipe left to erase. Slide up or down on icons to scroll.\n\nTap an app to open it. Long press for favorites, hiding and app management.\n\nApps lists everything alphabetically. You can also swipe in from the lower right edge.\n\nHold to talk, say an English app name and release. Or tap Type.")
             .setPositiveButton("Got it",(d,w)->apply(home.object("op","tutorial_seen")));
         if(first) dialog.setNegativeButton("Skip",(d,w)->apply(home.object("op","tutorial_seen"))).setCancelable(false);
         dialog.show();
     }
     void appMenu(JSONObject app) {
         if(app==null || !app.has("id")) return;
-        new AlertDialog.Builder(home).setTitle(home.appLabel(app))
-            .setItems(new String[]{"Pin favorite","Hide from suggestions","App information","Uninstall"},(d,w)->{
-                if(w==0) chooseSlot(app);
-                else if(w==1) apply(home.object("op","hide","id",app.optJSONObject("id")));
+        JSONObject options = home.event("favorite_slots","id",app.optJSONObject("id"));
+        boolean hidden = options.optBoolean("hidden");
+        new ChoiceDialog(home).setTitle(home.appLabel(app))
+            .setItems(new String[]{"Pin favorite",hidden ? "Restore to home and search" : "Hide from home and search","App information","Uninstall"},(d,w)->{
+                if(w==0) chooseSlot(app, options.optJSONArray("slots"));
+                else if(w==1) apply(home.object("op",hidden ? "unhide" : "hide","id",app.optJSONObject("id")));
                 else home.manageApp(app,w==3);
             }).setNegativeButton("Cancel",null).show();
     }
-    private void chooseSlot(JSONObject app) {
-        JSONArray slots=home.event("favorite_slots","id",app.optJSONObject("id")).optJSONArray("slots");
+    private void chooseSlot(JSONObject app, JSONArray slots) {
         if(slots==null) { home.notice("Favorite choices unavailable. Try again."); return; }
         String[] names=new String[slots.length()];
         for(int i=0;i<names.length;i++) names[i]="Slot "+(slots.optJSONObject(i).optInt("slot")+1)+" · "+home.appLabel(slots.optJSONObject(i));
-        new AlertDialog.Builder(home).setTitle("Pin "+home.appLabel(app)).setItems(names,(d,n)->apply(home.object("op","favorite","id",app.optJSONObject("id"),"slot",slots.optJSONObject(n).optInt("slot")))).setNegativeButton("Cancel",null).show();
+        new ChoiceDialog(home).setTitle("Pin "+home.appLabel(app)).setItems(names,(d,n)->apply(home.object("op","favorite","id",app.optJSONObject("id"),"slot",slots.optJSONObject(n).optInt("slot")))).setNegativeButton("Cancel",null).show();
     }
 
     private void favorites() {
         JSONArray favorites=state().optJSONArray("favorites");
         if(favorites.length()==0) { home.notice("No favorites yet. Long press an app to pin it.");return; }
         String[] names=new String[favorites.length()];for(int i=0;i<names.length;i++) names[i]=(i+1)+" · "+home.appLabel(favorites.optJSONObject(i));
-        new AlertDialog.Builder(home).setTitle("Favorites").setItems(names,(d,slot)->{
+        new ChoiceDialog(home).setTitle("Favorites").setItems(names,(d,slot)->{
             java.util.ArrayList<String> choices=new java.util.ArrayList<>();
             if(slot>0) choices.add("Move left");if(slot+1<favorites.length()) choices.add("Move right");choices.add("Replace");choices.add("Remove");
-            new AlertDialog.Builder(home).setTitle(home.appLabel(favorites.optJSONObject(slot)))
+            new ChoiceDialog(home).setTitle(home.appLabel(favorites.optJSONObject(slot)))
                 .setItems(choices.toArray(new String[0]),(x,index)->{
                     String choice=choices.get(index);
                     if(choice.equals("Move left") || choice.equals("Move right")) apply(home.object("op","move_favorite","from",slot,"to",slot+(choice.equals("Move left")?-1:1)));
@@ -145,20 +146,20 @@ final class LauncherSettings {
                     else {
                         JSONArray apps=state().optJSONArray("all_apps");String[] labels=new String[apps.length()];
                         for(int i=0;i<labels.length;i++) labels[i]=home.appLabel(apps.optJSONObject(i));
-                        new AlertDialog.Builder(home).setTitle("Replace favorite").setItems(labels,(a,n)->apply(home.object("op","favorite","id",apps.optJSONObject(n).optJSONObject("id"),"slot",slot))).setNegativeButton("Cancel",null).show();
+                        new ChoiceDialog(home).setTitle("Replace favorite").setItems(labels,(a,n)->apply(home.object("op","favorite","id",apps.optJSONObject(n).optJSONObject("id"),"slot",slot))).setNegativeButton("Cancel",null).show();
                     }
                 }).setNegativeButton("Cancel",null).show();
         }).setNegativeButton("Close",null).show();
     }
     private void hidden() {
         JSONArray apps=state().optJSONArray("hidden");
-        if(apps.length()==0) { home.notice("No hidden apps. Long press an app to hide it from suggestions.");return; }
+        if(apps.length()==0) { home.notice("No hidden apps. Long press an app to hide it from home and search. It stays in Apps.");return; }
         String[] labels=new String[apps.length()];for(int i=0;i<labels.length;i++) labels[i]=home.appLabel(apps.optJSONObject(i));
-        new AlertDialog.Builder(home).setTitle("Restore hidden app").setItems(labels,(d,n)->apply(home.object("op","unhide","id",apps.optJSONObject(n).optJSONObject("id")))).setNegativeButton("Close",null).show();
+        new ChoiceDialog(home).setTitle("Restore hidden app").setItems(labels,(d,n)->apply(home.object("op","unhide","id",apps.optJSONObject(n).optJSONObject("id")))).setNegativeButton("Close",null).show();
     }
     private void provider() {
         String[] ids={"duck_duck_go","google","bing"};String current=state().optString("provider");int selected=java.util.Arrays.asList(ids).indexOf(current);
-        new AlertDialog.Builder(home).setTitle("Search provider").setSingleChoiceItems(new String[]{"DuckDuckGo","Google","Bing"},selected,(d,n)->{
+        new ChoiceDialog(home).setTitle("Search provider").setSingleChoiceItems(new String[]{"DuckDuckGo","Google","Bing"},selected,(d,n)->{
             apply(home.object("op","provider","provider",ids[n]));d.dismiss();
         }).setNegativeButton("Cancel",null).show();
     }

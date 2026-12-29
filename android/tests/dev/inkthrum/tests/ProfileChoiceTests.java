@@ -25,7 +25,7 @@ public class ProfileChoiceTests extends PreferenceTests {
     @Override protected void home() {
         try {main(() -> getTargetContext().startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
             .setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
-            SystemClock.sleep(150);node("Write anywhere to find an app");}
+            SystemClock.sleep(150);node("Draw on the list to find an app");}
         catch(Exception error) {throw new RuntimeException(error);}
     }
     private void visibleText(String label) throws Exception {
@@ -87,7 +87,7 @@ public class ProfileChoiceTests extends PreferenceTests {
             check("Q03 replacement saves the selected work identity",favorite(0).getJSONObject("id").getLong("profile")==workSerial);
             home();tap("Favorite "+WORK);node("Catalog fixture launched: dev.inkthrum.changefixture.Item000");
             check("Q03 replacement launches the selected work user",resumed(workId));home();
-            menu(true);tap("Hide from suggestions");menu(false);tap("Hide from suggestions");
+            menu(true);tap("Hide from home and search");menu(false);tap("Hide from home and search");
             settings("Hidden apps");visibleText(WORK);visibleText(NAME);check("Q03 hidden choices distinguish both profiles");tapListChoice(WORK);
             JSONArray hidden=state().getJSONArray("hidden");
             check("Q03 restore changes only the selected profile",hidden.length()==1&&hidden.getJSONObject(0).getJSONObject("id").getLong("profile")!=workSerial);
