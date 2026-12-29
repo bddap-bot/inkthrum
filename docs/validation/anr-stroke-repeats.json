@@ -1,0 +1,105 @@
+{
+ "purpose": "Repeat the stroke during which v0.1.0-rc.5 stopped answering once, on an emulator inside the quiet bounds",
+ "device": "API 30 x86_64 emulator, 720x1280, 320 dpi, 2 CPUs, 2 GiB guest RAM, software rendering",
+ "quiet_bound": "emulator swap < 10% of resident and host PSI full avg10 < 1.0, before and after",
+ "method": "Touch down at (480,350) on a home row, hold 470 to 565 ms so the first move lands as the long-press menu opens, then eight moves 200 ms apart and a lift. Wait 5 s and read Android's am_anr event. Input, view, graphics and scheduler tracing ran throughout.",
+ "runs": [
+  {
+   "launcher": "Inkthrum v0.1.0-rc.5",
+   "strokes": 40,
+   "anr": 0,
+   "host_state": [
+    {
+     "when": "before",
+     "rss_mib": 3716,
+     "swap_mib": 0,
+     "psi_full10": 0.0
+    },
+    {
+     "when": "after",
+     "rss_mib": 3717,
+     "swap_mib": 0,
+     "psi_full10": 0.0
+    },
+    {
+     "when": "before",
+     "rss_mib": 3731,
+     "swap_mib": 0,
+     "psi_full10": 0.0
+    },
+    {
+     "when": "after",
+     "rss_mib": 3729,
+     "swap_mib": 0,
+     "psi_full10": 0.0
+    }
+   ],
+   "apk_sha256": "0c58ebfa36fb177764fae2bf7dd2cb1e5d56ce8fdff1992add2288d71aab0a4c",
+   "menu_opened": 35
+  },
+  {
+   "launcher": "stock launcher",
+   "strokes": 40,
+   "anr": 0,
+   "host_state": [
+    {
+     "when": "before",
+     "rss_mib": 3717,
+     "swap_mib": 0,
+     "psi_full10": 0.0
+    },
+    {
+     "when": "after",
+     "rss_mib": 3711,
+     "swap_mib": 0,
+     "psi_full10": 0.0
+    },
+    {
+     "when": "before",
+     "rss_mib": 3727,
+     "swap_mib": 0,
+     "psi_full10": 0.0
+    },
+    {
+     "when": "after",
+     "rss_mib": 3725,
+     "swap_mib": 0,
+     "psi_full10": 0.0
+    }
+   ]
+  },
+  {
+   "launcher": "Inkthrum v0.1.0-rc.7",
+   "strokes": 40,
+   "anr": 0,
+   "host_state": [
+    {
+     "when": "before",
+     "rss_mib": 3713,
+     "swap_mib": 0,
+     "psi_full10": 0.0
+    },
+    {
+     "when": "after",
+     "rss_mib": 3727,
+     "swap_mib": 0,
+     "psi_full10": 0.0
+    },
+    {
+     "when": "before",
+     "rss_mib": 3735,
+     "swap_mib": 0,
+     "psi_full10": 0.0
+    },
+    {
+     "when": "after",
+     "rss_mib": 3752,
+     "swap_mib": 0,
+     "psi_full10": 0.0
+    }
+   ],
+   "apk_sha256": "5a5eebe82a3b6e849ab661592226c0f565cf041ea13f02ecd33f6c6e294221a3",
+   "menu_opened": 33
+  }
+ ]
+}

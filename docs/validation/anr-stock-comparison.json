@@ -1905,6 +1905,56 @@
    }
   },
   {
+   "condition": "unpressured-repeat",
+   "repetition": 3,
+   "launcher": "stock",
+   "completed": true,
+   "anr": false,
+   "note": "Run on a third fresh boot.",
+   "longest_frame_ms": 1142.9,
+   "before": {
+    "rss_mib": 2435,
+    "swap_mib": 128,
+    "psi_some10": 1.16,
+    "psi_full10": 0.77,
+    "guest_avail_mib": 1255,
+    "guest_swapfree_mib": 1485
+   },
+   "after": {
+    "rss_mib": 2698,
+    "swap_mib": 125,
+    "psi_some10": 0.46,
+    "psi_full10": 0.2,
+    "guest_avail_mib": 1248,
+    "guest_swapfree_mib": 1485
+   }
+  },
+  {
+   "condition": "unpressured-repeat",
+   "repetition": 4,
+   "launcher": "inkthrum",
+   "completed": true,
+   "anr": false,
+   "note": "Run on a third fresh boot.",
+   "longest_frame_ms": 449.6,
+   "before": {
+    "rss_mib": 2698,
+    "swap_mib": 125,
+    "psi_some10": 0.46,
+    "psi_full10": 0.2,
+    "guest_avail_mib": 1248,
+    "guest_swapfree_mib": 1485
+   },
+   "after": {
+    "rss_mib": 2927,
+    "swap_mib": 123,
+    "psi_some10": 0.38,
+    "psi_full10": 0.23,
+    "guest_avail_mib": 1191,
+    "guest_swapfree_mib": 1485
+   }
+  },
+  {
    "condition": "held-pressure",
    "repetition": 1,
    "launcher": "inkthrum",
@@ -2785,7 +2835,7 @@
    "launcher": "inkthrum",
    "completed": false,
    "anr": false,
-   "note": "timeout:               \u2039 Return home Find  settings  Edit      Settings Open Settings Keep writing to narrow results      Hold to talk Hold to talk. Speak an ap",
+   "note": "timeout:               ‹ Return home Find  settings  Edit      Settings Open Settings Keep writing to narrow results      Hold to talk Hold to talk. Speak an ap",
    "longest_frame_ms": 1880.2,
    "before": {
     "rss_mib": 2205,

@@ -140,7 +140,7 @@ tablet layout remains unfinished. [That review](docs/validation/design-bounded.j
 
 - **Q09 frame CPU cost is unmeasured by an accepted method:** the calibration harness failed its burn-overshoot guard. The numerical 20% comparison does not override that failed record; [raw calculations and failure](docs/PERFORMANCE.md#unvalidated-aggregate-cpu-attempt) are retained as an explicit first-release cut.
 
-- **“Inkthrum isn't responding” on a starved emulator:** seen twice, never with memory to spare. The second time, under applied memory pressure, the whole emulator had frozen; [the comparison with the stock launcher](https://github.com/bddap-bot/inkthrum/issues/10) found no fault in Inkthrum. Tapping Wait recovered it. It has not been checked on a real phone.
+- **“Inkthrum isn't responding” on an emulator:** seen three times. Twice the emulator was short of memory. The third time, on rc.5, it had memory to spare; the cause is unknown, and it did not recur in 40 repeats on rc.5 or 40 on rc.7. Tapping Wait recovered it. [Issue #10](https://github.com/bddap-bot/inkthrum/issues/10) has the comparison with the stock launcher. It has not been checked on a real phone.
 - **Short spoken queries can find nothing:** on an emulator, the single word “settings” was recognized in 34 of 54 attempts on an earlier candidate. [Issue #11](https://github.com/bddap-bot/inkthrum/issues/11) has the recordings' results. Hold the button and try again, or type or draw the name.
 
 The design gate is judged on the phone; tablet layout is a known gap:

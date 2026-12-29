@@ -36,7 +36,7 @@ linked from README. Final-release validation is still in progress.
 
 | ID | Remaining work | Evidence/status |
 | --- | --- | --- |
-| Q11 | Obtain fresh published-APK usability approval of rc.7 or later. | [Five reviews, all failed](reviews/candidate-usability.md); the bound of two correction rounds was reached at rc.6. rc.7 fixes the last two faults but has had no review. The ANR that failed rc.3 was [traced to a starved emulator](https://github.com/bddap-bot/inkthrum/issues/10). |
+| Q11 | Obtain fresh published-APK usability approval of rc.7 or later. | [Five reviews and three repeats, all failed](reviews/candidate-usability.md); the bound of two correction rounds was reached at rc.6. rc.7 fixes the faults found in rc.6 but has had no review. One ANR in the rc.5 repeat is [open and unreproduced](https://github.com/bddap-bot/inkthrum/issues/10). |
 | Q15 | Complete the reviewed evidence package with links for every item. | [Reviewed candidate demo and four screenshots](validation/published-candidate-demo.json) exist; final evidence approval awaits Q11. |
 
 The compatibility baseline passes [352 checks on each of all four profiles](VALIDATION.md#current-compatibility-matrix),

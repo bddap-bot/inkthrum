@@ -72,13 +72,15 @@ application change was made.
 
 ## Comparison with the stock launcher
 
-[140 interleaved runs](../validation/anr-stock-comparison.json) of rc.3 and the
+[142 interleaved runs](../validation/anr-stock-comparison.json) of rc.3 and the
 stock launcher, with and without memory pressure, produced one ANR. It hit
 Inkthrum during a freeze of the whole guest: `system_server` held its own
 activity-manager lock for 18.2 seconds while Inkthrum's main thread waited for a
 system reply. No fault was found in Inkthrum. The stock launcher never raised the
 dialog, and one event cannot show that the rates differ; the original event has
 no trace of its own. [Table and limits](https://github.com/bddap-bot/inkthrum/issues/10).
+A later ANR, with memory to spare, reopened the issue: see
+[the repeats](#repeats-on-an-emulator-with-nothing-in-swap).
 
 ## Third review: v0.1.0-rc.4
 
@@ -109,6 +111,11 @@ did nothing (0 of 3). rc.5 reserves the lower 200 dp of both edges on the plain
 home screen: the swipe opens Apps (3 of 3), and Back still works from the drawer
 and from search results.
 
+The emulator had nothing in swap at the start (host memory pressure `full avg10`
+0.87) and 1.7 to 2.0 GB in swap against 1.7 to 2.1 GB resident at the end
+(`full avg10` 2.21), over the quiet bounds of 10% and 1.0. It was
+[repeated once](#repeats-on-an-emulator-with-nothing-in-swap).
+
 ## Fourth review: v0.1.0-rc.5
 
 APK: 50,080,087 bytes, SHA-256
@@ -131,8 +138,9 @@ rc.6 also breaks the first-run guide into short paragraphs. The first two faults
 have regression checks that fail on rc.5's source: [suites, profiles and gesture
 navigation](../validation/rc6-touch-suites.json).
 
-The emulator process had 1.6 GB in swap against 2.1 GB resident by the end, over
-the quiet bound of 10%. Host memory pressure (`full avg10`) was 0.23.
+The emulator had 0.6 GB in swap against 1.8 GB resident at the start (`full avg10`
+1.42) and 1.6 GB against 2.1 GB at the end (0.23), over the quiet bounds. It was
+[repeated once](#repeats-on-an-emulator-with-nothing-in-swap).
 
 ## Fifth review: v0.1.0-rc.6
 
@@ -149,13 +157,49 @@ seven attempts.
   entered a letter (3 of 3).
 
 The emulator had nothing in swap at the start and 1.8 GB against 2.0 GB resident at
-the end. Host memory pressure (`full avg10`) was 0.00 at both ends. A repeat was not
-run, because swapping does not explain either fault.
+the end, over the quiet bound. Host memory pressure (`full avg10`) was 0.00 at both
+ends. It was [repeated once](#repeats-on-an-emulator-with-nothing-in-swap).
 
 rc.7 fixes both: a stroke can start anywhere no control is, the ink shows over the
 whole page, and a touch that opened a menu or gained a second finger no longer
 writes. A denied microphone notice now says that holding again asks again.
 [Suites and the check that fails on rc.6](../validation/rc7-touch-suites.json).
 
-This was the last of the two correction rounds allowed. **Q11 stays open:** rc.7 has
+## Repeats on an emulator with nothing in swap
+
+The rc.4, rc.5 and rc.6 reviews each ended outside the quiet bounds (emulator swap
+under 10% of resident memory, host `full avg10` under 1.0, before and after). Each
+was repeated once on a fresh boot by a new reviewer with only that APK, its README
+and the emulator. The emulator had nothing in swap in any sample, start to end.
+
+| Candidate | Resident GB, start / end | Host `full avg10`, start / end | Inside bounds | Verdict |
+| --- | ---: | ---: | --- | --- |
+| rc.4 | 2.4 / 3.6 | 1.88 / 0.67 | No, pressure at the start | Failed |
+| rc.5 | 2.4 / 3.9 | 0.55 / 0.03 | Yes | Failed |
+| rc.6 | 2.4 / 3.8 | 0.09 / 0.00 | Yes | Failed |
+
+Every repeat found the main fault of its first review again: the dead edge swipe in
+rc.4 (18 of 18) and beside the bottom controls in rc.5, and letters ignored outside
+the list in rc.6 (7 of 7). Later candidates fix those. The five rc.6 starting points
+were tried on rc.7 on the same emulator: the header, the hint line, the space beside
+Hold to talk and the empty favorites row now take ink. The date does not (3 of 3),
+because it is a button that opens the calendar. New in the repeats:
+
+- rc.5: "Inkthrum isn't responding" appeared once while a slow stroke was opening
+  an app's long-press menu; Wait recovered it. Samples 7 s before and
+  23 s after show nothing in swap and `full avg10` at 0.00 and 0.02, and the guest
+  had 1.17 GB available. Android had waited 5 s for a move event while Inkthrum's main
+  thread sat idle, so the cause is unknown. It did not come back in the reviewer's
+  14 further strokes, nor in 40 aimed at the same moment on rc.5, 40 on rc.7 and 40
+  on the stock launcher ([record](../validation/anr-stroke-repeats.json)).
+  [Issue #10](https://github.com/bddap-bot/inkthrum/issues/10) is open again.
+- rc.6: "Hide from suggestions" also hides the app from search. That is the intended
+  behaviour, but the label does not say so
+  ([issue #13](https://github.com/bddap-bot/inkthrum/issues/13)).
+- rc.6: after one denial, holding to talk showed two microphone messages run
+  together. Seen once. rc.7 reworded that notice; it has not been checked again.
+
+## State
+
+rc.6 was the last of the two correction rounds allowed. **Q11 stays open:** rc.7 has
 not been reviewed.
