@@ -76,6 +76,10 @@ public final class SequenceTests extends PreferenceTests {
     private void press(String name) throws Exception {
         await(name,()->{
             AccessibilityNodeInfo target=find(window(),name);
+            if (target!=null && !target.isVisibleToUser()) {
+                target.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN.getId());
+                return false;
+            }
             return target!=null && target.isVisibleToUser() && target.performAction(AccessibilityNodeInfo.ACTION_CLICK);
         });
     }
