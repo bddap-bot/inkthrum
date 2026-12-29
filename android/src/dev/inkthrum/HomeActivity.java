@@ -203,8 +203,8 @@ public final class HomeActivity extends Activity {
         heading.addView(dateTime, new LinearLayout.LayoutParams(0, -2, 1));
         drawerTitle=text("All apps",largeScreen?30:24); drawerTitle.setVisibility(View.GONE); drawerTitle.setGravity(Gravity.CENTER_VERTICAL);drawerTitle.setMinHeight(dp(48));
         heading.addView(drawerTitle,new LinearLayout.LayoutParams(0,-2,1));
-        settingsButton = button("Settings", v -> settings());settingsButton.setContentDescription("Launcher settings");
-        int settingsWidth=Math.max(dp(80),(int)Math.ceil(settingsButton.getPaint().measureText("Settings"))+dp(24));
+        settingsButton = button("Customize", v -> settings());settingsButton.setContentDescription("Launcher settings");
+        int settingsWidth=Math.max(dp(80),(int)Math.ceil(settingsButton.getPaint().measureText("Customize"))+dp(24));
         heading.addView(settingsButton, new LinearLayout.LayoutParams(settingsWidth,textControlHeight(settingsButton)));
         LinearLayout.LayoutParams headerSize = new LinearLayout.LayoutParams(-1, -2);
         composition.addView(heading, headerSize);
@@ -557,7 +557,10 @@ public final class HomeActivity extends Activity {
                 icons.put(key, icon);
             }
             row.setCompoundDrawablesRelative(icon, null, null, null); row.setCompoundDrawablePadding(dp(18));
-            row.setText(label); row.setContentDescription("Open " + label); row.setMinHeight(rowHeight);
+            boolean hidden = app.optBoolean("hidden");
+            row.setText(hidden ? "Hidden · " + label : label);
+            row.setContentDescription("Open " + label + (hidden ? " · Hidden from home and search" : ""));
+            row.setMinHeight(rowHeight);
             row.setGravity(Gravity.CENTER_VERTICAL); row.setPadding(dp(8), dp(8), dp(8), dp(8)); return row;
         }
     };

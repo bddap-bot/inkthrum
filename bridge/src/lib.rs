@@ -544,8 +544,20 @@ impl Engine {
             Request::All => {
                 self.input.set_text(String::new())?;
                 self.speech_results = None;
+                let apps: Vec<Value> = self
+                    .catalog
+                    .all()
+                    .into_iter()
+                    .map(|app| {
+                        let mut row = json!(app);
+                        if self.preferences.hidden.contains(&app.id.key()) {
+                            row["hidden"] = json!(true);
+                        }
+                        row
+                    })
+                    .collect();
                 Ok(
-                    json!({ "query": "", "letters": [], "apps": self.catalog.all(), "message": "All apps · alphabetical", "sections": self.catalog.sections().into_iter().map(|(letter,position)| json!({"letter":letter,"position":position})).collect::<Vec<_>>() }),
+                    json!({ "query": "", "letters": [], "apps": apps, "message": "All apps · alphabetical", "sections": self.catalog.sections().into_iter().map(|(letter,position)| json!({"letter":letter,"position":position})).collect::<Vec<_>>() }),
                 )
             }
             Request::Settings => Ok(self.settings_view()),

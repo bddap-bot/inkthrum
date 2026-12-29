@@ -4,9 +4,9 @@ An original Android home screen for finding apps by name, handwriting and habit.
 A quiet list keeps the next action close; hold-to-talk finds spoken app names offline.
 
 **Pre-release candidate: validation is still in progress.** Download the
-[signed v0.1.0-rc.9 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.9/inkthrum.apk)
+[signed v0.1.0-rc.10 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.10/inkthrum.apk)
 (about 50 MB), available without an account.
-[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.9) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
+[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.10) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
 scope, historical research, unfinished behavior and release gates.
 
 ## What works in the current implementation
@@ -85,7 +85,7 @@ and two-letter retrieval remains below the former accuracy target. Use the
 system keyboard for those names. UI text and the speech model remain English.
 
 The home screen shows time, date, app icons and compact navigation. Clock/date
-open system actions; home-role setup and the input guide are in Launcher settings, opened by **Settings** at the top right.
+open system actions; home-role setup and the input guide are in Launcher settings, opened by **Customize** at the top right.
 The Android bridge displays native controls, enumerates apps through
 LauncherApps, forwards input to Rust, and requests the system home role. Long press an app to pin it to one of four favorite slots. While pinned, it
 stays out of the suggestions above the dock. Long press it again to unpin it.
@@ -105,7 +105,7 @@ release work](docs/SCOPE.md).
 ## Install
 
 1. On your Android phone, download **inkthrum.apk** from the
-   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.9).
+   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.10).
    No GitHub account is required.
 2. Open the downloaded file. If Android blocks installation, follow its Settings
    prompt to allow **Install unknown apps** for the browser or file manager you used,
@@ -113,7 +113,7 @@ release work](docs/SCOPE.md).
 3. Open **Inkthrum** from your current app drawer. Follow the input guide or tap
    **Skip**. Try typing, handwriting, or holding **Hold to talk** and releasing it.
    Grant microphone permission when prompted if you want speech search.
-4. To use it as your launcher, tap **Settings** at the top right of Inkthrum, then **Set as default home**,
+4. To use it as your launcher, tap **Customize** at the top right of Inkthrum, then **Set as default home**,
    and select **Inkthrum** in Android's chooser. To switch back, use Android
    **Settings → Apps → Default apps → Home app**, then select your previous launcher
    (wording varies by phone). To remove Inkthrum afterward, open Android

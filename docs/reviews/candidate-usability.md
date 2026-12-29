@@ -234,3 +234,27 @@ On Android 11 at 720 × 1280 and 320 dpi, the rc.9 application source
 passed 23 first-use assertions, 56 preference checks, 14 profile lifecycle
 checks and 21 profile-choice checks. The latter includes swapping choices
 with personal and work copies pinned together.
+
+### v0.1.0-rc.9
+
+A fresh reviewer used only the [signed APK](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.9),
+its README and the Android 11 phone emulator. Installed SHA-256
+`0c6c746bbee3bf7eddc8f3e20ca7ca74963272fe146c9134a00112201db7c89f`.
+Before and after, emulator swap was 0 KiB with 2,914,856 and 3,396,216 KiB
+resident. Host full memory avg10 was 0.82 and 0.00. No new ANR trace appeared.
+
+The reviewer followed the guide, found Files by typing mixed case, corrected
+a vertical stroke from L to I, erased it, used a lower-right swipe and the
+index, selected default Home and checked the Home button. They pinned, hid,
+searched for and restored Clock and opened Widgets. After microphone consent,
+one synthetic “settings” produced a single match. It waited for selection and
+opened Android Settings. Curved and multi-letter strokes were not verified.
+
+All those tasks worked, but two minor problems kept the gate open. The header
+and a suggested system app both read Settings. The reviewer had to hold Clock
+in the drawer to tell whether it was hidden. Both assertions failed against
+rc.9 in [FirstUseTests](../../android/tests/dev/inkthrum/tests/FirstUseTests.java).
+The next build labels the header Customize and marks hidden apps visually and
+in their spoken description. Restore removes the marker. With development APK
+SHA-256 `f6d9b6e960f9c5ed5270c14b480117dbf8e162bc06ca6becc4d7448b99ed5402`,
+26 first-use assertions, 56 preference and 31 Home checks passed on that profile.

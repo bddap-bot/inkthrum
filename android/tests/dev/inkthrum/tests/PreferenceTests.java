@@ -88,7 +88,7 @@ public class PreferenceTests extends Instrumentation {
             check("H10 hidden favorite disappears from dock",state().getJSONArray("favorites").length()==2);
             home();check("H10 hidden app disappears from home suggestions",!field("rows").toString().contains("Test Orbit"));
             tap("All apps");checkEventually("H08 drawer includes every available activity",()->((JSONArray)field("rows")).length()==((java.util.Map<?,?>)field("activities")).size());tap("Jump to a letter");tap("T");
-            node("Open Test Orbit");check("H08 hidden activities remain reachable by alphabetical jump");
+            node("Open Test Orbit · Hidden from home and search");check("H08 hidden activities remain reachable by alphabetical jump");
             tap("Jump to a letter");main(()->{Field f=home.getClass().getDeclaredField("sections");f.setAccessible(true);f.set(home,new JSONArray());});tap("T");
             checkEventually("H08 changed alphabet section fails gracefully",()->((TextView)field("message")).getText().toString().contains("No apps remain"));
             home();tap("All apps");tap("Jump to a letter");tap("T");
@@ -126,7 +126,7 @@ public class PreferenceTests extends Instrumentation {
             swipe(area.left+8,area.bottom-20,area.left+8,area.top+20);SystemClock.sleep(700);
             check("H08 actual vertical scrolling from edge strip moves rows",((AbsListView)field("list")).getFirstVisiblePosition()>before);
             tap("Jump to a letter");tap("T");
-            Rect row=new Rect();node("Open Test Orbit").getBoundsInScreen(row);
+            Rect row=new Rect();node("Open Test Orbit · Hidden from home and search").getBoundsInScreen(row);
             touch(MotionEvent.ACTION_DOWN,area.left+8,row.centerY());touch(MotionEvent.ACTION_UP,area.left+8,row.centerY());
             node("Test Orbit launched");check("H08 edge-strip tap still launches the selected row");home();
             settings("Hidden apps");tap("Test Orbit");search("Test Orbit");node("Open Test Orbit");check("H10 settings restores hidden app");

@@ -51,6 +51,7 @@ public final class FirstUseTests extends PreferenceTests {
 
     private void discoverability() throws Exception {
         home();
+        expect("Distinct launcher preferences label", ((TextView)field("settingsButton")).getText().toString().equals("Customize"));
         expect("The writing hint distinguishes the list from controls", visible("Draw on the list to find an app"));
         settings("Hidden apps");
         expect("Empty hidden list explains search too", message().contains("search"));
@@ -75,9 +76,19 @@ public final class FirstUseTests extends PreferenceTests {
         tap("All apps");
         tap("Jump to a letter");
         tap("C");
-        longPress("Open Clock");
+        node("Open Café");
+        String marker = "Open Clock · Hidden from home and search";
+        boolean marked = visible(marker);
+        expect("Hidden Clock marked visually and accessibly", marked && "Hidden · Clock".contentEquals(node(marker).getText()));
+        longPress(marked ? marker : "Open Clock");
         expect("A hidden drawer entry offers restore", visible("Restore to home and search"));
-        tap("Cancel");
+        tap("Restore to home and search");
+        home();
+        tap("All apps");
+        tap("Jump to a letter");
+        tap("C");
+        node("Open Clock");
+        expect("Restore clears the marker", visible("Open Clock") && !visible(marker));
     }
 
     private void overflow(boolean speech) throws Exception {
