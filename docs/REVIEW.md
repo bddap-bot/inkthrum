@@ -378,3 +378,12 @@ A fourth review, of the rc.6 corrections (edge swipes at any height, lists that
 open at their top, speech header), found no defect. It asked for one check of
 gesture navigation while another app is the default home, which is in the
 [rc.6 record](validation/rc6-touch-suites.json).
+
+## Letters that start outside the list
+
+An independent source review of the rc.7 corrections found that a stroke dropped by
+a second finger or by Hold to talk could start again, that ink outside the list was
+not drawn, and then that the first repair for that let page sections overlap. All
+are fixed: one flag drops the rest of such a touch, and the page itself draws the
+ink. The second-finger case has a test. The Hold to talk case and the wallpaper
+layout do not.

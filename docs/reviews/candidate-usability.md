@@ -133,3 +133,29 @@ navigation](../validation/rc6-touch-suites.json).
 
 The emulator process had 1.6 GB in swap against 2.1 GB resident by the end, over
 the quiet bound of 10%. Host memory pressure (`full avg10`) was 0.23.
+
+## Fifth review: v0.1.0-rc.6
+
+APK: 50,080,087 bytes, SHA-256
+`af94b787da14529c8b3684c4bae1f7aeff855008480441642a35b5fe9a7f065c`, API 30, 720x1280
+at 240 dpi, three-button navigation bar on screen. A new reviewer had only the APK,
+the README and the emulator. The review **failed** on two minor handwriting faults.
+Every other main task passed with no crash or ANR, and speech was right in all
+seven attempts.
+
+- A letter or erase stroke starting on the line "Write anywhere to find an app" was
+  ignored (9 of 9).
+- Holding an app row and then drawing without lifting opened its menu and also
+  entered a letter (3 of 3).
+
+The emulator had nothing in swap at the start and 1.8 GB against 2.0 GB resident at
+the end. Host memory pressure (`full avg10`) was 0.00 at both ends. A repeat was not
+run, because swapping does not explain either fault.
+
+rc.7 fixes both: a stroke can start anywhere no control is, the ink shows over the
+whole page, and a touch that opened a menu or gained a second finger no longer
+writes. A denied microphone notice now says that holding again asks again.
+[Suites and the check that fails on rc.6](../validation/rc7-touch-suites.json).
+
+This was the last of the two correction rounds allowed. **Q11 stays open:** rc.7 has
+not been reviewed.

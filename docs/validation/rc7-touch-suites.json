@@ -1,0 +1,95 @@
+{
+ "app_apk_sha256": "d57e4cca70aace3020a573e286c2fe2663de290e2761de8d1198bccc153bf8f3",
+ "build": "x86_64 development build of the rc.7 app source; the published APK is a separate signed build.",
+ "profiles": [
+  {
+   "profile": "API 30 phone, 720x1280, 320 dpi",
+   "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+   "suites": {
+    "preferences": {
+     "passed": 56,
+     "tests_apk_sha256": "a52f17eb0d954cac54bf38b67fd60a6946d35e9102e8e6a9bb1b80d812ad0ec6"
+    },
+    "breadth": {
+     "passed": 22,
+     "tests_apk_sha256": "9998bfb85f3a659e5ed475949d9e7cfc557b4fc5b274eae70ad54934b64014b7"
+    },
+    "appearance": {
+     "passed": 14,
+     "tests_apk_sha256": "9998bfb85f3a659e5ed475949d9e7cfc557b4fc5b274eae70ad54934b64014b7"
+    },
+    "home": {
+     "passed": 31,
+     "tests_apk_sha256": "9998bfb85f3a659e5ed475949d9e7cfc557b4fc5b274eae70ad54934b64014b7"
+    },
+    "speech": {
+     "passed": 20,
+     "tests_apk_sha256": "9998bfb85f3a659e5ed475949d9e7cfc557b4fc5b274eae70ad54934b64014b7"
+    },
+    "handwriting": {
+     "passed": 124,
+     "tests_apk_sha256": "9998bfb85f3a659e5ed475949d9e7cfc557b4fc5b274eae70ad54934b64014b7"
+    }
+   }
+  },
+  {
+   "profile": "API 30 tablet, 1440x2560, 240 dpi",
+   "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+   "suites": {
+    "preferences": {
+     "passed": 56,
+     "tests_apk_sha256": "9998bfb85f3a659e5ed475949d9e7cfc557b4fc5b274eae70ad54934b64014b7"
+    },
+    "home": {
+     "passed": 31,
+     "tests_apk_sha256": "9998bfb85f3a659e5ed475949d9e7cfc557b4fc5b274eae70ad54934b64014b7"
+    }
+   }
+  },
+  {
+   "profile": "API 37.2 phone, 720x1280, 320 dpi, navigation bar on screen",
+   "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys",
+   "suites": {
+    "preferences": {
+     "passed": 56,
+     "tests_apk_sha256": "a52f17eb0d954cac54bf38b67fd60a6946d35e9102e8e6a9bb1b80d812ad0ec6"
+    },
+    "home": {
+     "passed": 31,
+     "tests_apk_sha256": "a52f17eb0d954cac54bf38b67fd60a6946d35e9102e8e6a9bb1b80d812ad0ec6"
+    }
+   }
+  },
+  {
+   "profile": "API 37.2 tablet, 1440x2560, 240 dpi, hardware keys (no taskbar)",
+   "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys",
+   "suites": {
+    "preferences": {
+     "passed": 56,
+     "tests_apk_sha256": "9998bfb85f3a659e5ed475949d9e7cfc557b4fc5b274eae70ad54934b64014b7"
+    },
+    "home": {
+     "passed": 31,
+     "tests_apk_sha256": "9998bfb85f3a659e5ed475949d9e7cfc557b4fc5b274eae70ad54934b64014b7"
+    }
+   }
+  }
+ ],
+ "failing_before": [
+  {
+   "app": "rc.6 source",
+   "apk_sha256": "6a83ba2160939181c901e7ca632a4eee75efa583ecfe89f94ba86802a6556613",
+   "failure": "java.lang.AssertionError: H12 a letter can start on the writing prompt"
+  },
+  {
+   "app": "rc.7 before its last correction",
+   "apk_sha256": "8e54dbd05606055c875ae4a5c9368de25740fc6e77c9365240e2eb649d90c7f9",
+   "failure": "java.lang.AssertionError: H12 a two-finger swipe over a row opens nothing"
+  }
+ ],
+ "failed_attempts": [
+  "API 37 phone preferences stopped twice: once when the first tap after boot had no effect, once because the test looked for a row that a notice had pushed off the screen. The test now uses the first row.",
+  "API 37 tablet preferences stopped twice: once when a tap in the pin dialog had no effect, once when the browser had not opened within 0.7 seconds. The unchanged rerun passed."
+ ],
+ "limits": "Emulators only. Speech deadline checks were last run on the rc.6 source."
+}

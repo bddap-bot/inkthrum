@@ -4,9 +4,9 @@ An original Android home screen for finding apps by name, handwriting and habit.
 A quiet list keeps the next action close; hold-to-talk finds spoken app names offline.
 
 **Pre-release candidate: validation is still in progress.** Download the
-[signed v0.1.0-rc.6 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.6/inkthrum.apk)
+[signed v0.1.0-rc.7 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.7/inkthrum.apk)
 (about 50 MB), available without an account.
-[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.6) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
+[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.7) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
 scope, historical research, unfinished behavior and release gates.
 
 ## What works in the current implementation
@@ -101,7 +101,7 @@ release work](docs/SCOPE.md).
 ## Install
 
 1. On your Android phone, download **inkthrum.apk** from the
-   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.6).
+   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.7).
    No GitHub account is required.
 2. Open the downloaded file. If Android blocks installation, follow its Settings
    prompt to allow **Install unknown apps** for the browser or file manager you used,

@@ -192,7 +192,7 @@ public class TalkBackTests extends Instrumentation {
             await("Deny").recycle();
             check("P06 TalkBack double tap and hold reaches microphone permission", true);
             activate("Deny");
-            await("Microphone denied. Typing and drawing still work. Enable access in Android app settings to speak.").recycle();
+            await("Microphone denied. Typing and drawing still work. Hold to talk again to allow it, or enable it in Android app settings.").recycle();
             check("P06 TalkBack microphone denial leaves an explained fallback", true);
             check("P06 TalkBack remains active after interactions", manager.isTouchExplorationEnabled());
             result.putString("checks", checks.toString()); finish(Activity.RESULT_OK, result);

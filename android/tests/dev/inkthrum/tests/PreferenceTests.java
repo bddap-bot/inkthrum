@@ -51,7 +51,28 @@ public class PreferenceTests extends Instrumentation {
         try {
             home=startActivitySync(new Intent().setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             if(!managementOnly) {
-            tap("Skip");check("H19 first-run input tutorial is skippable",state().getBoolean("tutorial_seen"));
+            tap("Skip");for(int i=0;i<50&&!state().getBoolean("tutorial_seen");i++)SystemClock.sleep(100);check("H19 first-run input tutorial is skippable",state().getBoolean("tutorial_seen"));
+            int unit=Math.round(home.getResources().getDisplayMetrics().density);Rect prompt=new Rect();node("Write anywhere to find an app").getBoundsInScreen(prompt);
+            swipe(prompt.centerX(),prompt.centerY(),prompt.centerX(),prompt.centerY()-150*unit);
+            checkEventually("H12 a letter can start on the writing prompt",()->((EditText)field("query")).length()==1);
+            swipe(prompt.right-40*unit,prompt.centerY(),prompt.left+40*unit,prompt.centerY());
+            checkEventually("H12 erasing can start on the writing prompt",()->((EditText)field("query")).length()==0);
+            touch(MotionEvent.ACTION_DOWN,prompt.centerX(),prompt.centerY());touch(MotionEvent.ACTION_UP,prompt.centerX(),prompt.centerY());SystemClock.sleep(1500);
+            check("H12 a tap on the writing prompt writes nothing",((EditText)field("query")).length()==0);
+            float px=prompt.centerX(),py=prompt.centerY()-300;
+            touch(MotionEvent.ACTION_DOWN,px,py);touches(MotionEvent.ACTION_POINTER_DOWN|1<<MotionEvent.ACTION_POINTER_INDEX_SHIFT,px,py,px+100,py);
+            touches(MotionEvent.ACTION_POINTER_UP|1<<MotionEvent.ACTION_POINTER_INDEX_SHIFT,px,py,px+100,py);
+            for(int i=1;i<8;i++)touch(MotionEvent.ACTION_MOVE,px,py+i*30);touch(MotionEvent.ACTION_UP,px,py+210);SystemClock.sleep(1500);
+            check("H12 a touch joined by a second finger writes nothing",((EditText)field("query")).length()==0);
+            Rect across=new Rect();node("Open Café").getBoundsInScreen(across);float ay=across.centerY(),ax=across.left+100;
+            touch(MotionEvent.ACTION_DOWN,ax,ay);touches(MotionEvent.ACTION_POINTER_DOWN|1<<MotionEvent.ACTION_POINTER_INDEX_SHIFT,ax,ay,ax+100,ay);
+            for(int i=1;i<8;i++)touches(MotionEvent.ACTION_MOVE,ax+i*30,ay,ax+100+i*30,ay);
+            touches(MotionEvent.ACTION_POINTER_UP|1<<MotionEvent.ACTION_POINTER_INDEX_SHIFT,ax+210,ay,ax+310,ay);touch(MotionEvent.ACTION_UP,ax+210,ay);SystemClock.sleep(1500);
+            check("H12 a two-finger swipe over a row opens nothing",state().getLong("launches")==0 && home.hasWindowFocus());
+            Rect held=new Rect();node("Open Café").getBoundsInScreen(held);
+            touch(MotionEvent.ACTION_DOWN,held.centerX(),held.centerY());long until=SystemClock.uptimeMillis()+10000;while(home.hasWindowFocus()&&SystemClock.uptimeMillis()<until)SystemClock.sleep(100);
+            for(int i=1;i<8;i++)touch(MotionEvent.ACTION_MOVE,held.centerX(),held.centerY()+i*20*unit);touch(MotionEvent.ACTION_UP,held.centerX(),held.centerY()+140*unit);SystemClock.sleep(1500);
+            tap("Cancel");check("H12 holding a row and then drawing opens only its menu",((EditText)field("query")).length()==0);
             pin("Test Twin",1);search("Test Twin");longPress("Open Test Twin");tap("Pin favorite");node("Slot 1 · Test Twin");
             check("H09 already-pinned app is offered no impossible empty slot",find(getUiAutomation().getRootInActiveWindow(),"Slot 2 · Empty")==null);tap("Cancel");pin("Clock",2);pin("Contacts",3);pin("Files",4);
             check("H09 four favorites are visible in native dock", ((LinearLayout)field("favoriteDock")).getChildCount()==4);
@@ -156,6 +177,13 @@ public class PreferenceTests extends Instrumentation {
         throw new AssertionError("Target did not settle: "+label);
     }
     protected void touch(int action,float x,float y){long t=SystemClock.uptimeMillis();if(action==MotionEvent.ACTION_DOWN)gestureDownTime=t;MotionEvent e=MotionEvent.obtain(gestureDownTime,t,action,x,y,0);e.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);try{if(!getUiAutomation().injectInputEvent(e,true))throw new IllegalStateException("Android rejected injected touch");}finally{e.recycle();}}
+    private void touches(int action,float x,float y,float x2,float y2){
+        MotionEvent.PointerProperties[] ids={new MotionEvent.PointerProperties(),new MotionEvent.PointerProperties()};
+        MotionEvent.PointerCoords[] at={new MotionEvent.PointerCoords(),new MotionEvent.PointerCoords()};
+        for(int i=0;i<2;i++){ids[i].id=i;ids[i].toolType=MotionEvent.TOOL_TYPE_FINGER;at[i].x=i==0?x:x2;at[i].y=i==0?y:y2;at[i].pressure=at[i].size=1;}
+        MotionEvent e=MotionEvent.obtain(gestureDownTime,SystemClock.uptimeMillis(),action,2,ids,at,0,0,1,1,0,0,android.view.InputDevice.SOURCE_TOUCHSCREEN,0);
+        getUiAutomation().injectInputEvent(e,true);e.recycle();
+    }
     protected void longPress(String label)throws Exception{Rect r=new Rect();node(label).getBoundsInScreen(r);touch(MotionEvent.ACTION_DOWN,r.centerX(),r.centerY());long end=SystemClock.uptimeMillis()+10000;do SystemClock.sleep(700);while(home.hasWindowFocus()&&SystemClock.uptimeMillis()<end);touch(MotionEvent.ACTION_UP,r.centerX(),r.centerY());waitForIdleSync();getUiAutomation().waitForIdle(150,5000);}
     protected void swipe(int x,int y,int end,int ey){touch(MotionEvent.ACTION_DOWN,x,y);for(int i=1;i<8;i++){touch(MotionEvent.ACTION_MOVE,x+(end-x)*i/8,y+(ey-y)*i/8);SystemClock.sleep(25);}touch(MotionEvent.ACTION_UP,end,ey);waitForIdleSync();}
     protected void home(){getUiAutomation().injectInputEvent(new KeyEvent(KeyEvent.ACTION_DOWN,KeyEvent.KEYCODE_HOME),true);getUiAutomation().injectInputEvent(new KeyEvent(KeyEvent.ACTION_UP,KeyEvent.KEYCODE_HOME),true);waitForIdleSync();SystemClock.sleep(200);}

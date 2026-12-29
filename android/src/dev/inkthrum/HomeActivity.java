@@ -150,8 +150,16 @@ public final class HomeActivity extends Activity {
                 if (query != null && query.getVisibility() == View.VISIBLE) return query.requestFocus(direction, previous);
                 return super.requestFocus(direction, previous);
             }
+            @Override protected void dispatchDraw(Canvas canvas) { super.dispatchDraw(canvas); if (ink != null) ink.drawInk(canvas); }
         }; root.setOrientation(LinearLayout.VERTICAL);
         root.setFocusableInTouchMode(true);
+        // A letter can start anywhere: touches no control takes, such as on the writing prompt, go to the ink surface.
+        root.setOnTouchListener((v, e) -> {
+            int[] at = new int[2], page = new int[2]; ink.getLocationInWindow(at); root.getLocationInWindow(page);
+            MotionEvent moved = MotionEvent.obtain(e); moved.offsetLocation(page[0] - at[0], page[1] - at[1]);
+            boolean handled = ink.dispatchTouchEvent(moved); moved.recycle();
+            return handled;
+        });
         root.setDefaultFocusHighlightEnabled(false);
         int side = dp(largeScreen ? 48 : 20);
         root.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
@@ -263,6 +271,7 @@ public final class HomeActivity extends Activity {
         });
         list.setOnItemLongClickListener((parent, view, position, id) -> {
             if (ink.sideways) return false;
+            ink.aborted = true;
             show(event("cancel")); new LauncherSettings(this).appMenu(rows.optJSONObject(position)); return true;
         });
         navigation = new LinearLayout(this); navigation.setGravity(Gravity.CENTER_VERTICAL);
@@ -678,7 +687,7 @@ public final class HomeActivity extends Activity {
         if (request == 4) { contactAccess.permissionResult(); return; }
         if (request == 3) { locationContext.permissionResult(); return; }
         if (request == 1) {
-            permissionNotice = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED ? "" : "Microphone denied. Typing and drawing still work. Enable access in Android app settings to speak.";
+            permissionNotice = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED ? "" : "Microphone denied. Typing and drawing still work. Hold to talk again to allow it, or enable it in Android app settings.";
             // Resuming refreshes the list and clears notices; speak after it.
             handler.post(() -> notice(permissionNotice.isEmpty() ? "Microphone allowed. Hold to talk when ready." : permissionNotice));
         }
@@ -754,7 +763,7 @@ public final class HomeActivity extends Activity {
         private JSONArray strokes = new JSONArray(), current;
         private int points;
         private float downX, downY, touchX, touchY;
-        private boolean drawing, waiting, overflow, sideways, scrolled;
+        private boolean drawing, waiting, overflow, sideways, scrolled, aborted;
         private final int slop = ViewConfiguration.get(HomeActivity.this).getScaledTouchSlop();
         private final Runnable commit = () -> {
             JSONArray complete = strokes; boolean valid = !overflow;
@@ -772,8 +781,8 @@ public final class HomeActivity extends Activity {
             handler.removeCallbacks(commit);
             handler.removeCallbacks(settleRefresh); handler.post(settleRefresh);
             path.reset(); strokes = new JSONArray(); current = null;
-            points = 0; drawing = false; waiting = false; overflow = false; list.setAlpha(1f);
-            writingPrompt.setText("Write anywhere to find an app"); message.setAlpha(1f); invalidate();
+            points = 0; drawing = false; waiting = false; overflow = false; aborted = true; list.setAlpha(1f);
+            writingPrompt.setText("Write anywhere to find an app"); message.setAlpha(1f); root.invalidate();
         }
         @Override protected void onMeasure(int widthSpec,int heightSpec){
             if (largeScreen && query.getVisibility() == View.VISIBLE) {
@@ -786,19 +795,21 @@ public final class HomeActivity extends Activity {
             size.width=-1;
             super.onMeasure(widthSpec,heightSpec);
         }
-        @Override protected void dispatchDraw(Canvas canvas) {
-            super.dispatchDraw(canvas);
-            canvas.drawPath(path,paint);
+        /** Drawn over the whole page, since a letter can start or end beyond this view. */
+        void drawInk(Canvas page) {
+            int[] at = new int[2], origin = new int[2]; getLocationInWindow(at); root.getLocationInWindow(origin);
+            page.save(); page.translate(at[0] - origin[0], at[1] - origin[1]); page.drawPath(path, paint); page.restore();
         }
         /** A sideways drag is neither a tap nor a long press: end it as a cancel so the row under it does not open. */
         @Override public boolean dispatchTouchEvent(MotionEvent e) {
             int action = e.getActionMasked();
-            if (action == MotionEvent.ACTION_DOWN) { touchX = e.getX(); touchY = e.getY(); scrolled = sideways = false; }
+            if (action == MotionEvent.ACTION_DOWN) { touchX = e.getX(); touchY = e.getY(); scrolled = sideways = aborted = false; }
+            if (action == MotionEvent.ACTION_POINTER_DOWN) aborted = true;
             float dx = Math.abs(e.getX() - touchX);
             if (action == MotionEvent.ACTION_MOVE && !scrolled && dx > slop && dx > Math.abs(e.getY() - touchY)) sideways = true;
             if (action != MotionEvent.ACTION_UP && action != MotionEvent.ACTION_CANCEL) return super.dispatchTouchEvent(e);
             MotionEvent end = MotionEvent.obtain(e);
-            if (sideways && (allApps || query.getVisibility() == View.VISIBLE)) end.setAction(MotionEvent.ACTION_CANCEL);
+            if (sideways && (aborted || allApps || query.getVisibility() == View.VISIBLE)) end.setAction(MotionEvent.ACTION_CANCEL);
             sideways = false;
             boolean handled = super.dispatchTouchEvent(end); end.recycle();
             return handled;
@@ -809,7 +820,7 @@ public final class HomeActivity extends Activity {
             if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
                 handler.removeCallbacks(commit); downX = e.getX(); downY = e.getY(); drawing = false;
                 if (waiting) { begin(); return true; }
-            } else if (e.getActionMasked() == MotionEvent.ACTION_MOVE && Math.hypot(e.getX()-downX, e.getY()-downY) > slop) {
+            } else if (!aborted && e.getActionMasked() == MotionEvent.ACTION_MOVE && Math.hypot(e.getX()-downX, e.getY()-downY) > slop) {
                 begin(); movement(e); return true;
             } else if (e.getActionMasked() == MotionEvent.ACTION_CANCEL) reset();
             return false;
@@ -831,14 +842,12 @@ public final class HomeActivity extends Activity {
             for (int i = 0; i < e.getHistorySize(); ++i) {
                 float x = e.getHistoricalX(i), y = e.getHistoricalY(i); path.lineTo(x,y); point(x,y);
             }
-            path.lineTo(e.getX(),e.getY()); point(e.getX(),e.getY()); invalidate();
+            path.lineTo(e.getX(),e.getY()); point(e.getX(),e.getY()); root.invalidate();
         }
         @Override public boolean onTouchEvent(MotionEvent e) {
             if (allApps || query.getVisibility() == View.VISIBLE) return false;
             if (e.getActionMasked() == MotionEvent.ACTION_CANCEL || e.getPointerCount() > 1) { reset(); return true; }
-            if (e.getActionMasked() == MotionEvent.ACTION_DOWN && !drawing) {
-                downX = e.getX(); downY = e.getY(); begin();
-            }
+            if (!drawing && !aborted && e.getActionMasked() == MotionEvent.ACTION_MOVE && Math.hypot(e.getX()-downX, e.getY()-downY) > slop) begin();
             if (!drawing) return true;
             movement(e);
             if (e.getActionMasked() == MotionEvent.ACTION_UP) {
