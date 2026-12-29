@@ -45,6 +45,16 @@ Decision: Count an emulator run as quiet when, before and after it, the emulator
 
 Decision: Bound short synthesized-query investigation to thirty minutes using the same recordings directly in the off-device decoder; fix a demonstrated capture loss with a regression test, otherwise file one transcript-bearing issue and disclose the decoder limitation — short-input variability needs a bounded localization.
 
+Decision: Allow up to three hours to locate one-word speech losses and aim to show the intended app in at least 90% of attempts across at least 30 names spoken once each by three or more synthetic voices. Publish the rate, test any repair and retain a measured miss as a known limit with issue #11 open — short names are the main use of hold to talk.
+
+Decision: Spend up to two hours sweeping first use on a phone with both gesture and three-button navigation before cutting the next candidate. Record gestures, labels, settings and outcomes, and require a check that fails on rc.7 for each fault — repeated reviews have found related first-minute faults.
+
+Decision: Allow at most three new Q11 review rounds under the existing quiet rule. Each round uses a fresh reviewer with only the signed candidate, README and emulator. Require a failing check before each repair and a new candidate and reviewer to pass it. Stop on a third failure with the latest candidate still a pre-release — usability approval requires a pass without unresolved faults.
+
+Decision: Collect system ANR traces and input timing during reviews. Keep the isolated observation in issue #10 as a known limit unless it recurs in quiet conditions, in which case require an explanation before release — the previous quiet incident lacked decisive traces.
+
+Decision: Rerun all fourteen suites on both phone and tablet at each API extreme on the release commit, allow the Android 17 tablet taskbar overlap as a disclosed limitation, and require reviewed captures and a demo from the passing candidate before release — earlier matrix results and media cover older builds.
+
 ## Research scope and sources
 
 The comparison baseline is the last archived public release, 1.3.8-Beta, uploaded

@@ -111,6 +111,7 @@
   <instrumentation android:name=".LargeTextTests" android:targetPackage="dev.inkthrum" android:label="Native large-text layout tests"/>
   <instrumentation android:name=".TalkBackTests" android:targetPackage="dev.inkthrum.tests" android:label="Actual TalkBack gesture tests"/>
   <instrumentation android:name=".SpeechRouteProbe" android:targetPackage="dev.inkthrum" android:label="Synthetic route probe"/>
+  <instrumentation android:name=".SpokenNames" android:targetPackage="dev.inkthrum" android:label="One-word speech tests"/>
   <instrumentation android:name=".BreadthTests" android:targetPackage="dev.inkthrum" android:label="Prediction and search tests"/>
   <instrumentation android:name=".ContextTests" android:targetPackage="dev.inkthrum" android:label="Context learning tests"/>
   <instrumentation android:name=".ContactTests" android:targetPackage="dev.inkthrum" android:label="Contact UI tests"/>

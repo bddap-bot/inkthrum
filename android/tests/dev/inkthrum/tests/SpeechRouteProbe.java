@@ -31,7 +31,7 @@ public class SpeechRouteProbe extends Instrumentation {
                 byte[] bytes=java.nio.file.Files.readAllBytes(new File(getTargetContext().getFilesDir(),"probe.pcm").toPath());
                 pcm=new short[bytes.length/2];ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(pcm);
             } else {
-                pcm=new short[16000*6];
+                pcm=new short[16000*(fixture.equals("batch")?3:6)];
                 AudioRecord rec=new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION,16000,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT,4096);
                 try {
                     rec.startRecording();Bundle ready=new Bundle();ready.putString("ready","recording");sendStatus(1,ready);
@@ -55,14 +55,20 @@ public class SpeechRouteProbe extends Instrumentation {
             JSONArray rows=(JSONArray)rowsField.get(home);
             Field listField=home.getClass().getDeclaredField("list");listField.setAccessible(true);
             AbsListView list=(AbsListView)listField.get(home);
+            JSONArray shown=new JSONArray();
             final boolean[] visible={false};
             runOnMainSync(()->{
+                for(int i=0;i<list.getChildCount();i++){
+                    View row=list.getChildAt(i);
+                    if(row instanceof TextView && row.isShown() && row.getGlobalVisibleRect(new android.graphics.Rect()))
+                        shown.put(((TextView)row).getText().toString());
+                }
                 View first=list.getChildAt(0);
                 visible[0]=expected.equals("none")?list.getAdapter().getCount()==0:
                     first instanceof TextView && ((TextView)first).getText().toString().equals(expected) && first.isShown();
             });
             boolean matched=expected.equals("none")?rows.length()==0:rows.length()>0 && rows.getJSONObject(0).getString("label").equals(expected);
-            result.putString("report",new JSONObject().put("decoded",decoded).put("apps",rows).put("expected",expected).put("passed",matched && visible[0]).toString());
+            result.putString("report",new JSONObject().put("decoded",decoded).put("shown",shown).put("apps",rows).put("expected",expected).put("passed",matched && visible[0]).toString());
             if(!matched || !visible[0])throw new AssertionError("Unexpected speech candidates");
             finish(Activity.RESULT_OK,result);
         }catch(Throwable error){result.putString("failure",error.toString());finish(Activity.RESULT_CANCELED,result);}
