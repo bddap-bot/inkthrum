@@ -61,6 +61,23 @@ pub struct Catalog {
 }
 
 impl Catalog {
+    pub(crate) fn ink_support(&self, prefs: &Preferences, query: &str) -> (usize, usize) {
+        let needle = search::normalize(query);
+        self.entries
+            .iter()
+            .filter(|e| {
+                e.app.available
+                    && e.normalized.contains(&needle)
+                    && !prefs.hidden.contains(&e.app.id.key())
+            })
+            .fold((0, 0), |(starts, contains), e| {
+                (
+                    starts + usize::from(e.normalized.starts_with(&needle)),
+                    contains + 1,
+                )
+            })
+    }
+
     /// Reject incomplete snapshots rather than silently dropping installed apps.
     /// Failed refreshes preserve the previous catalog.
     pub fn replace(&mut self, apps: Vec<App>) -> Result<(), &'static str> {

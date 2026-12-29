@@ -74,7 +74,7 @@ public class HandwritingTests extends PreferenceTests {
                 for(int i=0;i<list.getChildCount();i++){View row=list.getChildAt(i);int[] at=new int[2];row.getLocationOnScreen(at);if(at[1]>=listRect.top&&at[1]+row.getHeight()<=listRect.bottom)fullyVisible++;}
                 observations.put(new JSONObject().put("id",sample.getString("id")).put("label",sample.getString("label")).put("query",query).put("correct_top1",query.equalsIgnoreCase(sample.getString("label"))).put("rows",rows.length()).put("fully_visible_rows",fullyVisible));
                 TextView prompt=(TextView)field("writingPrompt");
-                check("H03 query shows continuation guidance for "+sample.getString("id"),prompt.isShown()&&prompt.getText().toString().equals("Keep writing to narrow results"));
+                check("H03 query shows continuation guidance for "+sample.getString("id"),prompt.isShown()&&prompt.getText().toString().equals("Draw to add · swipe left to erase"));
                 if(n==0){
                     check("H03 correction is visibly offered",count>0);
                     String description=alternatives.getChildAt(0).getContentDescription().toString();tap(description);
@@ -84,6 +84,15 @@ public class HandwritingTests extends PreferenceTests {
             home();Rect area=new Rect();((View)field("ink")).getGlobalVisibleRect(area);
             touch(MotionEvent.ACTION_DOWN,area.centerX(),area.bottom-8);touch(MotionEvent.ACTION_UP,area.centerX(),area.bottom-8);SystemClock.sleep(600);
             check("H03 a tap never appends a letter",((EditText)field("query")).length()==0);
+            swipe(area.centerX(),area.top+8,area.centerX(),area.bottom-8);SystemClock.sleep(850);
+            LinearLayout choices=(LinearLayout)field("letters");
+            check("A stem has a correction",choices.getChildCount()>0);
+            for(View start:new View[]{choices.getChildAt(0),(View)field("inkQuery"),(View)field("ink")}){
+                Rect bounds=new Rect();start.getGlobalVisibleRect(bounds);
+                int before=((EditText)field("query")).length();
+                swipe(bounds.centerX(),bounds.centerY(),bounds.centerX(),area.bottom-8);SystemClock.sleep(850);
+                check("Drawing adds regardless of start height "+before,((EditText)field("query")).length()==before+1);
+            }
             result.putString("checks",checks.toString());result.putString("observations",observations.toString());finish(Activity.RESULT_OK,result);
         }catch(Throwable error){result.putString("failure",error.toString());result.putString("checks",checks.toString());result.putString("observations",observations.toString());result.putString("ui",dump(getUiAutomation().getRootInActiveWindow()));finish(Activity.RESULT_CANCELED,result);}
     }

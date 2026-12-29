@@ -708,7 +708,12 @@ impl Engine {
                 Ok(self.current_view(""))
             }
             Request::Ink { strokes } => {
-                let result = self.input.ink(&self.recognizer, &strokes);
+                let result = self.input.ink_for_apps(
+                    &self.recognizer,
+                    &strokes,
+                    &self.catalog,
+                    &self.preferences,
+                );
                 self.speech_results = None;
                 let message = match result {
                     InkResult::Letter => "Swipe left to erase",
@@ -1429,6 +1434,46 @@ mod handwriting_refresh_tests {
     use super::*;
     use inkthrum_core::ink::Point;
     #[test]
+    fn stem_prefers_visible_prefix_then_substring_and_keeps_both_choices() {
+        for (labels, hidden, prefix, expected) in [
+            (vec!["Lamp", "Files", "Mirror"], false, "", "l"),
+            (vec!["Lamp", "Mirror"], true, "", "i"),
+            (vec!["Clock"], false, "", "l"),
+            (vec!["Files", "Flow", "Flute"], false, "f", "fl"),
+            (vec!["Files", "Flow", "Film"], false, "f", "fi"),
+        ] {
+            let mut engine = Engine::default();
+            engine
+                .catalog
+                .replace(
+                    labels
+                        .iter()
+                        .map(|name| App {
+                            id: AppId {
+                                profile: 0,
+                                component: name.to_string(),
+                            },
+                            label: name.to_string(),
+                            available: true,
+                        })
+                        .collect(),
+                )
+                .unwrap();
+            if hidden {
+                engine.preferences.hidden.insert("0:Lamp".into());
+            }
+            engine.input.set_text(prefix.to_owned()).unwrap();
+            let view = engine
+                .respond(Request::Ink {
+                    strokes: vec![vec![Point { x: 30., y: 100. }, Point { x: 31., y: 2. }]],
+                })
+                .unwrap();
+            assert_eq!(view["query"], expected);
+            let pair = &view["letters"].as_array().unwrap()[..2];
+            assert!(pair.iter().any(|v| v == "I") && pair.iter().any(|v| v == "L"));
+        }
+    }
+    #[test]
     fn ambiguous_ink_survives_catalog_and_non_edit_search_refresh() {
         let mut engine = Engine::default();
         engine
@@ -1447,7 +1492,7 @@ mod handwriting_refresh_tests {
                 strokes: vec![vec![Point { x: 20., y: 20. }, Point { x: 21., y: 180. }]],
             })
             .unwrap();
-        assert_eq!(view["query"], "l");
+        assert_eq!(view["query"], "i");
         assert_eq!(view["apps"][0]["label"], "Ibis");
         assert!(view["letters"].as_array().unwrap().iter().any(|v| v == "I"));
         let next = engine

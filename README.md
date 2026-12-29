@@ -4,9 +4,9 @@ An original Android home screen for finding apps by name, handwriting and habit.
 A quiet list keeps the next action close; hold-to-talk finds spoken app names offline.
 
 **Pre-release candidate: validation is still in progress.** Download the
-[signed v0.1.0-rc.12 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.12/inkthrum.apk)
+[signed v0.1.0-rc.13 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.13/inkthrum.apk)
 (about 50 MB), available without an account.
-[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.12) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
+[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.13) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
 scope, historical research, unfinished behavior and release gates.
 
 ## What works in the current implementation
@@ -16,7 +16,11 @@ candidate matching, time-of-day recommendations, profile-aware app identity,
 versioned local learning, and cancellation-safe voice sessions. Handwriting
 appends a letter after drawing over the home list. A small bundled classifier
 runs in Rust and carries several letter hypotheses into app search. Draw another
-letter to narrow results, swipe left to erase, or tap a letter alternative.
+stroke within 420 ms to finish the same letter. After the choices appear,
+drawing adds a letter even if you start over a choice. Tap a choice to replace
+the last letter, or swipe left to erase. A straight line favors visible app
+names starting with the resulting query, then names containing it. Search
+ignores case, so the choices show **i** and **L** for the two letter shapes.
 Slide up or down over the icons to scroll a long list of matches. You can scroll
 spoken results from anywhere on a row. Tap **Type** to use the keyboard.
 
@@ -106,7 +110,7 @@ release work](docs/SCOPE.md).
 ## Install
 
 1. On your Android phone, download **inkthrum.apk** from the
-   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.12).
+   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.13).
    No GitHub account is required.
 2. Open the downloaded file. If Android blocks installation, follow its Settings
    prompt to allow **Install unknown apps** for the browser or file manager you used,

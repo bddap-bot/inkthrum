@@ -58,12 +58,55 @@ impl Input {
     }
 
     pub fn ink(&mut self, recognizer: &Recognizer, strokes: &[Stroke]) -> InkResult {
+        self.compose(recognizer, strokes, |_| (0, 0))
+    }
+
+    pub fn ink_for_apps(
+        &mut self,
+        recognizer: &Recognizer,
+        strokes: &[Stroke],
+        catalog: &crate::catalog::Catalog,
+        prefs: &crate::storage::Preferences,
+    ) -> InkResult {
+        self.compose(recognizer, strokes, |query| {
+            catalog.ink_support(prefs, query)
+        })
+    }
+
+    fn compose(
+        &mut self,
+        recognizer: &Recognizer,
+        strokes: &[Stroke],
+        support: impl Fn(&str) -> (usize, usize),
+    ) -> InkResult {
         self.alternatives.clear();
         if erase_gesture(strokes) {
             self.erase();
             return InkResult::Erased;
         }
-        self.append_candidates(&recognizer.recognize(strokes))
+        let mut candidates = recognizer.recognize(strokes);
+        // A straight stem has no distinguishing foot or dot. Resolve only
+        // this ambiguity, leaving the classifier and all other shapes alone.
+        if let [line] = strokes {
+            if !candidates.is_empty() && line.len() >= 2 {
+                let height = (line[0].y - line[line.len() - 1].y).abs();
+                if height >= 20.
+                    && line
+                        .iter()
+                        .all(|p| (p.x - line[0].x).abs() <= height * 0.12)
+                {
+                    let i = support(&format!("{}i", self.query));
+                    let l = support(&format!("{}l", self.query));
+                    let preferred = if i >= l { 'I' } else { 'L' };
+                    let cost = candidates[0].error;
+                    candidates
+                        .sort_by_key(|c| (c.letter != preferred, !matches!(c.letter, 'I' | 'L')));
+                    candidates[0].error = cost;
+                    candidates[1].error = cost;
+                }
+            }
+        }
+        self.append_candidates(&candidates)
     }
 
     fn append_candidates(&mut self, candidates: &[Candidate]) -> InkResult {

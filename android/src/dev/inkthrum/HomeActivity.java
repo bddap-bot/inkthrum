@@ -157,12 +157,7 @@ public final class HomeActivity extends Activity {
         }; root.setOrientation(LinearLayout.VERTICAL);
         root.setFocusableInTouchMode(true);
         // A letter can start anywhere: touches no control takes, such as on the writing prompt, go to the ink surface.
-        root.setOnTouchListener((v, e) -> {
-            int[] at = new int[2], page = new int[2]; ink.getLocationInWindow(at); root.getLocationInWindow(page);
-            MotionEvent moved = MotionEvent.obtain(e); moved.offsetLocation(page[0] - at[0], page[1] - at[1]);
-            boolean handled = ink.dispatchTouchEvent(moved); moved.recycle();
-            return handled;
-        });
+        root.setOnTouchListener(this::forwardInk);
         root.setDefaultFocusHighlightEnabled(false);
         int side = dp(largeScreen ? 48 : 20);
         root.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
@@ -235,6 +230,7 @@ public final class HomeActivity extends Activity {
         inkQuery = text("", 22); inkQuery.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         inkQuery.setSingleLine(true); inkQuery.setEllipsize(android.text.TextUtils.TruncateAt.END);
         inkQuery.setMinHeight(dp(48)); inkQuery.setGravity(Gravity.CENTER_VERTICAL); inkQuery.setVisibility(View.GONE);
+        inkQuery.setOnTouchListener(new WriteThrough());
         actionLabel(inkQuery, "Edit app query"); inkQuery.setOnClickListener(v -> typing());
         queryBar.addView(inkQuery, new LinearLayout.LayoutParams(0, textControlHeight(inkQuery), 1));
         letters = new LinearLayout(this); letters.setGravity(Gravity.CENTER_VERTICAL); letters.setVisibility(View.GONE);
@@ -327,7 +323,7 @@ public final class HomeActivity extends Activity {
         LinearLayout feedback = new LinearLayout(this); feedback.setGravity(Gravity.CENTER_VERTICAL);
         feedback.setOrientation(LinearLayout.VERTICAL);
         LinearLayout corrections = new LinearLayout(this); corrections.setGravity(Gravity.CENTER_VERTICAL);
-        correctionHint = text("Try instead", 13); correctionHint.setPadding(dp(4),0,dp(12),0); correctionHint.setVisibility(View.GONE);
+        correctionHint = text("Draw to add · tap to replace", 13); correctionHint.setPadding(dp(4),0,dp(8),0); correctionHint.setMaxWidth(dp(160)); correctionHint.setVisibility(View.GONE);
         corrections.addView(correctionHint); corrections.addView(letters);
         feedback.addView(corrections); feedback.addView(message, new LinearLayout.LayoutParams(-1, -2));
         body.addView(feedback);
@@ -492,7 +488,7 @@ public final class HomeActivity extends Activity {
         if(largeScreen && list instanceof GridView)((GridView)list).setNumColumns(allApps?2:1);
         alphabetButton.setVisibility(allApps ? View.VISIBLE : View.GONE);
         webButton.setVisibility(!webUrl.isEmpty() && query.length()>0 ? View.VISIBLE : View.GONE);
-        writingPrompt.setText(query.length()>0 ? "Keep writing to narrow results" : "Draw on the list to find an app");
+        writingPrompt.setText(query.length()>0 ? "Draw to add · swipe left to erase" : "Draw on the list to find an app");
         writingPrompt.setVisibility(compact || editing || allApps || showingSpeech ? View.GONE : View.VISIBLE);
         body.setGravity(largeScreen && editing ? Gravity.BOTTOM : Gravity.TOP);
         LinearLayout.LayoutParams inkSize = (LinearLayout.LayoutParams) ink.getLayoutParams();
@@ -685,6 +681,7 @@ public final class HomeActivity extends Activity {
                     if (query.getText().toString().toUpperCase(Locale.ROOT).endsWith(value)) continue;
                     String choiceLabel = value.equals("I") ? "i" : value;
                     Button alternative = button(choiceLabel, v -> { ink.reset(); show(event("correct", "letter", value)); });
+                    alternative.setOnTouchListener(new WriteThrough());
                     alternative.setTextSize(13);
                     GradientDrawable choice = new GradientDrawable(); choice.setCornerRadius(dp(16));
                     choice.setColor(android.graphics.Color.TRANSPARENT); choice.setStroke(dp(1), accent);
@@ -851,6 +848,37 @@ public final class HomeActivity extends Activity {
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); home(); }
     private void back() { if (query.getVisibility() == View.VISIBLE) { cancelTouch(); closeTyping(); } else home(); }
     @Override public void onBackPressed() { back(); }
+
+    private boolean forwardInk(View source, MotionEvent e) {
+        int[] at = new int[2], page = new int[2]; ink.getLocationInWindow(at); source.getLocationInWindow(page);
+        MotionEvent moved = MotionEvent.obtain(e); moved.offsetLocation(page[0] - at[0], page[1] - at[1]);
+        boolean handled = ink.dispatchTouchEvent(moved); moved.recycle();
+        return handled;
+    }
+
+    // A correction or query tap still clicks. Once a drag leaves touch
+    // slop, cancel the click and replay its origin on the writing surface.
+    private final class WriteThrough implements View.OnTouchListener {
+        private float x, y;
+        private boolean writing;
+        @Override public boolean onTouch(View v, MotionEvent e) {
+            int action = e.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN) {
+                writing = false; x = e.getX(); y = e.getY();
+            }
+            if (!writing && action == MotionEvent.ACTION_MOVE && e.getPointerCount() == 1
+                    && !showingSpeech && Math.hypot(e.getX()-x, e.getY()-y) > ink.slop) {
+                writing = true;
+                MotionEvent cancel = MotionEvent.obtain(e);
+                cancel.setAction(MotionEvent.ACTION_CANCEL); v.onTouchEvent(cancel); cancel.recycle();
+                MotionEvent start = MotionEvent.obtain(e.getDownTime(), e.getDownTime(), MotionEvent.ACTION_DOWN, x, y, 0);
+                forwardInk(v, start); start.recycle();
+            }
+            if (!writing) return false;
+            forwardInk(v,e);
+            return true;
+        }
+    }
 
     private final class InkSurface extends FrameLayout {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
