@@ -203,3 +203,34 @@ because it is a button that opens the calendar. New in the repeats:
 
 rc.6 was the last of the two correction rounds allowed. **Q11 stays open:** rc.7 has
 not been reviewed.
+
+## rc.8
+
+A fresh reviewer used the signed APK (SHA-256
+`94cd685bbcd67fe47f704c2b200ab8dfce0db1bfa94bfb4f50fcba6e21027910`),
+README and Android 11 phone emulator. Before and after, swap was 8.012%
+and 6.130% of resident memory and host memory pressure full avg10 was
+0.89 and 0.00. No new system ANR trace appeared.
+
+**Failed.** Clock appeared in both suggestions and the favorite dock.
+Holding the favorite offered Pin again with no direct way to unpin.
+Typing, selecting a result, adapting to a launch, correcting and erasing a
+letter, hiding, restoring, the alphabet jump and changing Home worked.
+The emulator failed to start its audio driver. Four holds returned no match
+and the virtual monitor stayed idle during a hold, so this review did not
+verify recognition.
+
+[Android regression](../../android/tests/dev/inkthrum/tests/FirstUseTests.java)
+failed on both the duplicate and the menu using the rc.8 application source.
+The [Rust regression](../../core/tests/behavior.rs) reproduced the duplicate
+with two profiles. Home now fills the list with other apps while preserving
+learned scores. The dock menu offers Unpin, and Swap with multiple favorites.
+The Android test verifies unpinning restores Clock to suggestions and removes
+the dock entry. The Rust test checks that search retains both profiles, only
+the pinned profile leaves suggestions and its rank returns on unpin.
+
+On Android 11 at 720 × 1280 and 320 dpi, the rc.9 application source
+(development APK SHA-256 `78300deec71ae9609ca1c624d47603fa44e079ea36fd18bc8e31b9f94c46cb06`)
+passed 23 first-use assertions, 56 preference checks, 14 profile lifecycle
+checks and 21 profile-choice checks. The latter includes swapping choices
+with personal and work copies pinned together.

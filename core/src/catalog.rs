@@ -149,7 +149,10 @@ impl Catalog {
         let mut entries: Vec<_> = self
             .entries
             .iter()
-            .filter(|e| e.app.available && !prefs.hidden.contains(&e.app.id.key()))
+            .filter(|e| {
+                let key = e.app.id.key();
+                e.app.available && !prefs.hidden.contains(&key) && !prefs.favorites.contains(&key)
+            })
             .collect();
         entries.sort_by_cached_key(|e| {
             let score = prefs.usage.get(&e.app.id.key()).map_or(0, |u| {

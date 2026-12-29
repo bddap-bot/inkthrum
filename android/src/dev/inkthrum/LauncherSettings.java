@@ -117,18 +117,27 @@ final class LauncherSettings {
         if(app==null || !app.has("id")) return;
         JSONObject options = home.event("favorite_slots","id",app.optJSONObject("id"));
         boolean hidden = options.optBoolean("hidden");
+        int pinned = options.optInt("pinned_slot", -1);
+        JSONArray slots = options.optJSONArray("slots");
+        java.util.ArrayList<String> actions = new java.util.ArrayList<>();
+        actions.add(pinned < 0 ? "Pin favorite" : "Unpin favorite");
+        actions.add(hidden ? "Restore to home and search" : "Hide from home and search");
+        actions.add("App information");
+        actions.add("Uninstall");
+        if (pinned >= 0 && slots != null && slots.length() > 1) actions.add("Swap favorite");
         new ChoiceDialog(home).setTitle(home.appLabel(app))
-            .setItems(new String[]{"Pin favorite",hidden ? "Restore to home and search" : "Hide from home and search","App information","Uninstall"},(d,w)->{
-                if(w==0) chooseSlot(app, options.optJSONArray("slots"));
-                else if(w==1) apply(home.object("op",hidden ? "unhide" : "hide","id",app.optJSONObject("id")));
+            .setItems(actions.toArray(new String[0]), (d,w) -> {
+                if (w == 0 && pinned >= 0) apply(home.object("op","remove_favorite","slot",pinned));
+                else if (w == 0 || w == 4) chooseSlot(app, slots, pinned >= 0);
+                else if (w == 1) apply(home.object("op",hidden ? "unhide" : "hide","id",app.optJSONObject("id")));
                 else home.manageApp(app,w==3);
             }).setNegativeButton("Cancel",null).show();
     }
-    private void chooseSlot(JSONObject app, JSONArray slots) {
+    private void chooseSlot(JSONObject app, JSONArray slots, boolean swap) {
         if(slots==null) { home.notice("Favorite choices unavailable. Try again."); return; }
         String[] names=new String[slots.length()];
         for(int i=0;i<names.length;i++) names[i]="Slot "+(slots.optJSONObject(i).optInt("slot")+1)+" · "+home.appLabel(slots.optJSONObject(i));
-        new ChoiceDialog(home).setTitle("Pin "+home.appLabel(app)).setItems(names,(d,n)->apply(home.object("op","favorite","id",app.optJSONObject("id"),"slot",slots.optJSONObject(n).optInt("slot")))).setNegativeButton("Cancel",null).show();
+        new ChoiceDialog(home).setTitle((swap ? "Swap " : "Pin ")+home.appLabel(app)).setItems(names,(d,n)->apply(home.object("op","favorite","id",app.optJSONObject("id"),"slot",slots.optJSONObject(n).optInt("slot")))).setNegativeButton("Cancel",null).show();
     }
 
     private void favorites() {

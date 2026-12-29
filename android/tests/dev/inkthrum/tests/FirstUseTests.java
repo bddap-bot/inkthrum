@@ -56,7 +56,19 @@ public final class FirstUseTests extends PreferenceTests {
         expect("Empty hidden list explains search too", message().contains("search"));
         pin("Clock", 1);
         home();
+        expect("Home fills six suggestions without repeating a favorite",
+                ((JSONArray)field("rows")).length() == 6 && !field("rows").toString().contains("Clock"));
         longPress("Favorite Clock");
+        boolean unpin = visible("Unpin favorite");
+        expect("Favorite menu offers unpin instead of pin", unpin && !visible("Pin favorite"));
+        if (unpin) {
+            tap("Unpin favorite");
+            checkEventually("Unpin restores Clock to suggestions", () -> field("rows").toString().contains("Clock"));
+            check("Unpin removes the exact dock entry", state().getJSONArray("favorites").length() == 0);
+            pin("Clock", 1);
+            home();
+            longPress("Favorite Clock");
+        }
         expect("Hide explains removal from home and search", visible("Hide from home and search"));
         tap(visible("Hide from home and search") ? "Hide from home and search" : "Hide from suggestions");
         home();

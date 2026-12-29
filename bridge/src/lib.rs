@@ -551,16 +551,18 @@ impl Engine {
             Request::Settings => Ok(self.settings_view()),
             Request::FavoriteSlots { id } => {
                 let mut slots = self.favorite_view();
-                if self.preferences.favorites.len() < 4
-                    && !self.preferences.favorites.contains(&id.key())
-                {
+                let key = id.key();
+                let pinned = self.preferences.favorites.iter().position(|k| *k == key);
+                if self.preferences.favorites.len() < 4 && pinned.is_none() {
                     let slot = self.preferences.favorites.len();
                     slots
                         .as_array_mut()
                         .ok_or("Favorite slots unavailable")?
                         .push(json!({"label":"Empty", "slot":slot}));
                 }
-                Ok(json!({"slots":slots, "hidden":self.preferences.hidden.contains(&id.key())}))
+                Ok(
+                    json!({"slots":slots, "pinned_slot":pinned, "hidden":self.preferences.hidden.contains(&key)}),
+                )
             }
             Request::Preference { change } => {
                 if let Some(id) = change.app_id() {
@@ -1171,6 +1173,7 @@ mod tests {
         let existing = engine
             .respond(Request::FavoriteSlots { id: pinned.id })
             .unwrap();
+        assert_eq!(existing["pinned_slot"], 0);
         assert_eq!(existing["slots"].as_array().unwrap().len(), 1);
         let new = engine
             .respond(Request::FavoriteSlots {

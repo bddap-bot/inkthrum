@@ -4,9 +4,9 @@ An original Android home screen for finding apps by name, handwriting and habit.
 A quiet list keeps the next action close; hold-to-talk finds spoken app names offline.
 
 **Pre-release candidate: validation is still in progress.** Download the
-[signed v0.1.0-rc.8 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.8/inkthrum.apk)
+[signed v0.1.0-rc.9 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.9/inkthrum.apk)
 (about 50 MB), available without an account.
-[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.8) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
+[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.9) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
 scope, historical research, unfinished behavior and release gates.
 
 ## What works in the current implementation
@@ -87,7 +87,9 @@ system keyboard for those names. UI text and the speech model remain English.
 The home screen shows time, date, app icons and compact navigation. Clock/date
 open system actions; home-role setup and the input guide are in Launcher settings, opened by **Settings** at the top right.
 The Android bridge displays native controls, enumerates apps through
-LauncherApps, forwards input to Rust, and requests the system home role. Four favorites can be pinned and managed; hiding an app removes it from favorites, suggestions and search.
+LauncherApps, forwards input to Rust, and requests the system home role. Long press an app to pin it to one of four favorite slots. While pinned, it
+stays out of the suggestions above the dock. Long press it again to unpin it.
+Hiding an app removes it from favorites, suggestions and search.
 It stays in **Apps**. Long press it there to restore it or use **Hidden apps** in settings.
 The drawer supports scrolling and an alphabet index. Swipe in from the lower right screen edge to open it. With gesture navigation, Android can reserve the upper edge for Back. Start beside the bottom controls. Long press
 opens app information and, for personal-profile apps, the system uninstall confirmation. Optional web actions
@@ -103,7 +105,7 @@ release work](docs/SCOPE.md).
 ## Install
 
 1. On your Android phone, download **inkthrum.apk** from the
-   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.8).
+   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.9).
    No GitHub account is required.
 2. Open the downloaded file. If Android blocks installation, follow its Settings
    prompt to allow **Install unknown apps** for the browser or file manager you used,

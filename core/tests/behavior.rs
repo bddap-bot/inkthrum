@@ -455,3 +455,28 @@ fn a_name_heard_twice_still_finds_the_app() {
     assert_eq!(first("duo duo").as_deref(), Some("Duo Duo"));
     assert_eq!(first("clock lamp"), None);
 }
+
+#[test]
+fn home_suppresses_only_the_pinned_profile_without_forgetting_its_rank() {
+    let personal = app("Clock", 0);
+    let work = app("Clock", 10);
+    let c = catalog(vec![
+        personal.clone(),
+        work.clone(),
+        app("Dial", 0),
+        app("Files", 0),
+        app("Mail", 0),
+        app("Maps", 0),
+        app("Music", 0),
+    ]);
+    let mut prefs = Preferences::default();
+    prefs.record_launch(&personal.id, 100, 8);
+    prefs.favorites.push(personal.id.key());
+    let rows = c.recommendations(&prefs, 100, 8);
+    assert_eq!(rows.len(), 6);
+    assert!(!rows.iter().any(|a| a.id == personal.id));
+    assert!(rows.iter().any(|a| a.id == work.id));
+    assert_eq!(c.search("Clock", &prefs).len(), 2);
+    prefs.favorites.clear();
+    assert_eq!(c.recommendations(&prefs, 100, 8)[0].id, personal.id);
+}

@@ -77,7 +77,7 @@ public class ProfileChoiceTests extends PreferenceTests {
                 && workButton.getLayout().getLineCount()==1
                 && (workButton.getLayout().getEllipsisCount(0)==0 || workButton.getLayout().getEllipsisStart(0)>=7));
             launchFavorite(WORK,workId);launchFavorite(NAME,0);
-            menu(true);tap("Pin favorite");visibleText("Slot 1 · "+WORK);visibleText("Slot 2 · "+NAME);
+            menu(true);tap("Swap favorite");visibleText("Slot 1 · "+WORK);visibleText("Slot 2 · "+NAME);
             check("Q03 favorite slot dialog distinguishes both profile copies");tap("Cancel");
             settings("Favorites");visibleText("1 · "+WORK);visibleText("2 · "+NAME);
             check("Q03 favorite management list distinguishes both profiles");tap("1 · "+WORK);visibleText(WORK);
