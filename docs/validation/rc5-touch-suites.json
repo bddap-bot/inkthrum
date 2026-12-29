@@ -1,0 +1,130 @@
+{
+ "build": "x86_64 development build of the rc.5 app source; the published APK is a separate signed build.",
+ "profiles": [
+  {
+   "profile": "API 30 phone, 720x1280, 320 dpi",
+   "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+   "suites": {
+    "preferences": {
+     "passed": 47,
+     "app_apk_sha256": "06036fb63db36c9ea08fd210334fb0bd1014856dff7a2a51d27fc0b6bbce3e04",
+     "tests_apk_sha256": "b809767cd0ddbc6ce59311bce5b58a6a00490bbaf0a291c7330ee43de9477108"
+    },
+    "breadth": {
+     "passed": 22,
+     "app_apk_sha256": "06036fb63db36c9ea08fd210334fb0bd1014856dff7a2a51d27fc0b6bbce3e04",
+     "tests_apk_sha256": "b809767cd0ddbc6ce59311bce5b58a6a00490bbaf0a291c7330ee43de9477108"
+    },
+    "appearance": {
+     "passed": 14,
+     "app_apk_sha256": "06036fb63db36c9ea08fd210334fb0bd1014856dff7a2a51d27fc0b6bbce3e04",
+     "tests_apk_sha256": "d95c1c362c4dc4c4cf4547b94cc02968391844aee033820d3d9bff1ecf3cf603"
+    },
+    "home": {
+     "passed": 31,
+     "app_apk_sha256": "06036fb63db36c9ea08fd210334fb0bd1014856dff7a2a51d27fc0b6bbce3e04",
+     "tests_apk_sha256": "d95c1c362c4dc4c4cf4547b94cc02968391844aee033820d3d9bff1ecf3cf603"
+    },
+    "speech": {
+     "passed": 20,
+     "app_apk_sha256": "06036fb63db36c9ea08fd210334fb0bd1014856dff7a2a51d27fc0b6bbce3e04",
+     "tests_apk_sha256": "d95c1c362c4dc4c4cf4547b94cc02968391844aee033820d3d9bff1ecf3cf603"
+    }
+   }
+  },
+  {
+   "profile": "API 30 tablet, 1440x2560, 240 dpi",
+   "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+   "suites": {
+    "preferences": {
+     "passed": 47,
+     "app_apk_sha256": "06036fb63db36c9ea08fd210334fb0bd1014856dff7a2a51d27fc0b6bbce3e04",
+     "tests_apk_sha256": "b809767cd0ddbc6ce59311bce5b58a6a00490bbaf0a291c7330ee43de9477108"
+    },
+    "home": {
+     "passed": 31,
+     "app_apk_sha256": "06036fb63db36c9ea08fd210334fb0bd1014856dff7a2a51d27fc0b6bbce3e04",
+     "tests_apk_sha256": "b809767cd0ddbc6ce59311bce5b58a6a00490bbaf0a291c7330ee43de9477108"
+    }
+   }
+  },
+  {
+   "profile": "API 37.2 phone, 720x1280, 320 dpi",
+   "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys",
+   "suites": {
+    "preferences": {
+     "passed": 47,
+     "app_apk_sha256": "06036fb63db36c9ea08fd210334fb0bd1014856dff7a2a51d27fc0b6bbce3e04",
+     "tests_apk_sha256": "d95c1c362c4dc4c4cf4547b94cc02968391844aee033820d3d9bff1ecf3cf603"
+    },
+    "home": {
+     "passed": 31,
+     "app_apk_sha256": "06036fb63db36c9ea08fd210334fb0bd1014856dff7a2a51d27fc0b6bbce3e04",
+     "tests_apk_sha256": "d95c1c362c4dc4c4cf4547b94cc02968391844aee033820d3d9bff1ecf3cf603"
+    }
+   }
+  },
+  {
+   "profile": "API 37.2 tablet, 1440x2560, 240 dpi",
+   "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys",
+   "suites": {
+    "preferences": {
+     "passed": 47,
+     "app_apk_sha256": "06036fb63db36c9ea08fd210334fb0bd1014856dff7a2a51d27fc0b6bbce3e04",
+     "tests_apk_sha256": "b809767cd0ddbc6ce59311bce5b58a6a00490bbaf0a291c7330ee43de9477108"
+    },
+    "home": {
+     "passed": 31,
+     "app_apk_sha256": "06036fb63db36c9ea08fd210334fb0bd1014856dff7a2a51d27fc0b6bbce3e04",
+     "tests_apk_sha256": "d95c1c362c4dc4c4cf4547b94cc02968391844aee033820d3d9bff1ecf3cf603"
+    }
+   }
+  }
+ ],
+ "speech_deadline_checks_api30_phone": 10,
+ "failing_before": [
+  {
+   "app": "rc.4 source",
+   "apk_sha256": "0771298698ebd2e3604d0ba18816dea74e33998dda7459a0e329b90e6862af02",
+   "failure": "java.lang.AssertionError: H08 swipe from the left screen edge returns home"
+  },
+  {
+   "app": "rc.4 source",
+   "apk_sha256": "0771298698ebd2e3604d0ba18816dea74e33998dda7459a0e329b90e6862af02",
+   "failure": "java.lang.AssertionError: H08 sideways drag does not open the row under it"
+  },
+  {
+   "app": "rc.5 before the long-press correction",
+   "apk_sha256": "9586ebe1fe1d37a3e5d84977052367ac1cf457391050e828d3386c9e8e2005e7",
+   "failure": "java.lang.AssertionError: H08 sideways drag does not open the row under it",
+   "note": "the app menu opened under the drag"
+  },
+  {
+   "app": "rc.5 before the returning-drag correction",
+   "apk_sha256": "e8dfcc35654b944d21a7394bcd71da1dd0c8565c2fd617bf950b534a36462f46",
+   "failure": "java.lang.AssertionError: H08 sideways drag that returns does not open the row"
+  }
+ ],
+ "gesture_navigation_api37_phone": {
+  "method": "input swipe from the screen edge, 200 ms, in the lower part of the home list; result read from the accessibility tree",
+  "without_edge_reservation": {
+   "apk_sha256": "1d210bd9e1750a572774b4feb1b6e921954ba39c2b9842373aad0351fcadd514",
+   "right_edge_opens_apps": "0 of 3",
+   "left_edge_opens_widgets": "0 of 1"
+  },
+  "with_edge_reservation": {
+   "apk_sha256": "06036fb63db36c9ea08fd210334fb0bd1014856dff7a2a51d27fc0b6bbce3e04",
+   "right_edge_opens_apps": "3 of 3",
+   "left_edge_opens_widgets": "1 of 1",
+   "left_edge_back_from_drawer": "home",
+   "left_edge_back_from_handwritten_results": "home in both runs that had results on screen (earlier rc.5 builds with the same edge code); in the run of this build the swipe came before the results appeared and they stayed"
+  }
+ },
+ "failed_attempts": [
+  "API 37 tablet preferences failed at \"H08 drawer includes every available activity\" on three attempts and passed on two. The system taskbar moves its buttons over the lower half of Apps on this image (issue #12), and the input dispatcher dropped some injected events as stale.",
+  "API 37 phone preferences once ended in a native crash on the render thread. Every frame is in the emulator graphics driver (libEGL_emulation, eglDestroySurface) or Android; none is in Inkthrum. The rerun passed.",
+  "API 30 appearance failed once because the test read the list before its first row existed. The test now waits for it.",
+  "Two API 30 long presses opened the app instead of its menu while the emulator was swapping. The test now holds until the menu appears."
+ ],
+ "limits": "Emulators only. The emulator was swapping during several of these suites."
+}

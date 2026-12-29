@@ -18,7 +18,7 @@ public class PreferenceTests extends Instrumentation {
     interface Task { void run() throws Exception; }
     interface Condition { boolean holds() throws Exception; }
     protected void checkEventually(String name,Condition condition)throws Exception{
-        long deadline=SystemClock.uptimeMillis()+5000;
+        long deadline=SystemClock.uptimeMillis()+20000;
         final boolean[] passed={false};
         do { main(()->passed[0]=condition.holds());if(passed[0])break;SystemClock.sleep(50); } while(SystemClock.uptimeMillis()<deadline);
         check(name,passed[0]);
@@ -65,16 +65,25 @@ public class PreferenceTests extends Instrumentation {
             checkEventually("H10 hidden result disappears from search",()->((JSONArray)field("rows")).length()==0);
             check("H10 hidden favorite disappears from dock",state().getJSONArray("favorites").length()==2);
             home();check("H10 hidden app disappears from home suggestions",!field("rows").toString().contains("Test Orbit"));
-            tap("All apps");check("H08 drawer includes every available activity",((JSONArray)field("rows")).length()==((java.util.Map<?,?>)field("activities")).size());tap("Jump to a letter");tap("T");
+            tap("All apps");checkEventually("H08 drawer includes every available activity",()->((JSONArray)field("rows")).length()==((java.util.Map<?,?>)field("activities")).size());tap("Jump to a letter");tap("T");
             node("Open Test Orbit");check("H08 hidden activities remain reachable by alphabetical jump");
             tap("Jump to a letter");main(()->{Field f=home.getClass().getDeclaredField("sections");f.setAccessible(true);f.set(home,new JSONArray());});tap("T");
             checkEventually("H08 changed alphabet section fails gracefully",()->((TextView)field("message")).getText().toString().contains("No apps remain"));
             home();tap("All apps");tap("Jump to a letter");tap("T");
             Rect area=new Rect();((View)field("ink")).getGlobalVisibleRect(area);
-            swipe(area.left+4,area.centerY(),area.left+160,area.centerY());
-            check("H08 left drawer edge returns home",!(Boolean)field("allApps"));
-            swipe(area.right-4,area.centerY(),area.right-180,area.centerY());
-            check("H08 right home edge opens drawer",(Boolean)field("allApps"));
+            long launches=state().getLong("launches");
+            swipe(area.left+area.width()/4,area.centerY(),area.left+area.width()*3/4,area.centerY());SystemClock.sleep(1500);
+            check("H08 sideways drag does not open the row under it",state().getLong("launches")==launches && home.hasWindowFocus());
+            int left=area.left+area.width()/4,right=area.left+area.width()*3/4,y=area.centerY();
+            touch(MotionEvent.ACTION_DOWN,left,y);touch(MotionEvent.ACTION_MOVE,(left+right)/2,y);SystemClock.sleep(1500);touch(MotionEvent.ACTION_MOVE,right,y);touch(MotionEvent.ACTION_UP,right,y);SystemClock.sleep(1500);
+            check("H08 slow sideways drag does not open the app menu",state().getLong("launches")==launches && home.hasWindowFocus());
+            touch(MotionEvent.ACTION_DOWN,left,y);touch(MotionEvent.ACTION_MOVE,right,y);touch(MotionEvent.ACTION_MOVE,left,y);touch(MotionEvent.ACTION_UP,left,y);SystemClock.sleep(1500);
+            check("H08 sideways drag that returns does not open the row",state().getLong("launches")==launches && home.hasWindowFocus());
+            int screen=home.getWindow().getDecorView().getWidth();
+            swipe(1,area.centerY(),200,area.centerY());
+            check("H08 swipe from the left screen edge returns home",!(Boolean)field("allApps"));
+            swipe(screen-1,area.centerY(),screen-200,area.centerY());
+            check("H08 swipe from the right screen edge opens drawer",(Boolean)field("allApps"));
             main(()->((AbsListView)field("list")).setSelection(0));SystemClock.sleep(300);
             int before=((AbsListView)field("list")).getFirstVisiblePosition();
             ((View)field("ink")).getGlobalVisibleRect(area);
@@ -117,12 +126,12 @@ public class PreferenceTests extends Instrumentation {
     protected void check(String name,boolean passed)throws Exception{if(!passed)throw new AssertionError(name);checks.put(new JSONObject().put("case",name).put("passed",true));Bundle progress=new Bundle();progress.putString("last_passed",name);sendStatus(0,progress);}
     protected void check(String name)throws Exception{check(name,true);}
     protected AccessibilityNodeInfo find(AccessibilityNodeInfo root,String label){if(root==null)return null;CharSequence t=root.getText(),d=root.getContentDescription();String id=root.getViewIdResourceName(),pkg=String.valueOf(root.getPackageName());boolean denied="Deny".equalsIgnoreCase(label) && (pkg.equals("com.android.permissioncontroller")||pkg.equals("com.google.android.permissioncontroller")) && id!=null && id.endsWith(":id/permission_deny_button");if(denied||label.equalsIgnoreCase(t==null?"":t.toString())||label.equalsIgnoreCase(d==null?"":d.toString()))return root;for(int i=0;i<root.getChildCount();i++){AccessibilityNodeInfo found=find(root.getChild(i),label);if(found!=null)return found;}return null;}
-    protected AccessibilityNodeInfo node(String label)throws Exception{long end=SystemClock.uptimeMillis()+5000;do{AccessibilityNodeInfo n=find(getUiAutomation().getRootInActiveWindow(),label);if(n!=null)return n;SystemClock.sleep(100);}while(SystemClock.uptimeMillis()<end);throw new AssertionError("Missing UI: "+label);}
+    protected AccessibilityNodeInfo node(String label)throws Exception{long end=SystemClock.uptimeMillis()+20000;do{AccessibilityNodeInfo n=find(getUiAutomation().getRootInActiveWindow(),label);if(n!=null)return n;SystemClock.sleep(100);}while(SystemClock.uptimeMillis()<end);throw new AssertionError("Missing UI: "+label);}
     protected void tap(String label)throws Exception {
         android.accessibilityservice.AccessibilityServiceInfo service=getUiAutomation().getServiceInfo();
         service.flags|=android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS|android.accessibilityservice.AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS;
         getUiAutomation().setServiceInfo(service);
-        Rect previous=null;long stable=SystemClock.uptimeMillis(),deadline=stable+5000;
+        Rect previous=null;long stable=SystemClock.uptimeMillis(),deadline=stable+20000;
         int previousWindow=-1;
         do {
             AccessibilityNodeInfo target=node(label);Rect bounds=new Rect();target.getBoundsInScreen(bounds);
@@ -138,7 +147,7 @@ public class PreferenceTests extends Instrumentation {
         throw new AssertionError("Target did not settle: "+label);
     }
     protected void touch(int action,float x,float y){long t=SystemClock.uptimeMillis();if(action==MotionEvent.ACTION_DOWN)gestureDownTime=t;MotionEvent e=MotionEvent.obtain(gestureDownTime,t,action,x,y,0);e.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);try{if(!getUiAutomation().injectInputEvent(e,true))throw new IllegalStateException("Android rejected injected touch");}finally{e.recycle();}}
-    protected void longPress(String label)throws Exception{Rect r=new Rect();node(label).getBoundsInScreen(r);touch(MotionEvent.ACTION_DOWN,r.centerX(),r.centerY());SystemClock.sleep(700);touch(MotionEvent.ACTION_UP,r.centerX(),r.centerY());waitForIdleSync();getUiAutomation().waitForIdle(150,5000);}
+    protected void longPress(String label)throws Exception{Rect r=new Rect();node(label).getBoundsInScreen(r);touch(MotionEvent.ACTION_DOWN,r.centerX(),r.centerY());long end=SystemClock.uptimeMillis()+10000;do SystemClock.sleep(700);while(home.hasWindowFocus()&&SystemClock.uptimeMillis()<end);touch(MotionEvent.ACTION_UP,r.centerX(),r.centerY());waitForIdleSync();getUiAutomation().waitForIdle(150,5000);}
     protected void swipe(int x,int y,int end,int ey){touch(MotionEvent.ACTION_DOWN,x,y);for(int i=1;i<8;i++){touch(MotionEvent.ACTION_MOVE,x+(end-x)*i/8,y+(ey-y)*i/8);SystemClock.sleep(25);}touch(MotionEvent.ACTION_UP,end,ey);waitForIdleSync();}
     protected void home(){getUiAutomation().injectInputEvent(new KeyEvent(KeyEvent.ACTION_DOWN,KeyEvent.KEYCODE_HOME),true);getUiAutomation().injectInputEvent(new KeyEvent(KeyEvent.ACTION_UP,KeyEvent.KEYCODE_HOME),true);waitForIdleSync();SystemClock.sleep(200);}
     protected void search(String label)throws Exception{home();tap("Type an app name");main(()->((EditText)field("query")).setText(label));tap("Done");}

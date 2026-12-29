@@ -1,6 +1,6 @@
 # Scope and remaining release work
 
-A signed [pre-release candidate](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.4)
+A signed [pre-release candidate](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.5)
 is published. The phone design is accepted after one bounded tablet pass and a
 fresh full-set viewer. Tablet composition remains a known gap; each finding is
 linked from README. Final-release validation is still in progress.
@@ -36,7 +36,7 @@ linked from README. Final-release validation is still in progress.
 
 | ID | Remaining work | Evidence/status |
 | --- | --- | --- |
-| Q11 | Obtain fresh published-APK usability approval of rc.4. | [Earlier failed reviews](reviews/candidate-usability.md). The ANR that failed rc.3 was [traced to a starved emulator](https://github.com/bddap-bot/inkthrum/issues/10). |
+| Q11 | Obtain fresh published-APK usability approval of rc.5. | [Earlier failed reviews](reviews/candidate-usability.md). The ANR that failed rc.3 was [traced to a starved emulator](https://github.com/bddap-bot/inkthrum/issues/10). |
 | Q15 | Complete the reviewed evidence package with links for every item. | [Reviewed candidate demo and four screenshots](validation/published-candidate-demo.json) exist; final evidence approval awaits Q11. |
 
 The compatibility baseline passes [352 checks on each of all four profiles](VALIDATION.md#current-compatibility-matrix),

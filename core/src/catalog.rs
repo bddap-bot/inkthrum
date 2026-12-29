@@ -235,13 +235,17 @@ impl Catalog {
             .iter()
             .take(8)
             .filter(|s| s.len() <= 1024 && !s.contains("[unk]"))
-            .filter_map(|s| {
+            .flat_map(|s| {
                 let s = search::normalize(s);
-                search::Query::new(
-                    s.strip_prefix("open ")
-                        .or_else(|| s.strip_prefix("launch "))
-                        .unwrap_or(&s),
-                )
+                let name = s
+                    .strip_prefix("open ")
+                    .or_else(|| s.strip_prefix("launch "))
+                    .unwrap_or(&s);
+                [Some((name, 0)), heard_twice(name).map(|once| (once, 1))]
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|(name, penalty)| Some((search::Query::new(name)?, penalty)))
+                    .collect::<Vec<_>>()
             })
             .collect();
         let mut matches: Vec<_> = self
@@ -251,7 +255,7 @@ impl Catalog {
             .filter_map(|e| {
                 queries
                     .iter()
-                    .filter_map(|q| e.score(q))
+                    .filter_map(|(q, penalty)| Some(e.score(q)? - penalty))
                     .max()
                     .map(|score| (score, &e.app))
             })
@@ -259,4 +263,10 @@ impl Catalog {
         matches.sort_by_key(|(score, _)| std::cmp::Reverse(*score));
         matches.into_iter().take(12).map(|(_, app)| app).collect()
     }
+}
+
+/// The decoder sometimes reports one spoken name twice: "clock clock".
+fn heard_twice(name: &str) -> Option<&str> {
+    let (first, second) = name.split_at_checked(name.len() / 2)?;
+    (second.strip_prefix(' ') == Some(first)).then_some(first)
 }

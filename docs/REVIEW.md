@@ -355,3 +355,21 @@ decode timeout, and a read error during the tail discarded speech already
 captured. A main-thread deadline now stops the recorder 600 ms after release, and
 a read that ends after release decodes what was recorded. The stall itself has no
 automated test. [Before and after](validation/speech-release-tail-api30.json).
+
+## Screen-edge swipes
+
+An independent source review of the rc.5 corrections found five defects, fixed
+before landing: the edge test ignored a side navigation bar's offset; cancelling
+sideways drags early could stop a list scroll; a second finger could trigger an
+edge swipe; a second pen stroke starting in the margin could lose the letter; and
+"duo duo" ranked Duo above Duo Duo. The navigation-bar offset, second-finger and
+second-stroke cases have no automated test. A second review, of the edges reserved
+from gesture navigation, found that search results also reserved them and so lost
+the Back gesture, and that a second finger could still finish an edge swipe. Both
+are fixed; the first was reproduced and rechecked on Android 17 by an
+[input script](validation/rc5-touch-suites.json), the second has no test.
+
+A third review, of sideways drags over a list, found that the correction could
+stop a diagonal scroll's fling and still opened the row when the finger returned
+to where it started. A drag now counts as sideways from the moment it moves that
+way until the list scrolls or the touch ends.

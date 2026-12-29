@@ -77,7 +77,7 @@ public final class SpeechDeadlineTests extends PreferenceTests {
                 }
             } finally { action("cancel"); }
             tap("Launcher settings");
-            check("Q11 default home is visible without scrolling", node("Set as default home").isVisibleToUser());
+            check("Q11 default home is visible without scrolling", (find(getUiAutomation().getRootInActiveWindow(), "Default home") != null ? node("Default home") : node("Set as default home")).isVisibleToUser());
             result.putString("checks", checks.toString());
             finish(-1, result);
         } catch (Throwable error) {

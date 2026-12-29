@@ -62,6 +62,7 @@ public class RestoreTests extends PreferenceTests {
             tap("Launcher settings");tapListChoice("Set as default home");tap("Inkthrum");tap("Set as default");
             if(!awaitDefaultHome("dev.inkthrum"))throw new AssertionError("Inkthrum did not become default Home");
             home();check("H19 system home-role chooser and Home return to Inkthrum",awaitResumed("dev\\.inkthrum/\\.HomeActivity"));
+            tap("Launcher settings");node("Default home");check("H19 settings show that Inkthrum is already the default");tap("Close");
             String stockLabel=stockComponent.getPackageName().equals("com.google.android.apps.nexuslauncher")?"Pixel Launcher":"Quickstep";
             settings("Change default home");tap(stockLabel);
             if(Build.VERSION.SDK_INT>=37){node("Change your default home app to "+stockLabel+"?");tap("Change");}

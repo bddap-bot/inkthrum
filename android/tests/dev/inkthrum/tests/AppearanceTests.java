@@ -15,7 +15,11 @@ public class AppearanceTests extends PreferenceTests {
         boolean framed=name.equals("Framed icons");long until=SystemClock.uptimeMillis()+5000;
         while((firstIcon() instanceof LayerDrawable)!=framed && SystemClock.uptimeMillis()<until)SystemClock.sleep(100);
     }
-    private Drawable firstIcon()throws Exception {return ((TextView)((AbsListView)field("list")).getChildAt(0)).getCompoundDrawablesRelative()[0];}
+    private Drawable firstIcon()throws Exception {
+        View row;long until=SystemClock.uptimeMillis()+5000;
+        while((row=((AbsListView)field("list")).getChildAt(0))==null && SystemClock.uptimeMillis()<until)SystemClock.sleep(50);
+        return ((TextView)row).getCompoundDrawablesRelative()[0];
+    }
     private boolean wallpaperShown()throws Exception {
         boolean[] shown={false};
         main(()->shown[0]=(home.getWindow().getAttributes().flags&WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)!=0 && ((ColorDrawable)((View)field("root")).getBackground()).getAlpha()==0);

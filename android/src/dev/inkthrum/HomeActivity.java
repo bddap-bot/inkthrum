@@ -255,8 +255,14 @@ public final class HomeActivity extends Activity {
         list.setVerticalScrollBarEnabled(false);
         list.setAdapter(adapter);
         ink = new InkSurface(); ink.addView(list, new FrameLayout.LayoutParams(-1, -1));
+        ink.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> reserveEdges());
         list.setOnItemClickListener((parent, view, position, id) -> launch(rows.optJSONObject(position)));
+        list.setOnScrollListener(new AbsListView.OnScrollListener() {
+            @Override public void onScrollStateChanged(AbsListView view, int state) { if (state == SCROLL_STATE_TOUCH_SCROLL) ink.scrolled(); }
+            @Override public void onScroll(AbsListView view, int first, int visible, int total) { }
+        });
         list.setOnItemLongClickListener((parent, view, position, id) -> {
+            if (ink.sideways) return false;
             show(event("cancel")); new LauncherSettings(this).appMenu(rows.optJSONObject(position)); return true;
         });
         navigation = new LinearLayout(this); navigation.setGravity(Gravity.CENTER_VERTICAL);
@@ -667,14 +673,63 @@ public final class HomeActivity extends Activity {
         if (request == 3) { locationContext.permissionResult(); return; }
         if (request == 1) {
             permissionNotice = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED ? "" : "Microphone denied. Typing and drawing still work. Enable access in Android app settings to speak.";
-            notice(permissionNotice.isEmpty() ? "Microphone allowed. Hold to talk when ready." : permissionNotice);
+            // Resuming refreshes the list and clears notices; speak after it.
+            handler.post(() -> notice(permissionNotice.isEmpty() ? "Microphone allowed. Hold to talk when ready." : permissionNotice));
         }
     }
     @Override public boolean dispatchTouchEvent(MotionEvent event) {
         if (ready && event.getActionMasked() == MotionEvent.ACTION_DOWN) event("pointer", "held", true);
-        boolean handled = super.dispatchTouchEvent(event);
+        boolean handled = edgeSwipe(event) || super.dispatchTouchEvent(event);
         if (ready && (event.getActionMasked() == MotionEvent.ACTION_UP || event.getActionMasked() == MotionEvent.ACTION_CANCEL)) flushRefresh();
         return handled;
+    }
+    private float edgeX, edgeY;
+    private boolean edgeCandidate, edgeGesture, edgeVoid;
+    /** A swipe from the screen edge starts in the margin, outside the list. */
+    private boolean edgeSwipe(MotionEvent e) {
+        int action = e.getActionMasked();
+        float dx = e.getX() - edgeX, dy = e.getY() - edgeY;
+        if (action == MotionEvent.ACTION_DOWN) {
+            edgeX = e.getX(); edgeY = e.getY(); edgeGesture = false; edgeVoid = false;
+            edgeCandidate = ready && !ink.waiting && query.getVisibility() != View.VISIBLE && startsAtEdge();
+        } else if (action == MotionEvent.ACTION_POINTER_DOWN) { edgeCandidate = false; edgeVoid = true; }
+        else if (edgeCandidate && action == MotionEvent.ACTION_MOVE) {
+            if (Math.abs(dy) > ink.slop && Math.abs(dy) >= Math.abs(dx)) edgeCandidate = false;
+            else if (Math.abs(dx) > ink.slop && Math.abs(dx) > Math.abs(dy) * 1.5f) {
+                edgeCandidate = false; edgeGesture = true;
+                MotionEvent cancel = MotionEvent.obtain(e); cancel.setAction(MotionEvent.ACTION_CANCEL);
+                super.dispatchTouchEvent(cancel); cancel.recycle();
+            }
+        }
+        if (!edgeGesture) return false;
+        if (action == MotionEvent.ACTION_UP) {
+            edgeGesture = false;
+            if (edgeVoid) return true;
+            if (allApps) { if (dx > dp(48)) home(); }
+            else if (dx < -dp(48)) drawer();
+            else if (dx > dp(48)) widgetAccess.open();
+        } else if (action == MotionEvent.ACTION_CANCEL) edgeGesture = false;
+        return true;
+    }
+    /** With gesture navigation the system takes edge swipes as Back unless an app reserves them, up to 200 dp a side. Drawer and results keep Back. */
+    private void reserveEdges() {
+        java.util.List<android.graphics.Rect> edges = new java.util.ArrayList<>();
+        if (homeButton.getVisibility() != View.VISIBLE) {
+            int[] at = new int[2], page = new int[2]; ink.getLocationInWindow(at); root.getLocationInWindow(page);
+            int bottom = at[1] - page[1] + ink.getHeight(), top = bottom - Math.min(dp(200), ink.getHeight());
+            edges.add(new android.graphics.Rect(0, top, dp(40), bottom));
+            edges.add(new android.graphics.Rect(root.getWidth() - dp(40), top, root.getWidth(), bottom));
+        }
+        root.setSystemGestureExclusionRects(edges);
+    }
+    private boolean startsAtEdge() {
+        int[] at = new int[2], page = new int[2]; ink.getLocationInWindow(at); root.getLocationInWindow(page);
+        float x = edgeX - at[0], y = edgeY - at[1], across = edgeX - page[0];
+        if (y < 0 || y > ink.getHeight()) return false;
+        boolean inside = x >= 0 && x <= ink.getWidth();
+        boolean left = across < root.getPaddingLeft() || inside && x < dp(24);
+        boolean right = across > root.getWidth() - root.getPaddingRight() || inside && x > ink.getWidth() - dp(24);
+        return left || !allApps && right;
     }
     private final Runnable settleRefresh = () -> { if (ready && event("settled").optBoolean("refresh")) refresh(); };
     private void flushRefresh() { if (event("pointer", "held", false).optBoolean("refresh")) refresh(); }
@@ -692,9 +747,8 @@ public final class HomeActivity extends Activity {
         private final Path path = new Path();
         private JSONArray strokes = new JSONArray(), current;
         private int points;
-        private float downX, downY;
-        private boolean drawing, waiting, overflow, edgeGesture, edgeCandidate;
-        private float edgeX, edgeY;
+        private float downX, downY, touchX, touchY;
+        private boolean drawing, waiting, overflow, sideways, scrolled;
         private final int slop = ViewConfiguration.get(HomeActivity.this).getScaledTouchSlop();
         private final Runnable commit = () -> {
             JSONArray complete = strokes; boolean valid = !overflow;
@@ -730,30 +784,20 @@ public final class HomeActivity extends Activity {
             super.dispatchDraw(canvas);
             canvas.drawPath(path,paint);
         }
+        /** A sideways drag is neither a tap nor a long press: end it as a cancel so the row under it does not open. */
         @Override public boolean dispatchTouchEvent(MotionEvent e) {
-            int action=e.getActionMasked();
-            if(action==MotionEvent.ACTION_DOWN) {
-                edgeX=e.getX();edgeY=e.getY();edgeGesture=false;
-                edgeCandidate=query.getVisibility()!=View.VISIBLE && (edgeX<dp(24) || (!allApps && edgeX>getWidth()-dp(24)));
-            }
-            if(edgeCandidate && action==MotionEvent.ACTION_MOVE) {
-                float dx=e.getX()-edgeX,dy=e.getY()-edgeY;
-                if(Math.abs(dy)>slop && Math.abs(dy)>=Math.abs(dx)) edgeCandidate=false;
-                else if(Math.abs(dx)>slop && Math.abs(dx)>Math.abs(dy)*1.5f) {
-                    edgeCandidate=false;edgeGesture=true;
-                    MotionEvent cancel=MotionEvent.obtain(e);cancel.setAction(MotionEvent.ACTION_CANCEL);
-                    super.dispatchTouchEvent(cancel);cancel.recycle();
-                }
-            }
-            if(edgeGesture) {
-                if(action==MotionEvent.ACTION_UP) {
-                    float dx=e.getX()-edgeX;edgeGesture=false;
-                    if(allApps && dx>dp(48)) home();else if(!allApps && dx < -dp(48)) drawer();else if(!allApps && dx>dp(48)) widgetAccess.open();
-                } else if(action==MotionEvent.ACTION_CANCEL) edgeGesture=false;
-                return true;
-            }
-            return super.dispatchTouchEvent(e);
+            int action = e.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN) { touchX = e.getX(); touchY = e.getY(); scrolled = sideways = false; }
+            float dx = Math.abs(e.getX() - touchX);
+            if (action == MotionEvent.ACTION_MOVE && !scrolled && dx > slop && dx > Math.abs(e.getY() - touchY)) sideways = true;
+            if (action != MotionEvent.ACTION_UP && action != MotionEvent.ACTION_CANCEL) return super.dispatchTouchEvent(e);
+            MotionEvent end = MotionEvent.obtain(e);
+            if (sideways && (allApps || query.getVisibility() == View.VISIBLE)) end.setAction(MotionEvent.ACTION_CANCEL);
+            sideways = false;
+            boolean handled = super.dispatchTouchEvent(end); end.recycle();
+            return handled;
         }
+        void scrolled() { scrolled = true; sideways = false; }
         @Override public boolean onInterceptTouchEvent(MotionEvent e) {
             if (allApps || query.getVisibility() == View.VISIBLE) return false;
             if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {

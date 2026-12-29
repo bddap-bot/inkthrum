@@ -79,3 +79,32 @@ activity-manager lock for 18.2 seconds while Inkthrum's main thread waited for a
 system reply. No fault was found in Inkthrum. The stock launcher never raised the
 dialog, and one event cannot show that the rates differ; the original event has
 no trace of its own. [Table and limits](https://github.com/bddap-bot/inkthrum/issues/10).
+
+## Third review: v0.1.0-rc.4
+
+APK: 50,075,839 bytes, SHA-256
+`2a14f20bdb2e7dd836f30683b98c57f62f518d7f2771dc8b698672495720d298`, on the same
+API 30 phone profile with three-button navigation. A new reviewer had only the
+APK, the README and the emulator. The review **failed**. Every main task could be
+completed, with no crash or ANR, including two spoken launches followed by Back,
+return home and launcher settings. Four faults were found; rc.5 fixes them:
+
+- A swipe starting in the outer 20 dp of the screen did nothing (24 of 24), although
+  the first-run guide says to swipe in from the right edge. The gesture is now
+  read across the whole screen edge.
+- Speech heard "clock clock" and offered nothing. A name heard twice now matches
+  the app.
+- Launcher settings offered "Set as default home" when Inkthrum already was. The
+  row now says so.
+- A sideways drag over an app row opened that app (3 of 3). A slow one
+  opened its long-press menu.
+
+From the reviewer's remarks, rc.5 also adds an app icon and keeps the "Microphone
+allowed" hint on screen. The edge and drag regressions fail on rc.4's source and
+pass on rc.5's: [suites and profiles](../validation/rc5-touch-suites.json).
+
+The review used three-button navigation. With gesture navigation on Android 17,
+the system takes a swipe from either edge as Back, so the corrected gesture still
+did nothing (0 of 3). rc.5 reserves the lower 200 dp of both edges on the plain
+home screen: the swipe opens Apps (3 of 3), and Back still works from the drawer
+and from search results.

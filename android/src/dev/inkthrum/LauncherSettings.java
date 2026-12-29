@@ -28,7 +28,8 @@ final class LauncherSettings {
         scroll.setScrollbarFadingEnabled(false);scroll.setScrollBarSize(dp(2));
         scroll.setVerticalFadingEdgeEnabled(true);scroll.setFadingEdgeLength(dp(12));
         section(entries,"Your home");
-        row(entries,dialog,"Set as default home","Use Inkthrum when you press Home",Action.SET_HOME);
+        if(home.getSystemService(RoleManager.class).isRoleHeld(RoleManager.ROLE_HOME)) row(entries,dialog,"Default home","Inkthrum is your home app · tap to change",Action.CHANGE_HOME);
+        else row(entries,dialog,"Set as default home","Use Inkthrum when you press Home",Action.SET_HOME);
         row(entries,dialog,"Appearance",current.optBoolean("wallpaper")?"System wallpaper":"Plain background",Action.APPEARANCE);
         row(entries,dialog,"Favorites",current.optJSONArray("favorites").length()+" pinned",Action.FAVORITES);
         row(entries,dialog,"Hidden apps",current.optJSONArray("hidden").length()+" hidden",Action.HIDDEN);
@@ -107,7 +108,7 @@ final class LauncherSettings {
     }
     void tutorial(boolean first) {
         AlertDialog.Builder dialog=new AlertDialog.Builder(home).setTitle("Find your next app")
-            .setMessage("Draw a large letter over the home list, then pause to see results. Add letters to narrow the search; swipe left to erase. Tap an app to open it, or long press for favorites, hiding and app management. Apps opens the alphabetical drawer; Jump to letter moves to that section. Swipe in from the right edge to open Apps. Type is always available. Hold to talk, speak an English app name and release.")
+            .setMessage("Draw a large letter over the home list, then pause to see results. Add letters to narrow the search; swipe left to erase. Tap an app to open it, or long press for favorites, hiding and app management. Apps opens the alphabetical drawer; Jump to letter moves to that section. Swipe in from the lower right edge to open Apps. Type is always available. Hold to talk, speak an English app name and release.")
             .setPositiveButton("Got it",(d,w)->apply(home.object("op","tutorial_seen")));
         if(first) dialog.setNegativeButton("Skip",(d,w)->apply(home.object("op","tutorial_seen"))).setCancelable(false);
         dialog.show();

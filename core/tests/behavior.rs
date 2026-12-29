@@ -435,3 +435,23 @@ fn legacy_field_shape_upgrades_without_losing_favorites_or_learning() {
     assert_eq!(saved["preferences"]["widgets"], serde_json::json!([]));
     std::fs::remove_dir_all(path.parent().unwrap()).unwrap();
 }
+
+#[test]
+fn a_name_heard_twice_still_finds_the_app() {
+    let c = catalog(vec![
+        app("Clock", 0),
+        app("Settings", 0),
+        app("Duo", 0),
+        app("Duo Duo", 0),
+    ]);
+    let p = Preferences::default();
+    let first = |heard: &str| {
+        c.voice_matches(&[heard.into()], &p)
+            .first()
+            .map(|app| app.label.clone())
+    };
+    assert_eq!(first("clock clock").as_deref(), Some("Clock"));
+    assert_eq!(first("open setting setting").as_deref(), Some("Settings"));
+    assert_eq!(first("duo duo").as_deref(), Some("Duo Duo"));
+    assert_eq!(first("clock lamp"), None);
+}

@@ -4,9 +4,9 @@ An original Android home screen for finding apps by name, handwriting and habit.
 A quiet list keeps the next action close; hold-to-talk finds spoken app names offline.
 
 **Pre-release candidate: validation is still in progress.** Download the
-[signed v0.1.0-rc.4 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.4/inkthrum.apk)
+[signed v0.1.0-rc.5 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.5/inkthrum.apk)
 (about 50 MB), available without an account.
-[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.4) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
+[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.5) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
 scope, historical research, unfinished behavior and release gates.
 
 ## What works in the current implementation
@@ -87,7 +87,7 @@ The home screen shows time, date, app icons and compact navigation. Clock/date
 open system actions; home-role setup and the input guide are in Launcher settings.
 The Android bridge displays native controls, enumerates apps through
 LauncherApps, forwards input to Rust, and requests the system home role. Four favorites can be pinned and managed; hidden suggestions can be restored in settings.
-The drawer supports scrolling, an alphabet index and edge navigation. Long press
+The drawer supports scrolling and an alphabet index. Swipe in from the lower right screen edge to open it. With gesture navigation, higher up the edge is Android's Back. Long press
 opens app information and, for personal-profile apps, the system uninstall confirmation. Optional web actions
 open a chosen search provider in your browser (or Android’s configured link handler). Opt-in contact search opens a dialer or message draft for confirmation. An optional
 calendar header shows the next event and opens it in the system-selected calendar
@@ -101,7 +101,7 @@ release work](docs/SCOPE.md).
 ## Install
 
 1. On your Android phone, download **inkthrum.apk** from the
-   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.4).
+   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.5).
    No GitHub account is required.
 2. Open the downloaded file. If Android blocks installation, follow its Settings
    prompt to allow **Install unknown apps** for the browser or file manager you used,
@@ -134,14 +134,14 @@ These API30 phone captures show the accepted phone design. A fresh viewer inspec
 all 28 light/dark phone and tablet states and accepted the phone; the tablet
 composition remains unfinished. [Image identities and review](docs/validation/design-bounded.json).
 
-[Watch the reviewed candidate demo](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.3/demo.mp4) (144.67 seconds, 698,820 bytes, silent). [Capture identities and review](docs/validation/published-candidate-demo.json). It shows the previous candidate, v0.1.0-rc.3; the screens are unchanged.
+[Watch the reviewed candidate demo](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.3/demo.mp4) (144.67 seconds, 698,820 bytes, silent). [Capture identities and review](docs/validation/published-candidate-demo.json). It shows the previous candidate, v0.1.0-rc.3; the screens it shows are unchanged.
 
 ## Known gaps
 
 - **Q09 frame CPU cost is unmeasured by an accepted method:** the calibration harness failed its burn-overshoot guard. The numerical 20% comparison does not override that failed record; [raw calculations and failure](docs/PERFORMANCE.md#unvalidated-aggregate-cpu-attempt) are retained as an explicit first-release cut.
 
 - **“Inkthrum isn't responding” on a starved emulator:** seen twice, never with memory to spare. The second time, under applied memory pressure, the whole emulator had frozen; [the comparison with the stock launcher](https://github.com/bddap-bot/inkthrum/issues/10) found no fault in Inkthrum. Tapping Wait recovered it. It has not been checked on a real phone.
-- **Short spoken queries can find nothing:** on an emulator, one word such as “settings” was recognized in 34 of 54 attempts. [Issue #11](https://github.com/bddap-bot/inkthrum/issues/11) has the recordings' results. Hold the button and try again, or type or draw the name.
+- **Short spoken queries can find nothing:** on an emulator, the single word “settings” was recognized in 34 of 54 attempts on an earlier candidate. [Issue #11](https://github.com/bddap-bot/inkthrum/issues/11) has the recordings' results. Hold the button and try again, or type or draw the name.
 
 The design gate is judged on the phone; tablet layout is a known gap:
 
@@ -150,6 +150,7 @@ The design gate is judged on the phone; tablet layout is a known gap:
 - [Typing shifts the working area between input modes](https://github.com/bddap-bot/inkthrum/issues/4).
 - [Handwriting results underuse tablet width](https://github.com/bddap-bot/inkthrum/issues/5).
 - [Speech results are far from retry and navigation](https://github.com/bddap-bot/inkthrum/issues/6).
+- [Android 17's taskbar covers the lower half of the Apps button](https://github.com/bddap-bot/inkthrum/issues/12).
 
 [Two-letter handwriting accuracy](https://github.com/bddap-bot/inkthrum/issues/7) is
 a named cut; the recognizer is unadapted. Frame CPU cost is also cut as unmeasured because calibration failed; the unvalidated arithmetic is retained below.
