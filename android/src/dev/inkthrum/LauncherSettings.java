@@ -23,7 +23,7 @@ final class LauncherSettings {
         android.widget.LinearLayout panel=new android.widget.LinearLayout(home);panel.setOrientation(android.widget.LinearLayout.VERTICAL);panel.setPadding(dp(8),dp(8),dp(8),dp(24));panel.setBackgroundColor(home.background);
         AlertDialog dialog=new AlertDialog.Builder(home).setView(panel).create();
         android.widget.LinearLayout toolbar=new android.widget.LinearLayout(home);toolbar.setGravity(android.view.Gravity.CENTER_VERTICAL);toolbar.setPadding(dp(16),0,0,0);
-        toolbar.addView(home.text("Home settings",22),new android.widget.LinearLayout.LayoutParams(0,-2,1));toolbar.addView(home.button("Close",v->dialog.dismiss()));panel.addView(toolbar);
+        toolbar.addView(home.text("Launcher settings",22),new android.widget.LinearLayout.LayoutParams(0,-2,1));toolbar.addView(home.button("Close",v->dialog.dismiss()));panel.addView(toolbar);
         panel.addView(scroll,new android.widget.LinearLayout.LayoutParams(-1,0,1));
         scroll.setScrollbarFadingEnabled(false);scroll.setScrollBarSize(dp(2));
         scroll.setVerticalFadingEdgeEnabled(true);scroll.setFadingEdgeLength(dp(12));
@@ -108,7 +108,7 @@ final class LauncherSettings {
     }
     void tutorial(boolean first) {
         AlertDialog.Builder dialog=new AlertDialog.Builder(home).setTitle("Find your next app")
-            .setMessage("Draw a large letter over the home list, then pause to see results. Add letters to narrow the search; swipe left to erase. Tap an app to open it, or long press for favorites, hiding and app management. Apps opens the alphabetical drawer; Jump to letter moves to that section. Swipe in from the lower right edge to open Apps. Type is always available. Hold to talk, speak an English app name and release.")
+            .setMessage("Draw a large letter over the home list, then pause for results. Add letters to narrow them; swipe left to erase.\n\nTap an app to open it. Long press for favorites, hiding and app management.\n\nApps lists everything alphabetically. You can also swipe in from the lower right edge.\n\nHold to talk, say an English app name and release. Or tap Type.")
             .setPositiveButton("Got it",(d,w)->apply(home.object("op","tutorial_seen")));
         if(first) dialog.setNegativeButton("Skip",(d,w)->apply(home.object("op","tutorial_seen"))).setCancelable(false);
         dialog.show();

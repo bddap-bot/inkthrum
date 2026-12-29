@@ -4,9 +4,9 @@ An original Android home screen for finding apps by name, handwriting and habit.
 A quiet list keeps the next action close; hold-to-talk finds spoken app names offline.
 
 **Pre-release candidate: validation is still in progress.** Download the
-[signed v0.1.0-rc.5 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.5/inkthrum.apk)
+[signed v0.1.0-rc.6 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.6/inkthrum.apk)
 (about 50 MB), available without an account.
-[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.5) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
+[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.6) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
 scope, historical research, unfinished behavior and release gates.
 
 ## What works in the current implementation
@@ -84,10 +84,10 @@ and two-letter retrieval remains below the former accuracy target. Use the
 system keyboard for those names. UI text and the speech model remain English.
 
 The home screen shows time, date, app icons and compact navigation. Clock/date
-open system actions; home-role setup and the input guide are in Launcher settings.
+open system actions; home-role setup and the input guide are in Launcher settings, opened by **Settings** at the top right.
 The Android bridge displays native controls, enumerates apps through
 LauncherApps, forwards input to Rust, and requests the system home role. Four favorites can be pinned and managed; hidden suggestions can be restored in settings.
-The drawer supports scrolling and an alphabet index. Swipe in from the lower right screen edge to open it. With gesture navigation, higher up the edge is Android's Back. Long press
+The drawer supports scrolling and an alphabet index. Swipe in from the lower right screen edge to open it. With gesture navigation, the upper part of the edge is Android's Back until Inkthrum is the default home. Long press
 opens app information and, for personal-profile apps, the system uninstall confirmation. Optional web actions
 open a chosen search provider in your browser (or Android’s configured link handler). Opt-in contact search opens a dialer or message draft for confirmation. An optional
 calendar header shows the next event and opens it in the system-selected calendar
@@ -101,7 +101,7 @@ release work](docs/SCOPE.md).
 ## Install
 
 1. On your Android phone, download **inkthrum.apk** from the
-   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.5).
+   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.6).
    No GitHub account is required.
 2. Open the downloaded file. If Android blocks installation, follow its Settings
    prompt to allow **Install unknown apps** for the browser or file manager you used,
@@ -109,7 +109,7 @@ release work](docs/SCOPE.md).
 3. Open **Inkthrum** from your current app drawer. Follow the input guide or tap
    **Skip**. Try typing, handwriting, or holding **Hold to talk** and releasing it.
    Grant microphone permission when prompted if you want speech search.
-4. To use it as your launcher, open **Launcher settings → Set as default home**
+4. To use it as your launcher, tap **Settings** at the top right of Inkthrum, then **Set as default home**,
    and select **Inkthrum** in Android's chooser. To switch back, use Android
    **Settings → Apps → Default apps → Home app**, then select your previous launcher
    (wording varies by phone). To remove Inkthrum afterward, open Android
@@ -150,7 +150,7 @@ The design gate is judged on the phone; tablet layout is a known gap:
 - [Typing shifts the working area between input modes](https://github.com/bddap-bot/inkthrum/issues/4).
 - [Handwriting results underuse tablet width](https://github.com/bddap-bot/inkthrum/issues/5).
 - [Speech results are far from retry and navigation](https://github.com/bddap-bot/inkthrum/issues/6).
-- [Android 17's taskbar covers the lower half of the Apps button](https://github.com/bddap-bot/inkthrum/issues/12).
+- [Android 17's taskbar covers part of the Apps button](https://github.com/bddap-bot/inkthrum/issues/12).
 
 [Two-letter handwriting accuracy](https://github.com/bddap-bot/inkthrum/issues/7) is
 a named cut; the recognizer is unadapted. Frame CPU cost is also cut as unmeasured because calibration failed; the unvalidated arithmetic is retained below.

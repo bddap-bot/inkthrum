@@ -49,7 +49,7 @@ public final class HomeActivity extends Activity {
     private long personalProfileSerial;
     private EditText query;
     private TextView message, writingPrompt, correctionHint, drawerTitle, queryLabel;
-    private String heardPhrase="";
+    private String heardPhrase="", shownView="";
     private AbsListView list;
     private LinearLayout root, body, queryBar, letters, heading, navigation, dateTime, contextHeader;
     private TextClock clock, date;
@@ -462,7 +462,7 @@ public final class HomeActivity extends Activity {
         contextHeader.setVisibility(constrainedSearch ? View.GONE : View.VISIBLE);
         favoriteDock.setVisibility(constrainedSearch ? View.GONE : View.VISIBLE);
         queryBar.setVisibility(editing || showingSpeech || query.length() > 0 ? View.VISIBLE : View.GONE);
-        queryLabel.setText(showingSpeech?"Heard":"Find");
+        queryLabel.setText(!showingSpeech?"Find":heardPhrase.isEmpty()?"":"Heard");
         if(showingSpeech&&!editing){inkQuery.setText(heardPhrase.isEmpty()?"Speech":heardPhrase);inkQuery.setVisibility(View.VISIBLE);}
         LinearLayout.LayoutParams querySize = (LinearLayout.LayoutParams) queryBar.getLayoutParams();
         querySize.topMargin = editing && compact ? 0 : dp(12); queryBar.setLayoutParams(querySize);
@@ -624,6 +624,12 @@ public final class HomeActivity extends Activity {
                 }
             }
         }
+        String view = allApps + "\n" + showingSpeech + heardPhrase + "\n" + query.getText();
+        if (!view.equals(shownView)) {
+            shownView = view;
+            // setSelection(0) loses to a refresh that arrives before the next layout; a new adapter forgets the old position.
+            if (list.canScrollVertically(-1)) list.setAdapter(adapter);
+        }
         updateChrome();
         String effect = result.optString("effect");
         // Opening a system permission window while a pointer is down can strand
@@ -711,22 +717,22 @@ public final class HomeActivity extends Activity {
         } else if (action == MotionEvent.ACTION_CANCEL) edgeGesture = false;
         return true;
     }
-    /** With gesture navigation the system takes edge swipes as Back unless an app reserves them, up to 200 dp a side. Drawer and results keep Back. */
+    /**
+     * With gesture navigation the system takes edge swipes as Back unless an app reserves them. It honors the lowest
+     * 200 dp, and the whole edge for the default home. Drawer and results keep Back.
+     */
     private void reserveEdges() {
         java.util.List<android.graphics.Rect> edges = new java.util.ArrayList<>();
         if (homeButton.getVisibility() != View.VISIBLE) {
-            int[] at = new int[2], page = new int[2]; ink.getLocationInWindow(at); root.getLocationInWindow(page);
-            int bottom = at[1] - page[1] + ink.getHeight(), top = bottom - Math.min(dp(200), ink.getHeight());
-            edges.add(new android.graphics.Rect(0, top, dp(40), bottom));
-            edges.add(new android.graphics.Rect(root.getWidth() - dp(40), top, root.getWidth(), bottom));
+            edges.add(new android.graphics.Rect(0, 0, dp(40), root.getHeight()));
+            edges.add(new android.graphics.Rect(root.getWidth() - dp(40), 0, root.getWidth(), root.getHeight()));
         }
         root.setSystemGestureExclusionRects(edges);
     }
     private boolean startsAtEdge() {
         int[] at = new int[2], page = new int[2]; ink.getLocationInWindow(at); root.getLocationInWindow(page);
         float x = edgeX - at[0], y = edgeY - at[1], across = edgeX - page[0];
-        if (y < 0 || y > ink.getHeight()) return false;
-        boolean inside = x >= 0 && x <= ink.getWidth();
+        boolean inside = x >= 0 && x <= ink.getWidth() && y >= 0 && y <= ink.getHeight();
         boolean left = across < root.getPaddingLeft() || inside && x < dp(24);
         boolean right = across > root.getWidth() - root.getPaddingRight() || inside && x > ink.getWidth() - dp(24);
         return left || !allApps && right;

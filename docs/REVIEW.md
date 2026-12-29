@@ -373,3 +373,8 @@ A third review, of sideways drags over a list, found that the correction could
 stop a diagonal scroll's fling and still opened the row when the finger returned
 to where it started. A drag now counts as sideways from the moment it moves that
 way until the list scrolls or the touch ends.
+
+A fourth review, of the rc.6 corrections (edge swipes at any height, lists that
+open at their top, speech header), found no defect. It asked for one check of
+gesture navigation while another app is the default home, which is in the
+[rc.6 record](validation/rc6-touch-suites.json).

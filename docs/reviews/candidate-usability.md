@@ -108,3 +108,28 @@ the system takes a swipe from either edge as Back, so the corrected gesture stil
 did nothing (0 of 3). rc.5 reserves the lower 200 dp of both edges on the plain
 home screen: the swipe opens Apps (3 of 3), and Back still works from the drawer
 and from search results.
+
+## Fourth review: v0.1.0-rc.5
+
+APK: 50,080,087 bytes, SHA-256
+`0c58ebfa36fb177764fae2bf7dd2cb1e5d56ce8fdff1992add2288d71aab0a4c`, API 30 phone
+profile with a three-button navigation bar on screen. A new reviewer had only the
+APK, the README and the emulator. The review **failed**. Every main task could be
+completed, with no crash or ANR, and speech was right in all five attempts whose
+audio played. Four faults were found; rc.6 fixes them:
+
+- The edge swipe did nothing beside the favorites, the talk button and the bottom
+  controls (21 of 21), the lower right corner the guide points to. It now works at
+  any height.
+- After scrolling the app list, home opened with its first suggestion scrolled out
+  of sight (4 of 4). Each list now opens at its top.
+- The header read "Heard Speech" when nothing had been heard. It now reads "Speech".
+- The settings window was titled "Home settings", unlike the README and its button.
+  It is now "Launcher settings", and the README names the button that opens it.
+
+rc.6 also breaks the first-run guide into short paragraphs. The first two faults
+have regression checks that fail on rc.5's source: [suites, profiles and gesture
+navigation](../validation/rc6-touch-suites.json).
+
+The emulator process had 1.6 GB in swap against 2.1 GB resident by the end, over
+the quiet bound of 10%. Host memory pressure (`full avg10`) was 0.23.

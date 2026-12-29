@@ -84,6 +84,15 @@ public class PreferenceTests extends Instrumentation {
             check("H08 swipe from the left screen edge returns home",!(Boolean)field("allApps"));
             swipe(screen-1,area.centerY(),screen-200,area.centerY());
             check("H08 swipe from the right screen edge opens drawer",(Boolean)field("allApps"));
+            main(()->((AbsListView)field("list")).setSelection(12));SystemClock.sleep(300);home();
+            checkEventually("H08 home opens at its first suggestion after the drawer was scrolled",()->{AbsListView list=(AbsListView)field("list");return !(Boolean)field("allApps")&&list.getFirstVisiblePosition()==0&&list.getChildAt(0)!=null&&list.getChildAt(0).getTop()>=0;});
+            for(String control:new String[]{"Hold to talk. Speak an app name and release.","All apps"}) {
+                Rect beside=new Rect();node(control).getBoundsInScreen(beside);
+                swipe(screen-1,beside.centerY(),screen-200,beside.centerY());
+                checkEventually("H08 swipe from the right edge beside "+control.split("\\.")[0]+" opens drawer",()->(Boolean)field("allApps"));
+                home();
+            }
+            tap("All apps");
             main(()->((AbsListView)field("list")).setSelection(0));SystemClock.sleep(300);
             int before=((AbsListView)field("list")).getFirstVisiblePosition();
             ((View)field("ink")).getGlobalVisibleRect(area);
@@ -164,7 +173,7 @@ public class PreferenceTests extends Instrumentation {
         throw new AssertionError("Choice did not become visible: "+label);
     }
     protected void settings(String choice)throws Exception{
-        home();tap("Launcher settings");node("Home settings");
+        home();tap("Launcher settings");node("Your home");
         tapListChoice(choice);
     }
     protected void pin(String label,int slot)throws Exception{search(label);longPress("Open "+label);tap("Pin favorite");tap("Slot "+slot+" · Empty");check("H09 add favorite "+label,fav(slot-1).equals(label));}

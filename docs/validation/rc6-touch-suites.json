@@ -1,0 +1,77 @@
+{
+ "app_apk_sha256": "6a83ba2160939181c901e7ca632a4eee75efa583ecfe89f94ba86802a6556613",
+ "build": "x86_64 development build of the rc.6 app source; the published APK is a separate signed build.",
+ "profiles": [
+  {
+   "profile": "API 30 phone, 720x1280, 320 dpi",
+   "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+   "tests_apk_sha256": "d45cb41f3212d092b73ed2d387f88ff81e98c5348efd9bb7b182bdbf439aaa8b",
+   "suites": {
+    "preferences": 50,
+    "breadth": 22,
+    "appearance": 14,
+    "home": 31,
+    "speech": 20
+   }
+  },
+  {
+   "profile": "API 30 tablet, 1440x2560, 240 dpi",
+   "fingerprint": "Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys",
+   "tests_apk_sha256": "d45cb41f3212d092b73ed2d387f88ff81e98c5348efd9bb7b182bdbf439aaa8b",
+   "suites": {
+    "preferences": 50,
+    "home": 31
+   }
+  },
+  {
+   "profile": "API 37.2 phone, 720x1280, 320 dpi, navigation bar on screen",
+   "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys",
+   "tests_apk_sha256": "d45cb41f3212d092b73ed2d387f88ff81e98c5348efd9bb7b182bdbf439aaa8b",
+   "suites": {
+    "preferences": 50,
+    "home": 31
+   }
+  },
+  {
+   "profile": "API 37.2 tablet, 1440x2560, 240 dpi, hardware keys (no taskbar)",
+   "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:userdebug/dev-keys",
+   "tests_apk_sha256": "d45cb41f3212d092b73ed2d387f88ff81e98c5348efd9bb7b182bdbf439aaa8b",
+   "suites": {
+    "preferences": 50,
+    "home": 31
+   }
+  }
+ ],
+ "speech_deadline_checks_api30_phone": 10,
+ "failing_before": [
+  {
+   "app": "rc.5 source",
+   "apk_sha256": "06036fb63db36c9ea08fd210334fb0bd1014856dff7a2a51d27fc0b6bbce3e04",
+   "failure": "java.lang.AssertionError: H08 home opens at its first suggestion after the drawer was scrolled"
+  },
+  {
+   "app": "published rc.5",
+   "failure": "edge swipe beside the bottom controls: 0 of 21 opened Apps in the usability review; the new checks for it come after the list-position check, which already stops the old build"
+  }
+ ],
+ "gesture_navigation_api37_phone": {
+  "method": "input swipe from the screen edge, 200 ms; result read from the accessibility tree. y is in a 1280-pixel-high screen.",
+  "another_app_is_the_home_app": {
+   "y=1100": "Apps",
+   "y=1000": "Apps",
+   "y=500 (twice)": "Android's Back",
+   "left edge from Apps": "home"
+  },
+  "inkthrum_is_the_home_app_reached_by_the_home_key": {
+   "y=1100": "Apps",
+   "y=800": "Apps",
+   "y=500": "Apps",
+   "y=300": "Apps",
+   "left edge from Apps (4 of 4)": "home"
+  }
+ },
+ "failed_attempts": [
+  "With the Android 17 taskbar on screen, the tablet preferences suite failed five of five times: four at the check that taps Apps, once when a long press did not open its menu. In a logged run the system reports that the taskbar received the tap on Apps (issue #12)."
+ ],
+ "limits": "Emulators only. The emulator was swapping during several of these suites."
+}
