@@ -140,6 +140,9 @@ public final class HomeActivity extends Activity {
         largeText = !largeScreen && getResources().getConfiguration().fontScale > 1.3f;
         Paint.FontMetricsInt rowMetrics = text("", largeScreen ? 24 : 21).getPaint().getFontMetricsInt();
         rowHeight = Math.max(dp(largeScreen ? 80 : 56), rowMetrics.bottom - rowMetrics.top + dp(16));
+        // Keep an alpha channel even when this Activity starts on solid paper.
+        // A later transparent background cannot clear an opaque render surface.
+        getWindow().setFormat(android.graphics.PixelFormat.TRANSLUCENT);
         getWindow().setStatusBarColor(background); getWindow().setNavigationBarColor(background);
         getWindow().getDecorView().setSystemUiVisibility(dark ? 0 :
             View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
