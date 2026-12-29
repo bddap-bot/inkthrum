@@ -7,10 +7,19 @@ if os.environ.get("GITHUB_ACTIONS") != "true":
     raise SystemExit("Use the manual instructions for a local disposable emulator")
 
 sdk = Path(os.environ["ANDROID_HOME"])
+avds = Path(os.environ["RUNNER_TEMP"]) / "avd"
+avds.mkdir(exist_ok=True)
+os.environ["ANDROID_AVD_HOME"] = str(avds)
 image = "system-images;android-30;default;x86_64"
 sp.run(["sdkmanager", "emulator", image], check=True)
 sp.run(["avdmanager", "create", "avd", "-n", "walk", "-k", image],
        input="no\n", text=True, check=True)
+
+
+if not (avds / "walk.ini").is_file():
+    # Some command-line tools use the Android user or preferences directory.
+    sp.run(["avdmanager", "list", "avd"], check=True)
+    os.environ["ANDROID_AVD_HOME"] = str(next(Path.home().rglob("walk.ini")).parent)
 
 
 def adb(*args):
