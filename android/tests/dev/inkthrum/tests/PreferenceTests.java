@@ -70,7 +70,7 @@ public class PreferenceTests extends Instrumentation {
             touches(MotionEvent.ACTION_POINTER_UP|1<<MotionEvent.ACTION_POINTER_INDEX_SHIFT,ax+210,ay,ax+310,ay);touch(MotionEvent.ACTION_UP,ax+210,ay);SystemClock.sleep(1500);
             check("H12 a two-finger swipe over a row opens nothing",state().getLong("launches")==0 && home.hasWindowFocus());
             Rect held=new Rect();node("Open Café").getBoundsInScreen(held);
-            touch(MotionEvent.ACTION_DOWN,held.centerX(),held.centerY());long until=SystemClock.uptimeMillis()+10000;while(home.hasWindowFocus()&&SystemClock.uptimeMillis()<until)SystemClock.sleep(100);
+            touch(MotionEvent.ACTION_DOWN,held.centerX(),held.centerY());SystemClock.sleep(900);
             for(int i=1;i<8;i++)touch(MotionEvent.ACTION_MOVE,held.centerX(),held.centerY()+i*20*unit);touch(MotionEvent.ACTION_UP,held.centerX(),held.centerY()+140*unit);SystemClock.sleep(1500);
             tap("Cancel");check("H12 holding a row and then drawing opens only its menu",((EditText)field("query")).length()==0);
             pin("Test Twin",1);search("Test Twin");longPress("Open Test Twin");node("Unpin favorite");
@@ -190,7 +190,7 @@ public class PreferenceTests extends Instrumentation {
         MotionEvent e=MotionEvent.obtain(gestureDownTime,SystemClock.uptimeMillis(),action,2,ids,at,0,0,1,1,0,0,android.view.InputDevice.SOURCE_TOUCHSCREEN,0);
         getUiAutomation().injectInputEvent(e,true);e.recycle();
     }
-    protected void longPress(String label)throws Exception{Rect r=new Rect();node(label).getBoundsInScreen(r);touch(MotionEvent.ACTION_DOWN,r.centerX(),r.centerY());long end=SystemClock.uptimeMillis()+10000;do SystemClock.sleep(700);while(home.hasWindowFocus()&&SystemClock.uptimeMillis()<end);touch(MotionEvent.ACTION_UP,r.centerX(),r.centerY());waitForIdleSync();getUiAutomation().waitForIdle(150,5000);}
+    protected void longPress(String label)throws Exception{Rect r=new Rect();node(label).getBoundsInScreen(r);touch(MotionEvent.ACTION_DOWN,r.centerX(),r.centerY());SystemClock.sleep(900);touch(MotionEvent.ACTION_UP,r.centerX(),r.centerY());waitForIdleSync();getUiAutomation().waitForIdle(150,5000);}
     protected void swipe(int x,int y,int end,int ey){touch(MotionEvent.ACTION_DOWN,x,y);for(int i=1;i<8;i++){touch(MotionEvent.ACTION_MOVE,x+(end-x)*i/8,y+(ey-y)*i/8);SystemClock.sleep(25);}touch(MotionEvent.ACTION_UP,end,ey);waitForIdleSync();}
     protected void home(){getUiAutomation().injectInputEvent(new KeyEvent(KeyEvent.ACTION_DOWN,KeyEvent.KEYCODE_HOME),true);getUiAutomation().injectInputEvent(new KeyEvent(KeyEvent.ACTION_UP,KeyEvent.KEYCODE_HOME),true);waitForIdleSync();SystemClock.sleep(200);}
     protected void search(String label)throws Exception{home();tap("Type an app name");main(()->((EditText)field("query")).setText(label));tap("Done");}

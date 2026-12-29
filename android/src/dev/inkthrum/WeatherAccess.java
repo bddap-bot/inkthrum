@@ -31,7 +31,7 @@ final class WeatherAccess {
     private boolean registered,refreshAfterPermission;
     private final Runnable tick=new Runnable(){public void run(){if(visible){sync();handler.postDelayed(this,60000);}}};
     private ConnectivityManager.NetworkCallback network;
-    WeatherAccess(HomeActivity home,Button header){this.home=home;this.header=header;locations=home.getSystemService(LocationManager.class);connectivity=home.getSystemService(ConnectivityManager.class);header.setOnClickListener(v->{if(home.event("settings").optBoolean("weather_enabled"))refresh();else settings();});header.setOnLongClickListener(v->{settings();return true;});}
+    WeatherAccess(HomeActivity home,Button header){this.home=home;this.header=header;locations=home.getSystemService(LocationManager.class);connectivity=home.getSystemService(ConnectivityManager.class);header.setOnClickListener(v->{if(home.event("settings").optBoolean("weather_enabled"))refresh();else settings();});header.setOnLongClickListener(v->{home.onLift(this::settings);return true;});}
     private long now(){return System.currentTimeMillis()/1000;}
     private boolean permitted(){return home.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED;}
     private boolean online(){NetworkCapabilities capabilities=connectivity.getNetworkCapabilities(connectivity.getActiveNetwork());return capabilities!=null&&capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);}

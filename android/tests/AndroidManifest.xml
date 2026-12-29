@@ -114,6 +114,7 @@
   <instrumentation android:name=".SpokenNames" android:targetPackage="dev.inkthrum" android:label="One-word speech tests"/>
   <instrumentation android:name=".FirstUseTests" android:targetPackage="dev.inkthrum" android:label="First use"/>
   <instrumentation android:name=".ReturnTests" android:targetPackage="dev.inkthrum" android:label="Interrupted flows"/>
+  <instrumentation android:name=".SequenceTests" android:targetPackage="dev.inkthrum" android:label="Seeded interactions"/>
   <instrumentation android:name=".BreadthTests" android:targetPackage="dev.inkthrum" android:label="Prediction and search tests"/>
   <instrumentation android:name=".ContextTests" android:targetPackage="dev.inkthrum" android:label="Context learning tests"/>
   <instrumentation android:name=".ContactTests" android:targetPackage="dev.inkthrum" android:label="Contact UI tests"/>

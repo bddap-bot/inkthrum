@@ -38,6 +38,13 @@ jobs:
           export ANDROID_SDK_ROOT="$ANDROID_HOME"
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.1.13356709"
           bash scripts/build-android.sh
+      - name: Short Android sequence
+        timeout-minutes: 4
+        run: |
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          bash scripts/build-android-tests.sh
+          sudo setfacl -m "u:$USER:rw" /dev/kvm
+          python3 scripts/sequence-ci.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: development-apk

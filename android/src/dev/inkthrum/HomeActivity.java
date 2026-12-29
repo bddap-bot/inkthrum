@@ -272,7 +272,9 @@ public final class HomeActivity extends Activity {
         list.setOnItemLongClickListener((parent, view, position, id) -> {
             if (ink.sideways) return false;
             ink.aborted = true;
-            show(event("cancel")); new LauncherSettings(this).appMenu(rows.optJSONObject(position)); return true;
+            JSONObject app = rows.optJSONObject(position);
+            onLift(() -> new LauncherSettings(this).appMenu(app));
+            return true;
         });
         navigation = new LinearLayout(this); navigation.setGravity(Gravity.CENTER_VERTICAL);
         homeButton = button("‹ Home", v -> home());
@@ -510,7 +512,18 @@ public final class HomeActivity extends Activity {
             if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction()) && ready) home();
         }
     };
+    // A dialog takes focus. Keep the touch window focused through the
+    // final MOVE and UP, including drags that follow a long press.
+    private boolean pointerDown;
+    private Runnable afterLift;
+    void onLift(Runnable open) {
+        show(event("cancel"));
+        if (pointerDown) afterLift = open;
+        else open.run(); // Accessibility and keyboard long clicks.
+    }
     private void cancelTouch() {
+        pointerDown = false;
+        afterLift = null;
         edgeCandidate = edgeGesture = edgeVoid = permissionRequestPending = false;
         root.cancelPendingInputEvents();
         ink.reset();
@@ -624,7 +637,7 @@ public final class HomeActivity extends Activity {
                 Button favorite=button(appLabel(app),v->launch(app));
                 favorite.setTextSize(11);favorite.setSingleLine(true);favorite.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 favorite.setContentDescription("Favorite "+appLabel(app));favorite.setEnabled(app.has("id"));
-                favorite.setOnLongClickListener(v->{show(event("cancel"));new LauncherSettings(this).appMenu(app);return true;});
+                favorite.setOnLongClickListener(v -> { onLift(() -> new LauncherSettings(this).appMenu(app)); return true; });
                 favoriteDock.addView(favorite,new LinearLayout.LayoutParams(0,dp(48),1));
             }
 
@@ -749,10 +762,20 @@ public final class HomeActivity extends Activity {
     @Override public boolean dispatchTouchEvent(MotionEvent event) {
         if (ready && event.getActionMasked() == MotionEvent.ACTION_DOWN) {
             permissionNotice = "";
+            pointerDown = true;
+            afterLift = null;
             event("pointer", "held", true);
         }
         boolean handled = edgeSwipe(event) || super.dispatchTouchEvent(event);
-        if (ready && (event.getActionMasked() == MotionEvent.ACTION_UP || event.getActionMasked() == MotionEvent.ACTION_CANCEL)) flushRefresh();
+        int action = event.getActionMasked();
+        if (action == MotionEvent.ACTION_POINTER_DOWN) afterLift = null;
+        if (ready && (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL)) {
+            pointerDown = false;
+            Runnable open = afterLift;
+            afterLift = null;
+            if (open != null && action == MotionEvent.ACTION_UP) open.run();
+            flushRefresh();
+        }
         return handled;
     }
     private float edgeX, edgeY;

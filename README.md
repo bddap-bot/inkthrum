@@ -4,9 +4,9 @@ An original Android home screen for finding apps by name, handwriting and habit.
 A quiet list keeps the next action close; hold-to-talk finds spoken app names offline.
 
 **Pre-release candidate: validation is still in progress.** Download the
-[signed v0.1.0-rc.10 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.10/inkthrum.apk)
+[signed v0.1.0-rc.11 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.11/inkthrum.apk)
 (about 50 MB), available without an account.
-[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.10) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
+[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.11) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
 scope, historical research, unfinished behavior and release gates.
 
 ## What works in the current implementation
@@ -106,7 +106,7 @@ release work](docs/SCOPE.md).
 ## Install
 
 1. On your Android phone, download **inkthrum.apk** from the
-   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.10).
+   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.11).
    No GitHub account is required.
 2. Open the downloaded file. If Android blocks installation, follow its Settings
    prompt to allow **Install unknown apps** for the browser or file manager you used,
@@ -147,7 +147,7 @@ tablet layout remains unfinished. [That review](docs/validation/design-bounded.j
 
 - **Q09 frame CPU cost is unmeasured by an accepted method:** the calibration harness failed its burn-overshoot guard. The numerical 20% comparison does not override that failed record; [raw calculations and failure](docs/PERFORMANCE.md#unvalidated-aggregate-cpu-attempt) are retained as an explicit first-release cut.
 
-- **“Inkthrum isn't responding” on an emulator:** seen three times. Twice the emulator was short of memory. The third time, on rc.5, it had memory to spare; the cause is unknown, and it did not recur in 40 repeats on rc.5 or 40 on rc.7. Tapping Wait recovered it. [Issue #10](https://github.com/bddap-bot/inkthrum/issues/10) has the comparison with the stock launcher. It has not been checked on a real phone.
+- **“Inkthrum isn't responding” on an emulator:** seen three times in reviews. Twice the emulator was short of memory. The third time, on rc.5, it had memory to spare; the cause is unknown, and it did not recur in 40 repeats on rc.5 or 40 on rc.7. Tapping Wait recovered it. [Issue #10](https://github.com/bddap-bot/inkthrum/issues/10) has the comparison with the stock launcher. [Sequence tests](docs/validation/sequence-testing.md) also exposed input timeouts during long presses. Menus now open on lift. It has not been checked on a real phone.
 - **Short spoken queries can miss.** On an Android 11 emulator the intended app appeared without scrolling in **90/90** button holds (30 English names × three synthetic voices, one word each). A separate fast-start probe missed one of 12. That capture had five gaps in the word, and the same decoder recognized the undamaged input. [Protocol and results](docs/validation/spoken-names.md). This does not measure natural speech, unusual brand names or physical microphones. [Issue #11](https://github.com/bddap-bot/inkthrum/issues/11) records an earlier 34/54 result for “settings”. Try holding briefly before speaking, or type or draw the name.
 
 The design gate is judged on the phone; tablet layout is a known gap:
