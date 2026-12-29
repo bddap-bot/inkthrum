@@ -1,18 +1,20 @@
 package dev.inkthrum;
 
 import android.app.AlertDialog;
-import android.content.Context;
+
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 
 /** Keep native list scrolling and keyboard activation, but never select by swiping across a row. */
 final class ChoiceDialog extends AlertDialog.Builder {
-    ChoiceDialog(Context context) { super(context); }
+    private final HomeActivity owner;
+    ChoiceDialog(HomeActivity home) { super(home); owner = home; }
 
     @Override public AlertDialog create() {
         AlertDialog dialog = super.create();
         if (dialog.getListView() != null) guard(dialog.getListView());
+        owner.track(dialog);
         return dialog;
     }
 

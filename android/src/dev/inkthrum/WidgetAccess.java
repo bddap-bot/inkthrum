@@ -14,9 +14,16 @@ final class WidgetAccess {
     private final AppWidgetManager manager;
     private Dialog page;
     private boolean listening;
+    // Android may return no Intent at all. Bind each launch (including
+    // configuration) to a distinct request code before accepting its result.
+    private int nextRequest = 10, activeRequest;
     private LinearLayout content;
     WidgetAccess(HomeActivity home,android.os.Bundle saved){
         this.home=home;host=new AppWidgetHost(home,0x494e);manager=home.getSystemService(AppWidgetManager.class);
+        if(saved!=null){
+            nextRequest=saved.getInt("next_widget_request",10);
+            activeRequest=saved.getInt("widget_request");
+        }
         if(saved!=null && saved.containsKey("pending_widget")){
             try{
                 JSONObject restored=home.event("widget_restore","pending",new JSONArray(saved.getString("pending_widget")),
@@ -33,20 +40,22 @@ final class WidgetAccess {
         }
     }
     void save(android.os.Bundle out){
+        out.putInt("next_widget_request",nextRequest);
+        out.putInt("widget_request",activeRequest);
         JSONArray pending=home.event("widgets").optJSONArray("pending_state");
         if(pending!=null)out.putString("pending_widget",pending.toString());
     }
-    void start(){if(!listening){host.startListening();listening=true;}}
+    void start(){if(!listening && activeRequest==0){host.startListening();listening=true;}}
     void stop(){
         if(!listening)return;
         try{host.stopListening();}catch(RuntimeException unavailable){home.notice("Widget updates are temporarily unavailable. App search still works.");}
         finally{listening=false;}
     }
     private int dp(float n){return Math.round(n*home.getResources().getDisplayMetrics().density);}
-    private void error(String text){new AlertDialog.Builder(home).setTitle("Widget action").setMessage(text).setPositiveButton("Close",null).show();}
+    private void error(String text){new ChoiceDialog(home).setTitle("Widget action").setMessage(text).setPositiveButton("Close",null).show();}
     void open(){
         if(page!=null)page.dismiss();
-        page=new Dialog(home);page.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        page=new Dialog(home);home.track(page);page.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout root=new LinearLayout(home);root.setOrientation(LinearLayout.VERTICAL);root.setPadding(dp(12),dp(12),dp(12),dp(12));
         root.setBackgroundColor(home.background);
         LinearLayout toolbar=new LinearLayout(home);toolbar.setGravity(Gravity.CENTER_VERTICAL);
@@ -58,7 +67,20 @@ final class WidgetAccess {
         page.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
         page.getWindow().setLayout(Math.min(dp(560),home.getResources().getDisplayMetrics().widthPixels-dp(32)),Math.min(dp(640),home.getResources().getDisplayMetrics().heightPixels-dp(96)));render();
     }
+    void abandon(){
+        activeRequest=0;
+        JSONArray pending=home.event("widgets").optJSONArray("pending_state");
+        if(pending!=null){
+            JSONObject discard=finish(pending.optInt(0),pending.optBoolean(1),false,false);
+            if("discard".equals(discard.optString("widget_effect")))host.deleteAppWidgetId(discard.optInt("id"));
+        }
+    }
+    private JSONObject finish(int id,boolean configuration,boolean accepted,boolean needsConfiguration){
+        return home.event("widget_result","id",id,"configuration",configuration,
+            "accepted",accepted,"needs_configuration",needsConfiguration);
+    }
     private void add(){
+        abandon(); // A new explicit choice supersedes any lost external result.
         stop(); // API30 cannot stop an active host with a newly allocated, unbound provider.
         int id=host.allocateAppWidgetId();JSONObject result=home.event("widget_begin","id",id);
         if(!result.has("widget_effect")){host.deleteAppWidgetId(id);start();error(result.optString("message"));return;}
@@ -67,12 +89,16 @@ final class WidgetAccess {
     private void handle(JSONObject result){
         int id=result.optInt("id");String effect=result.optString("widget_effect");
         if(effect.equals("pick") || effect.equals("configure")){
+            activeRequest=nextRequest++;
+            if(nextRequest>65535)nextRequest=10;
             try{
                 if(effect.equals("pick"))home.startActivityForResult(new Intent(AppWidgetManager.ACTION_APPWIDGET_PICK)
-                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,id),10);
-                else host.startAppWidgetConfigureActivityForResult(home,id,0,11,null);
+                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,id),activeRequest);
+                else host.startAppWidgetConfigureActivityForResult(home,id,0,activeRequest,null);
             }catch(RuntimeException unavailable){
-                handle(home.event("widget_result","id",id,"configuration",effect.equals("configure"),"accepted",false,"needs_configuration",false));
+                activeRequest=0;
+                handle(finish(id,effect.equals("configure"),false,false));
+                start();
                 error("This widget cannot be opened. Try another widget.");
             }
         }else if(effect.equals("added") || effect.equals("discard")){
@@ -82,11 +108,16 @@ final class WidgetAccess {
         if(result.has("message"))error(result.optString("message"));
     }
     void result(int request,int result,Intent data){
-        int pending=home.event("widgets").optInt("pending",-1);
-        int id=data==null?pending:data.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,pending);
-        AppWidgetProviderInfo info=id>0?manager.getAppWidgetInfo(id):null;
-        handle(home.event("widget_result","id",id,"configuration",request==11,"accepted",result==Activity.RESULT_OK&&info!=null,
-            "needs_configuration",info!=null&&info.configure!=null));
+        if(request!=activeRequest || activeRequest==0)return;
+        activeRequest=0;
+        JSONArray pending=home.event("widgets").optJSONArray("pending_state");
+        if(pending==null)return;
+        int id=pending.optInt(0);
+        // A canceled picker can return INVALID_APPWIDGET_ID. Release the
+        // allocated ID, never the one supplied by the external activity.
+        boolean matches=data==null || data.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,id)==id;
+        AppWidgetProviderInfo info=result==Activity.RESULT_OK && matches ? manager.getAppWidgetInfo(id) : null;
+        handle(finish(id,pending.optBoolean(1),info!=null,info!=null&&info.configure!=null));
     }
     private void render(){
         content.removeAllViews();JSONArray widgets=home.event("widgets").optJSONArray("widgets");if(widgets==null)return;

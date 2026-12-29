@@ -21,7 +21,7 @@ final class LauncherSettings {
         android.widget.LinearLayout entries=new android.widget.LinearLayout(home);entries.setOrientation(android.widget.LinearLayout.VERTICAL);
         android.widget.ScrollView scroll=new android.widget.ScrollView(home);scroll.addView(entries);
         android.widget.LinearLayout panel=new android.widget.LinearLayout(home);panel.setOrientation(android.widget.LinearLayout.VERTICAL);panel.setPadding(dp(8),dp(8),dp(8),dp(24));panel.setBackgroundColor(home.background);
-        AlertDialog dialog=new AlertDialog.Builder(home).setView(panel).create();
+        AlertDialog dialog=new ChoiceDialog(home).setView(panel).create();
         android.widget.LinearLayout toolbar=new android.widget.LinearLayout(home);toolbar.setGravity(android.view.Gravity.CENTER_VERTICAL);toolbar.setPadding(dp(16),0,0,0);
         toolbar.addView(home.text("Launcher settings",22),new android.widget.LinearLayout.LayoutParams(0,-2,1));toolbar.addView(home.button("Close",v->dialog.dismiss()));panel.addView(toolbar);
         panel.addView(scroll,new android.widget.LinearLayout.LayoutParams(-1,0,1));
@@ -31,7 +31,7 @@ final class LauncherSettings {
         if(home.getSystemService(RoleManager.class).isRoleHeld(RoleManager.ROLE_HOME)) row(entries,dialog,"Default home","Inkthrum is your home app · tap to change",Action.CHANGE_HOME);
         else row(entries,dialog,"Set as default home","Use Inkthrum when you press Home",Action.SET_HOME);
         row(entries,dialog,"Appearance",current.optBoolean("wallpaper")?"System wallpaper":"Plain background",Action.APPEARANCE);
-        row(entries,dialog,"Favorites",current.optJSONArray("favorites").length()+" pinned",Action.FAVORITES);
+        row(entries,dialog,"Favorites",current.optJSONArray("favorites").length()+" of 4 pinned",Action.FAVORITES);
         row(entries,dialog,"Hidden apps",current.optJSONArray("hidden").length()+" hidden",Action.HIDDEN);
         row(entries,dialog,"Widgets","Add and arrange widgets",Action.WIDGETS);
         section(entries,"Search");
@@ -85,15 +85,15 @@ final class LauncherSettings {
                     case GUIDE:tutorial(false);break;
                     case FAVORITES:favorites();break;
                     case HIDDEN:hidden();break;
-                    case WEB:new AlertDialog.Builder(home).setTitle("Web actions")
+                    case WEB:new ChoiceDialog(home).setTitle("Web actions")
                         .setMessage("An explicit Search web action opens your browser and sends the query to the selected provider. No query is sent while you type or draw.")
                         .setPositiveButton("Enable",(x,y)->apply(home.object("op","web","enabled",true)))
                         .setNegativeButton("Disable",(x,y)->apply(home.object("op","web","enabled",false))).show();break;
                     case PROVIDER:provider();break;
-                    case USAGE:JSONObject s=state();new AlertDialog.Builder(home).setTitle("Usage insight")
+                    case USAGE:JSONObject s=state();new ChoiceDialog(home).setTitle("Usage insight")
                         .setMessage(s.optLong("launches")+" successful launches across "+s.optInt("learned_apps")+" apps. Only launch history changes suggestions; favorite edits do not train them.")
                         .setPositiveButton("Close",null).show();break;
-                    case RESET:new AlertDialog.Builder(home).setTitle("Reset learning?")
+                    case RESET:new ChoiceDialog(home).setTitle("Reset learning?")
                         .setMessage("Remove launch history. Favorites, hidden apps and search choices stay as they are.")
                         .setPositiveButton("Reset",(x,y)->apply(home.object("op","reset_learning"))).setNegativeButton("Cancel",null).show();break;
                 }
@@ -107,10 +107,10 @@ final class LauncherSettings {
         }).setNegativeButton("Close",null).show();
     }
     void tutorial(boolean first) {
-        AlertDialog.Builder dialog=new AlertDialog.Builder(home).setTitle("Find your next app")
+        AlertDialog.Builder dialog=new ChoiceDialog(home).setTitle("Find your next app")
             .setMessage("Draw a large letter over the home list, then pause for results. Add letters to narrow them; swipe left to erase. Slide up or down on icons to scroll.\n\nTap an app to open it. Long press for favorites, hiding and app management.\n\nApps lists everything alphabetically. You can also swipe in from the lower right edge.\n\nHold to talk, say an English app name and release. Or tap Type.")
             .setPositiveButton("Got it",(d,w)->apply(home.object("op","tutorial_seen")));
-        if(first) dialog.setNegativeButton("Skip",(d,w)->apply(home.object("op","tutorial_seen"))).setCancelable(false);
+        if(first) dialog.setNegativeButton("Skip",(d,w)->apply(home.object("op","tutorial_seen"))).setOnCancelListener(d->apply(home.object("op","tutorial_seen")));
         dialog.show();
     }
     void appMenu(JSONObject app) {
@@ -120,7 +120,7 @@ final class LauncherSettings {
         int pinned = options.optInt("pinned_slot", -1);
         JSONArray slots = options.optJSONArray("slots");
         java.util.ArrayList<String> actions = new java.util.ArrayList<>();
-        actions.add(pinned < 0 ? "Pin favorite" : "Unpin favorite");
+        actions.add(hidden ? "Pin favorite and restore to search" : pinned < 0 ? "Pin favorite" : "Unpin favorite");
         actions.add(hidden ? "Restore to home and search" : "Hide from home and search");
         actions.add("App information");
         actions.add("Uninstall");
@@ -137,7 +137,7 @@ final class LauncherSettings {
         if(slots==null) { home.notice("Favorite choices unavailable. Try again."); return; }
         String[] names=new String[slots.length()];
         for(int i=0;i<names.length;i++) names[i]="Slot "+(slots.optJSONObject(i).optInt("slot")+1)+" · "+home.appLabel(slots.optJSONObject(i));
-        new ChoiceDialog(home).setTitle((swap ? "Swap " : "Pin ")+home.appLabel(app)).setItems(names,(d,n)->apply(home.object("op","favorite","id",app.optJSONObject("id"),"slot",slots.optJSONObject(n).optInt("slot")))).setNegativeButton("Cancel",null).show();
+        new ChoiceDialog(home).setTitle((swap ? "Swap " : "Pin ")+home.appLabel(app)+" · 4 slots").setItems(names,(d,n)->apply(home.object("op","favorite","id",app.optJSONObject("id"),"slot",slots.optJSONObject(n).optInt("slot")))).setNegativeButton("Cancel",null).show();
     }
 
     private void favorites() {

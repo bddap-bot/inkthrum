@@ -23,10 +23,10 @@ final class ContactAccess {
     ContactAccess(HomeActivity home) { this.home=home; }
     private boolean permitted() { return home.checkSelfPermission(Manifest.permission.READ_CONTACTS)==PackageManager.PERMISSION_GRANTED; }
     void settings() {
-        new AlertDialog.Builder(home).setTitle("Contact search")
+        new ChoiceDialog(home).setTitle("Contact search")
             .setMessage("Optional: search phone contacts on this device. Contacts stay in memory while in use and are never saved by Inkthrum. Call opens the dialer; Message opens a draft. You confirm in that app.")
             .setPositiveButton("Enable",(d,w)->{
-                if(!permitted()) home.requestPermissions(new String[]{Manifest.permission.READ_CONTACTS},4);
+                if(!permitted()) home.askPermission(new String[]{Manifest.permission.READ_CONTACTS},4);
                 else enable();
             }).setNeutralButton("Search contacts",(d,w)->open(""))
             .setNegativeButton("Disable",(d,w)->{
@@ -69,7 +69,7 @@ final class ContactAccess {
         status=new TextView(home);status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         list=new ListView(home);
         content.addView(query);content.addView(status);content.addView(list,new LinearLayout.LayoutParams(-1,0,1));
-        searchDialog=new AlertDialog.Builder(home).setTitle("Find contact").setView(content).setNegativeButton("Close",null).create();
+        searchDialog=new ChoiceDialog(home).setTitle("Find contact").setView(content).setNegativeButton("Close",null).create();
         list.setOnItemClickListener((parent,view,position,id)->choose(rows.optJSONObject(position)));
         query.addTextChangedListener(new TextWatcher(){
             public void beforeTextChanged(CharSequence s,int a,int c,int n){}

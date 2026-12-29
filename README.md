@@ -89,6 +89,7 @@ open system actions; home-role setup and the input guide are in Launcher setting
 The Android bridge displays native controls, enumerates apps through
 LauncherApps, forwards input to Rust, and requests the system home role. Long press an app to pin it to one of four favorite slots. While pinned, it
 stays out of the suggestions above the dock. Long press it again to unpin it.
+The dock appears on Home. Pinning a hidden app restores it to search.
 Hiding an app removes it from favorites, suggestions and search.
 It stays in **Apps**. Long press it there to restore it or use **Hidden apps** in settings.
 The drawer supports scrolling and an alphabet index. Swipe in from the lower right screen edge to open it. With gesture navigation, Android can reserve the upper edge for Back. Start beside the bottom controls. Long press
@@ -141,6 +142,8 @@ tablet layout remains unfinished. [That review](docs/validation/design-bounded.j
 [Watch the demo of v0.1.0-rc.7](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.7/demo.mp4) (96 seconds, 0.7 MB, silent). [What it shows and how it was checked](docs/reviews/published-demo.md).
 
 ## Known gaps
+
+- Android’s widget picker can show different widgets with the same label. On Android 11, Etar and Messaging each had several indistinguishable entries. [Independent picker check](docs/validation/interrupted-flows.md).
 
 - **Q09 frame CPU cost is unmeasured by an accepted method:** the calibration harness failed its burn-overshoot guard. The numerical 20% comparison does not override that failed record; [raw calculations and failure](docs/PERFORMANCE.md#unvalidated-aggregate-cpu-attempt) are retained as an explicit first-release cut.
 

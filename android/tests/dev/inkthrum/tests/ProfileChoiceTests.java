@@ -64,7 +64,7 @@ public class ProfileChoiceTests extends PreferenceTests {
             home=startActivitySync(new Intent().setClassName("dev.inkthrum","dev.inkthrum.HomeActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));tap("Skip");
             // Read the existing row description so the pre-fix control reaches the faulty dialog.
             menu(true);visibleText(WORK);check("Q03 work app menu identifies the chosen profile");
-            tap("Pin favorite");visibleText("Pin "+WORK);check("Q03 pin dialog identifies its work target");tap("Slot 1 · Empty");
+            tap("Pin favorite");visibleText("Pin "+WORK+" · 4 slots");check("Q03 pin dialog identifies its work target");tap("Slot 1 · Empty");
             menu(false);visibleText(NAME);check("Q03 personal app menu remains distinct");tap("Pin favorite");
             visibleText("Slot 1 · "+WORK);check("Q03 occupied slot names retain work identity");tap("Slot 2 · Empty");
             pin("Clock",3);pin("Contacts",4);home();

@@ -14,10 +14,10 @@ final class LocationContext implements LocationListener {
     LocationContext(HomeActivity home) { this.home=home; manager=home.getSystemService(LocationManager.class); }
     private boolean permitted() { return home.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED; }
     void settings() {
-        new AlertDialog.Builder(home).setTitle("Location learning")
+        new ChoiceDialog(home).setTitle("Location learning")
             .setMessage("Optional: learn apps by nearby area while Home is visible. Locations are rounded to a 0.05° grid before learning; coordinates are not saved or sent. Disable forgets learned areas. Time-based suggestions work without location.")
             .setPositiveButton("Enable",(d,w)->{
-                if (!permitted()) home.requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION},3);
+                if (!permitted()) home.askPermission(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION},3);
                 else enable();
             }).setNegativeButton("Disable",(d,w)->{
                 JSONObject result=home.event("preference","change",home.object("op","location","enabled",false));

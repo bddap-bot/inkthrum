@@ -31,7 +31,7 @@ final class MediaAccess {
         listener=new ComponentName(home,MediaListener.class);
     }
     void settings(){
-        new AlertDialog.Builder(home).setTitle("Media controls")
+        new ChoiceDialog(home).setTitle("Media controls")
             .setMessage("Optional: control active playback above the app list. Android requires notification access to discover other apps' media sessions. Inkthrum uses session titles and transport controls only; it does not read or save notification content.")
             .setPositiveButton("Enable",(d,w)->{
                 JSONObject result=home.event("preference","change",home.object("op","media","enabled",true));

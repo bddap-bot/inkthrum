@@ -297,7 +297,7 @@ public final class HomeActivity extends Activity {
                 v.setPressed(false);
                 if (permissionRequestPending) {
                     permissionRequestPending = false;
-                    requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 1);
+                    askPermission(new String[]{Manifest.permission.RECORD_AUDIO}, 1);
                 } else show(event("release"));
                 return true;
             }
@@ -385,6 +385,7 @@ public final class HomeActivity extends Activity {
             else if(!initialized.optBoolean("input_retained"))show(event("search", "query", state.getString("query", "")));
         }
         launcher.registerCallback(changes, handler);
+        registerReceiver(screenOff, new android.content.IntentFilter(Intent.ACTION_SCREEN_OFF));
         if (!event("settings").optBoolean("tutorial_seen")) new LauncherSettings(this).tutorial(true);
     }
     private JSONArray installed() {
@@ -469,7 +470,8 @@ public final class HomeActivity extends Activity {
         typeButton.setVisibility(editing ? View.INVISIBLE : View.VISIBLE);
         boolean constrainedSearch = compact && (editing || largeText && query.length() > 0);
         contextHeader.setVisibility(constrainedSearch ? View.GONE : View.VISIBLE);
-        favoriteDock.setVisibility(constrainedSearch ? View.GONE : View.VISIBLE);
+        favoriteDock.setVisibility(editing || showingSpeech || query.length()>0 || allApps
+                || favoriteDock.getChildCount()==0 ? View.GONE : View.VISIBLE);
         queryBar.setVisibility(editing || showingSpeech || query.length() > 0 ? View.VISIBLE : View.GONE);
         queryLabel.setText(!showingSpeech?"Find":heardPhrase.isEmpty()?"":"Heard");
         if(showingSpeech&&!editing){inkQuery.setText(heardPhrase.isEmpty()?"Speech":heardPhrase);inkQuery.setVisibility(View.VISIBLE);}
@@ -494,7 +496,37 @@ public final class HomeActivity extends Activity {
         ink.requestLayout();
     }
     void notice(String text) { message.setText(text); feedbackRequired = true; updateChrome(); }
-    private void home() { permissionNotice = ""; event("dismiss_notices"); ink.reset(); closeTyping(); allApps = false; show(event("home", "now", now(), "hour", hour())); }
+    private final java.util.Set<android.app.Dialog> dialogs = new java.util.HashSet<>();
+    void track(android.app.Dialog dialog) {
+        dialogs.add(dialog);
+        dialog.setOnDismissListener(d -> dialogs.remove(dialog));
+    }
+    private void dismissDialogs() {
+        for (android.app.Dialog dialog : new java.util.ArrayList<>(dialogs)) dialog.dismiss();
+        dialogs.clear();
+    }
+    private final android.content.BroadcastReceiver screenOff = new android.content.BroadcastReceiver() {
+        @Override public void onReceive(android.content.Context context, Intent intent) {
+            if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction()) && ready) home();
+        }
+    };
+    private void cancelTouch() {
+        edgeCandidate = edgeGesture = edgeVoid = permissionRequestPending = false;
+        root.cancelPendingInputEvents();
+        ink.reset();
+        if (ready) {
+            event("pointer", "held", false);
+            show(event("cancel"));
+        }
+        destroySpeech();
+    }
+    private void home() {
+        dismissDialogs();
+        permissionCode = 0;
+        permissionGeneration++;
+        widgetAccess.abandon();
+        cancelTouch();
+        permissionNotice = ""; event("dismiss_notices"); closeTyping(); allApps = false; show(event("home", "now", now(), "hour", hour())); }
     void refresh() {
         if (locationContext != null) locationContext.sync();
         if (!event("refresh_allowed", "writing", ink.waiting || ink.drawing).optBoolean("allowed")) return;
@@ -595,7 +627,7 @@ public final class HomeActivity extends Activity {
                 favorite.setOnLongClickListener(v->{show(event("cancel"));new LauncherSettings(this).appMenu(app);return true;});
                 favoriteDock.addView(favorite,new LinearLayout.LayoutParams(0,dp(48),1));
             }
-            favoriteDock.setVisibility(favorites.length()==0 ? View.GONE : View.VISIBLE);
+
         }
         if (result.has("apps")) {
             showingSpeech = result.has("heard");heardPhrase=result.optString("heard","");
@@ -681,10 +713,19 @@ public final class HomeActivity extends Activity {
 
     @Override protected void onActivityResult(int request,int result,Intent data) {
         super.onActivityResult(request,result,data);
-        if(request==10 || request==11)widgetAccess.result(request,result,data);
+        if(widgetAccess!=null)widgetAccess.result(request,result,data);
+    }
+    private int permissionCode, permissionGeneration;
+    void askPermission(String[] names, int kind) {
+        permissionGeneration = (permissionGeneration + 1) & 8191;
+        permissionCode = permissionGeneration * 8 + kind;
+        requestPermissions(names, permissionCode);
     }
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
+        if (request != permissionCode || permissionCode == 0) return;
+        permissionCode = 0;
+        request %= 8;
         if (request == 6) { weatherAccess.permissionResult(); return; }
         if (request == 5) { calendarAccess.permissionResult(); return; }
         if (request == 4) { contactAccess.permissionResult(); return; }
@@ -698,7 +739,11 @@ public final class HomeActivity extends Activity {
                             : "Enable the microphone in Android app settings.");
             }
             // Resuming refreshes the list and clears notices; speak after it.
-            handler.post(() -> notice(permissionNotice.isEmpty() ? "Microphone allowed. Hold to talk when ready." : permissionNotice));
+            int generation = permissionGeneration;
+            handler.post(() -> {
+                if (generation == permissionGeneration && !isDestroyed())
+                    notice(permissionNotice.isEmpty() ? "Microphone allowed. Hold to talk when ready." : permissionNotice);
+            });
         }
     }
     @Override public boolean dispatchTouchEvent(MotionEvent event) {
@@ -761,12 +806,12 @@ public final class HomeActivity extends Activity {
     private final Runnable settleRefresh = () -> { if (ready && event("settled").optBoolean("refresh")) refresh(); };
     private void flushRefresh() { if (event("pointer", "held", false).optBoolean("refresh")) refresh(); }
     @Override protected void onResume() { super.onResume(); if (ready) { profileAccess.start(); weatherAccess.start(); widgetAccess.start(); mediaAccess.start(); calendarAccess.start(); contactAccess.sync(false); locationContext.start(); if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionNotice = ""; refresh(); } }
-    @Override protected void onPause() { if (profileAccess != null) profileAccess.stop(); if (weatherAccess != null) weatherAccess.stop(); if (widgetAccess != null) widgetAccess.stop(); if (mediaAccess != null) mediaAccess.stop(); if (calendarAccess != null) calendarAccess.stop(); if (contactAccess != null) contactAccess.close(); if (locationContext != null) locationContext.stop(); ink.reset(); permissionRequestPending = false; if (ready) { event("pointer", "held", false); show(event("cancel")); } destroySpeech(); super.onPause(); }
-    @Override protected void onDestroy() { if (weatherAccess != null) weatherAccess.close(); launcher.unregisterCallback(changes); destroySpeech(); super.onDestroy(); }
+    @Override protected void onPause() { if (profileAccess != null) profileAccess.stop(); if (weatherAccess != null) weatherAccess.stop(); if (widgetAccess != null) widgetAccess.stop(); if (mediaAccess != null) mediaAccess.stop(); if (calendarAccess != null) calendarAccess.stop(); if (contactAccess != null) contactAccess.close(); if (locationContext != null) locationContext.stop(); cancelTouch(); super.onPause(); }
+    @Override protected void onDestroy() { dismissDialogs(); if (ready) unregisterReceiver(screenOff); if (weatherAccess != null) weatherAccess.close(); launcher.unregisterCallback(changes); destroySpeech(); super.onDestroy(); }
     @Override public Object onRetainNonConfigurationInstance() { return ready ? Boolean.TRUE : null; }
     @Override protected void onSaveInstanceState(Bundle out) { out.putString("query", query.getText().toString()); out.putBoolean("all_apps", allApps); out.putString("permission_notice", permissionNotice); if(widgetAccess!=null)widgetAccess.save(out); super.onSaveInstanceState(out); }
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); home(); }
-    private void back() { if (query.getVisibility() == View.VISIBLE) closeTyping(); else home(); }
+    private void back() { if (query.getVisibility() == View.VISIBLE) { cancelTouch(); closeTyping(); } else home(); }
     @Override public void onBackPressed() { back(); }
 
     private final class InkSurface extends FrameLayout {
