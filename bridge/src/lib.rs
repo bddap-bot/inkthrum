@@ -995,6 +995,8 @@ mod tests {
             id: 7,
             width: 1,
             height: 160,
+            light_background: false,
+            high_contrast: false,
         });
         storage::save(&path, &prefs).unwrap();
         let init = |apps| Request::Init {

@@ -98,7 +98,7 @@ open a chosen search provider in your browser (or Android’s configured link ha
 calendar header shows the next event and opens it in the system-selected calendar
 app. Optional media controls operate active Android playback sessions. Appearance
 settings offer native or framed app icons and system wallpaper behind an opaque
-content panel. A widget page supports the system picker, configuration, three sizes, ordering and removal. An optional weather header fetches current conditions from Open-Meteo after explicit consent.
+content panel. A widget page supports the system picker, configuration, three sizes, ordering and removal. Under **Manage widget**, switch to a light background for dark lettering or boost contrast for pale text on a pale background. Boosting can lose photo detail. An optional weather header fetches current conditions from Open-Meteo after explicit consent.
 If the launcher dies while a widget picker is visible and unsaved, add the widget
 again after restart; that pending transaction cannot resume. [Cuts and remaining
 release work](docs/SCOPE.md).

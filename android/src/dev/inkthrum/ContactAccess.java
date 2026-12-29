@@ -65,6 +65,8 @@ final class ContactAccess {
         sync(false);
         LinearLayout content=new LinearLayout(home);content.setOrientation(LinearLayout.VERTICAL);
         query=new EditText(home);query.setSingleLine(true);query.setHint("Contact name");query.setContentDescription("Contact name");
+        query.setHintTextColor(home.accent);
+        query.setBackgroundTintList(android.content.res.ColorStateList.valueOf(home.accent));
         query.setFilters(new InputFilter[]{new InputFilter.LengthFilter(64)});
         status=new TextView(home);status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         list=new ListView(home);

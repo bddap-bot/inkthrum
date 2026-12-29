@@ -223,6 +223,7 @@ public final class HomeActivity extends Activity {
         composition.addView(body, new LinearLayout.LayoutParams(-1, 0, 1));
         queryBar = new LinearLayout(this); queryBar.setGravity(Gravity.CENTER_VERTICAL); queryBar.setBaselineAligned(false);
         GradientDrawable querySurface = new GradientDrawable(); querySurface.setColor(surface); querySurface.setCornerRadius(dp(16));
+        querySurface.setStroke(dp(1), accent);
         queryBar.setBackground(querySurface); queryBar.setPadding(dp(12), 0, dp(4), 0); queryBar.setVisibility(View.GONE);
         Button queryHome = button("‹", v -> home()); queryHome.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 22); queryHome.setPadding(dp(4), dp(4), dp(4), dp(4));
         queryHome.setContentDescription("Return home"); queryHome.setTooltipText("Home");
@@ -253,7 +254,7 @@ public final class HomeActivity extends Activity {
         int editWidth = Math.max(dp(64), (int)Math.ceil(editButton.getPaint().measureText("Done")) + dp(16));
         queryBar.addView(editButton, new LinearLayout.LayoutParams(editWidth, textControlHeight(editButton)));
         query.setOnEditorActionListener((v, action, e) -> { closeTyping(); return true; });
-        message = text("", 12); message.setTextColor(dark ? 0xffa7b6ac : 0xff5e7366);
+        message = text("", 14); message.setTextColor(foreground);
         message.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         message.setPadding(0, dp(10), 0, dp(8));
         if (landscape || largeScreen) {
@@ -310,6 +311,7 @@ public final class HomeActivity extends Activity {
             return true;
         });
         GradientDrawable talkSurface = new GradientDrawable(); talkSurface.setColor(surface); talkSurface.setCornerRadius(dp(24));
+        talkSurface.setStroke(dp(1), accent);
         talk.setBackground(new RippleDrawable(ColorStateList.valueOf(0x336a9e83), talkSurface, null)); talk.setPadding(dp(8), 0, dp(8), 0); talk.setTextSize(13);
         int talkWidth = Math.max(dp(112), (int)Math.ceil(talk.getPaint().measureText("Hold to talk")) + dp(16));
         LinearLayout.LayoutParams talkSize = new LinearLayout.LayoutParams(talkWidth, textControlHeight(talk)); talkSize.setMarginStart(0);

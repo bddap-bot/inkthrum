@@ -125,6 +125,7 @@
   <instrumentation android:name=".MediaTests" android:targetPackage="dev.inkthrum" android:label="Media controls tests"/>
   <instrumentation android:name=".AppearanceTests" android:targetPackage="dev.inkthrum" android:label="Appearance tests"/>
   <instrumentation android:name=".SurfaceTests" android:targetPackage="dev.inkthrum" android:label="Settings surface tests"/>
+  <instrumentation android:name=".LegibilityTests" android:targetPackage="dev.inkthrum" android:label="Legibility captures"/>
   <instrumentation android:name=".WidgetTests" android:targetPackage="dev.inkthrum" android:label="Widget host tests"/>
   <instrumentation android:name=".ManagedWidgetTests" android:targetPackage="dev.inkthrum" android:label="Managed widget configuration tests"/>
   <instrumentation android:name=".HandwritingTests" android:targetPackage="dev.inkthrum" android:label="Recorded handwriting tests"/>

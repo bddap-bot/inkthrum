@@ -143,10 +143,28 @@ final class WidgetAccess {
                 int h=Math.max(dp(widget.optInt("height")),info.minResizeHeight);
                 int widthDp=Math.round(w/home.getResources().getDisplayMetrics().density),heightDp=Math.round(h/home.getResources().getDisplayMetrics().density);
                 view.updateAppWidgetSize(new android.os.Bundle(),widthDp,heightDp,widthDp,heightDp);
+                // Transparent RemoteViews often use white marks intended for wallpaper.
+                android.graphics.drawable.GradientDrawable backdrop = new android.graphics.drawable.GradientDrawable();
+                backdrop.setCornerRadius(dp(16));
+                backdrop.setColor(widget.optBoolean("light_background") ? 0xfff7f4ec : 0xff18201e);
+                view.setBackground(backdrop);
+                if (widget.optBoolean("high_contrast")) boostContrast(view);
                 view.setTag(id);card.addView(view,new LinearLayout.LayoutParams(w,h));
             }
             content.addView(card,new LinearLayout.LayoutParams(-1,-2));
         }
+    }
+    // Some providers paint pale text into an opaque image. Keep this optional
+    // per widget because stretching the highlights also clips photo detail.
+    private static void boostContrast(AppWidgetHostView view) {
+        android.graphics.Paint paint = new android.graphics.Paint();
+        paint.setColorFilter(new android.graphics.ColorMatrixColorFilter(new float[]{
+            3,0,0,0,-450,
+            0,3,0,0,-450,
+            0,0,3,0,-450,
+            0,0,0,1,0
+        }));
+        view.setLayerType(android.view.View.LAYER_TYPE_HARDWARE, paint);
     }
     private void apply(JSONObject change,int remove){
         JSONObject result=home.event("preference","change",change);
@@ -155,13 +173,21 @@ final class WidgetAccess {
     }
     private void manage(JSONObject widget,int position,int count){
         int id=widget.optInt("id");
-        ArrayList<String> choices=new ArrayList<>();choices.add("Resize");if(position>0)choices.add("Move up");if(position+1<count)choices.add("Move down");choices.add("Remove");
+        boolean light = widget.optBoolean("light_background");
+        boolean boosted = widget.optBoolean("high_contrast");
+        String contrast = boosted ? "Restore original contrast" : "Boost contrast for pale text";
+        String background = light ? "Use dark background" : "Use light background";
+        ArrayList<String> choices=new ArrayList<>();choices.add("Resize");choices.add(background);choices.add(contrast);if(position>0)choices.add("Move up");if(position+1<count)choices.add("Move down");choices.add("Remove");
         new ChoiceDialog(home).setTitle("Widget "+(position+1)).setItems(choices.toArray(new String[0]),(d,n)->{
             String choice=choices.get(n);
             if(choice.equals("Resize")){
                 JSONArray sizes=home.event("widgets").optJSONArray("sizes");String[] labels=new String[sizes.length()];
                 for(int i=0;i<labels.length;i++)labels[i]=sizes.optJSONObject(i).optString("label");
                 new ChoiceDialog(home).setTitle("Widget size").setItems(labels,(s,index)->apply(home.object("op","resize_widget","id",id,"size",sizes.optJSONObject(index).optString("id")),0)).setNegativeButton("Cancel",null).show();
+            } else if (choice.equals(contrast)) {
+                apply(home.object("op","widget_contrast","id",id,"enabled",!boosted),0);
+            } else if (choice.equals(background)) {
+                apply(home.object("op","widget_background","id",id,"light",!light),0);
             }else if(choice.equals("Remove"))apply(home.object("op","remove_widget","id",id),id);
             else apply(home.object("op","move_widget","id",id,"direction",choice.equals("Move up")?-1:1),0);
         }).setNegativeButton("Cancel",null).show();

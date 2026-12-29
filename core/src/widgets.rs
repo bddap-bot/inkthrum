@@ -5,6 +5,10 @@ pub struct Widget {
     pub id: i32,
     pub width: u8,
     pub height: u16,
+    #[serde(default)]
+    pub light_background: bool,
+    #[serde(default)]
+    pub high_contrast: bool,
 }
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -102,15 +106,19 @@ impl crate::storage::Preferences {
             id,
             width: 2,
             height: 160,
+            light_background: false,
+            high_contrast: false,
         });
         Ok(())
     }
-    pub fn resize_widget(&mut self, id: i32, size: Size) -> Result<(), &'static str> {
-        let widget = self
-            .widgets
+    pub(crate) fn widget_mut(&mut self, id: i32) -> Result<&mut Widget, &'static str> {
+        self.widgets
             .iter_mut()
             .find(|w| w.id == id)
-            .ok_or("Widget is no longer present.")?;
+            .ok_or("Widget is no longer present.")
+    }
+    pub fn resize_widget(&mut self, id: i32, size: Size) -> Result<(), &'static str> {
+        let widget = self.widget_mut(id)?;
         (widget.width, widget.height) = match size {
             Size::Small => (1, 160),
             Size::Wide => (2, 160),
@@ -186,6 +194,8 @@ mod tests {
             id: 12,
             width: 2,
             height: 160,
+            light_background: false,
+            high_contrast: false,
         };
         for (pending, owned, confirmed) in [
             ((0, true), vec![0], vec![]),
@@ -263,6 +273,9 @@ mod tests {
         let mut p = crate::storage::Preferences::default();
         p.add_widget(1).unwrap();
         p.add_widget(2).unwrap();
+        let legacy: Widget = serde_json::from_str(r#"{"id":1,"width":2,"height":160}"#).unwrap();
+        assert_eq!(legacy, p.widgets[0]);
+        p.widget_mut(1).unwrap().light_background = true;
         p.resize_widget(1, Size::Tall).unwrap();
         p.move_widget(1, 1).unwrap();
         assert_eq!(
@@ -270,7 +283,9 @@ mod tests {
             Widget {
                 id: 1,
                 width: 2,
-                height: 320
+                height: 320,
+                light_background: true,
+                high_contrast: false,
             }
         );
         assert!(p.move_widget(1, 1).is_err());

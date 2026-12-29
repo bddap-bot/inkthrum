@@ -26,7 +26,7 @@ final class LauncherSettings {
         toolbar.addView(home.text("Launcher settings",22),new android.widget.LinearLayout.LayoutParams(0,-2,1));toolbar.addView(home.button("Close",v->dialog.dismiss()));panel.addView(toolbar);
         panel.addView(scroll,new android.widget.LinearLayout.LayoutParams(-1,0,1));
         scroll.setScrollbarFadingEnabled(false);scroll.setScrollBarSize(dp(2));
-        scroll.setVerticalFadingEdgeEnabled(true);scroll.setFadingEdgeLength(dp(12));
+        scroll.setVerticalScrollbarThumbDrawable(new android.graphics.drawable.ColorDrawable(home.accent));
         section(entries,"Your home");
         if(home.getSystemService(RoleManager.class).isRoleHeld(RoleManager.ROLE_HOME)) row(entries,dialog,"Default home","Inkthrum is your home app · tap to change",Action.CHANGE_HOME);
         else row(entries,dialog,"Set as default home","Use Inkthrum when you press Home",Action.SET_HOME);

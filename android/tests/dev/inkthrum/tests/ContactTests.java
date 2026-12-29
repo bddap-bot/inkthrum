@@ -55,7 +55,7 @@ public class ContactTests extends PreferenceTests {
         node("Café Friend · 5550100");
     }
     private Bundle textBundle(String text){Bundle b=new Bundle();b.putCharSequence(android.view.accessibility.AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,text);return b;}
-    private void fixture()throws Exception {
+    protected void fixture()throws Exception {
         getUiAutomation().adoptShellPermissionIdentity("android.permission.WRITE_CONTACTS","android.permission.READ_CONTACTS");
         try {
             getTargetContext().getContentResolver().delete(ContactsContract.RawContacts.CONTENT_URI,"account_type=? AND account_name=?",new String[]{"dev.inkthrum.fixture","Synthetic"});
