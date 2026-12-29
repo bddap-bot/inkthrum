@@ -130,11 +130,11 @@ APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 | --- | --- | --- | --- |
 | ![Home](docs/screenshots/home.png) | ![Search](docs/screenshots/search.png) | ![Handwriting](docs/screenshots/ink.png) | ![Dark theme](docs/screenshots/dark.png) |
 
-These API30 phone captures show the accepted phone design. A fresh viewer inspected
-all 28 light/dark phone and tablet states and accepted the phone; the tablet
-composition remains unfinished. [Image identities and review](docs/validation/design-bounded.json).
+These are from the signed v0.1.0-rc.7 APK on an Android 11 emulator. A fresh viewer
+accepted the phone design from an earlier set of 28 phone and tablet captures; the
+tablet layout remains unfinished. [That review](docs/validation/design-bounded.json).
 
-[Watch the reviewed candidate demo](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.3/demo.mp4) (144.67 seconds, 698,820 bytes, silent). [Capture identities and review](docs/validation/published-candidate-demo.json). It shows the previous candidate, v0.1.0-rc.3; the screens it shows are unchanged.
+[Watch the demo of v0.1.0-rc.7](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.7/demo.mp4) (96 seconds, 0.7 MB, silent). [What it shows and how it was checked](docs/reviews/published-demo.md).
 
 ## Known gaps
 

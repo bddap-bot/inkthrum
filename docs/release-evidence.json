@@ -135,6 +135,6 @@
   },
   "Q15": {
     "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/main/docs/validation/published-candidate-demo.json",
-    "status": "capture artifacts complete; final evidence approval awaits Q11"
+    "status": "rc.7 captures complete; open until Q11 passes on the released candidate"
   }
 }
