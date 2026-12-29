@@ -137,7 +137,16 @@ final class LauncherSettings {
         if(slots==null) { home.notice("Favorite choices unavailable. Try again."); return; }
         String[] names=new String[slots.length()];
         for(int i=0;i<names.length;i++) names[i]="Slot "+(slots.optJSONObject(i).optInt("slot")+1)+" · "+home.appLabel(slots.optJSONObject(i));
-        new ChoiceDialog(home).setTitle((swap ? "Swap " : "Pin ")+home.appLabel(app)+" · 4 slots").setItems(names,(d,n)->apply(home.object("op","favorite","id",app.optJSONObject("id"),"slot",slots.optJSONObject(n).optInt("slot")))).setNegativeButton("Cancel",null).show();
+        ChoiceDialog dialog = new ChoiceDialog(home);
+        dialog.setTitle((swap ? "Swap " : "Pin ") + home.appLabel(app) + " · 4 slots");
+        if (!swap && slots.length() > 0 && !slots.optJSONObject(slots.length()-1).has("id")) {
+            android.widget.TextView order = new android.widget.TextView(home);
+            order.setText("Favorites fill in order. Reorder them in Customize.");
+            order.setPadding(dp(24), dp(8), dp(24), dp(8));
+            dialog.setView(order);
+        }
+        dialog.setItems(names, (d,n) -> apply(home.object("op","favorite","id",app.optJSONObject("id"),
+                "slot",slots.optJSONObject(n).optInt("slot")))).setNegativeButton("Cancel",null).show();
     }
 
     private void favorites() {

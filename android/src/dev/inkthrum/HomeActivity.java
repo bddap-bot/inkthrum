@@ -635,10 +635,20 @@ public final class HomeActivity extends Activity {
             for(int i=0;i<favorites.length();i++) {
                 JSONObject app=favorites.optJSONObject(i);
                 Button favorite=button(appLabel(app),v->launch(app));
-                favorite.setTextSize(11);favorite.setSingleLine(true);favorite.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                favorite.setTextSize(15);
+                favorite.setTextColor(background);
+                favorite.setSingleLine(true);
+                favorite.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                favorite.setPadding(dp(4), 0, dp(4), 0);
+                GradientDrawable fill = new GradientDrawable();
+                fill.setColor(accent);
+                fill.setCornerRadius(dp(16));
+                favorite.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33ffffff), fill, null));
                 favorite.setContentDescription("Favorite "+appLabel(app));favorite.setEnabled(app.has("id"));
                 favorite.setOnLongClickListener(v -> { onLift(() -> new LauncherSettings(this).appMenu(app)); return true; });
-                favoriteDock.addView(favorite,new LinearLayout.LayoutParams(0,dp(48),1));
+                LinearLayout.LayoutParams position = new LinearLayout.LayoutParams(0,dp(48),1);
+                if (i > 0) position.setMarginStart(dp(4));
+                favoriteDock.addView(favorite,position);
             }
 
         }

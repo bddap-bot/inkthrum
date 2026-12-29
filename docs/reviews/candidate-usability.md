@@ -258,3 +258,26 @@ The next build labels the header Customize and marks hidden apps visually and
 in their spoken description. Restore removes the marker. With development APK
 SHA-256 `f6d9b6e960f9c5ed5270c14b480117dbf8e162bc06ca6becc4d7448b99ed5402`,
 26 first-use assertions, 56 preference and 31 Home checks passed on that profile.
+
+## rc.10 and rc.11
+
+The [rc.10 review](https://github.com/bddap-bot/inkthrum/issues/1#issuecomment-8183626838)
+failed on a stuck widget choice and unclear favorite behavior. See the
+[interruption checks](../validation/interrupted-flows.md) and
+[seeded walks](../validation/sequence-testing.md) for reproduction and repairs.
+
+A fresh reviewer used only the signed [rc.11 APK](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.11),
+README and a warmed Android 11 phone emulator (720×1280, 320 dpi, three buttons).
+The installed APK matched SHA-256
+`02ffba4aaaf0da927a38370983192d52815e5f62bd0174edfcaabd82b10b4144`.
+Swap/RSS was 0% before and after. Host full avg10 was 0.23 then 0.00.
+There were no new ANR traces. The reviewer passed the tasks, including
+default Home, typed search, learning, corrected ink, a synthetic spoken
+Settings search, pinning, unpinning, hiding and restoring. Q11 still
+failed its stricter criterion. The reviewer confirmed two unresolved
+usability faults. Only the first of four slots appeared without explanation,
+and the small green favorite label looked like a hint and led to missed taps.
+
+Both new ReturnTests assertions failed on rc.11 source. The next build
+explains sequential filling and reordering and uses distinct filled
+buttons with 15 sp labels. All 11 checks passed on the same profile.

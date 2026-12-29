@@ -77,3 +77,12 @@ cancelling the Android widget picker, and starting and cancelling speech.
 Watch Android logs for crashes and ANRs alongside the instrumentation
 result. SequenceWalk logs individual actions, including the last partial
 block if instrumentation dies. CI uses 50 actions with seed 3107.
+
+## Targeted rerun after rc.11
+
+Negative seeds pin Clock and Files, open Swap favorite, interrupt with
+Home and require both buttons to return before the random walk.
+On the same phone profile, development APK SHA-256
+`3dbf62099440997e94667a70bc52f88d28ef6dc13a848af44c90f77a13742d68`,
+gesture seed −3120 and three-button seed −3121 each passed 250 actions
+including taps and holds on favorites. No crash or ANR appeared.

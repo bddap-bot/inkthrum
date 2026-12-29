@@ -268,6 +268,15 @@ public final class SequenceTests extends PreferenceTests {
             home=startActivitySync(new Intent().setClassName("dev.inkthrum","dev.inkthrum.HomeActivity")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             tap("Skip");
+            if (seed < 0) {
+                pin("Clock", 1);
+                pin("Files", 2);
+                cleanHome();
+                longPress("Favorite Clock");
+                tap("Swap favorite");
+                cleanHome();
+                await("dock restored", () -> has("Favorite Clock") && has("Favorite Files"));
+            }
             if (seed==0) menuMove();
             else verify();
             while(count<limit && SystemClock.elapsedRealtime()-start<seconds*1000L) {

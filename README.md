@@ -4,9 +4,9 @@ An original Android home screen for finding apps by name, handwriting and habit.
 A quiet list keeps the next action close; hold-to-talk finds spoken app names offline.
 
 **Pre-release candidate: validation is still in progress.** Download the
-[signed v0.1.0-rc.11 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.11/inkthrum.apk)
+[signed v0.1.0-rc.12 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.12/inkthrum.apk)
 (about 50 MB), available without an account.
-[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.11) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
+[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.12) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
 scope, historical research, unfinished behavior and release gates.
 
 ## What works in the current implementation
@@ -87,7 +87,7 @@ system keyboard for those names. UI text and the speech model remain English.
 The home screen shows time, date, app icons and compact navigation. Clock/date
 open system actions; home-role setup and the input guide are in Launcher settings, opened by **Customize** at the top right.
 The Android bridge displays native controls, enumerates apps through
-LauncherApps, forwards input to Rust, and requests the system home role. Long press an app to pin it to one of four favorite slots. While pinned, it
+LauncherApps, forwards input to Rust, and requests the system home role. Long press an app to pin it to the next of four favorite slots. Use **Customize → Favorites** to reorder them. While pinned, it
 stays out of the suggestions above the dock. Long press it again to unpin it.
 The dock appears on Home. Pinning a hidden app restores it to search.
 Hiding an app removes it from favorites, suggestions and search.
@@ -106,7 +106,7 @@ release work](docs/SCOPE.md).
 ## Install
 
 1. On your Android phone, download **inkthrum.apk** from the
-   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.11).
+   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.12).
    No GitHub account is required.
 2. Open the downloaded file. If Android blocks installation, follow its Settings
    prompt to allow **Install unknown apps** for the browser or file manager you used,

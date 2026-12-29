@@ -26,7 +26,25 @@ public final class ReturnTests extends PreferenceTests {
         longPress("Open Clock");
         tap("Pin favorite");
         expect("First slot chooser states capacity", visible("Pin Clock · 4 slots"));
+        expect("Pin explains why only the next slot is empty",
+                visible("Favorites fill in order. Reorder them in Customize."));
         tap("Slot 1 · Empty");
+        home();
+        node("Favorite Clock");
+        android.widget.LinearLayout dock = (android.widget.LinearLayout) field("favoriteDock");
+        android.widget.Button first = (android.widget.Button) dock.getChildAt(0);
+        android.graphics.drawable.RippleDrawable ripple =
+                (android.graphics.drawable.RippleDrawable) first.getBackground();
+        android.graphics.drawable.GradientDrawable shape =
+                (android.graphics.drawable.GradientDrawable) ripple.getDrawable(0);
+        expect("Favorite is a distinct filled button with a readable label",
+                shape.getColor().getDefaultColor() != (Integer)field("background") &&
+                first.getTextSize() >= android.util.TypedValue.applyDimension(
+                        android.util.TypedValue.COMPLEX_UNIT_SP, 14, first.getResources().getDisplayMetrics()) - 0.5f);
+        tap("Favorite Clock");
+        SystemClock.sleep(800);
+        expect("Pinned Clock launches", shell("dumpsys activity activities").matches("(?s).*mResumedActivity:[^\n]*com.android.deskclock.*"));
+        home();
         search("Clock");
         node("Open Clock");
         expect("No duplicate Clock in search", !visible("Favorite Clock"));
