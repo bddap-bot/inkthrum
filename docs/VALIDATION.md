@@ -1,5 +1,31 @@
 # Development validation
 
+## Release matrix
+
+The [rc.14 run](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.14/matrix-rc14.json) covers the same app source as v0.1.0.
+Each profile passed all 369 checks across 14 suites. The
+[release commit run](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.14/matrix-v0.1.0.json) records the revision, image, application
+and instrumentation hashes and named assertions. Instrumentation uses the
+x86_64 development build with a matching test key. The separate
+[recording and screenshots](reviews/published-demo.md) use the public signed APK.
+
+Both Android 11 profiles passed in one invocation each on rc.14. Android 17
+needed retries. The phone hit a slow message composer, missed a widget,
+displayed the previous clock format, missed the first-run guide and once
+produced an empty handwriting query. The tablet encountered the known
+[taskbar overlap](https://github.com/bddap-bot/inkthrum/issues/12) with buttons.
+Gesture navigation was used for subsequent tablet runs. A favorite action,
+the composer, the guide and permission UI also missed deadlines. On one
+attempt a stopped work app remained visible after 15 seconds.
+
+Restoring stock Home before instrumentation avoided the launcher automatically
+starting between clearing its data and opening the guide. Several Android 17
+tablet replays split multistroke letters, including H, T and V. Two diagnostic
+runs logging touch delivery passed and are excluded. A clean replay passed all
+128 checks. The [intermittent split](https://github.com/bddap-bot/inkthrum/issues/9)
+remains unexplained. Complete suite retries establish coverage, not reliability.
+The sections below retain earlier measurements at their original revisions.
+
 ## Candidate correction regressions
 
 [684 scoped assertions](validation/candidate-regressions.json) cover speech capture/lifecycle, separate recording/decoding deadlines, visible home-role setup, and 200% text at phone/tablet sizes on API30 and API37.2. The phone profiles each contribute 169 checks; tablet profiles each contribute 173. Each phase identifies its APK; API30 phone speech predates the clock-only correction, while the large-text phases use the corrected clock. The historical full feature matrix below remains the baseline for unchanged features.

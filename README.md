@@ -3,10 +3,10 @@
 An original Android home screen for finding apps by name, handwriting and habit.
 A quiet list keeps the next action close; hold-to-talk finds spoken app names offline.
 
-**Pre-release candidate: validation is still in progress.** Download the
-[signed v0.1.0-rc.14 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.14/inkthrum.apk)
+Download the
+[signed v0.1.0 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0/inkthrum.apk)
 (about 50 MB), available without an account.
-[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.14) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
+[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
 scope, historical research, unfinished behavior and release gates.
 
 ## What works in the current implementation
@@ -110,7 +110,7 @@ release work](docs/SCOPE.md).
 ## Install
 
 1. On your Android phone, download **inkthrum.apk** from the
-   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.14).
+   [release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0).
    No GitHub account is required.
 2. Open the downloaded file. If Android blocks installation, follow its Settings
    prompt to allow **Install unknown apps** for the browser or file manager you used,
@@ -125,12 +125,12 @@ release work](docs/SCOPE.md).
    **Settings → Apps → Inkthrum → Uninstall**.
 
 For an emulator, use `adb install -r inkthrum.apk`. A development APK uses a
-separate signing key: uninstall that build before installing the signed candidate;
+separate signing key: uninstall that build before installing the signed release;
 uninstalling erases its saved preferences and learning.
 
 Minimum Android version: Android 11, API 30 (2020). The current manifest targets
 API 36. The feature matrix passes on API 30 and Android 17 QPR2 (API 37.2),
-at both phone and tablet sizes. The signed candidate
+at both phone and tablet sizes. The signed release
 APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 
 ## Screenshots
@@ -139,17 +139,19 @@ APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 | --- | --- | --- | --- |
 | ![Home](docs/screenshots/home.png) | ![Search](docs/screenshots/search.png) | ![Handwriting](docs/screenshots/ink.png) | ![Dark theme](docs/screenshots/dark.png) |
 
-These are from the signed v0.1.0-rc.7 APK on an Android 11 emulator. A fresh viewer
+These are from the signed v0.1.0-rc.14 APK on an Android 11 emulator. A fresh viewer
 accepted the phone design from an earlier set of 28 phone and tablet captures; the
 tablet layout remains unfinished. [That review](docs/validation/design-bounded.json).
 
-[Watch the demo of v0.1.0-rc.7](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.7/demo.mp4) (96 seconds, 0.7 MB, silent). [What it shows and how it was checked](docs/reviews/published-demo.md).
+[Watch the demo of v0.1.0-rc.14](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.14/demo.mp4) (72 seconds, 0.49 MB, silent). [What it shows and how it was checked](docs/reviews/published-demo.md).
 
 ## Known gaps
 
 All testing used emulators. No real phone, physical touch, natural voice,
 physical microphone, vendor Home handling, hardware frame pacing or battery
 use has been checked.
+
+- **Multistroke letters can split during automated replay.** On the Android 17 tablet, some attempts returned two or more letters for a single sample. The [cause is unresolved](https://github.com/bddap-bot/inkthrum/issues/9). One stopped work profile also remained visible beyond the test deadline. [Matrix results and retries](docs/VALIDATION.md#release-matrix).
 
 - [Android’s widget picker](https://github.com/bddap-bot/inkthrum/issues/14) can show different widgets with the same label. On Android 11, Etar and Messaging each had several indistinguishable entries. [Independent picker check](docs/validation/interrupted-flows.md).
 
@@ -276,14 +278,14 @@ and recovery, and voice lifecycle. Independent review found fuzzy-score overflow
 unbounded pre-normalization queries and incomplete Unicode case handling; each
 has a regression test and fix.
 
-The compatibility baseline passed **352 checks across fourteen feature suites on each of
+The release candidate passed **369 checks across fourteen feature suites on each of
 four profiles**: API 30 and API 37.2, each at 720×1280/320 dpi and
-1440×2560/240 dpi. The [matrix records](docs/VALIDATION.md#current-compatibility-matrix)
+1440×2560/240 dpi. The [matrix records](docs/VALIDATION.md#release-matrix)
 identify the exact APK, image revisions, named assertions and test binaries.
-The later candidate corrections have [684 scoped speech, deadline and large-text assertions](docs/validation/candidate-regressions.json) across these four profiles, with each phase's APK identified. API37 uses a long virtual speech capture; two shorter synthetic attempts returned no match and “open safety.” That variability is tracked in [issue #11](https://github.com/bddap-bot/inkthrum/issues/11). Speech includes synthesized audio in airplane mode. Independent-writer
+Earlier candidate corrections have [684 scoped speech, deadline and large-text assertions](docs/validation/candidate-regressions.json) across these four profiles, with each phase's APK identified. API37 uses a long virtual speech capture; two shorter synthetic attempts returned no match and “open safety.” That variability is tracked in [issue #11](https://github.com/bddap-bot/inkthrum/issues/11). Speech includes synthesized audio in airplane mode. Independent-writer
 recognition and real-phone speech accuracy remain open. Accessibility layout
 fixes and actual TalkBack checks are recorded separately in the
-[accessibility validation](docs/ACCESSIBILITY.md); finished-product approval remains open. A reproduced synthesized-input failure was traced to missing decoder alternatives.
+[accessibility validation](docs/ACCESSIBILITY.md); the [independent review](docs/reviews/candidate-usability.md) records the fixes and verification. A reproduced synthesized-input failure was traced to missing decoder alternatives.
 Vocabulary adaptation now passes 19 direct/replay/microphone checks, including ten
 fresh virtual captures, plus the 20-case held-button suite. This narrow result
 does not establish broad recognition accuracy. The bounded follow-up accepts the phone;
@@ -323,10 +325,10 @@ not establish a smooth 60 Hz experience.
 
 [CI builds and tests](https://github.com/bddap-bot/inkthrum/actions/workflows/checks.yml)
 produce a development APK for arm64 and x86_64. A tag workflow is configured for
-signed releases. Final tags require every acceptance item. The first candidate was published before the bounded tablet design and frame-cost checks; those checks are now complete.
+signed releases. Final tags require every acceptance item. The tablet pass is complete and frame CPU cost remains unmeasured.
 H03, P06, P07, Q09, Q11, Q14 and Q15 may remain open for a pre-release; all
 requirements must be checked or explicitly cut before the final release.
-In the broader remaining-sample adaptation comparison (table below), the
+In the broader remaining-sample adaptation comparison, the
 candidate’s unadapted handwriting on 20 held-out writers loses
 4.0 percentage points after two letters and 1.2 after three versus perfect letters.
 Adaptation on 30 letters reached 3.3 points after two letters and is not shipped.

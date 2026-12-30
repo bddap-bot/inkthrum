@@ -96,7 +96,7 @@
     "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/5c4cbdbd8c9e2aaf47f7320539e70ef77c2e0f38/docs/validation/storage-api30-phone.json"
   },
   "Q07": {
-    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/d38576eb1c0c3988e531b390849e954da8180fd8/docs/validation/matrix-current-capture-review.json"
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/main/docs/VALIDATION.md#release-matrix"
   },
   "Q08": {
     "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/d38576eb1c0c3988e531b390849e954da8180fd8/README.md#validation-status"
@@ -134,7 +134,6 @@
     "status": "Passed after rc.13 review and verification of both wording fixes"
   },
   "Q15": {
-    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/main/docs/validation/published-candidate-demo.json",
-    "status": "rc.7 captures complete; open until Q11 passes on the released candidate"
+    "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/main/docs/validation/published-candidate-demo.json"
   }
 }
