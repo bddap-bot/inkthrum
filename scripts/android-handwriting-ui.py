@@ -38,6 +38,7 @@ try:
   expected_checks += ['H03 recorded sample '+sample['id']+' appends exactly one letter','H03 recorded sample '+sample['id']+' keeps alternatives and rows on refresh','H03 query shows continuation guidance for '+sample['id']]
   if n==0:expected_checks += ['H03 correction is visibly offered','H03 explicit correction changes the final letter']
  expected_checks += ['H03 a tap never appends a letter']
+ expected_checks += ['A stem has a correction'] + ['Drawing adds regardless of start height '+str(n) for n in (1,2,3)]
  require(record['checks']==[dict(case=name,passed=True) for name in expected_checks],'Native checks are incomplete or failed')
  record['completed']=True
 finally:(a.out/'results.json').write_text(json.dumps(record,indent=2)+'\n')

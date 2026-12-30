@@ -2,6 +2,8 @@
 """Fetch pinned Apache-2.0 Vosk binaries and English model for offline packaging."""
 import hashlib
 import pathlib
+import time
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -16,8 +18,22 @@ assets = [
 for name, url, digest in assets:
     path = root / name
     if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
-        with urllib.request.urlopen(url, timeout=180) as response:
-            path.write_bytes(response.read())
+        for attempt in range(5):
+            try:
+                with urllib.request.urlopen(url, timeout=180) as response:
+                    path.write_bytes(response.read())
+                break
+            except urllib.error.HTTPError as error:
+                if error.code != 429 or attempt == 4:
+                    raise
+                delay = 5 * 2**attempt
+                hint = error.headers.get("Retry-After", "")
+                if hint.isdecimal():
+                    delay = max(delay, int(hint))
+                if delay > 120:
+                    raise
+                print(f"Rate limited fetching {name}, retrying in {delay}s", flush=True)
+                time.sleep(delay)
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise SystemExit('Speech dependency digest mismatch: ' + name)
     with zipfile.ZipFile(path) as archive:
