@@ -121,7 +121,8 @@ final class LauncherSettings {
         JSONArray slots = options.optJSONArray("slots");
         java.util.ArrayList<String> actions = new java.util.ArrayList<>();
         actions.add(hidden ? "Pin favorite and restore to search" : pinned < 0 ? "Pin favorite" : "Unpin favorite");
-        actions.add(hidden ? "Restore to home and search" : "Hide from home and search");
+        actions.add(hidden ? "Restore to home and search" : pinned >= 0
+                ? "Unpin and hide from home and search" : "Hide from home and search");
         actions.add("App information");
         actions.add("Uninstall");
         if (pinned >= 0 && slots != null && slots.length() > 1) actions.add("Swap favorite");

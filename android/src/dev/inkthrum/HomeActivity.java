@@ -488,7 +488,10 @@ public final class HomeActivity extends Activity {
         if(largeScreen && list instanceof GridView)((GridView)list).setNumColumns(allApps?2:1);
         alphabetButton.setVisibility(allApps ? View.VISIBLE : View.GONE);
         webButton.setVisibility(!webUrl.isEmpty() && query.length()>0 ? View.VISIBLE : View.GONE);
-        writingPrompt.setText(query.length()>0 ? "Draw to add · swipe left to erase" : "Draw on the list to find an app");
+        writingPrompt.setText(query.length() == 0 ? "Draw on the list to find an app"
+                : letters.getVisibility() == View.VISIBLE && rows.length() > 0
+                ? "Other readings included · swipe left to erase"
+                : "Draw to add · swipe left to erase");
         writingPrompt.setVisibility(compact || editing || allApps || showingSpeech ? View.GONE : View.VISIBLE);
         body.setGravity(largeScreen && editing ? Gravity.BOTTOM : Gravity.TOP);
         LinearLayout.LayoutParams inkSize = (LinearLayout.LayoutParams) ink.getLayoutParams();

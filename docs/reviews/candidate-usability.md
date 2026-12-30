@@ -1,7 +1,67 @@
 # Published candidate usability
 
-The independent APK-only review has **not passed**. This record preserves the
-failed rounds rather than treating recovery or a clean retry as approval.
+Q11 passed after the single independent rc.13 review and verification of
+both wording repairs. Earlier rounds below document how the problems
+were found.
+
+## Final review and verification
+
+The signed rc.12 failed on wallpaper repainting, clock legibility and
+ambiguous repeated handwriting. See the failing checks and wider sweeps
+for [Customize](../validation/settings-surfaces.md),
+[contrast](../validation/legibility.md) and [ink](../validation/ink-feedback.md).
+
+A fresh reviewer received only the [signed rc.13 APK](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.13),
+its README and an isolated Android 11 emulator at 720 × 1280, 320 dpi,
+three-button navigation. Installed SHA-256 matched
+`3fad4ff73a5d29f0dee67558ce31fec11523b458e21b53bb2a3429ac62a5316f`.
+After boot the memory ceiling settled above use (6,042,943,488 vs
+4,184,125,440 bytes). One warm-up pass preceded a data reset.
+Swap/RSS was 0% then 4.193%, host memory full avg10 was 0.07 then
+0.54. Both readings passed. Input and system traces stayed active.
+Nine existing ANR files remained unchanged.
+
+The reviewer completed onboarding, default Home selection, typed Clock
+launch, drawing, correction and erase, favorites, hiding and restoring,
+drawer swipe and jump, time/date shortcuts and Digital clock addition
+and removal. Synthetic speech returned Settings alone and waited for a tap.
+
+### Faults
+
+1. Drawing C then a stem yielded cl and Clock first, but also Files,
+   Search and Etar without explanation. A two-stem query also returned
+   alternate readings. Checking for an explanation failed on signed rc.13.
+   The same check passed with “Other readings included” next to the
+   erase instruction. A fresh image reader confirmed the revised hint
+   fits and explains the extra matches. All 128 handwriting checks passed.
+2. Hiding a pinned Settings entry also unpinned it, so restoring search
+   visibility left the dock empty. The action did not disclose the loss.
+   The pinned Clock menu likewise failed an explicit unpin-label check
+   on signed rc.13. The same check passed with “Unpin and hide from
+   home and search”. An independent image reader confirmed both lines
+   are fully visible. ReturnTests passed all 11 checks after an initial
+   miss finding Favorite Clock during setup. Three further starts from
+   Home passed unchanged. The isolated miss remains unexplained.
+
+Both fixes change wording only. The verification build (x86_64 SHA-256
+`46d6b66c5d720e2aaf0ba5c76d65815b8547252b420e786e2c4183bc08fd3f77`)
+also passed two walks beginning with two pins and an interrupted swap,
+250 verified actions in gesture navigation (seed −3140) and 250 with
+three buttons (−3141). Android recorded a timeout in the external Etar
+calendar during the latter walk. No Inkthrum ANR occurred.
+
+### Polish and observations
+
+- Three Etar and two Messaging labels in the system widget chooser
+  were indistinguishable. [Issue #14](https://github.com/bddap-bot/inkthrum/issues/14)
+  tracks the limitation. A fresh image reader confirmed the duplicates.
+- Separate slow shell motion events triggered the long-press menu.
+  Continuous drawing worked. A rapid injected sequence opened Contacts
+  while aiming at Settings. The reviewer could not isolate a launcher
+  failure. Neither is counted as evidence of physical touch behavior.
+
+## Historical reviews
+
 Reviewers received only the published APK, README and an isolated API 30 phone
 emulator. They did not read source, tests or earlier review findings. No physical
 microphone or real phone was used.

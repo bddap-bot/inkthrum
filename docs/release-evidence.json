@@ -131,7 +131,7 @@
   },
   "Q11": {
     "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/main/docs/reviews/candidate-usability.md",
-    "status": "failed; five reviews and three repeats, rc.7 not yet reviewed"
+    "status": "Passed after rc.13 review and verification of both wording fixes"
   },
   "Q15": {
     "artifact_url": "https://github.com/bddap-bot/inkthrum/blob/main/docs/validation/published-candidate-demo.json",

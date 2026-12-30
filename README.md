@@ -4,9 +4,9 @@ An original Android home screen for finding apps by name, handwriting and habit.
 A quiet list keeps the next action close; hold-to-talk finds spoken app names offline.
 
 **Pre-release candidate: validation is still in progress.** Download the
-[signed v0.1.0-rc.13 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.13/inkthrum.apk)
+[signed v0.1.0-rc.14 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.14/inkthrum.apk)
 (about 50 MB), available without an account.
-[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.13) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
+[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.14) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
 scope, historical research, unfinished behavior and release gates.
 
 ## What works in the current implementation
@@ -20,7 +20,7 @@ stroke within 420 ms to finish the same letter. After the choices appear,
 drawing adds a letter even if you start over a choice. Tap a choice to replace
 the last letter, or swipe left to erase. A straight line favors visible app
 names starting with the resulting query, then names containing it. Search
-ignores case, so the choices show **i** and **L** for the two letter shapes.
+ignores case, so the choices show **i** and **L** for the two letter shapes. Results can include other readings of the strokes, even when a name doesn’t contain the displayed letters.
 Slide up or down over the icons to scroll a long list of matches. You can scroll
 spoken results from anywhere on a row. Tap **Type** to use the keyboard.
 
@@ -95,7 +95,7 @@ LauncherApps, forwards input to Rust, and requests the system home role. Long pr
 stays out of the suggestions above the dock. Long press it again to unpin it.
 The dock appears on Home. Pinning a hidden app restores it to search.
 Hiding an app removes it from favorites, suggestions and search.
-It stays in **Apps**. Long press it there to restore it or use **Hidden apps** in settings.
+It stays in **Apps**. Restoring search visibility leaves it unpinned. Choose **Pin favorite and restore to search** to do both. Long press it there to restore it or use **Hidden apps** in settings.
 The drawer supports scrolling and an alphabet index. Swipe in from the lower right screen edge to open it. With gesture navigation, Android can reserve the upper edge for Back. Start beside the bottom controls. Long press
 opens app information and, for personal-profile apps, the system uninstall confirmation. Optional web actions
 open a chosen search provider in your browser (or Android’s configured link handler). Opt-in contact search opens a dialer or message draft for confirmation. An optional
@@ -110,7 +110,7 @@ release work](docs/SCOPE.md).
 ## Install
 
 1. On your Android phone, download **inkthrum.apk** from the
-   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.13).
+   [candidate release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0-rc.14).
    No GitHub account is required.
 2. Open the downloaded file. If Android blocks installation, follow its Settings
    prompt to allow **Install unknown apps** for the browser or file manager you used,
@@ -147,7 +147,11 @@ tablet layout remains unfinished. [That review](docs/validation/design-bounded.j
 
 ## Known gaps
 
-- Android’s widget picker can show different widgets with the same label. On Android 11, Etar and Messaging each had several indistinguishable entries. [Independent picker check](docs/validation/interrupted-flows.md).
+All testing used emulators. No real phone, physical touch, natural voice,
+physical microphone, vendor Home handling, hardware frame pacing or battery
+use has been checked.
+
+- [Android’s widget picker](https://github.com/bddap-bot/inkthrum/issues/14) can show different widgets with the same label. On Android 11, Etar and Messaging each had several indistinguishable entries. [Independent picker check](docs/validation/interrupted-flows.md).
 
 - **Q09 frame CPU cost is unmeasured by an accepted method:** the calibration harness failed its burn-overshoot guard. The numerical 20% comparison does not override that failed record; [raw calculations and failure](docs/PERFORMANCE.md#unvalidated-aggregate-cpu-attempt) are retained as an explicit first-release cut.
 

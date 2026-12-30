@@ -83,7 +83,7 @@ public class PreferenceTests extends Instrumentation {
             check("H09 learned ordering remains unchanged after edits",state().getLong("launches")==0);
             search("Test Orbit");tap("Open Test Orbit");node("Test Orbit launched");home();node("Favorite Test Orbit");
             check("H10 learned favorite stays available once before hiding",state().getLong("launches")>0 && !field("rows").toString().contains("Test Orbit"));
-            search("Test Orbit");longPress("Open Test Orbit");tap("Hide from home and search");
+            search("Test Orbit");longPress("Open Test Orbit");tap("Unpin and hide from home and search");
             checkEventually("H10 hidden result disappears from search",()->((JSONArray)field("rows")).length()==0);
             check("H10 hidden favorite disappears from dock",state().getJSONArray("favorites").length()==2);
             home();check("H10 hidden app disappears from home suggestions",!field("rows").toString().contains("Test Orbit"));

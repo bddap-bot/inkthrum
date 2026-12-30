@@ -87,7 +87,7 @@ public class ProfileChoiceTests extends PreferenceTests {
             check("Q03 replacement saves the selected work identity",favorite(0).getJSONObject("id").getLong("profile")==workSerial);
             home();tap("Favorite "+WORK);node("Catalog fixture launched: dev.inkthrum.changefixture.Item000");
             check("Q03 replacement launches the selected work user",resumed(workId));home();
-            menu(true);tap("Hide from home and search");menu(false);tap("Hide from home and search");
+            menu(true);tap("Unpin and hide from home and search");menu(false);tap("Hide from home and search");
             settings("Hidden apps");visibleText(WORK);visibleText(NAME);check("Q03 hidden choices distinguish both profiles");tapListChoice(WORK);
             JSONArray hidden=state().getJSONArray("hidden");
             check("Q03 restore changes only the selected profile",hidden.length()==1&&hidden.getJSONObject(0).getJSONObject("id").getLong("profile")!=workSerial);

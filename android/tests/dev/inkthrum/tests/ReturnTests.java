@@ -49,7 +49,7 @@ public final class ReturnTests extends PreferenceTests {
         node("Open Clock");
         expect("No duplicate Clock in search", !visible("Favorite Clock"));
         longPress("Open Clock");
-        tap("Hide from home and search");
+        tap("Unpin and hide from home and search");
         home();
         tap("All apps");
         tap("Jump to a letter");
