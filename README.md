@@ -4,9 +4,9 @@ An original Android home screen for finding apps by name, handwriting and habit.
 A quiet list keeps the next action close; hold-to-talk finds spoken app names offline.
 
 Download the
-[signed v0.1.0 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0/inkthrum.apk)
+[signed v0.1.1 APK](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.1/inkthrum.apk)
 (about 50 MB), available without an account.
-[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
+[Release notes](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.1) list the remaining limitations. The [feature checklist](docs/FEATURES.md) records the full
 scope, historical research, unfinished behavior and release gates.
 
 ## What works in the current implementation
@@ -110,7 +110,7 @@ release work](docs/SCOPE.md).
 ## Install
 
 1. On your Android phone, download **inkthrum.apk** from the
-   [release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.0).
+   [release](https://github.com/bddap-bot/inkthrum/releases/tag/v0.1.1).
    No GitHub account is required.
 2. Open the downloaded file. If Android blocks installation, follow its Settings
    prompt to allow **Install unknown apps** for the browser or file manager you used,
@@ -139,11 +139,12 @@ APK includes arm64 phones and x86_64 emulators. No real phone has been tested.
 | --- | --- | --- | --- |
 | ![Home](docs/screenshots/home.png) | ![Search](docs/screenshots/search.png) | ![Handwriting](docs/screenshots/ink.png) | ![Dark theme](docs/screenshots/dark.png) |
 
-These are from the signed v0.1.0-rc.14 APK on an Android 11 emulator. A fresh viewer
-accepted the phone design from an earlier set of 28 phone and tablet captures; the
-tablet layout remains unfinished. [That review](docs/validation/design-bounded.json).
-
-[Watch the demo of v0.1.0-rc.14](https://github.com/bddap-bot/inkthrum/releases/download/v0.1.0-rc.14/demo.mp4) (72 seconds, 0.49 MB, silent). [What it shows and how it was checked](docs/reviews/published-demo.md).
+These screenshots show the v0.1.1 interface on an Android 11 emulator
+at 720 × 1280 and 320 dpi. The search results show alternative readings
+of a single vertical stroke. The phone layout uses Android’s built-in
+sans-serif and sans-serif-medium fonts. The original navigation, pen and
+microphone icons use the same MIT or Apache-2.0 license as the app.
+Android supplies installed apps’ icons at runtime.
 
 ## Known gaps
 

@@ -61,7 +61,12 @@ final class WidgetAccess {
         LinearLayout toolbar=new LinearLayout(home);toolbar.setGravity(Gravity.CENTER_VERTICAL);
         toolbar.addView(home.text("Widgets",24),new LinearLayout.LayoutParams(0,-2,1));
         toolbar.addView(home.button("Close widgets",v->page.dismiss()));root.addView(toolbar);
-        ScrollView scroll=new ScrollView(home);content=new LinearLayout(home);content.setOrientation(LinearLayout.VERTICAL);scroll.addView(content);
+        ScrollView scroll=new ScrollView(home);
+        scroll.setScrollbarFadingEnabled(false);
+        scroll.setVerticalScrollbarThumbDrawable(new android.graphics.drawable.ColorDrawable(home.accent));
+        scroll.setScrollBarSize(dp(2));
+        scroll.setPadding(0,0,dp(4),0);
+        content=new LinearLayout(home);content.setOrientation(LinearLayout.VERTICAL);scroll.addView(content);
         root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         page.setContentView(root);page.show();android.graphics.drawable.GradientDrawable shape=new android.graphics.drawable.GradientDrawable();shape.setColor(home.background);shape.setCornerRadius(dp(20));root.setBackground(shape);root.setClipToOutline(true);
         page.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
@@ -129,7 +134,7 @@ final class WidgetAccess {
         Button add=home.button("Add widget",v->add());
         android.graphics.drawable.GradientDrawable fill=new android.graphics.drawable.GradientDrawable();fill.setColor(add.getCurrentTextColor());fill.setCornerRadius(dp(24));add.setBackground(fill);add.setTextColor(home.background);
         LinearLayout.LayoutParams addSize=new LinearLayout.LayoutParams(-1,-2);addSize.setMargins(dp(24),0,dp(24),dp(16));content.addView(add,addSize);
-        int width=Math.min(dp(560),home.getResources().getDisplayMetrics().widthPixels-dp(32))-dp(24);
+        int width=Math.min(dp(560),home.getResources().getDisplayMetrics().widthPixels-dp(32))-dp(28);
         for(int i=0;i<widgets.length();i++){
             JSONObject widget=widgets.optJSONObject(i);int id=widget.optInt("id"),position=i;
             AppWidgetProviderInfo info=manager.getAppWidgetInfo(id);

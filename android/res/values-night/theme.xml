@@ -1,0 +1,20 @@
+<resources>
+  <color name="paper">#18201E</color>
+  <color name="ink">#F6F6EB</color>
+  <color name="action">#9AE2C6</color>
+  <color name="wash">#273C36</color>
+  <color name="secondary">#BED2C9</color>
+  <style name="Inkthrum" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:colorAccent">@color/action</item>
+    <item name="android:textColorPrimary">@color/ink</item>
+    <item name="android:alertDialogTheme">@style/InkDialog</item>
+  </style>
+  <style name="InkDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+    <item name="android:windowBackground">@drawable/panel</item>
+    <item name="android:colorAccent">@color/action</item>
+    <item name="android:colorControlNormal">@color/secondary</item>
+    <item name="android:textColorPrimary">@color/ink</item>
+    <item name="android:textColorSecondary">@color/secondary</item>
+    <item name="android:buttonBarButtonStyle">@style/InkAction</item>
+  </style>
+</resources>

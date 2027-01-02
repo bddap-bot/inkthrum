@@ -23,13 +23,14 @@ for abi in $ABIS; do
   mkdir -p "build/apk/lib/$abi"
   cp "$TARGET_DIR/$triple/release/libinkthrum_android.so" "build/speech/jni/$abi/libvosk.so" "build/apk/lib/$abi/"
 done
-javac -source 8 -target 8 -Xlint:-options -bootclasspath "$TOOLS/core-lambda-stubs.jar:$PLATFORM" -d build/classes android/src/dev/inkthrum/*.java
-mapfile -t classes < <(find build/classes -name '*.class' -print)
-"$TOOLS/d8" --min-api 30 --lib "$PLATFORM" --output build/dex "${classes[@]}"
+mkdir -p build/app-r
 version=()
 case "${GITHUB_REF_NAME:-}" in v[0-9]*) version=(--replace-version --version-name "${GITHUB_REF_NAME#v}") ;; esac
 "$TOOLS/aapt2" compile --dir android/res -o build/res.zip
-"$TOOLS/aapt2" link -I "$PLATFORM" --manifest android/AndroidManifest.xml "${version[@]}" -o build/unsigned.apk build/res.zip
+"$TOOLS/aapt2" link --java build/app-r -I "$PLATFORM" --manifest android/AndroidManifest.xml "${version[@]}" -o build/unsigned.apk build/res.zip
+javac -source 8 -target 8 -Xlint:-options -bootclasspath "$TOOLS/core-lambda-stubs.jar:$PLATFORM" -d build/classes build/app-r/dev/inkthrum/R.java android/src/dev/inkthrum/*.java
+mapfile -t classes < <(find build/classes -name '*.class' -print)
+"$TOOLS/d8" --min-api 30 --lib "$PLATFORM" --output build/dex "${classes[@]}"
 mkdir -p build/apk/assets
 cp -a build/speech/vosk-model-small-en-us-0.15 build/apk/assets/speech
 cp build/dex/classes.dex build/apk/

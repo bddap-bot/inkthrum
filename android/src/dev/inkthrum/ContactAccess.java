@@ -64,13 +64,14 @@ final class ContactAccess {
     void open(String initial) {
         sync(false);
         LinearLayout content=new LinearLayout(home);content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(home.dp(24), home.dp(8), home.dp(24), home.dp(8));
         query=new EditText(home);query.setSingleLine(true);query.setHint("Contact name");query.setContentDescription("Contact name");
         query.setHintTextColor(home.accent);
         query.setBackgroundTintList(android.content.res.ColorStateList.valueOf(home.accent));
         query.setFilters(new InputFilter[]{new InputFilter.LengthFilter(64)});
-        status=new TextView(home);status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        status=home.text("", 14);status.setTextColor(home.getColor(R.color.secondary));status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         list=new ListView(home);
-        content.addView(query);content.addView(status);content.addView(list,new LinearLayout.LayoutParams(-1,0,1));
+        content.addView(query);content.addView(status);content.addView(list,new LinearLayout.LayoutParams(-1,-2));
         searchDialog=new ChoiceDialog(home).setTitle("Find contact").setView(content).setNegativeButton("Close",null).create();
         list.setOnItemClickListener((parent,view,position,id)->choose(rows.optJSONObject(position)));
         query.addTextChangedListener(new TextWatcher(){
@@ -79,7 +80,7 @@ final class ContactAccess {
             public void afterTextChanged(Editable e){}
         });
         searchDialog.show();
-        searchDialog.getWindow().setLayout(-1,(int)(home.getResources().getDisplayMetrics().heightPixels*0.8));
+        searchDialog.getWindow().setLayout(-1, LinearLayout.LayoutParams.WRAP_CONTENT);
         query.setText(initial);render();
     }
     private void render() {

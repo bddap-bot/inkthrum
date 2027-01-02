@@ -325,9 +325,9 @@ membership is reported separately. The split, selection, fit digest and full
 confusion matrix are committed. The [previous replay](validation/handwriting-api30-phone.json) and [previous Home regressions](validation/home-trained-ink-api30-phone.json) identify the earlier APK; current search evidence is linked from the handwriting report. The historical H03 gate was not met. The classifier and hypothesis
 search replace the geometric prototype; the older baseline below is historical.
 
-## Current phone captures and newest-API smoke
+## Earlier phone captures and newest-API smoke
 
-[Capture provenance](validation/current-captures.json) identifies the current
+[Capture provenance](validation/current-captures.json) records hashes for an earlier set of
 README screenshots, the [weather-consent capture](screenshots/weather-consent.png)
 and the silent 51-second demo.
 A fresh viewer inspected five stills and four video samples before maintainer

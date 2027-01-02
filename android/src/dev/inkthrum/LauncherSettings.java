@@ -58,13 +58,13 @@ final class LauncherSettings {
     private enum Action {SET_HOME, CHANGE_HOME, GUIDE, FAVORITES, HIDDEN, WEB, PROVIDER, USAGE, RESET, LOCATION, CONTACTS, CALENDAR, MEDIA, APPEARANCE, WIDGETS, WEATHER}
     private int dp(int value){return Math.round(value*home.getResources().getDisplayMetrics().density);}
     private void section(android.widget.LinearLayout entries,String title){
-        android.widget.TextView heading=home.text(title,14);heading.setPadding(dp(24),dp(24),dp(24),dp(8));heading.setTypeface(android.graphics.Typeface.DEFAULT,android.graphics.Typeface.BOLD);heading.setTextColor(home.accent);heading.setAccessibilityHeading(true);entries.addView(heading);
+        android.widget.TextView heading=home.text(title,14);heading.setPadding(dp(16),dp(12),dp(16),dp(8));heading.setBackgroundColor(home.getColor(R.color.wash));heading.setTypeface(android.graphics.Typeface.DEFAULT,android.graphics.Typeface.BOLD);heading.setTextColor(home.accent);heading.setAccessibilityHeading(true);entries.addView(heading);
     }
     private void row(android.widget.LinearLayout entries,AlertDialog dialog,String title,String detail,Action action){
-        android.widget.LinearLayout row=new android.widget.LinearLayout(home);row.setOrientation(android.widget.LinearLayout.VERTICAL);row.setPadding(dp(24),dp(12),dp(24),dp(12));row.setMinimumHeight(dp(64));
+        android.widget.LinearLayout row=new android.widget.LinearLayout(home);row.setOrientation(android.widget.LinearLayout.VERTICAL);row.setPadding(dp(16),dp(12),dp(16),dp(12));row.setMinimumHeight(dp(64));
         android.widget.LinearLayout line=new android.widget.LinearLayout(home);line.setGravity(android.view.Gravity.CENTER_VERTICAL);
         line.addView(home.text(title,17),new android.widget.LinearLayout.LayoutParams(0,-2,1));line.addView(home.text("›",20));row.addView(line);
-        android.widget.TextView summary=home.text(detail,13);summary.setAlpha(0.75f);row.addView(summary);row.setBackgroundResource(android.R.drawable.list_selector_background);
+        android.widget.TextView summary=home.text(detail,14);summary.setTextColor(home.getColor(R.color.secondary));row.addView(summary);row.setBackgroundResource(android.R.drawable.list_selector_background);
         ChoiceDialog.guard(row);row.setFocusable(true);row.setContentDescription(title+". "+detail);
         row.setOnClickListener(v->{dialog.dismiss();choose(action);});entries.addView(row);
     }

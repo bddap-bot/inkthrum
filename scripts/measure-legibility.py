@@ -41,7 +41,15 @@ def samples(path, image):
             ):
                 x += 130  # omit launcher icon
         if text == 'Hold to talk':
-            yield 'talk outline', image[y:y+15, x+60:right-60], 3
+            yield 'talk fill', image[y-12:y+8, x+60:right-60], 3
+            yield 'microphone', image[y+20:bottom-20, x+28:x+76], 3
+            x += 84
+        if text in ('Home', 'Widgets', 'Type', 'Apps') and bottom-y == 96 and right-x > 180:
+            yield text + ' icon', image[y:y+52, x:right], 3
+            y += 52
+        if text.startswith(('Draw on the list', 'Other readings', 'Draw to add · swipe', 'Writing · lift')):
+            yield 'pen', image[y:bottom, x:x+48], 3
+            x += 52
         if text == 'App name':
             yield 'query outline', image[y:y+15, x+40:right-40], 3
         yield text, image[y:bottom, x:right], 4.5
