@@ -650,8 +650,9 @@ public final class HomeActivity extends Activity {
         boolean wallpaper=preferences.optBoolean("wallpaper");
         if(wallpaper)getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);
         else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);
-        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(wallpaper?android.graphics.Color.TRANSPARENT:background));
-        root.setBackgroundColor(wallpaper ? (background & 0x00ffffff) | 0x88000000 : android.graphics.Color.TRANSPARENT);
+        int windowColor = wallpaper ? (background & 0x00ffffff) | 0x88000000 : background;
+        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(windowColor));
+        root.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         GradientDrawable card = null;
         if (wallpaper) {
             card = new GradientDrawable(); card.setColor(background); card.setCornerRadius(dp(24));
