@@ -731,7 +731,7 @@ public final class HomeActivity extends Activity {
         if (!view.equals(shownView)) {
             shownView = view;
             // setSelection(0) loses to a refresh that arrives before the next layout; a new adapter forgets the old position.
-            if (list.canScrollVertically(-1)) list.setAdapter(adapter);
+            list.setAdapter(adapter);
         }
         updateChrome();
         String effect = result.optString("effect");
@@ -948,7 +948,7 @@ public final class HomeActivity extends Activity {
             }
             int height=MeasureSpec.getSize(heightSpec);
             FrameLayout.LayoutParams size=(FrameLayout.LayoutParams)list.getLayoutParams();
-            size.height = height < rowHeight ? height : height - height % rowHeight;
+            size.height = allApps || height < rowHeight ? height : height - height % rowHeight;
             size.width=-1;
             super.onMeasure(widthSpec,heightSpec);
         }
