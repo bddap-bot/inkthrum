@@ -981,7 +981,7 @@ public final class HomeActivity extends Activity {
             } else if (!aborted && e.getActionMasked() == MotionEvent.ACTION_MOVE && Math.hypot(e.getX()-downX, e.getY()-downY) > slop) {
                 // Vertical drags from an icon scroll overflow. Labels and the prompt remain writing surfaces.
                 float start = getLayoutDirection() == LAYOUT_DIRECTION_RTL ? getWidth() - downX : downX;
-                if (start >= 0 && start < dp(56) && downY >= 0 && downY < getHeight()
+                if (list.getChildCount() > 0 && start >= 0 && start < dp(56) && downY >= 0 && downY < getHeight()
                         && Math.abs(e.getY()-downY) > Math.abs(e.getX()-downX)
                         && (list.canScrollVertically(-1) || list.canScrollVertically(1))) {
                     iconScroll = true;
